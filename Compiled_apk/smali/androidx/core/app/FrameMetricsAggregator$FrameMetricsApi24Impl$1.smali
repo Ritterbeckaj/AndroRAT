@@ -24,9 +24,8 @@
 # direct methods
 .method constructor <init>(Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;)V
     .locals 0
-    .param p1, "this$0"    # Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    .line 352
+    .line 348
     iput-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,254 +36,250 @@
 
 # virtual methods
 .method public onFrameMetricsAvailable(Landroid/view/Window;Landroid/view/FrameMetrics;I)V
-    .locals 10
-    .param p1, "window"    # Landroid/view/Window;
-    .param p2, "frameMetrics"    # Landroid/view/FrameMetrics;
-    .param p3, "dropCountSinceLastInvocation"    # I
+    .locals 8
+
+    .line 352
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+
+    const/4 p3, 0x1
+
+    and-int/2addr p1, p3
+
+    const/4 v0, 0x0
+
+    const/16 v1, 0x8
+
+    if-eqz p1, :cond_0
+
+    .line 353
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget-object v2, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+
+    aget-object v2, v2, v0
+
+    .line 354
+    invoke-virtual {p2, v1}, Landroid/view/FrameMetrics;->getMetric(I)J
+
+    move-result-wide v3
+
+    .line 353
+    invoke-virtual {p1, v2, v3, v4}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
 
     .line 356
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    :cond_0
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
 
-    const/4 v1, 0x1
+    const/4 v2, 0x2
 
-    and-int/2addr v0, v1
+    and-int/2addr p1, v2
 
-    const/4 v2, 0x0
-
-    const/16 v3, 0x8
-
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_1
 
     .line 357
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget-object v4, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+    iget-object v3, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+
+    aget-object v3, v3, p3
+
+    .line 358
+    invoke-virtual {p2, p3}, Landroid/view/FrameMetrics;->getMetric(I)J
+
+    move-result-wide v4
+
+    .line 357
+    invoke-virtual {p1, v3, v4, v5}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+
+    .line 361
+    :cond_1
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+
+    const/4 p3, 0x4
+
+    and-int/2addr p1, p3
+
+    const/4 v3, 0x3
+
+    if-eqz p1, :cond_2
+
+    .line 362
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget-object v4, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
 
     aget-object v4, v4, v2
 
-    .line 358
+    .line 363
     invoke-virtual {p2, v3}, Landroid/view/FrameMetrics;->getMetric(I)J
 
     move-result-wide v5
 
-    .line 357
-    invoke-virtual {v0, v4, v5, v6}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
-
-    .line 360
-    :cond_0
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
-
-    const/4 v4, 0x2
-
-    and-int/2addr v0, v4
-
-    if-eqz v0, :cond_1
-
-    .line 361
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget-object v5, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
-
-    aget-object v5, v5, v1
-
     .line 362
-    invoke-virtual {p2, v1}, Landroid/view/FrameMetrics;->getMetric(I)J
-
-    move-result-wide v6
-
-    .line 361
-    invoke-virtual {v0, v5, v6, v7}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
-
-    .line 365
-    :cond_1
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
-
-    const/4 v1, 0x4
-
-    and-int/2addr v0, v1
-
-    const/4 v5, 0x3
-
-    if-eqz v0, :cond_2
+    invoke-virtual {p1, v4, v5, v6}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
 
     .line 366
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    :cond_2
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget-object v6, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
 
-    aget-object v6, v6, v4
+    and-int/2addr p1, v1
+
+    if-eqz p1, :cond_3
 
     .line 367
-    invoke-virtual {p2, v5}, Landroid/view/FrameMetrics;->getMetric(I)J
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    move-result-wide v7
+    iget-object v4, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
 
-    .line 366
-    invoke-virtual {v0, v6, v7, v8}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+    aget-object v3, v4, v3
+
+    .line 368
+    invoke-virtual {p2, p3}, Landroid/view/FrameMetrics;->getMetric(I)J
+
+    move-result-wide v4
+
+    .line 367
+    invoke-virtual {p1, v3, v4, v5}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
 
     .line 370
-    :cond_2
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    :cond_3
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
 
-    and-int/2addr v0, v3
+    and-int/lit8 p1, p1, 0x10
 
-    if-eqz v0, :cond_3
+    const/4 v3, 0x5
+
+    if-eqz p1, :cond_4
 
     .line 371
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget-object v6, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+    iget-object v4, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
 
-    aget-object v5, v6, v5
+    aget-object p3, v4, p3
 
     .line 372
-    invoke-virtual {p2, v1}, Landroid/view/FrameMetrics;->getMetric(I)J
+    invoke-virtual {p2, v3}, Landroid/view/FrameMetrics;->getMetric(I)J
 
-    move-result-wide v6
+    move-result-wide v4
 
     .line 371
-    invoke-virtual {v0, v5, v6, v7}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+    invoke-virtual {p1, p3, v4, v5}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
 
     .line 374
-    :cond_3
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    :cond_4
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
 
-    and-int/lit8 v0, v0, 0x10
+    and-int/lit8 p1, p1, 0x40
 
-    const/4 v5, 0x5
+    const/4 p3, 0x7
 
-    if-eqz v0, :cond_4
+    const/4 v4, 0x6
+
+    if-eqz p1, :cond_5
 
     .line 375
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget-object v6, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+    iget-object v5, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
 
-    aget-object v1, v6, v1
+    aget-object v5, v5, v4
 
     .line 376
-    invoke-virtual {p2, v5}, Landroid/view/FrameMetrics;->getMetric(I)J
+    invoke-virtual {p2, p3}, Landroid/view/FrameMetrics;->getMetric(I)J
 
     move-result-wide v6
 
     .line 375
-    invoke-virtual {v0, v1, v6, v7}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
-
-    .line 378
-    :cond_4
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
-
-    and-int/lit8 v0, v0, 0x40
-
-    const/4 v1, 0x7
-
-    const/4 v6, 0x6
-
-    if-eqz v0, :cond_5
+    invoke-virtual {p1, v5, v6, v7}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
 
     .line 379
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+    :cond_5
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    iget-object v7, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
 
-    aget-object v7, v7, v6
+    and-int/lit8 p1, p1, 0x20
+
+    if-eqz p1, :cond_6
 
     .line 380
-    invoke-virtual {p2, v1}, Landroid/view/FrameMetrics;->getMetric(I)J
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
-    move-result-wide v8
+    iget-object v5, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
 
-    .line 379
-    invoke-virtual {v0, v7, v8, v9}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+    aget-object v3, v5, v3
 
-    .line 383
-    :cond_5
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
-
-    and-int/lit8 v0, v0, 0x20
-
-    if-eqz v0, :cond_6
-
-    .line 384
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget-object v7, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
-
-    aget-object v5, v7, v5
-
-    .line 385
-    invoke-virtual {p2, v6}, Landroid/view/FrameMetrics;->getMetric(I)J
-
-    move-result-wide v6
-
-    .line 384
-    invoke-virtual {v0, v5, v6, v7}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
-
-    .line 388
-    :cond_6
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
-
-    and-int/lit16 v0, v0, 0x80
-
-    if-eqz v0, :cond_7
-
-    .line 389
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget-object v5, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
-
-    aget-object v1, v5, v1
-
-    .line 390
-    invoke-virtual {p2, v2}, Landroid/view/FrameMetrics;->getMetric(I)J
-
-    move-result-wide v5
-
-    .line 389
-    invoke-virtual {v0, v1, v5, v6}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
-
-    .line 393
-    :cond_7
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget v0, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
-
-    and-int/lit16 v0, v0, 0x100
-
-    if-eqz v0, :cond_8
-
-    .line 394
-    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
-
-    iget-object v1, v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
-
-    aget-object v1, v1, v3
-
-    .line 395
+    .line 381
     invoke-virtual {p2, v4}, Landroid/view/FrameMetrics;->getMetric(I)J
 
-    move-result-wide v2
+    move-result-wide v4
 
-    .line 394
-    invoke-virtual {v0, v1, v2, v3}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+    .line 380
+    invoke-virtual {p1, v3, v4, v5}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
 
-    .line 398
+    .line 384
+    :cond_6
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+
+    and-int/lit16 p1, p1, 0x80
+
+    if-eqz p1, :cond_7
+
+    .line 385
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget-object v3, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+
+    aget-object p3, v3, p3
+
+    .line 386
+    invoke-virtual {p2, v0}, Landroid/view/FrameMetrics;->getMetric(I)J
+
+    move-result-wide v3
+
+    .line 385
+    invoke-virtual {p1, p3, v3, v4}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+
+    .line 389
+    :cond_7
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget p1, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mTrackingFlags:I
+
+    and-int/lit16 p1, p1, 0x100
+
+    if-eqz p1, :cond_8
+
+    .line 390
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;->this$0:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+
+    iget-object p3, p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->mMetrics:[Landroid/util/SparseIntArray;
+
+    aget-object p3, p3, v1
+
+    .line 391
+    invoke-virtual {p2, v2}, Landroid/view/FrameMetrics;->getMetric(I)J
+
+    move-result-wide v0
+
+    .line 390
+    invoke-virtual {p1, p3, v0, v1}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->addDurationItem(Landroid/util/SparseIntArray;J)V
+
     :cond_8
     return-void
 .end method

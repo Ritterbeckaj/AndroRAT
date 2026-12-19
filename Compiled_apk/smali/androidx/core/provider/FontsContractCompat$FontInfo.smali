@@ -28,39 +28,56 @@
 
 # direct methods
 .method public constructor <init>(Landroid/net/Uri;IIZI)V
-    .locals 1
-    .param p1, "uri"    # Landroid/net/Uri;
-    .param p2, "ttcIndex"    # I
-    .param p3, "weight"    # I
-    .param p4, "italic"    # Z
-    .param p5, "resultCode"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 347
+    .line 287
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 348
+    .line 288
     invoke-static {p1}, Landroidx/core/util/Preconditions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
 
-    check-cast v0, Landroid/net/Uri;
+    check-cast p1, Landroid/net/Uri;
 
-    iput-object v0, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mUri:Landroid/net/Uri;
+    iput-object p1, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mUri:Landroid/net/Uri;
 
-    .line 349
+    .line 289
     iput p2, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mTtcIndex:I
 
-    .line 350
+    .line 290
     iput p3, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mWeight:I
 
-    .line 351
+    .line 291
     iput-boolean p4, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mItalic:Z
 
-    .line 352
+    .line 292
     iput p5, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mResultCode:I
 
-    .line 353
     return-void
+.end method
+
+.method static create(Landroid/net/Uri;IIZI)Landroidx/core/provider/FontsContractCompat$FontInfo;
+    .locals 6
+
+    .line 303
+    new-instance v0, Landroidx/core/provider/FontsContractCompat$FontInfo;
+
+    move-object v1, p0
+
+    move v2, p1
+
+    move v3, p2
+
+    move v4, p3
+
+    move v5, p4
+
+    invoke-direct/range {v0 .. v5}, Landroidx/core/provider/FontsContractCompat$FontInfo;-><init>(Landroid/net/Uri;IIZI)V
+
+    return-object v0
 .end method
 
 
@@ -68,7 +85,7 @@
 .method public getResultCode()I
     .locals 1
 
-    .line 389
+    .line 340
     iget v0, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mResultCode:I
 
     return v0
@@ -77,7 +94,7 @@
 .method public getTtcIndex()I
     .locals 1
 
-    .line 366
+    .line 317
     iget v0, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mTtcIndex:I
 
     return v0
@@ -86,7 +103,7 @@
 .method public getUri()Landroid/net/Uri;
     .locals 1
 
-    .line 359
+    .line 310
     iget-object v0, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mUri:Landroid/net/Uri;
 
     return-object v0
@@ -95,7 +112,7 @@
 .method public getWeight()I
     .locals 1
 
-    .line 373
+    .line 324
     iget v0, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mWeight:I
 
     return v0
@@ -104,7 +121,7 @@
 .method public isItalic()Z
     .locals 1
 
-    .line 380
+    .line 331
     iget-boolean v0, p0, Landroidx/core/provider/FontsContractCompat$FontInfo;->mItalic:Z
 
     return v0

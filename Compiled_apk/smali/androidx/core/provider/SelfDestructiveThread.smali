@@ -10,6 +10,9 @@
     }
 .end annotation
 
+.annotation runtime Ljava/lang/Deprecated;
+.end annotation
+
 
 # static fields
 .field private static final MSG_DESTRUCTION:I = 0x0
@@ -38,55 +41,50 @@
 # direct methods
 .method public constructor <init>(Ljava/lang/String;II)V
     .locals 1
-    .param p1, "threadName"    # Ljava/lang/String;
-    .param p2, "priority"    # I
-    .param p3, "destructAfterMillisec"    # I
 
-    .line 79
+    .line 82
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 44
+    .line 47
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     iput-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
 
-    .line 58
+    .line 61
     new-instance v0, Landroidx/core/provider/SelfDestructiveThread$1;
 
     invoke-direct {v0, p0}, Landroidx/core/provider/SelfDestructiveThread$1;-><init>(Landroidx/core/provider/SelfDestructiveThread;)V
 
     iput-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mCallback:Landroid/os/Handler$Callback;
 
-    .line 80
+    .line 83
     iput-object p1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThreadName:Ljava/lang/String;
 
-    .line 81
+    .line 84
     iput p2, p0, Landroidx/core/provider/SelfDestructiveThread;->mPriority:I
 
-    .line 82
+    .line 85
     iput p3, p0, Landroidx/core/provider/SelfDestructiveThread;->mDestructAfterMillisec:I
 
-    .line 83
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    iput v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mGeneration:I
+    .line 86
+    iput p1, p0, Landroidx/core/provider/SelfDestructiveThread;->mGeneration:I
 
-    .line 84
     return-void
 .end method
 
 .method private post(Ljava/lang/Runnable;)V
     .locals 5
-    .param p1, "runnable"    # Ljava/lang/Runnable;
 
-    .line 107
+    .line 110
     iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 108
+    .line 111
     :try_start_0
     iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
 
@@ -94,7 +92,7 @@
 
     if-nez v1, :cond_0
 
-    .line 109
+    .line 112
     new-instance v1, Landroid/os/HandlerThread;
 
     iget-object v3, p0, Landroidx/core/provider/SelfDestructiveThread;->mThreadName:Ljava/lang/String;
@@ -105,12 +103,10 @@
 
     iput-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
 
-    .line 110
-    iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
-
+    .line 113
     invoke-virtual {v1}, Landroid/os/HandlerThread;->start()V
 
-    .line 111
+    .line 114
     new-instance v1, Landroid/os/Handler;
 
     iget-object v3, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
@@ -125,14 +121,14 @@
 
     iput-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
 
-    .line 112
+    .line 115
     iget v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mGeneration:I
 
     add-int/2addr v1, v2
 
     iput v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mGeneration:I
 
-    .line 114
+    .line 117
     :cond_0
     iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
 
@@ -140,32 +136,28 @@
 
     invoke-virtual {v1, v3}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 115
+    .line 118
     iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
 
-    iget-object v3, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
+    invoke-virtual {v1, v2, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
-    invoke-virtual {v3, v2, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+    move-result-object p1
 
-    move-result-object v2
+    invoke-virtual {v1, p1}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
 
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
-
-    .line 116
+    .line 119
     monitor-exit v0
 
-    .line 117
     return-void
 
-    .line 116
     :catchall_0
-    move-exception v1
+    move-exception p1
 
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 
@@ -173,12 +165,12 @@
 .method public getGeneration()I
     .locals 2
 
-    .line 101
+    .line 104
     iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 102
+    .line 105
     :try_start_0
     iget v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mGeneration:I
 
@@ -186,10 +178,10 @@
 
     return v1
 
-    .line 103
     :catchall_0
     move-exception v1
 
+    .line 106
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -200,12 +192,12 @@
 .method public isRunning()Z
     .locals 2
 
-    .line 91
+    .line 94
     iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 92
+    .line 95
     :try_start_0
     iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
 
@@ -223,10 +215,10 @@
 
     return v1
 
-    .line 93
     :catchall_0
     move-exception v1
 
+    .line 96
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -237,12 +229,12 @@
 .method onDestruction()V
     .locals 3
 
-    .line 223
+    .line 227
     iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 224
+    .line 228
     :try_start_0
     iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
 
@@ -254,32 +246,30 @@
 
     if-eqz v1, :cond_0
 
-    .line 227
+    .line 231
     monitor-exit v0
 
     return-void
 
-    .line 229
+    .line 233
     :cond_0
     iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
 
     invoke-virtual {v1}, Landroid/os/HandlerThread;->quit()Z
 
-    .line 230
     const/4 v1, 0x0
 
+    .line 234
     iput-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mThread:Landroid/os/HandlerThread;
 
-    .line 231
+    .line 235
     iput-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
 
-    .line 232
+    .line 236
     monitor-exit v0
 
-    .line 233
     return-void
 
-    .line 232
     :catchall_0
     move-exception v1
 
@@ -291,55 +281,50 @@
 .end method
 
 .method onInvokeRunnable(Ljava/lang/Runnable;)V
-    .locals 5
-    .param p1, "runnable"    # Ljava/lang/Runnable;
+    .locals 4
 
-    .line 214
+    .line 218
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 215
-    iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    .line 216
-    :try_start_0
-    iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->removeMessages(I)V
-
-    .line 217
-    iget-object v1, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
-
-    iget-object v3, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {v3, v2}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
-
-    move-result-object v2
-
-    iget v3, p0, Landroidx/core/provider/SelfDestructiveThread;->mDestructAfterMillisec:I
-
-    int-to-long v3, v3
-
-    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
-
     .line 219
-    monitor-exit v0
+    iget-object p1, p0, Landroidx/core/provider/SelfDestructiveThread;->mLock:Ljava/lang/Object;
+
+    monitor-enter p1
 
     .line 220
+    :try_start_0
+    iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 221
+    iget-object v0, p0, Landroidx/core/provider/SelfDestructiveThread;->mHandler:Landroid/os/Handler;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
+
+    move-result-object v1
+
+    iget v2, p0, Landroidx/core/provider/SelfDestructiveThread;->mDestructAfterMillisec:I
+
+    int-to-long v2, v2
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
+
+    .line 223
+    monitor-exit p1
+
     return-void
 
-    .line 219
     :catchall_0
-    move-exception v1
+    move-exception v0
 
-    monitor-exit v0
+    monitor-exit p1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw v0
 .end method
 
 .method public postAndReply(Ljava/util/concurrent/Callable;Landroidx/core/provider/SelfDestructiveThread$ReplyCallback;)V
@@ -356,28 +341,23 @@
         }
     .end annotation
 
-    .line 136
-    .local p1, "callable":Ljava/util/concurrent/Callable;, "Ljava/util/concurrent/Callable<TT;>;"
-    .local p2, "reply":Landroidx/core/provider/SelfDestructiveThread$ReplyCallback;, "Landroidx/core/provider/SelfDestructiveThread$ReplyCallback<TT;>;"
-    new-instance v0, Landroid/os/Handler;
+    .line 140
+    invoke-static {}, Landroidx/core/provider/CalleeHandler;->create()Landroid/os/Handler;
 
-    invoke-direct {v0}, Landroid/os/Handler;-><init>()V
+    move-result-object v0
 
-    .line 137
-    .local v0, "callingHandler":Landroid/os/Handler;
+    .line 141
     new-instance v1, Landroidx/core/provider/SelfDestructiveThread$2;
 
     invoke-direct {v1, p0, p1, v0, p2}, Landroidx/core/provider/SelfDestructiveThread$2;-><init>(Landroidx/core/provider/SelfDestructiveThread;Ljava/util/concurrent/Callable;Landroid/os/Handler;Landroidx/core/provider/SelfDestructiveThread$ReplyCallback;)V
 
     invoke-direct {p0, v1}, Landroidx/core/provider/SelfDestructiveThread;->post(Ljava/lang/Runnable;)V
 
-    .line 155
     return-void
 .end method
 
 .method public postAndWait(Ljava/util/concurrent/Callable;I)Ljava/lang/Object;
-    .locals 10
-    .param p2, "timeoutMillis"    # I
+    .locals 9
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<T:",
@@ -394,172 +374,136 @@
         }
     .end annotation
 
-    .line 166
-    .local p1, "callable":Ljava/util/concurrent/Callable;, "Ljava/util/concurrent/Callable<TT;>;"
+    .line 170
     new-instance v4, Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-direct {v4}, Ljava/util/concurrent/locks/ReentrantLock;-><init>()V
 
-    .line 167
-    .local v4, "lock":Ljava/util/concurrent/locks/ReentrantLock;
+    .line 171
     invoke-virtual {v4}, Ljava/util/concurrent/locks/ReentrantLock;->newCondition()Ljava/util/concurrent/locks/Condition;
 
-    move-result-object v7
+    move-result-object v6
 
-    .line 169
-    .local v7, "cond":Ljava/util/concurrent/locks/Condition;
+    .line 173
     new-instance v2, Ljava/util/concurrent/atomic/AtomicReference;
 
     invoke-direct {v2}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
 
-    .line 170
-    .local v2, "holder":Ljava/util/concurrent/atomic/AtomicReference;, "Ljava/util/concurrent/atomic/AtomicReference<TT;>;"
+    .line 174
     new-instance v5, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v0, 0x1
 
     invoke-direct {v5, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
 
-    .line 171
-    .local v5, "running":Ljava/util/concurrent/atomic/AtomicBoolean;
-    new-instance v8, Landroidx/core/provider/SelfDestructiveThread$3;
-
-    move-object v0, v8
+    .line 175
+    new-instance v0, Landroidx/core/provider/SelfDestructiveThread$3;
 
     move-object v1, p0
 
     move-object v3, p1
 
-    move-object v6, v7
-
     invoke-direct/range {v0 .. v6}, Landroidx/core/provider/SelfDestructiveThread$3;-><init>(Landroidx/core/provider/SelfDestructiveThread;Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/Callable;Ljava/util/concurrent/locks/ReentrantLock;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/concurrent/locks/Condition;)V
 
-    invoke-direct {p0, v8}, Landroidx/core/provider/SelfDestructiveThread;->post(Ljava/lang/Runnable;)V
+    invoke-direct {p0, v0}, Landroidx/core/provider/SelfDestructiveThread;->post(Ljava/lang/Runnable;)V
 
-    .line 189
+    .line 193
     invoke-virtual {v4}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
 
-    .line 191
+    .line 195
     :try_start_0
     invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
-    move-result v0
+    move-result p1
 
-    if-nez v0, :cond_0
+    if-nez p1, :cond_0
 
-    .line 192
+    .line 196
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 209
+    .line 213
     invoke-virtual {v4}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    return-object v0
+    return-object p1
 
-    .line 194
+    .line 198
     :cond_0
     :try_start_1
-    sget-object v0, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+    sget-object p1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
 
-    int-to-long v8, p2
+    int-to-long v7, p2
 
-    invoke-virtual {v0, v8, v9}, Ljava/util/concurrent/TimeUnit;->toNanos(J)J
+    invoke-virtual {p1, v7, v8}, Ljava/util/concurrent/TimeUnit;->toNanos(J)J
 
-    move-result-wide v0
+    move-result-wide p1
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 197
-    .local v0, "remaining":J
+    .line 201
     :goto_0
     :try_start_2
-    invoke-interface {v7, v0, v1}, Ljava/util/concurrent/locks/Condition;->awaitNanos(J)J
+    invoke-interface {v6, p1, p2}, Ljava/util/concurrent/locks/Condition;->awaitNanos(J)J
 
-    move-result-wide v8
+    move-result-wide p1
     :try_end_2
     .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    move-wide v0, v8
-
-    .line 200
-    goto :goto_1
-
-    .line 198
+    .line 205
     :catch_0
-    move-exception v3
-
-    .line 201
-    :goto_1
     :try_start_3
     invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
-    move-result v3
+    move-result v0
 
-    if-nez v3, :cond_1
+    if-nez v0, :cond_1
 
-    .line 202
+    .line 206
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object p1
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 209
+    .line 213
     invoke-virtual {v4}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    return-object v3
+    return-object p1
 
-    .line 204
     :cond_1
-    const-wide/16 v8, 0x0
+    const-wide/16 v7, 0x0
 
-    cmp-long v3, v0, v8
+    cmp-long v0, p1, v7
 
-    if-lez v3, :cond_2
+    if-lez v0, :cond_2
 
     goto :goto_0
 
-    .line 205
+    .line 209
     :cond_2
     :try_start_4
-    new-instance v3, Ljava/lang/InterruptedException;
+    new-instance p1, Ljava/lang/InterruptedException;
 
-    const-string v6, "timeout"
+    const-string p2, "timeout"
 
-    invoke-direct {v3, v6}, Ljava/lang/InterruptedException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/InterruptedException;-><init>(Ljava/lang/String;)V
 
-    .end local v2    # "holder":Ljava/util/concurrent/atomic/AtomicReference;, "Ljava/util/concurrent/atomic/AtomicReference<TT;>;"
-    .end local v4    # "lock":Ljava/util/concurrent/locks/ReentrantLock;
-    .end local v5    # "running":Ljava/util/concurrent/atomic/AtomicBoolean;
-    .end local v7    # "cond":Ljava/util/concurrent/locks/Condition;
-    .end local p1    # "callable":Ljava/util/concurrent/Callable;, "Ljava/util/concurrent/Callable<TT;>;"
-    .end local p2    # "timeoutMillis":I
-    throw v3
+    throw p1
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
-    .line 209
-    .end local v0    # "remaining":J
-    .restart local v2    # "holder":Ljava/util/concurrent/atomic/AtomicReference;, "Ljava/util/concurrent/atomic/AtomicReference<TT;>;"
-    .restart local v4    # "lock":Ljava/util/concurrent/locks/ReentrantLock;
-    .restart local v5    # "running":Ljava/util/concurrent/atomic/AtomicBoolean;
-    .restart local v7    # "cond":Ljava/util/concurrent/locks/Condition;
-    .restart local p1    # "callable":Ljava/util/concurrent/Callable;, "Ljava/util/concurrent/Callable<TT;>;"
-    .restart local p2    # "timeoutMillis":I
     :catchall_0
     move-exception v0
 
+    move-object p1, v0
+
+    .line 213
     invoke-virtual {v4}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    goto :goto_3
-
-    :goto_2
-    throw v0
-
-    :goto_3
-    goto :goto_2
+    .line 214
+    throw p1
 .end method

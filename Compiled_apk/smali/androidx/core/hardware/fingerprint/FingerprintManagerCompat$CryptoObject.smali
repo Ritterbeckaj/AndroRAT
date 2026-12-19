@@ -24,68 +24,62 @@
 
 # direct methods
 .method public constructor <init>(Ljava/security/Signature;)V
-    .locals 1
-    .param p1, "signature"    # Ljava/security/Signature;
-
-    .line 197
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 198
-    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
-
-    .line 199
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mCipher:Ljavax/crypto/Cipher;
-
-    .line 200
-    iput-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mMac:Ljavax/crypto/Mac;
+    .locals 0
 
     .line 202
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 203
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
+
+    const/4 p1, 0x0
+
+    .line 204
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mCipher:Ljavax/crypto/Cipher;
+
+    .line 205
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mMac:Ljavax/crypto/Mac;
+
     return-void
 .end method
 
 .method public constructor <init>(Ljavax/crypto/Cipher;)V
-    .locals 1
-    .param p1, "cipher"    # Ljavax/crypto/Cipher;
+    .locals 0
 
-    .line 204
+    .line 209
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 205
+    .line 210
     iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mCipher:Ljavax/crypto/Cipher;
 
-    .line 206
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    iput-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
+    .line 211
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
 
-    .line 207
-    iput-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mMac:Ljavax/crypto/Mac;
+    .line 212
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mMac:Ljavax/crypto/Mac;
 
-    .line 208
     return-void
 .end method
 
 .method public constructor <init>(Ljavax/crypto/Mac;)V
-    .locals 1
-    .param p1, "mac"    # Ljavax/crypto/Mac;
+    .locals 0
 
-    .line 210
+    .line 215
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 211
+    .line 216
     iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mMac:Ljavax/crypto/Mac;
 
-    .line 212
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    iput-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mCipher:Ljavax/crypto/Cipher;
+    .line 217
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mCipher:Ljavax/crypto/Cipher;
 
-    .line 213
-    iput-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
+    .line 218
+    iput-object p1, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
 
-    .line 214
     return-void
 .end method
 
@@ -94,7 +88,7 @@
 .method public getCipher()Ljavax/crypto/Cipher;
     .locals 1
 
-    .line 228
+    .line 233
     iget-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mCipher:Ljavax/crypto/Cipher;
 
     return-object v0
@@ -103,7 +97,7 @@
 .method public getMac()Ljavax/crypto/Mac;
     .locals 1
 
-    .line 235
+    .line 240
     iget-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mMac:Ljavax/crypto/Mac;
 
     return-object v0
@@ -112,7 +106,7 @@
 .method public getSignature()Ljava/security/Signature;
     .locals 1
 
-    .line 221
+    .line 226
     iget-object v0, p0, Landroidx/core/hardware/fingerprint/FingerprintManagerCompat$CryptoObject;->mSignature:Ljava/security/Signature;
 
     return-object v0

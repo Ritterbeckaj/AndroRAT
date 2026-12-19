@@ -14,17 +14,13 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     k = 0x3
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -47,23 +43,20 @@
 
     const-string v0, "operation"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object v0, p0
+    .line 20
+    check-cast p0, Lkotlin/coroutines/CoroutineContext$Element;
 
-    check-cast v0, Lkotlin/coroutines/CoroutineContext$Element;
+    invoke-static {p0, p1, p2}, Lkotlin/coroutines/CoroutineContext$Element$DefaultImpls;->fold(Lkotlin/coroutines/CoroutineContext$Element;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
 
-    invoke-static {v0, p1, p2}, Lkotlin/coroutines/CoroutineContext$Element$DefaultImpls;->fold(Lkotlin/coroutines/CoroutineContext$Element;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+    move-result-object p0
 
-    move-result-object v0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static get(Lkotlin/coroutines/ContinuationInterceptor;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext$Element;
     .locals 2
-    .param p0, "$this"    # Lkotlin/coroutines/ContinuationInterceptor;
-    .param p1, "key"    # Lkotlin/coroutines/CoroutineContext$Key;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<E::",
@@ -77,44 +70,63 @@
 
     const-string v0, "key"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 48
-    nop
+    .line 55
+    instance-of v0, p1, Lkotlin/coroutines/AbstractCoroutineContextKey;
 
-    .line 49
-    sget-object v0, Lkotlin/coroutines/ContinuationInterceptor;->Key:Lkotlin/coroutines/ContinuationInterceptor$Key;
+    const/4 v1, 0x0
 
-    if-ne p1, v0, :cond_1
+    if-eqz v0, :cond_1
 
-    if-eqz p0, :cond_0
+    .line 57
+    check-cast p1, Lkotlin/coroutines/AbstractCoroutineContextKey;
 
-    move-object v0, p0
+    invoke-interface {p0}, Lkotlin/coroutines/ContinuationInterceptor;->getKey()Lkotlin/coroutines/CoroutineContext$Key;
 
-    check-cast v0, Lkotlin/coroutines/CoroutineContext$Element;
+    move-result-object v0
 
-    goto :goto_0
+    invoke-virtual {p1, v0}, Lkotlin/coroutines/AbstractCoroutineContextKey;->isSubKey$kotlin_stdlib(Lkotlin/coroutines/CoroutineContext$Key;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    check-cast p0, Lkotlin/coroutines/CoroutineContext$Element;
+
+    invoke-virtual {p1, p0}, Lkotlin/coroutines/AbstractCoroutineContextKey;->tryCast$kotlin_stdlib(Lkotlin/coroutines/CoroutineContext$Element;)Lkotlin/coroutines/CoroutineContext$Element;
+
+    move-result-object p0
+
+    instance-of p1, p0, Lkotlin/coroutines/CoroutineContext$Element;
+
+    if-eqz p1, :cond_0
+
+    return-object p0
 
     :cond_0
-    new-instance v0, Lkotlin/TypeCastException;
+    return-object v1
 
-    const-string v1, "null cannot be cast to non-null type E"
-
-    invoke-direct {v0, v1}, Lkotlin/TypeCastException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
+    .line 60
     :cond_1
-    const/4 v0, 0x0
+    sget-object v0, Lkotlin/coroutines/ContinuationInterceptor;->Key:Lkotlin/coroutines/ContinuationInterceptor$Key;
 
-    :goto_0
-    return-object v0
+    if-ne v0, p1, :cond_2
+
+    const-string p1, "null cannot be cast to non-null type E of kotlin.coroutines.ContinuationInterceptor.get"
+
+    invoke-static {p0, p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lkotlin/coroutines/CoroutineContext$Element;
+
+    return-object p0
+
+    :cond_2
+    return-object v1
 .end method
 
 .method public static minusKey(Lkotlin/coroutines/ContinuationInterceptor;Lkotlin/coroutines/CoroutineContext$Key;)Lkotlin/coroutines/CoroutineContext;
     .locals 1
-    .param p0, "$this"    # Lkotlin/coroutines/ContinuationInterceptor;
-    .param p1, "key"    # Lkotlin/coroutines/CoroutineContext$Key;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -127,26 +139,63 @@
 
     const-string v0, "key"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 53
-    sget-object v0, Lkotlin/coroutines/ContinuationInterceptor;->Key:Lkotlin/coroutines/ContinuationInterceptor$Key;
+    .line 67
+    instance-of v0, p1, Lkotlin/coroutines/AbstractCoroutineContextKey;
 
-    if-ne p1, v0, :cond_0
+    if-eqz v0, :cond_1
 
-    sget-object v0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
+    .line 68
+    check-cast p1, Lkotlin/coroutines/AbstractCoroutineContextKey;
 
-    check-cast v0, Lkotlin/coroutines/CoroutineContext;
+    invoke-interface {p0}, Lkotlin/coroutines/ContinuationInterceptor;->getKey()Lkotlin/coroutines/CoroutineContext$Key;
 
-    goto :goto_0
+    move-result-object v0
 
-    :cond_0
+    invoke-virtual {p1, v0}, Lkotlin/coroutines/AbstractCoroutineContextKey;->isSubKey$kotlin_stdlib(Lkotlin/coroutines/CoroutineContext$Key;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
     move-object v0, p0
 
-    check-cast v0, Lkotlin/coroutines/CoroutineContext;
+    check-cast v0, Lkotlin/coroutines/CoroutineContext$Element;
 
-    :goto_0
-    return-object v0
+    invoke-virtual {p1, v0}, Lkotlin/coroutines/AbstractCoroutineContextKey;->tryCast$kotlin_stdlib(Lkotlin/coroutines/CoroutineContext$Element;)Lkotlin/coroutines/CoroutineContext$Element;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    sget-object p0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
+
+    check-cast p0, Lkotlin/coroutines/CoroutineContext;
+
+    return-object p0
+
+    :cond_0
+    check-cast p0, Lkotlin/coroutines/CoroutineContext;
+
+    return-object p0
+
+    .line 70
+    :cond_1
+    sget-object v0, Lkotlin/coroutines/ContinuationInterceptor;->Key:Lkotlin/coroutines/ContinuationInterceptor$Key;
+
+    if-ne v0, p1, :cond_2
+
+    sget-object p0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
+
+    check-cast p0, Lkotlin/coroutines/CoroutineContext;
+
+    return-object p0
+
+    :cond_2
+    check-cast p0, Lkotlin/coroutines/CoroutineContext;
+
+    return-object p0
 .end method
 
 .method public static plus(Lkotlin/coroutines/ContinuationInterceptor;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
@@ -154,23 +203,20 @@
 
     const-string v0, "context"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object v0, p0
+    .line 20
+    check-cast p0, Lkotlin/coroutines/CoroutineContext$Element;
 
-    check-cast v0, Lkotlin/coroutines/CoroutineContext$Element;
+    invoke-static {p0, p1}, Lkotlin/coroutines/CoroutineContext$Element$DefaultImpls;->plus(Lkotlin/coroutines/CoroutineContext$Element;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
 
-    invoke-static {v0, p1}, Lkotlin/coroutines/CoroutineContext$Element$DefaultImpls;->plus(Lkotlin/coroutines/CoroutineContext$Element;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
+    move-result-object p0
 
-    move-result-object v0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static releaseInterceptedContinuation(Lkotlin/coroutines/ContinuationInterceptor;Lkotlin/coroutines/Continuation;)V
-    .locals 1
-    .param p0, "$this"    # Lkotlin/coroutines/ContinuationInterceptor;
-    .param p1, "continuation"    # Lkotlin/coroutines/Continuation;
+    .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -180,10 +226,9 @@
         }
     .end annotation
 
-    const-string v0, "continuation"
+    const-string p0, "continuation"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 44
     return-void
 .end method

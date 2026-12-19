@@ -1,4 +1,4 @@
-.class final Landroidx/appcompat/widget/ActionMenuPresenter$SavedState$1;
+.class Landroidx/appcompat/widget/ActionMenuPresenter$SavedState$1;
 .super Ljava/lang/Object;
 .source "ActionMenuPresenter.java"
 
@@ -12,7 +12,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x8
+    accessFlags = 0x0
     name = null
 .end annotation
 
@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 625
+    .line 612
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -40,9 +40,8 @@
 # virtual methods
 .method public createFromParcel(Landroid/os/Parcel;)Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
     .locals 1
-    .param p1, "in"    # Landroid/os/Parcel;
 
-    .line 628
+    .line 615
     new-instance v0, Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
 
     invoke-direct {v0, p1}, Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;-><init>(Landroid/os/Parcel;)V
@@ -52,8 +51,16 @@
 
 .method public bridge synthetic createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x1000
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 625
+    .line 612
     invoke-virtual {p0, p1}, Landroidx/appcompat/widget/ActionMenuPresenter$SavedState$1;->createFromParcel(Landroid/os/Parcel;)Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
 
     move-result-object p1
@@ -62,19 +69,26 @@
 .end method
 
 .method public newArray(I)[Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
-    .locals 1
-    .param p1, "size"    # I
+    .locals 0
 
-    .line 633
-    new-array v0, p1, [Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
+    .line 620
+    new-array p1, p1, [Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public bridge synthetic newArray(I)[Ljava/lang/Object;
     .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x1000
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 625
+    .line 612
     invoke-virtual {p0, p1}, Landroidx/appcompat/widget/ActionMenuPresenter$SavedState$1;->newArray(I)[Landroidx/appcompat/widget/ActionMenuPresenter$SavedState;
 
     move-result-object p1

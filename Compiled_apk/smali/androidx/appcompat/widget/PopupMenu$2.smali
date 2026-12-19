@@ -24,7 +24,14 @@
 # direct methods
 .method constructor <init>(Landroidx/appcompat/widget/PopupMenu;)V
     .locals 0
-    .param p1, "this$0"    # Landroidx/appcompat/widget/PopupMenu;
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     .line 125
     iput-object p1, p0, Landroidx/appcompat/widget/PopupMenu$2;->this$0:Landroidx/appcompat/widget/PopupMenu;
@@ -55,7 +62,6 @@
 
     invoke-interface {v0, v1}, Landroidx/appcompat/widget/PopupMenu$OnDismissListener;->onDismiss(Landroidx/appcompat/widget/PopupMenu;)V
 
-    .line 131
     :cond_0
     return-void
 .end method

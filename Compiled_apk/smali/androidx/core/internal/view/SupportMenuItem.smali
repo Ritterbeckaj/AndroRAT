@@ -52,6 +52,12 @@
 .method public abstract isActionViewExpanded()Z
 .end method
 
+.method public abstract requiresActionButton()Z
+.end method
+
+.method public abstract requiresOverflow()Z
+.end method
+
 .method public abstract setActionView(I)Landroid/view/MenuItem;
 .end method
 

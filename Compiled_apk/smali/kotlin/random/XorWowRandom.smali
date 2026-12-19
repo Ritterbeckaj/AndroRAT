@@ -2,24 +2,30 @@
 .super Lkotlin/random/Random;
 .source "XorWowRandom.kt"
 
+# interfaces
+.implements Ljava/io/Serializable;
+
 
 # annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lkotlin/random/XorWowRandom$Companion;
+    }
+.end annotation
+
 .annotation system Ldalvik/annotation/SourceDebugExtension;
-    value = "SMAP\nXorWowRandom.kt\nKotlin\n*S Kotlin\n*F\n+ 1 XorWowRandom.kt\nkotlin/random/XorWowRandom\n*L\n1#1,52:1\n*E\n"
+    value = "SMAP\nXorWowRandom.kt\nKotlin\n*S Kotlin\n*F\n+ 1 XorWowRandom.kt\nkotlin/random/XorWowRandom\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,60:1\n1#2:61\n*E\n"
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
-        "\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\r\u0008\u0000\u0018\u00002\u00020\u0001B\u0017\u0008\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0005B7\u0008\u0000\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\u0008\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\u0006\u0010\n\u001a\u00020\u0003\u0012\u0006\u0010\u000b\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u000cJ\u0010\u0010\r\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\u0003H\u0016J\u0008\u0010\u000f\u001a\u00020\u0003H\u0016R\u000e\u0010\u000b\u001a\u00020\u0003X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0003X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0003X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0003X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0003X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0008\u001a\u00020\u0003X\u0082\u000e\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0010"
+        "\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\u000e\u0008\u0000\u0018\u0000 \u00122\u00020\u00012\u00060\u0002j\u0002`\u0003:\u0001\u0012B\u0017\u0008\u0010\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u00a2\u0006\u0002\u0010\u0007B7\u0008\u0000\u0012\u0006\u0010\u0008\u001a\u00020\u0005\u0012\u0006\u0010\t\u001a\u00020\u0005\u0012\u0006\u0010\n\u001a\u00020\u0005\u0012\u0006\u0010\u000b\u001a\u00020\u0005\u0012\u0006\u0010\u000c\u001a\u00020\u0005\u0012\u0006\u0010\r\u001a\u00020\u0005\u00a2\u0006\u0002\u0010\u000eJ\u0010\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\u0008\u0010\u0011\u001a\u00020\u0005H\u0016R\u000e\u0010\r\u001a\u00020\u0005X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000c\u001a\u00020\u0005X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0008\u001a\u00020\u0005X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082\u000e\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0013"
     }
     d2 = {
         "Lkotlin/random/XorWowRandom;",
         "Lkotlin/random/Random;",
+        "Ljava/io/Serializable;",
+        "Lkotlin/io/Serializable;",
         "seed1",
         "",
         "seed2",
@@ -34,15 +40,23 @@
         "nextBits",
         "bitCount",
         "nextInt",
+        "Companion",
         "kotlin-stdlib"
     }
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
+
+
+# static fields
+.field private static final Companion:Lkotlin/random/XorWowRandom$Companion;
+
+.field private static final serialVersionUID:J
 
 
 # instance fields
@@ -60,16 +74,24 @@
 
 
 # direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lkotlin/random/XorWowRandom$Companion;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lkotlin/random/XorWowRandom$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Lkotlin/random/XorWowRandom;->Companion:Lkotlin/random/XorWowRandom$Companion;
+
+    return-void
+.end method
+
 .method public constructor <init>(II)V
     .locals 7
-    .param p1, "seed1"    # I
-    .param p2, "seed2"    # I
 
-    .line 25
-    nop
-
-    .line 26
-    xor-int/lit8 v5, p1, -0x1
+    not-int v5, p1
 
     shl-int/lit8 v0, p1, 0xa
 
@@ -87,199 +109,149 @@
 
     move v2, p2
 
+    .line 28
     invoke-direct/range {v0 .. v6}, Lkotlin/random/XorWowRandom;-><init>(IIIIII)V
 
     return-void
 .end method
 
 .method public constructor <init>(IIIIII)V
-    .locals 4
-    .param p1, "x"    # I
-    .param p2, "y"    # I
-    .param p3, "z"    # I
-    .param p4, "w"    # I
-    .param p5, "v"    # I
-    .param p6, "addend"    # I
+    .locals 0
 
-    .line 16
-    nop
-
-    .line 23
+    .line 25
     invoke-direct {p0}, Lkotlin/random/Random;-><init>()V
 
+    .line 19
     iput p1, p0, Lkotlin/random/XorWowRandom;->x:I
 
+    .line 20
     iput p2, p0, Lkotlin/random/XorWowRandom;->y:I
 
+    .line 21
     iput p3, p0, Lkotlin/random/XorWowRandom;->z:I
 
+    .line 22
     iput p4, p0, Lkotlin/random/XorWowRandom;->w:I
 
+    .line 23
     iput p5, p0, Lkotlin/random/XorWowRandom;->v:I
 
+    .line 24
     iput p6, p0, Lkotlin/random/XorWowRandom;->addend:I
 
-    .line 29
-    iget v0, p0, Lkotlin/random/XorWowRandom;->x:I
+    or-int/2addr p1, p2
 
-    iget v1, p0, Lkotlin/random/XorWowRandom;->y:I
+    or-int/2addr p1, p3
 
-    or-int/2addr v0, v1
+    or-int/2addr p1, p4
 
-    iget v1, p0, Lkotlin/random/XorWowRandom;->z:I
+    or-int/2addr p1, p5
 
-    or-int/2addr v0, v1
+    if-eqz p1, :cond_1
 
-    iget v1, p0, Lkotlin/random/XorWowRandom;->w:I
+    const/4 p1, 0x0
 
-    or-int/2addr v0, v1
+    :goto_0
+    const/16 p2, 0x40
 
-    iget v1, p0, Lkotlin/random/XorWowRandom;->v:I
+    if-ge p1, p2, :cond_0
 
-    or-int/2addr v0, v1
+    .line 34
+    invoke-virtual {p0}, Lkotlin/random/XorWowRandom;->nextInt()I
 
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_0
-
-    const/4 v0, 0x1
+    add-int/lit8 p1, p1, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
-
-    :goto_0
-    if-eqz v0, :cond_2
-
-    .line 32
-    const/16 v0, 0x40
-
-    :goto_1
-    if-ge v1, v0, :cond_1
-
-    move v2, v1
-
-    .local v2, "it":I
-    const/4 v3, 0x0
-
-    .local v3, "$i$a$-repeat-XorWowRandom$2":I
-    invoke-virtual {p0}, Lkotlin/random/XorWowRandom;->nextInt()I
-
-    .end local v2    # "it":I
-    .end local v3    # "$i$a$-repeat-XorWowRandom$2":I
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_1
-
-    .line 33
-    :cond_1
     return-void
 
-    .line 29
-    :cond_2
-    const/4 v0, 0x0
+    .line 31
+    :cond_1
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    const-string p2, "Initial state must have at least one non-zero element."
 
-    const-string v1, "Initial state must have at least one non-zero element."
+    invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    move-result-object p2
 
-    move-result-object v1
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    check-cast v0, Ljava/lang/Throwable;
-
-    goto :goto_3
-
-    :goto_2
-    throw v0
-
-    :goto_3
-    goto :goto_2
+    throw p1
 .end method
 
 
 # virtual methods
 .method public nextBits(I)I
     .locals 1
-    .param p1, "bitCount"    # I
 
-    .line 50
+    .line 54
     invoke-virtual {p0}, Lkotlin/random/XorWowRandom;->nextInt()I
 
     move-result v0
 
     invoke-static {v0, p1}, Lkotlin/random/RandomKt;->takeUpperBits(II)I
 
-    move-result v0
+    move-result p1
 
-    return v0
+    return p1
 .end method
 
 .method public nextInt()I
-    .locals 4
+    .locals 3
 
-    .line 36
+    .line 40
     iget v0, p0, Lkotlin/random/XorWowRandom;->x:I
 
-    .line 37
-    .local v0, "t":I
     ushr-int/lit8 v1, v0, 0x2
 
     xor-int/2addr v0, v1
 
-    .line 38
+    .line 42
     iget v1, p0, Lkotlin/random/XorWowRandom;->y:I
 
     iput v1, p0, Lkotlin/random/XorWowRandom;->x:I
 
-    .line 39
+    .line 43
     iget v1, p0, Lkotlin/random/XorWowRandom;->z:I
 
     iput v1, p0, Lkotlin/random/XorWowRandom;->y:I
 
-    .line 40
+    .line 44
     iget v1, p0, Lkotlin/random/XorWowRandom;->w:I
 
     iput v1, p0, Lkotlin/random/XorWowRandom;->z:I
 
-    .line 41
+    .line 45
     iget v1, p0, Lkotlin/random/XorWowRandom;->v:I
 
-    .line 42
-    .local v1, "v0":I
+    .line 46
     iput v1, p0, Lkotlin/random/XorWowRandom;->w:I
 
-    .line 43
     shl-int/lit8 v2, v0, 0x1
 
-    xor-int/2addr v2, v0
+    xor-int/2addr v0, v2
 
-    xor-int/2addr v2, v1
+    xor-int/2addr v0, v1
 
-    shl-int/lit8 v3, v1, 0x4
+    shl-int/lit8 v1, v1, 0x4
 
-    xor-int v0, v2, v3
+    xor-int/2addr v0, v1
 
-    .line 44
+    .line 48
     iput v0, p0, Lkotlin/random/XorWowRandom;->v:I
 
-    .line 45
-    iget v2, p0, Lkotlin/random/XorWowRandom;->addend:I
+    .line 49
+    iget v1, p0, Lkotlin/random/XorWowRandom;->addend:I
 
-    const v3, 0x587c5
+    const v2, 0x587c5
 
-    add-int/2addr v2, v3
+    add-int/2addr v1, v2
 
-    iput v2, p0, Lkotlin/random/XorWowRandom;->addend:I
+    iput v1, p0, Lkotlin/random/XorWowRandom;->addend:I
 
-    .line 46
-    iget v2, p0, Lkotlin/random/XorWowRandom;->addend:I
+    add-int/2addr v0, v1
 
-    add-int/2addr v2, v0
-
-    return v2
+    return v0
 .end method

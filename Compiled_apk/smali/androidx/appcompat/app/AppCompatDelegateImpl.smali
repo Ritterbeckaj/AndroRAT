@@ -10,28 +10,44 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarDrawableToggleImpl;,
-        Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$Api33Impl;,
         Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;,
-        Landroidx/appcompat/app/AppCompatDelegateImpl$ListMenuDecorView;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarMenuCallback;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;,
         Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;,
-        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$ListMenuDecorView;,
         Landroidx/appcompat/app/AppCompatDelegateImpl$PanelMenuPresenterCallback;,
-        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;
+        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$Api21Impl;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$Api24Impl;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$AutoTimeNightModeManager;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$AutoBatteryNightModeManager;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarDrawableToggleImpl;,
+        Landroidx/appcompat/app/AppCompatDelegateImpl$Api26Impl;
     }
 .end annotation
 
 
 # static fields
-.field private static final DEBUG:Z = false
-
 .field static final EXCEPTION_HANDLER_MESSAGE_SUFFIX:Ljava/lang/String; = ". If the resource you are trying to use is a vector resource, you may be referencing it in an unsupported way. See AppCompatDelegate.setCompatVectorFromResourcesEnabled() for more info."
 
 .field private static final IS_PRE_LOLLIPOP:Z
 
-.field private static final KEY_LOCAL_NIGHT_MODE:Ljava/lang/String; = "appcompat:local_night_mode"
+.field private static final sCanReturnDifferentContext:Z
 
 .field private static sInstalledExceptionHandler:Z
+
+.field private static final sLocalNightModes:Landroidx/collection/SimpleArrayMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroidx/collection/SimpleArrayMap<",
+            "Ljava/lang/String;",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field private static final sWindowBackgroundStyleable:[I
 
@@ -47,21 +63,37 @@
 
 .field mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
+.field private mActivityHandlesConfigFlags:I
+
+.field private mActivityHandlesConfigFlagsChecked:Z
+
 .field final mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
 
 .field private mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
 
-.field final mAppCompatWindowCallback:Landroid/view/Window$Callback;
+.field private mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-.field private mApplyDayNightCalled:Z
+.field private mAutoBatteryNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
 
-.field private mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+.field private mAutoTimeNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+.field private mBackCallback:Landroid/window/OnBackInvokedCallback;
+
+.field private mBaseContextAttached:Z
 
 .field private mClosingActionMenu:Z
 
 .field final mContext:Landroid/content/Context;
 
+.field private mCreated:Z
+
 .field private mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+.field mDestroyed:Z
+
+.field private mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+.field private mEffectiveConfiguration:Landroid/content/res/Configuration;
 
 .field private mEnableDefaultActionBarUp:Z
 
@@ -75,23 +107,23 @@
 
 .field mHasActionBar:Z
 
+.field final mHost:Ljava/lang/Object;
+
 .field mInvalidatePanelMenuFeatures:I
 
 .field mInvalidatePanelMenuPosted:Z
 
 .field private final mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
 
-.field mIsDestroyed:Z
-
 .field mIsFloating:Z
+
+.field private mLayoutIncludeDetector:Landroidx/appcompat/app/LayoutIncludeDetector;
 
 .field private mLocalNightMode:I
 
 .field private mLongPressBackDown:Z
 
 .field mMenuInflater:Landroid/view/MenuInflater;
-
-.field final mOriginalWindowCallback:Landroid/view/Window$Callback;
 
 .field mOverlayActionBar:Z
 
@@ -107,7 +139,7 @@
 
 .field private mStatusGuard:Landroid/view/View;
 
-.field private mSubDecor:Landroid/view/ViewGroup;
+.field mSubDecor:Landroid/view/ViewGroup;
 
 .field private mSubDecorInstalled:Z
 
@@ -115,198 +147,369 @@
 
 .field private mTempRect2:Landroid/graphics/Rect;
 
+.field private mThemeResId:I
+
 .field private mTitle:Ljava/lang/CharSequence;
 
 .field private mTitleView:Landroid/widget/TextView;
 
-.field final mWindow:Landroid/view/Window;
+.field mWindow:Landroid/view/Window;
 
 .field mWindowNoTitle:Z
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .locals 2
 
-    .line 116
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 141
+    new-instance v0, Landroidx/collection/SimpleArrayMap;
 
-    const/4 v1, 0x0
+    invoke-direct {v0}, Landroidx/collection/SimpleArrayMap;-><init>()V
 
-    const/4 v2, 0x1
+    sput-object v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sLocalNightModes:Landroidx/collection/SimpleArrayMap;
 
-    const/16 v3, 0x15
-
-    if-ge v0, v3, :cond_0
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
     const/4 v0, 0x0
 
-    :goto_0
+    .line 142
     sput-boolean v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->IS_PRE_LOLLIPOP:Z
 
-    .line 119
-    new-array v0, v2, [I
+    const v0, 0x1010054
 
-    const v3, 0x1010054
-
-    aput v3, v0, v1
-
-    sput-object v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sWindowBackgroundStyleable:[I
-
-    .line 128
-    sget-boolean v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->IS_PRE_LOLLIPOP:Z
-
-    if-eqz v0, :cond_1
-
-    sget-boolean v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sInstalledExceptionHandler:Z
-
-    if-nez v0, :cond_1
-
-    .line 130
-    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
+    .line 144
+    filled-new-array {v0}, [I
 
     move-result-object v0
 
-    .line 132
-    .local v0, "defHandler":Ljava/lang/Thread$UncaughtExceptionHandler;
-    new-instance v1, Landroidx/appcompat/app/AppCompatDelegateImpl$1;
+    sput-object v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sWindowBackgroundStyleable:[I
 
-    invoke-direct {v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$1;-><init>(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+    .line 150
+    const-string v0, "robolectric"
 
-    invoke-static {v1}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
+    sget-object v1, Landroid/os/Build;->FINGERPRINT:Ljava/lang/String;
 
-    .line 157
-    sput-boolean v2, Landroidx/appcompat/app/AppCompatDelegateImpl;->sInstalledExceptionHandler:Z
+    .line 151
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 159
-    .end local v0    # "defHandler":Ljava/lang/Thread$UncaughtExceptionHandler;
-    :cond_1
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    sput-boolean v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sCanReturnDifferentContext:Z
+
+    return-void
+.end method
+
+.method constructor <init>(Landroid/app/Activity;Landroidx/appcompat/app/AppCompatCallback;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    .line 293
+    invoke-direct {p0, p1, v0, p2, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;-><init>(Landroid/content/Context;Landroid/view/Window;Landroidx/appcompat/app/AppCompatCallback;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method constructor <init>(Landroid/app/Dialog;Landroidx/appcompat/app/AppCompatCallback;)V
+    .locals 2
+
+    .line 297
+    invoke-virtual {p1}, Landroid/app/Dialog;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v1
+
+    invoke-direct {p0, v0, v1, p2, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;-><init>(Landroid/content/Context;Landroid/view/Window;Landroidx/appcompat/app/AppCompatCallback;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method constructor <init>(Landroid/content/Context;Landroid/app/Activity;Landroidx/appcompat/app/AppCompatCallback;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    .line 305
+    invoke-direct {p0, p1, v0, p3, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;-><init>(Landroid/content/Context;Landroid/view/Window;Landroidx/appcompat/app/AppCompatCallback;Ljava/lang/Object;)V
+
     return-void
 .end method
 
 .method constructor <init>(Landroid/content/Context;Landroid/view/Window;Landroidx/appcompat/app/AppCompatCallback;)V
-    .locals 3
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "window"    # Landroid/view/Window;
-    .param p3, "callback"    # Landroidx/appcompat/app/AppCompatCallback;
+    .locals 0
 
-    .line 244
+    .line 301
+    invoke-direct {p0, p1, p2, p3, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;-><init>(Landroid/content/Context;Landroid/view/Window;Landroidx/appcompat/app/AppCompatCallback;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method private constructor <init>(Landroid/content/Context;Landroid/view/Window;Landroidx/appcompat/app/AppCompatCallback;Ljava/lang/Object;)V
+    .locals 2
+
+    .line 309
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegate;-><init>()V
 
-    .line 180
     const/4 v0, 0x0
 
+    .line 213
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFadeAnim:Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    .line 182
-    const/4 v1, 0x1
-
-    iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHandleNativeActionModes:Z
+    const/4 v0, 0x1
 
     .line 215
-    const/16 v1, -0x64
+    iput-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHandleNativeActionModes:Z
 
-    iput v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+    const/16 v0, -0x64
 
-    .line 223
+    .line 257
+    iput v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+
+    .line 268
     new-instance v1, Landroidx/appcompat/app/AppCompatDelegateImpl$2;
 
     invoke-direct {v1, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$2;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
 
     iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
 
-    .line 245
+    .line 310
     iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 246
-    iput-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
-
-    .line 247
+    .line 311
     iput-object p3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
 
-    .line 249
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    .line 312
+    iput-object p4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
-    invoke-virtual {v1}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+    .line 314
+    iget p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
 
-    move-result-object v1
+    if-ne p1, v0, :cond_0
 
-    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    instance-of p1, p4, Landroid/app/Dialog;
 
-    .line 250
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    if-eqz p1, :cond_0
 
-    instance-of v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
+    .line 315
+    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->tryUnwrapContext()Landroidx/appcompat/app/AppCompatActivity;
 
-    if-nez v2, :cond_1
+    move-result-object p1
 
-    .line 254
-    new-instance v2, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
+    if-eqz p1, :cond_0
 
-    invoke-direct {v2, p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroid/view/Window$Callback;)V
+    .line 322
+    invoke-virtual {p1}, Landroidx/appcompat/app/AppCompatActivity;->getDelegate()Landroidx/appcompat/app/AppCompatDelegate;
 
-    iput-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroid/view/Window$Callback;
+    move-result-object p1
 
-    .line 256
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    invoke-virtual {p1}, Landroidx/appcompat/app/AppCompatDelegate;->getLocalNightMode()I
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroid/view/Window$Callback;
+    move-result p1
 
-    invoke-virtual {v1, v2}, Landroid/view/Window;->setCallback(Landroid/view/Window$Callback;)V
+    iput p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
 
-    .line 258
-    sget-object v1, Landroidx/appcompat/app/AppCompatDelegateImpl;->sWindowBackgroundStyleable:[I
-
-    invoke-static {p1, v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[I)Landroidx/appcompat/widget/TintTypedArray;
-
-    move-result-object v0
-
-    .line 260
-    .local v0, "a":Landroidx/appcompat/widget/TintTypedArray;
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->getDrawableIfKnown(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    .line 261
-    .local v1, "winBg":Landroid/graphics/drawable/Drawable;
-    if-eqz v1, :cond_0
-
-    .line 262
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
-
-    invoke-virtual {v2, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 264
+    .line 325
     :cond_0
-    invoke-virtual {v0}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+    iget p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
 
-    .line 265
-    return-void
+    if-ne p1, v0, :cond_1
 
-    .line 251
-    .end local v0    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .end local v1    # "winBg":Landroid/graphics/drawable/Drawable;
+    .line 327
+    sget-object p1, Landroidx/appcompat/app/AppCompatDelegateImpl;->sLocalNightModes:Landroidx/collection/SimpleArrayMap;
+
+    invoke-virtual {p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p3
+
+    invoke-virtual {p3}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p3
+
+    invoke-virtual {p1, p3}, Landroidx/collection/SimpleArrayMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Ljava/lang/Integer;
+
+    if-eqz p3, :cond_1
+
+    .line 329
+    invoke-virtual {p3}, Ljava/lang/Integer;->intValue()I
+
+    move-result p3
+
+    iput p3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+
+    .line 331
+    invoke-virtual {p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p3
+
+    invoke-virtual {p3}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p3
+
+    invoke-virtual {p1, p3}, Landroidx/collection/SimpleArrayMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
     :cond_1
-    new-instance v0, Ljava/lang/IllegalStateException;
+    if-eqz p2, :cond_2
 
-    const-string v1, "AppCompat has already installed itself into the Window"
+    .line 336
+    invoke-direct {p0, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->attachToWindow(Landroid/view/Window;)V
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    .line 343
+    :cond_2
+    invoke-static {}, Landroidx/appcompat/widget/AppCompatDrawableManager;->preload()V
 
-    throw v0
+    return-void
+.end method
+
+.method private applyApplicationSpecificConfig(Z)Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    .line 2498
+    invoke-direct {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyApplicationSpecificConfig(ZZ)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method private applyApplicationSpecificConfig(ZZ)Z
+    .locals 4
+
+    .line 2511
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
+
+    if-eqz v0, :cond_0
+
+    const/4 p1, 0x0
+
+    return p1
+
+    .line 2520
+    :cond_0
+    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->calculateNightMode()I
+
+    move-result v0
+
+    .line 2521
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->mapNightMode(Landroid/content/Context;I)I
+
+    move-result v1
+
+    .line 2524
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x21
+
+    if-ge v2, v3, :cond_1
+
+    .line 2525
+    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->calculateApplicationLocales(Landroid/content/Context;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v2
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v2, 0x0
+
+    :goto_0
+    if-nez p2, :cond_2
+
+    if-eqz v2, :cond_2
+
+    .line 2532
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    .line 2533
+    invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p2
+
+    .line 2534
+    invoke-virtual {p2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p2
+
+    .line 2533
+    invoke-virtual {p0, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getConfigurationLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v2
+
+    .line 2537
+    :cond_2
+    invoke-direct {p0, v1, v2, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateAppConfiguration(ILandroidx/core/os/LocaleListCompat;Z)Z
+
+    move-result p1
+
+    if-nez v0, :cond_3
+
+    .line 2541
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-direct {p0, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getAutoTimeNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->setup()V
+
+    goto :goto_1
+
+    .line 2542
+    :cond_3
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoTimeNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    if-eqz p2, :cond_4
+
+    .line 2544
+    invoke-virtual {p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->cleanup()V
+
+    :cond_4
+    :goto_1
+    const/4 p2, 0x3
+
+    if-ne v0, p2, :cond_5
+
+    .line 2547
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-direct {p0, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getAutoBatteryNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->setup()V
+
+    return p1
+
+    .line 2548
+    :cond_5
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoBatteryNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    if-eqz p2, :cond_6
+
+    .line 2550
+    invoke-virtual {p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->cleanup()V
+
+    :cond_6
+    return p1
 .end method
 
 .method private applyFixedSizeWindow()V
-    .locals 6
+    .locals 5
 
-    .line 731
+    .line 1078
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
     const v1, 0x1020002
@@ -317,21 +520,19 @@
 
     check-cast v0, Landroidx/appcompat/widget/ContentFrameLayout;
 
-    .line 737
-    .local v0, "cfl":Landroidx/appcompat/widget/ContentFrameLayout;
+    .line 1084
     iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
     invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v1
 
-    .line 738
-    .local v1, "windowDecor":Landroid/view/View;
+    .line 1085
     invoke-virtual {v1}, Landroid/view/View;->getPaddingLeft()I
 
     move-result v2
 
-    .line 739
+    .line 1086
     invoke-virtual {v1}, Landroid/view/View;->getPaddingTop()I
 
     move-result v3
@@ -340,140 +541,357 @@
 
     move-result v4
 
-    .line 740
+    .line 1087
     invoke-virtual {v1}, Landroid/view/View;->getPaddingBottom()I
 
-    move-result v5
+    move-result v1
 
-    .line 738
-    invoke-virtual {v0, v2, v3, v4, v5}, Landroidx/appcompat/widget/ContentFrameLayout;->setDecorPadding(IIII)V
+    .line 1085
+    invoke-virtual {v0, v2, v3, v4, v1}, Landroidx/appcompat/widget/ContentFrameLayout;->setDecorPadding(IIII)V
 
-    .line 742
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    .line 1089
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    sget-object v3, Landroidx/appcompat/R$styleable;->AppCompatTheme:[I
+    sget-object v2, Landroidx/appcompat/R$styleable;->AppCompatTheme:[I
 
-    invoke-virtual {v2, v3}, Landroid/content/Context;->obtainStyledAttributes([I)Landroid/content/res/TypedArray;
+    invoke-virtual {v1, v2}, Landroid/content/Context;->obtainStyledAttributes([I)Landroid/content/res/TypedArray;
 
-    move-result-object v2
+    move-result-object v1
 
-    .line 743
-    .local v2, "a":Landroid/content/res/TypedArray;
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowMinWidthMajor:I
+    .line 1090
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowMinWidthMajor:I
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->getMinWidthMajor()Landroid/util/TypedValue;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v2, v3, v4}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
+    invoke-virtual {v1, v2, v3}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
 
-    .line 744
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowMinWidthMinor:I
+    .line 1091
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowMinWidthMinor:I
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->getMinWidthMinor()Landroid/util/TypedValue;
 
-    move-result-object v4
+    move-result-object v3
 
-    invoke-virtual {v2, v3, v4}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
+    invoke-virtual {v1, v2, v3}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
 
-    .line 746
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMajor:I
+    .line 1093
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMajor:I
 
-    invoke-virtual {v2, v3}, Landroid/content/res/TypedArray;->hasValue(I)Z
+    invoke-virtual {v1, v2}, Landroid/content/res/TypedArray;->hasValue(I)Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_0
+    if-eqz v2, :cond_0
 
-    .line 747
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMajor:I
+    .line 1094
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMajor:I
 
-    .line 748
+    .line 1095
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->getFixedWidthMajor()Landroid/util/TypedValue;
 
-    move-result-object v4
+    move-result-object v3
 
-    .line 747
-    invoke-virtual {v2, v3, v4}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
+    .line 1094
+    invoke-virtual {v1, v2, v3}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
 
-    .line 750
+    .line 1097
     :cond_0
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMinor:I
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMinor:I
 
-    invoke-virtual {v2, v3}, Landroid/content/res/TypedArray;->hasValue(I)Z
+    invoke-virtual {v1, v2}, Landroid/content/res/TypedArray;->hasValue(I)Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_1
+    if-eqz v2, :cond_1
 
-    .line 751
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMinor:I
+    .line 1098
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedWidthMinor:I
 
-    .line 752
+    .line 1099
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->getFixedWidthMinor()Landroid/util/TypedValue;
 
-    move-result-object v4
+    move-result-object v3
 
-    .line 751
-    invoke-virtual {v2, v3, v4}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
+    .line 1098
+    invoke-virtual {v1, v2, v3}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
 
-    .line 754
+    .line 1101
     :cond_1
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMajor:I
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMajor:I
 
-    invoke-virtual {v2, v3}, Landroid/content/res/TypedArray;->hasValue(I)Z
+    invoke-virtual {v1, v2}, Landroid/content/res/TypedArray;->hasValue(I)Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_2
+    if-eqz v2, :cond_2
 
-    .line 755
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMajor:I
+    .line 1102
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMajor:I
 
-    .line 756
+    .line 1103
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->getFixedHeightMajor()Landroid/util/TypedValue;
 
-    move-result-object v4
+    move-result-object v3
 
-    .line 755
-    invoke-virtual {v2, v3, v4}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
+    .line 1102
+    invoke-virtual {v1, v2, v3}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
 
-    .line 758
+    .line 1105
     :cond_2
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMinor:I
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMinor:I
 
-    invoke-virtual {v2, v3}, Landroid/content/res/TypedArray;->hasValue(I)Z
+    invoke-virtual {v1, v2}, Landroid/content/res/TypedArray;->hasValue(I)Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_3
+    if-eqz v2, :cond_3
 
-    .line 759
-    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMinor:I
+    .line 1106
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowFixedHeightMinor:I
 
-    .line 760
+    .line 1107
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->getFixedHeightMinor()Landroid/util/TypedValue;
 
-    move-result-object v4
+    move-result-object v3
 
-    .line 759
-    invoke-virtual {v2, v3, v4}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
+    .line 1106
+    invoke-virtual {v1, v2, v3}, Landroid/content/res/TypedArray;->getValue(ILandroid/util/TypedValue;)Z
 
-    .line 762
+    .line 1109
     :cond_3
-    invoke-virtual {v2}, Landroid/content/res/TypedArray;->recycle()V
+    invoke-virtual {v1}, Landroid/content/res/TypedArray;->recycle()V
 
-    .line 764
+    .line 1111
     invoke-virtual {v0}, Landroidx/appcompat/widget/ContentFrameLayout;->requestLayout()V
 
-    .line 765
     return-void
 .end method
 
-.method private createSubDecor()Landroid/view/ViewGroup;
-    .locals 10
+.method private attachToWindow(Landroid/view/Window;)V
+    .locals 3
 
-    .line 551
+    .line 832
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+
+    const-string v1, "AppCompat has already installed itself into the Window"
+
+    if-nez v0, :cond_3
+
+    .line 837
+    invoke-virtual {p1}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object v0
+
+    .line 838
+    instance-of v2, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
+
+    if-nez v2, :cond_2
+
+    .line 842
+    new-instance v1, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
+
+    invoke-direct {v1, p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroid/view/Window$Callback;)V
+
+    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
+
+    .line 844
+    invoke-virtual {p1, v1}, Landroid/view/Window;->setCallback(Landroid/view/Window$Callback;)V
+
+    .line 846
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    sget-object v1, Landroidx/appcompat/app/AppCompatDelegateImpl;->sWindowBackgroundStyleable:[I
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v2, v1}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[I)Landroidx/appcompat/widget/TintTypedArray;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    .line 848
+    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->getDrawableIfKnown(I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    .line 851
+    invoke-virtual {p1, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 853
+    :cond_0
+    invoke-virtual {v0}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+
+    .line 855
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+
+    .line 858
+    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v0, 0x21
+
+    if-lt p1, v0, :cond_1
+
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    if-nez p1, :cond_1
+
+    .line 859
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->setOnBackInvokedDispatcher(Landroid/window/OnBackInvokedDispatcher;)V
+
+    :cond_1
+    return-void
+
+    .line 839
+    :cond_2
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    invoke-direct {p1, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    .line 833
+    :cond_3
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    invoke-direct {p1, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method private calculateNightMode()I
+    .locals 2
+
+    .line 2660
+    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+
+    const/16 v1, -0x64
+
+    if-eq v0, v1, :cond_0
+
+    return v0
+
+    :cond_0
+    invoke-static {}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getDefaultNightMode()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method private cleanupAutoManagers()V
+    .locals 1
+
+    .line 807
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoTimeNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    if-eqz v0, :cond_0
+
+    .line 808
+    invoke-virtual {v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->cleanup()V
+
+    .line 810
+    :cond_0
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoBatteryNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    if-eqz v0, :cond_1
+
+    .line 811
+    invoke-virtual {v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->cleanup()V
+
+    :cond_1
+    return-void
+.end method
+
+.method private createOverrideAppConfiguration(Landroid/content/Context;ILandroidx/core/os/LocaleListCompat;Landroid/content/res/Configuration;Z)Landroid/content/res/Configuration;
+    .locals 1
+
+    const/4 v0, 0x1
+
+    if-eq p2, v0, :cond_2
+
+    const/4 v0, 0x2
+
+    if-eq p2, v0, :cond_1
+
+    if-eqz p5, :cond_0
+
+    const/4 p1, 0x0
+
+    goto :goto_0
+
+    .line 2712
+    :cond_0
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 2713
+    iget p1, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 p1, p1, 0x30
+
+    goto :goto_0
+
+    :cond_1
+    const/16 p1, 0x20
+
+    goto :goto_0
+
+    :cond_2
+    const/16 p1, 0x10
+
+    .line 2719
+    :goto_0
+    new-instance p2, Landroid/content/res/Configuration;
+
+    invoke-direct {p2}, Landroid/content/res/Configuration;-><init>()V
+
+    const/4 p5, 0x0
+
+    .line 2720
+    iput p5, p2, Landroid/content/res/Configuration;->fontScale:F
+
+    if-eqz p4, :cond_3
+
+    .line 2722
+    invoke-virtual {p2, p4}, Landroid/content/res/Configuration;->setTo(Landroid/content/res/Configuration;)V
+
+    .line 2724
+    :cond_3
+    iget p4, p2, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 p4, p4, -0x31
+
+    or-int/2addr p1, p4
+
+    iput p1, p2, Landroid/content/res/Configuration;->uiMode:I
+
+    if-eqz p3, :cond_4
+
+    .line 2728
+    invoke-virtual {p0, p2, p3}, Landroidx/appcompat/app/AppCompatDelegateImpl;->setConfigurationLocales(Landroid/content/res/Configuration;Landroidx/core/os/LocaleListCompat;)V
+
+    :cond_4
+    return-object p2
+.end method
+
+.method private createSubDecor()Landroid/view/ViewGroup;
+    .locals 7
+
+    .line 898
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
     sget-object v1, Landroidx/appcompat/R$styleable;->AppCompatTheme:[I
@@ -482,17 +900,16 @@
 
     move-result-object v0
 
-    .line 553
-    .local v0, "a":Landroid/content/res/TypedArray;
+    .line 900
     sget v1, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowActionBar:I
 
     invoke-virtual {v0, v1}, Landroid/content/res/TypedArray;->hasValue(I)Z
 
     move-result v1
 
-    if-eqz v1, :cond_11
+    if-eqz v1, :cond_10
 
-    .line 559
+    .line 906
     sget v1, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowNoTitle:I
 
     const/4 v2, 0x0
@@ -505,12 +922,12 @@
 
     if-eqz v1, :cond_0
 
-    .line 560
+    .line 907
     invoke-virtual {p0, v3}, Landroidx/appcompat/app/AppCompatDelegateImpl;->requestWindowFeature(I)Z
 
     goto :goto_0
 
-    .line 561
+    .line 908
     :cond_0
     sget v1, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowActionBar:I
 
@@ -520,12 +937,12 @@
 
     if-eqz v1, :cond_1
 
-    .line 563
     const/16 v1, 0x6c
 
+    .line 910
     invoke-virtual {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->requestWindowFeature(I)Z
 
-    .line 565
+    .line 912
     :cond_1
     :goto_0
     sget v1, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowActionBarOverlay:I
@@ -538,10 +955,10 @@
 
     if-eqz v1, :cond_2
 
-    .line 566
+    .line 913
     invoke-virtual {p0, v4}, Landroidx/appcompat/app/AppCompatDelegateImpl;->requestWindowFeature(I)Z
 
-    .line 568
+    .line 915
     :cond_2
     sget v1, Landroidx/appcompat/R$styleable;->AppCompatTheme_windowActionModeOverlay:I
 
@@ -551,12 +968,12 @@
 
     if-eqz v1, :cond_3
 
-    .line 569
     const/16 v1, 0xa
 
+    .line 916
     invoke-virtual {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->requestWindowFeature(I)Z
 
-    .line 571
+    .line 918
     :cond_3
     sget v1, Landroidx/appcompat/R$styleable;->AppCompatTheme_android_windowIsFloating:I
 
@@ -566,506 +983,416 @@
 
     iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
 
-    .line 572
+    .line 919
     invoke-virtual {v0}, Landroid/content/res/TypedArray;->recycle()V
 
-    .line 575
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    .line 922
+    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureWindow()V
 
-    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    .line 923
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    .line 577
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    invoke-static {v1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+    .line 925
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    move-result-object v1
+    invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
-    .line 578
-    .local v1, "inflater":Landroid/view/LayoutInflater;
+    move-result-object v0
+
+    .line 929
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
+
     const/4 v5, 0x0
 
-    .line 581
-    .local v5, "subDecor":Landroid/view/ViewGroup;
-    iget-boolean v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
+    if-nez v1, :cond_9
 
-    const/4 v7, 0x0
+    .line 930
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
 
-    if-nez v6, :cond_9
+    if-eqz v1, :cond_4
 
-    .line 582
-    iget-boolean v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
+    .line 932
+    sget v1, Landroidx/appcompat/R$layout;->abc_dialog_title_material:I
 
-    if-eqz v6, :cond_4
+    invoke-virtual {v0, v1, v5}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
 
-    .line 584
-    sget v3, Landroidx/appcompat/R$layout;->abc_dialog_title_material:I
+    move-result-object v0
 
-    invoke-virtual {v1, v3, v7}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+    check-cast v0, Landroid/view/ViewGroup;
 
-    move-result-object v3
-
-    move-object v5, v3
-
-    check-cast v5, Landroid/view/ViewGroup;
-
-    .line 588
+    .line 936
     iput-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
 
     iput-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    goto/16 :goto_3
+    goto/16 :goto_2
 
-    .line 589
+    .line 937
     :cond_4
-    iget-boolean v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    if-eqz v6, :cond_c
+    if-eqz v0, :cond_8
 
-    .line 595
-    new-instance v6, Landroid/util/TypedValue;
+    .line 943
+    new-instance v0, Landroid/util/TypedValue;
 
-    invoke-direct {v6}, Landroid/util/TypedValue;-><init>()V
+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 596
-    .local v6, "outValue":Landroid/util/TypedValue;
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    .line 944
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    invoke-virtual {v8}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+    invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
-    move-result-object v8
+    move-result-object v1
 
-    sget v9, Landroidx/appcompat/R$attr;->actionBarTheme:I
+    sget v6, Landroidx/appcompat/R$attr;->actionBarTheme:I
 
-    invoke-virtual {v8, v9, v6, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+    invoke-virtual {v1, v6, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
-    .line 599
-    iget v3, v6, Landroid/util/TypedValue;->resourceId:I
+    .line 947
+    iget v1, v0, Landroid/util/TypedValue;->resourceId:I
 
-    if-eqz v3, :cond_5
+    if-eqz v1, :cond_5
 
-    .line 600
-    new-instance v3, Landroidx/appcompat/view/ContextThemeWrapper;
+    .line 948
+    new-instance v1, Landroidx/appcompat/view/ContextThemeWrapper;
 
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    iget v9, v6, Landroid/util/TypedValue;->resourceId:I
-
-    invoke-direct {v3, v8, v9}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
-
-    .local v3, "themedContext":Landroid/content/Context;
-    goto :goto_1
-
-    .line 602
-    .end local v3    # "themedContext":Landroid/content/Context;
-    :cond_5
     iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 606
-    .restart local v3    # "themedContext":Landroid/content/Context;
+    iget v0, v0, Landroid/util/TypedValue;->resourceId:I
+
+    invoke-direct {v1, v3, v0}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
+
+    goto :goto_1
+
+    .line 950
+    :cond_5
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    .line 954
     :goto_1
-    invoke-static {v3}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+    invoke-static {v1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
-    move-result-object v8
+    move-result-object v0
 
-    sget v9, Landroidx/appcompat/R$layout;->abc_screen_toolbar:I
+    sget v1, Landroidx/appcompat/R$layout;->abc_screen_toolbar:I
 
-    .line 607
-    invoke-virtual {v8, v9, v7}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+    .line 955
+    invoke-virtual {v0, v1, v5}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
 
-    move-result-object v8
+    move-result-object v0
 
-    move-object v5, v8
+    check-cast v0, Landroid/view/ViewGroup;
 
-    check-cast v5, Landroid/view/ViewGroup;
+    .line 957
+    sget v1, Landroidx/appcompat/R$id;->decor_content_parent:I
 
-    .line 609
-    sget v8, Landroidx/appcompat/R$id;->decor_content_parent:I
+    .line 958
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
-    .line 610
-    invoke-virtual {v5, v8}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+    move-result-object v1
 
-    move-result-object v8
+    check-cast v1, Landroidx/appcompat/widget/DecorContentParent;
 
-    check-cast v8, Landroidx/appcompat/widget/DecorContentParent;
+    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    iput-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    .line 611
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
+    .line 959
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
 
-    move-result-object v9
-
-    invoke-interface {v8, v9}, Landroidx/appcompat/widget/DecorContentParent;->setWindowCallback(Landroid/view/Window$Callback;)V
-
-    .line 616
-    iget-boolean v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
-
-    if-eqz v8, :cond_6
-
-    .line 617
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    invoke-interface {v8, v4}, Landroidx/appcompat/widget/DecorContentParent;->initFeature(I)V
-
-    .line 619
-    :cond_6
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureProgress:Z
-
-    if-eqz v4, :cond_7
-
-    .line 620
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    const/4 v8, 0x2
-
-    invoke-interface {v4, v8}, Landroidx/appcompat/widget/DecorContentParent;->initFeature(I)V
-
-    .line 622
-    :cond_7
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureIndeterminateProgress:Z
-
-    if-eqz v4, :cond_8
-
-    .line 623
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    const/4 v8, 0x5
-
-    invoke-interface {v4, v8}, Landroidx/appcompat/widget/DecorContentParent;->initFeature(I)V
-
-    .line 625
-    .end local v3    # "themedContext":Landroid/content/Context;
-    .end local v6    # "outValue":Landroid/util/TypedValue;
-    :cond_8
-    goto :goto_3
-
-    .line 627
-    :cond_9
-    iget-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
-
-    if-eqz v3, :cond_a
-
-    .line 628
-    sget v3, Landroidx/appcompat/R$layout;->abc_screen_simple_overlay_action_mode:I
-
-    invoke-virtual {v1, v3, v7}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
-
     move-result-object v3
 
-    check-cast v3, Landroid/view/ViewGroup;
+    invoke-interface {v1, v3}, Landroidx/appcompat/widget/DecorContentParent;->setWindowCallback(Landroid/view/Window$Callback;)V
 
-    move-object v5, v3
+    .line 964
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
 
-    .end local v5    # "subDecor":Landroid/view/ViewGroup;
-    .local v3, "subDecor":Landroid/view/ViewGroup;
+    if-eqz v1, :cond_6
+
+    .line 965
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    invoke-interface {v1, v4}, Landroidx/appcompat/widget/DecorContentParent;->initFeature(I)V
+
+    .line 967
+    :cond_6
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureProgress:Z
+
+    if-eqz v1, :cond_7
+
+    .line 968
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    const/4 v3, 0x2
+
+    invoke-interface {v1, v3}, Landroidx/appcompat/widget/DecorContentParent;->initFeature(I)V
+
+    .line 970
+    :cond_7
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureIndeterminateProgress:Z
+
+    if-eqz v1, :cond_b
+
+    .line 971
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    const/4 v3, 0x5
+
+    invoke-interface {v1, v3}, Landroidx/appcompat/widget/DecorContentParent;->initFeature(I)V
+
     goto :goto_2
 
-    .line 631
-    .end local v3    # "subDecor":Landroid/view/ViewGroup;
-    .restart local v5    # "subDecor":Landroid/view/ViewGroup;
-    :cond_a
-    sget v3, Landroidx/appcompat/R$layout;->abc_screen_simple:I
+    :cond_8
+    move-object v0, v5
 
-    invoke-virtual {v1, v3, v7}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+    goto :goto_2
+
+    .line 975
+    :cond_9
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
+
+    if-eqz v1, :cond_a
+
+    .line 976
+    sget v1, Landroidx/appcompat/R$layout;->abc_screen_simple_overlay_action_mode:I
+
+    invoke-virtual {v0, v1, v5}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    goto :goto_2
+
+    .line 979
+    :cond_a
+    sget v1, Landroidx/appcompat/R$layout;->abc_screen_simple:I
+
+    invoke-virtual {v0, v1, v5}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/ViewGroup;
+
+    :cond_b
+    :goto_2
+    if-eqz v0, :cond_f
+
+    .line 997
+    new-instance v1, Landroidx/appcompat/app/AppCompatDelegateImpl$3;
+
+    invoke-direct {v1, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$3;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
+
+    invoke-static {v0, v1}, Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
+
+    .line 1027
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    if-nez v1, :cond_c
+
+    .line 1028
+    sget v1, Landroidx/appcompat/R$id;->title:I
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTitleView:Landroid/widget/TextView;
+
+    .line 1032
+    :cond_c
+    invoke-static {v0}, Landroidx/appcompat/widget/ViewUtils;->makeOptionalFitsSystemWindows(Landroid/view/View;)V
+
+    .line 1034
+    sget v1, Landroidx/appcompat/R$id;->action_bar_activity_content:I
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/appcompat/widget/ContentFrameLayout;
+
+    .line 1037
+    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+
+    const v4, 0x1020002
+
+    invoke-virtual {v3, v4}, Landroid/view/Window;->findViewById(I)Landroid/view/View;
 
     move-result-object v3
 
     check-cast v3, Landroid/view/ViewGroup;
 
-    move-object v5, v3
+    if-eqz v3, :cond_e
 
-    .line 634
-    :goto_2
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 1041
+    :goto_3
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
 
-    const/16 v4, 0x15
+    move-result v6
 
-    if-lt v3, v4, :cond_b
+    if-lez v6, :cond_d
 
-    .line 637
-    new-instance v3, Landroidx/appcompat/app/AppCompatDelegateImpl$3;
+    .line 1042
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
-    invoke-direct {v3, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$3;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
+    move-result-object v6
 
-    invoke-static {v5, v3}, Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
+    .line 1043
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->removeViewAt(I)V
+
+    .line 1044
+    invoke-virtual {v1, v6}, Landroidx/appcompat/widget/ContentFrameLayout;->addView(Landroid/view/View;)V
 
     goto :goto_3
 
-    .line 659
-    :cond_b
-    move-object v3, v5
-
-    check-cast v3, Landroidx/appcompat/widget/FitWindowsViewGroup;
-
-    new-instance v4, Landroidx/appcompat/app/AppCompatDelegateImpl$4;
-
-    invoke-direct {v4, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$4;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
-
-    invoke-interface {v3, v4}, Landroidx/appcompat/widget/FitWindowsViewGroup;->setOnFitSystemWindowsListener(Landroidx/appcompat/widget/FitWindowsViewGroup$OnFitSystemWindowsListener;)V
-
-    .line 669
-    :cond_c
-    :goto_3
-    if-eqz v5, :cond_10
-
-    .line 680
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    if-nez v3, :cond_d
-
-    .line 681
-    sget v3, Landroidx/appcompat/R$id;->title:I
-
-    invoke-virtual {v5, v3}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/widget/TextView;
-
-    iput-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTitleView:Landroid/widget/TextView;
-
-    .line 685
     :cond_d
-    invoke-static {v5}, Landroidx/appcompat/widget/ViewUtils;->makeOptionalFitsSystemWindows(Landroid/view/View;)V
-
-    .line 687
-    sget v3, Landroidx/appcompat/R$id;->action_bar_activity_content:I
-
-    invoke-virtual {v5, v3}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
-
-    move-result-object v3
-
-    check-cast v3, Landroidx/appcompat/widget/ContentFrameLayout;
-
-    .line 690
-    .local v3, "contentView":Landroidx/appcompat/widget/ContentFrameLayout;
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
-
-    const v6, 0x1020002
-
-    invoke-virtual {v4, v6}, Landroid/view/Window;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    check-cast v4, Landroid/view/ViewGroup;
-
-    .line 691
-    .local v4, "windowContentView":Landroid/view/ViewGroup;
-    if-eqz v4, :cond_f
-
-    .line 694
-    :goto_4
-    invoke-virtual {v4}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v8
-
-    if-lez v8, :cond_e
-
-    .line 695
-    invoke-virtual {v4, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v8
-
-    .line 696
-    .local v8, "child":Landroid/view/View;
-    invoke-virtual {v4, v2}, Landroid/view/ViewGroup;->removeViewAt(I)V
-
-    .line 697
-    invoke-virtual {v3, v8}, Landroidx/appcompat/widget/ContentFrameLayout;->addView(Landroid/view/View;)V
-
-    .line 698
-    .end local v8    # "child":Landroid/view/View;
-    goto :goto_4
-
-    .line 702
-    :cond_e
     const/4 v2, -0x1
 
-    invoke-virtual {v4, v2}, Landroid/view/ViewGroup;->setId(I)V
+    .line 1049
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->setId(I)V
 
-    .line 703
-    invoke-virtual {v3, v6}, Landroidx/appcompat/widget/ContentFrameLayout;->setId(I)V
+    .line 1050
+    invoke-virtual {v1, v4}, Landroidx/appcompat/widget/ContentFrameLayout;->setId(I)V
 
-    .line 707
-    instance-of v2, v4, Landroid/widget/FrameLayout;
+    .line 1054
+    instance-of v2, v3, Landroid/widget/FrameLayout;
 
-    if-eqz v2, :cond_f
+    if-eqz v2, :cond_e
 
-    .line 708
-    move-object v2, v4
+    .line 1055
+    check-cast v3, Landroid/widget/FrameLayout;
 
-    check-cast v2, Landroid/widget/FrameLayout;
+    invoke-virtual {v3, v5}, Landroid/widget/FrameLayout;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-virtual {v2, v7}, Landroid/widget/FrameLayout;->setForeground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 713
-    :cond_f
+    .line 1060
+    :cond_e
     iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    invoke-virtual {v2, v5}, Landroid/view/Window;->setContentView(Landroid/view/View;)V
+    invoke-virtual {v2, v0}, Landroid/view/Window;->setContentView(Landroid/view/View;)V
 
-    .line 715
+    .line 1062
     new-instance v2, Landroidx/appcompat/app/AppCompatDelegateImpl$5;
 
     invoke-direct {v2, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$5;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
 
-    invoke-virtual {v3, v2}, Landroidx/appcompat/widget/ContentFrameLayout;->setAttachListener(Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;)V
+    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ContentFrameLayout;->setAttachListener(Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;)V
 
-    .line 725
-    return-object v5
+    return-object v0
 
-    .line 670
-    .end local v3    # "contentView":Landroidx/appcompat/widget/ContentFrameLayout;
-    .end local v4    # "windowContentView":Landroid/view/ViewGroup;
-    :cond_10
-    new-instance v2, Ljava/lang/IllegalArgumentException;
+    .line 984
+    :cond_f
+    new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "AppCompat does not support the current theme features: { windowActionBar: "
 
-    const-string v4, "AppCompat does not support the current theme features: { windowActionBar: "
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v2, ", windowActionBarOverlay: "
 
-    const-string v4, ", windowActionBarOverlay: "
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v2, ", android:windowIsFloating: "
 
-    const-string v4, ", android:windowIsFloating: "
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v2, ", windowActionModeOverlay: "
 
-    const-string v4, ", windowActionModeOverlay: "
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v2, ", windowNoTitle: "
 
-    const-string v4, ", windowNoTitle: "
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v2, " }"
 
-    const-string v4, " }"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 554
-    .end local v1    # "inflater":Landroid/view/LayoutInflater;
-    .end local v5    # "subDecor":Landroid/view/ViewGroup;
-    :cond_11
-    invoke-virtual {v0}, Landroid/content/res/TypedArray;->recycle()V
-
-    .line 555
-    new-instance v1, Ljava/lang/IllegalStateException;
-
-    const-string v2, "You need to use a Theme.AppCompat theme (or descendant) with this activity."
-
-    invoke-direct {v1, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    goto :goto_6
-
-    :goto_5
-    throw v1
-
-    :goto_6
-    goto :goto_5
-.end method
-
-.method private ensureAutoNightModeManager()V
-    .locals 2
-
-    .line 2117
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
-
-    if-nez v0, :cond_0
-
-    .line 2118
-    new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
-
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    invoke-static {v1}, Landroidx/appcompat/app/TwilightManager;->getInstance(Landroid/content/Context;)Landroidx/appcompat/app/TwilightManager;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-direct {v0, p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroidx/appcompat/app/TwilightManager;)V
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+    throw v0
 
-    .line 2120
-    :cond_0
-    return-void
+    .line 901
+    :cond_10
+    invoke-virtual {v0}, Landroid/content/res/TypedArray;->recycle()V
+
+    .line 902
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "You need to use a Theme.AppCompat theme (or descendant) with this activity."
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
 .end method
 
 .method private ensureSubDecor()V
-    .locals 3
+    .locals 2
 
-    .line 517
+    .line 864
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecorInstalled:Z
 
     if-nez v0, :cond_4
 
-    .line 518
+    .line 865
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->createSubDecor()Landroid/view/ViewGroup;
 
     move-result-object v0
 
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
-    .line 521
+    .line 868
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getTitle()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 522
-    .local v0, "title":Ljava/lang/CharSequence;
+    .line 869
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
     if-nez v1, :cond_2
 
-    .line 523
+    .line 870
     iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     if-eqz v1, :cond_0
 
-    .line 524
+    .line 871
     invoke-interface {v1, v0}, Landroidx/appcompat/widget/DecorContentParent;->setWindowTitle(Ljava/lang/CharSequence;)V
 
     goto :goto_0
 
-    .line 525
+    .line 872
     :cond_0
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
@@ -1073,7 +1400,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 526
+    .line 873
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v1
@@ -1082,93 +1409,647 @@
 
     goto :goto_0
 
-    .line 527
+    .line 874
     :cond_1
     iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTitleView:Landroid/widget/TextView;
 
     if-eqz v1, :cond_2
 
-    .line 528
+    .line 875
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 532
+    .line 879
     :cond_2
     :goto_0
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyFixedSizeWindow()V
 
-    .line 534
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
+    .line 881
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
-    invoke-virtual {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onSubDecorInstalled(Landroid/view/ViewGroup;)V
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onSubDecorInstalled(Landroid/view/ViewGroup;)V
 
-    .line 536
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecorInstalled:Z
+    .line 883
+    iput-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecorInstalled:Z
 
-    .line 543
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {p0, v1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 890
+    invoke-virtual {p0, v0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v1
+    move-result-object v0
 
-    .line 544
-    .local v1, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    .line 891
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
-    if-nez v2, :cond_4
+    if-nez v1, :cond_4
 
-    if-eqz v1, :cond_3
+    if-eqz v0, :cond_3
 
-    iget-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    iget-object v0, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    if-nez v2, :cond_4
+    if-nez v0, :cond_4
 
-    .line 545
     :cond_3
-    const/16 v2, 0x6c
+    const/16 v0, 0x6c
 
-    invoke-direct {p0, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->invalidatePanelMenu(I)V
+    .line 892
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->invalidatePanelMenu(I)V
 
-    .line 548
-    .end local v0    # "title":Ljava/lang/CharSequence;
-    .end local v1    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_4
     return-void
 .end method
 
-.method private getNightMode()I
+.method private ensureWindow()V
     .locals 2
 
-    .line 2066
-    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+    .line 823
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    const/16 v1, -0x64
+    if-nez v0, :cond_0
 
-    if-eq v0, v1, :cond_0
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of v1, v0, Landroid/app/Activity;
+
+    if-eqz v1, :cond_0
+
+    .line 824
+    check-cast v0, Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->attachToWindow(Landroid/view/Window;)V
+
+    .line 826
+    :cond_0
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+
+    if-eqz v0, :cond_1
+
+    return-void
+
+    .line 827
+    :cond_1
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "We have not been given a Window"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method private static generateConfigDelta(Landroid/content/res/Configuration;Landroid/content/res/Configuration;)Landroid/content/res/Configuration;
+    .locals 3
+
+    .line 3785
+    new-instance v0, Landroid/content/res/Configuration;
+
+    invoke-direct {v0}, Landroid/content/res/Configuration;-><init>()V
+
+    const/4 v1, 0x0
+
+    .line 3786
+    iput v1, v0, Landroid/content/res/Configuration;->fontScale:F
+
+    if-eqz p1, :cond_16
+
+    .line 3788
+    invoke-virtual {p0, p1}, Landroid/content/res/Configuration;->diff(Landroid/content/res/Configuration;)I
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    goto/16 :goto_1
+
+    .line 3792
+    :cond_0
+    iget v1, p0, Landroid/content/res/Configuration;->fontScale:F
+
+    iget v2, p1, Landroid/content/res/Configuration;->fontScale:F
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_1
+
+    .line 3793
+    iget v1, p1, Landroid/content/res/Configuration;->fontScale:F
+
+    iput v1, v0, Landroid/content/res/Configuration;->fontScale:F
+
+    .line 3796
+    :cond_1
+    iget v1, p0, Landroid/content/res/Configuration;->mcc:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->mcc:I
+
+    if-eq v1, v2, :cond_2
+
+    .line 3797
+    iget v1, p1, Landroid/content/res/Configuration;->mcc:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->mcc:I
+
+    .line 3800
+    :cond_2
+    iget v1, p0, Landroid/content/res/Configuration;->mnc:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->mnc:I
+
+    if-eq v1, v2, :cond_3
+
+    .line 3801
+    iget v1, p1, Landroid/content/res/Configuration;->mnc:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->mnc:I
+
+    .line 3804
+    :cond_3
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x18
+
+    if-lt v1, v2, :cond_4
+
+    .line 3805
+    invoke-static {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api24Impl;->generateConfigDelta_locale(Landroid/content/res/Configuration;Landroid/content/res/Configuration;Landroid/content/res/Configuration;)V
 
     goto :goto_0
 
-    :cond_0
-    invoke-static {}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getDefaultNightMode()I
+    .line 3807
+    :cond_4
+    iget-object v1, p0, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
 
-    move-result v0
+    iget-object v2, p1, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
 
+    invoke-static {v1, v2}, Landroidx/core/util/ObjectsCompat;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    .line 3808
+    iget-object v1, p1, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
+
+    iput-object v1, v0, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
+
+    .line 3812
+    :cond_5
     :goto_0
-    return v0
+    iget v1, p0, Landroid/content/res/Configuration;->touchscreen:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->touchscreen:I
+
+    if-eq v1, v2, :cond_6
+
+    .line 3813
+    iget v1, p1, Landroid/content/res/Configuration;->touchscreen:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->touchscreen:I
+
+    .line 3816
+    :cond_6
+    iget v1, p0, Landroid/content/res/Configuration;->keyboard:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->keyboard:I
+
+    if-eq v1, v2, :cond_7
+
+    .line 3817
+    iget v1, p1, Landroid/content/res/Configuration;->keyboard:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->keyboard:I
+
+    .line 3820
+    :cond_7
+    iget v1, p0, Landroid/content/res/Configuration;->keyboardHidden:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->keyboardHidden:I
+
+    if-eq v1, v2, :cond_8
+
+    .line 3821
+    iget v1, p1, Landroid/content/res/Configuration;->keyboardHidden:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->keyboardHidden:I
+
+    .line 3824
+    :cond_8
+    iget v1, p0, Landroid/content/res/Configuration;->navigation:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->navigation:I
+
+    if-eq v1, v2, :cond_9
+
+    .line 3825
+    iget v1, p1, Landroid/content/res/Configuration;->navigation:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->navigation:I
+
+    .line 3828
+    :cond_9
+    iget v1, p0, Landroid/content/res/Configuration;->navigationHidden:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->navigationHidden:I
+
+    if-eq v1, v2, :cond_a
+
+    .line 3829
+    iget v1, p1, Landroid/content/res/Configuration;->navigationHidden:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->navigationHidden:I
+
+    .line 3832
+    :cond_a
+    iget v1, p0, Landroid/content/res/Configuration;->orientation:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->orientation:I
+
+    if-eq v1, v2, :cond_b
+
+    .line 3833
+    iget v1, p1, Landroid/content/res/Configuration;->orientation:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->orientation:I
+
+    .line 3836
+    :cond_b
+    iget v1, p0, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit8 v1, v1, 0xf
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit8 v2, v2, 0xf
+
+    if-eq v1, v2, :cond_c
+
+    .line 3838
+    iget v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit8 v2, v2, 0xf
+
+    or-int/2addr v1, v2
+
+    iput v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    .line 3841
+    :cond_c
+    iget v1, p0, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit16 v1, v1, 0xc0
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit16 v2, v2, 0xc0
+
+    if-eq v1, v2, :cond_d
+
+    .line 3843
+    iget v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit16 v2, v2, 0xc0
+
+    or-int/2addr v1, v2
+
+    iput v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    .line 3846
+    :cond_d
+    iget v1, p0, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit8 v1, v1, 0x30
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit8 v2, v2, 0x30
+
+    if-eq v1, v2, :cond_e
+
+    .line 3848
+    iget v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit8 v2, v2, 0x30
+
+    or-int/2addr v1, v2
+
+    iput v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    .line 3851
+    :cond_e
+    iget v1, p0, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit16 v1, v1, 0x300
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit16 v2, v2, 0x300
+
+    if-eq v1, v2, :cond_f
+
+    .line 3853
+    iget v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenLayout:I
+
+    and-int/lit16 v2, v2, 0x300
+
+    or-int/2addr v1, v2
+
+    iput v1, v0, Landroid/content/res/Configuration;->screenLayout:I
+
+    .line 3856
+    :cond_f
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1a
+
+    if-lt v1, v2, :cond_10
+
+    .line 3857
+    invoke-static {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api26Impl;->generateConfigDelta_colorMode(Landroid/content/res/Configuration;Landroid/content/res/Configuration;Landroid/content/res/Configuration;)V
+
+    .line 3860
+    :cond_10
+    iget v1, p0, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v1, v1, 0xf
+
+    iget v2, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v2, v2, 0xf
+
+    if-eq v1, v2, :cond_11
+
+    .line 3862
+    iget v1, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v2, v2, 0xf
+
+    or-int/2addr v1, v2
+
+    iput v1, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    .line 3865
+    :cond_11
+    iget v1, p0, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v1, v1, 0x30
+
+    iget v2, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v2, v2, 0x30
+
+    if-eq v1, v2, :cond_12
+
+    .line 3867
+    iget v1, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v2, v2, 0x30
+
+    or-int/2addr v1, v2
+
+    iput v1, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    .line 3870
+    :cond_12
+    iget v1, p0, Landroid/content/res/Configuration;->screenWidthDp:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenWidthDp:I
+
+    if-eq v1, v2, :cond_13
+
+    .line 3871
+    iget v1, p1, Landroid/content/res/Configuration;->screenWidthDp:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->screenWidthDp:I
+
+    .line 3874
+    :cond_13
+    iget v1, p0, Landroid/content/res/Configuration;->screenHeightDp:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->screenHeightDp:I
+
+    if-eq v1, v2, :cond_14
+
+    .line 3875
+    iget v1, p1, Landroid/content/res/Configuration;->screenHeightDp:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->screenHeightDp:I
+
+    .line 3878
+    :cond_14
+    iget v1, p0, Landroid/content/res/Configuration;->smallestScreenWidthDp:I
+
+    iget v2, p1, Landroid/content/res/Configuration;->smallestScreenWidthDp:I
+
+    if-eq v1, v2, :cond_15
+
+    .line 3879
+    iget v1, p1, Landroid/content/res/Configuration;->smallestScreenWidthDp:I
+
+    iput v1, v0, Landroid/content/res/Configuration;->smallestScreenWidthDp:I
+
+    .line 3882
+    :cond_15
+    iget p0, p0, Landroid/content/res/Configuration;->densityDpi:I
+
+    iget v1, p1, Landroid/content/res/Configuration;->densityDpi:I
+
+    if-eq p0, v1, :cond_16
+
+    .line 3883
+    iget p0, p1, Landroid/content/res/Configuration;->densityDpi:I
+
+    iput p0, v0, Landroid/content/res/Configuration;->densityDpi:I
+
+    :cond_16
+    :goto_1
+    return-object v0
+.end method
+
+.method private getActivityHandlesConfigChangesFlags(Landroid/content/Context;)I
+    .locals 5
+
+    .line 2945
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActivityHandlesConfigFlagsChecked:Z
+
+    if-nez v0, :cond_3
+
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of v0, v0, Landroid/app/Activity;
+
+    if-eqz v0, :cond_3
+
+    .line 2947
+    invoke-virtual {p1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return v1
+
+    .line 2958
+    :cond_0
+    :try_start_0
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1d
+
+    if-lt v2, v3, :cond_1
+
+    const/high16 v2, 0x100c0000
+
+    goto :goto_0
+
+    .line 2962
+    :cond_1
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x18
+
+    if-lt v2, v3, :cond_2
+
+    const/high16 v2, 0xc0000
+
+    goto :goto_0
+
+    :cond_2
+    move v2, v1
+
+    .line 2966
+    :goto_0
+    new-instance v3, Landroid/content/ComponentName;
+
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    .line 2967
+    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v4
+
+    invoke-direct {v3, p1, v4}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    .line 2966
+    invoke-virtual {v0, v3, v2}, Landroid/content/pm/PackageManager;->getActivityInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ActivityInfo;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_3
+
+    .line 2969
+    iget p1, p1, Landroid/content/pm/ActivityInfo;->configChanges:I
+
+    iput p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActivityHandlesConfigFlags:I
+    :try_end_0
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_1
+
+    :catch_0
+    move-exception p1
+
+    .line 2974
+    const-string v0, "AppCompatDelegate"
+
+    const-string v2, "Exception while getting ActivityInfo"
+
+    invoke-static {v0, v2, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 2975
+    iput v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActivityHandlesConfigFlags:I
+
+    :cond_3
+    :goto_1
+    const/4 p1, 0x1
+
+    .line 2979
+    iput-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActivityHandlesConfigFlagsChecked:Z
+
+    .line 2980
+    iget p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActivityHandlesConfigFlags:I
+
+    return p1
+.end method
+
+.method private getAutoBatteryNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+    .locals 1
+
+    .line 2938
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoBatteryNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    if-nez v0, :cond_0
+
+    .line 2939
+    new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoBatteryNightModeManager;
+
+    invoke-direct {v0, p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoBatteryNightModeManager;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroid/content/Context;)V
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoBatteryNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    .line 2941
+    :cond_0
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoBatteryNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    return-object p1
+.end method
+
+.method private getAutoTimeNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+    .locals 1
+
+    .line 2930
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoTimeNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    if-nez v0, :cond_0
+
+    .line 2931
+    new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoTimeNightModeManager;
+
+    .line 2932
+    invoke-static {p1}, Landroidx/appcompat/app/TwilightManager;->getInstance(Landroid/content/Context;)Landroidx/appcompat/app/TwilightManager;
+
+    move-result-object p1
+
+    invoke-direct {v0, p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoTimeNightModeManager;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroidx/appcompat/app/TwilightManager;)V
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoTimeNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    .line 2934
+    :cond_0
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoTimeNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    return-object p1
 .end method
 
 .method private initWindowDecorActionBar()V
     .locals 3
 
-    .line 319
+    .line 581
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 321
+    .line 583
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_3
 
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
@@ -1176,84 +2057,81 @@
 
     goto :goto_1
 
-    .line 325
+    .line 587
     :cond_0
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
     instance-of v1, v0, Landroid/app/Activity;
 
     if-eqz v1, :cond_1
 
-    .line 326
-    new-instance v1, Landroidx/appcompat/app/WindowDecorActionBar;
+    .line 588
+    new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar;
 
-    check-cast v0, Landroid/app/Activity;
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    check-cast v1, Landroid/app/Activity;
 
     iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
 
-    invoke-direct {v1, v0, v2}, Landroidx/appcompat/app/WindowDecorActionBar;-><init>(Landroid/app/Activity;Z)V
+    invoke-direct {v0, v1, v2}, Landroidx/appcompat/app/WindowDecorActionBar;-><init>(Landroid/app/Activity;Z)V
 
-    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
     goto :goto_0
 
-    .line 328
+    .line 589
     :cond_1
-    instance-of v1, v0, Landroid/app/Dialog;
+    instance-of v0, v0, Landroid/app/Dialog;
 
-    if-eqz v1, :cond_2
+    if-eqz v0, :cond_2
 
-    .line 329
-    new-instance v1, Landroidx/appcompat/app/WindowDecorActionBar;
+    .line 590
+    new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar;
 
-    check-cast v0, Landroid/app/Dialog;
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
-    invoke-direct {v1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;-><init>(Landroid/app/Dialog;)V
+    check-cast v1, Landroid/app/Dialog;
 
-    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+    invoke-direct {v0, v1}, Landroidx/appcompat/app/WindowDecorActionBar;-><init>(Landroid/app/Dialog;)V
 
-    .line 331
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+
+    .line 592
     :cond_2
     :goto_0
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
     if-eqz v0, :cond_3
 
-    .line 332
+    .line 593
     iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mEnableDefaultActionBarUp:Z
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/app/ActionBar;->setDefaultDisplayHomeAsUpEnabled(Z)V
 
-    .line 334
     :cond_3
-    return-void
-
-    .line 322
-    :cond_4
     :goto_1
     return-void
 .end method
 
 .method private initializePanelContent(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
-    .locals 4
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .locals 3
 
-    .line 1518
+    .line 1932
     iget-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
     const/4 v1, 0x1
 
     if-eqz v0, :cond_0
 
-    .line 1519
+    .line 1933
     iget-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
     iput-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
 
-    .line 1520
     return v1
 
-    .line 1523
+    .line 1937
     :cond_0
     iget-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
@@ -1261,23 +2139,22 @@
 
     if-nez v0, :cond_1
 
-    .line 1524
     return v2
 
-    .line 1527
+    .line 1941
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanelMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelMenuPresenterCallback;
 
     if-nez v0, :cond_2
 
-    .line 1528
+    .line 1942
     new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelMenuPresenterCallback;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelMenuPresenterCallback;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanelMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelMenuPresenterCallback;
 
-    .line 1531
+    .line 1945
     :cond_2
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanelMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelMenuPresenterCallback;
 
@@ -1285,40 +2162,33 @@
 
     move-result-object v0
 
-    .line 1533
-    .local v0, "menuView":Landroidx/appcompat/view/menu/MenuView;
-    move-object v3, v0
+    .line 1947
+    check-cast v0, Landroid/view/View;
 
-    check-cast v3, Landroid/view/View;
+    iput-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
 
-    iput-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+    .line 1949
+    iget-object p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
 
-    .line 1535
-    iget-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+    if-eqz p1, :cond_3
 
-    if-eqz v3, :cond_3
-
-    goto :goto_0
+    return v1
 
     :cond_3
-    const/4 v1, 0x0
-
-    :goto_0
-    return v1
+    return v2
 .end method
 
 .method private initializePanelDecor(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
     .locals 2
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    .line 1424
+    .line 1838
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getActionBarThemedContext()Landroid/content/Context;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->setStyle(Landroid/content/Context;)V
 
-    .line 1425
+    .line 1839
     new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$ListMenuDecorView;
 
     iget-object v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->listPresenterContext:Landroid/content/Context;
@@ -1327,26 +2197,23 @@
 
     iput-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
 
-    .line 1426
     const/16 v0, 0x51
 
+    .line 1840
     iput v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->gravity:I
 
-    .line 1427
-    const/4 v0, 0x1
+    const/4 p1, 0x1
 
-    return v0
+    return p1
 .end method
 
 .method private initializePanelMenu(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
-    .locals 7
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .locals 6
 
-    .line 1475
+    .line 1889
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 1478
-    .local v0, "context":Landroid/content/Context;
+    .line 1892
     iget v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
     const/4 v2, 0x1
@@ -1364,860 +2231,763 @@
 
     if-eqz v1, :cond_4
 
-    .line 1480
+    .line 1894
     new-instance v1, Landroid/util/TypedValue;
 
     invoke-direct {v1}, Landroid/util/TypedValue;-><init>()V
 
-    .line 1481
-    .local v1, "outValue":Landroid/util/TypedValue;
+    .line 1895
     invoke-virtual {v0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v3
 
-    .line 1482
-    .local v3, "baseTheme":Landroid/content/res/Resources$Theme;
+    .line 1896
     sget v4, Landroidx/appcompat/R$attr;->actionBarTheme:I
 
     invoke-virtual {v3, v4, v1, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
-    .line 1484
-    const/4 v4, 0x0
+    .line 1899
+    iget v4, v1, Landroid/util/TypedValue;->resourceId:I
 
-    .line 1485
-    .local v4, "widgetTheme":Landroid/content/res/Resources$Theme;
-    iget v5, v1, Landroid/util/TypedValue;->resourceId:I
+    if-eqz v4, :cond_1
 
-    if-eqz v5, :cond_1
-
-    .line 1486
+    .line 1900
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/content/res/Resources;->newTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v4
 
-    .line 1487
+    invoke-virtual {v4}, Landroid/content/res/Resources;->newTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v4
+
+    .line 1901
     invoke-virtual {v4, v3}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
 
-    .line 1488
+    .line 1902
     iget v5, v1, Landroid/util/TypedValue;->resourceId:I
 
     invoke-virtual {v4, v5, v2}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
 
-    .line 1489
+    .line 1903
     sget v5, Landroidx/appcompat/R$attr;->actionBarWidgetTheme:I
 
     invoke-virtual {v4, v5, v1, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
     goto :goto_0
 
-    .line 1492
+    .line 1906
     :cond_1
-    sget v5, Landroidx/appcompat/R$attr;->actionBarWidgetTheme:I
+    sget v4, Landroidx/appcompat/R$attr;->actionBarWidgetTheme:I
 
-    invoke-virtual {v3, v5, v1, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+    invoke-virtual {v3, v4, v1, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
-    .line 1496
+    const/4 v4, 0x0
+
+    .line 1910
     :goto_0
     iget v5, v1, Landroid/util/TypedValue;->resourceId:I
 
     if-eqz v5, :cond_3
 
-    .line 1497
     if-nez v4, :cond_2
 
-    .line 1498
+    .line 1912
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Landroid/content/res/Resources;->newTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v4
 
-    .line 1499
+    invoke-virtual {v4}, Landroid/content/res/Resources;->newTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v4
+
+    .line 1913
     invoke-virtual {v4, v3}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
 
-    .line 1501
+    .line 1915
     :cond_2
-    iget v5, v1, Landroid/util/TypedValue;->resourceId:I
+    iget v1, v1, Landroid/util/TypedValue;->resourceId:I
 
-    invoke-virtual {v4, v5, v2}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
+    invoke-virtual {v4, v1, v2}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
 
-    .line 1504
     :cond_3
     if-eqz v4, :cond_4
 
-    .line 1505
-    new-instance v5, Landroidx/appcompat/view/ContextThemeWrapper;
+    .line 1919
+    new-instance v1, Landroidx/appcompat/view/ContextThemeWrapper;
 
-    const/4 v6, 0x0
+    const/4 v3, 0x0
 
-    invoke-direct {v5, v0, v6}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
+    invoke-direct {v1, v0, v3}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
 
-    move-object v0, v5
+    .line 1920
+    invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
-    .line 1506
-    invoke-virtual {v0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+    move-result-object v0
 
-    move-result-object v5
+    invoke-virtual {v0, v4}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
 
-    invoke-virtual {v5, v4}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
+    move-object v0, v1
 
-    .line 1510
-    .end local v1    # "outValue":Landroid/util/TypedValue;
-    .end local v3    # "baseTheme":Landroid/content/res/Resources$Theme;
-    .end local v4    # "widgetTheme":Landroid/content/res/Resources$Theme;
+    .line 1924
     :cond_4
     new-instance v1, Landroidx/appcompat/view/menu/MenuBuilder;
 
     invoke-direct {v1, v0}, Landroidx/appcompat/view/menu/MenuBuilder;-><init>(Landroid/content/Context;)V
 
-    .line 1511
-    .local v1, "menu":Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 1925
     invoke-virtual {v1, p0}, Landroidx/appcompat/view/menu/MenuBuilder;->setCallback(Landroidx/appcompat/view/menu/MenuBuilder$Callback;)V
 
-    .line 1512
+    .line 1926
     invoke-virtual {p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->setMenu(Landroidx/appcompat/view/menu/MenuBuilder;)V
 
-    .line 1514
     return v2
 .end method
 
 .method private invalidatePanelMenu(I)V
-    .locals 3
-    .param p1, "featureId"    # I
+    .locals 2
 
-    .line 1839
+    .line 2259
     iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuFeatures:I
 
     const/4 v1, 0x1
 
-    shl-int v2, v1, p1
+    shl-int p1, v1, p1
 
-    or-int/2addr v0, v2
+    or-int/2addr p1, v0
 
-    iput v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuFeatures:I
+    iput p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuFeatures:I
 
-    .line 1841
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
+    .line 2261
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
 
-    if-nez v0, :cond_0
+    if-nez p1, :cond_0
 
-    .line 1842
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    .line 2262
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
 
-    invoke-static {v0, v2}, Landroidx/core/view/ViewCompat;->postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
+    invoke-static {p1, v0}, Landroidx/core/view/ViewCompat;->postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 1843
+    .line 2263
     iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
 
-    .line 1845
     :cond_0
     return-void
 .end method
 
 .method private onKeyDownPanel(ILandroid/view/KeyEvent;)Z
-    .locals 2
-    .param p1, "featureId"    # I
-    .param p2, "event"    # Landroid/view/KeyEvent;
+    .locals 1
 
-    .line 1693
+    .line 2112
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getRepeatCount()I
 
     move-result v0
 
     if-nez v0, :cond_0
 
-    .line 1694
     const/4 v0, 0x1
 
+    .line 2113
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 1695
-    .local v0, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    iget-boolean v1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+    .line 2114
+    iget-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
-    if-nez v1, :cond_0
+    if-nez v0, :cond_0
 
-    .line 1696
-    invoke-direct {p0, v0, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+    .line 2115
+    invoke-direct {p0, p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
 
-    move-result v1
+    move-result p1
 
-    return v1
+    return p1
 
-    .line 1700
-    .end local v0    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_0
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    return v0
+    return p1
 .end method
 
 .method private onKeyUpPanel(ILandroid/view/KeyEvent;)Z
-    .locals 5
-    .param p1, "featureId"    # I
-    .param p2, "event"    # Landroid/view/KeyEvent;
+    .locals 3
 
-    .line 1704
+    .line 2123
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_0
 
-    .line 1705
     return v1
 
-    .line 1708
     :cond_0
-    const/4 v0, 0x0
-
-    .line 1709
-    .local v0, "handled":Z
-    const/4 v2, 0x1
-
-    invoke-virtual {p0, p1, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-
-    move-result-object v3
-
-    .line 1710
-    .local v3, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    if-nez p1, :cond_2
-
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    if-eqz v4, :cond_2
-
-    .line 1711
-    invoke-interface {v4}, Landroidx/appcompat/widget/DecorContentParent;->canShowOverflowMenu()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_2
-
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    .line 1712
-    invoke-static {v4}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Landroid/view/ViewConfiguration;->hasPermanentMenuKey()Z
-
-    move-result v4
-
-    if-nez v4, :cond_2
-
-    .line 1713
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    invoke-interface {v2}, Landroidx/appcompat/widget/DecorContentParent;->isOverflowMenuShowing()Z
-
-    move-result v2
-
-    if-nez v2, :cond_1
-
-    .line 1714
-    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
-
-    if-nez v2, :cond_6
-
-    invoke-direct {p0, v3, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6
-
-    .line 1715
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    invoke-interface {v2}, Landroidx/appcompat/widget/DecorContentParent;->showOverflowMenu()Z
-
-    move-result v0
-
-    goto :goto_1
-
-    .line 1718
-    :cond_1
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    invoke-interface {v2}, Landroidx/appcompat/widget/DecorContentParent;->hideOverflowMenu()Z
-
-    move-result v0
-
-    goto :goto_1
-
-    .line 1721
-    :cond_2
-    iget-boolean v4, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
-
-    if-nez v4, :cond_5
-
-    iget-boolean v4, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
-
-    if-eqz v4, :cond_3
-
-    goto :goto_0
-
-    .line 1727
-    :cond_3
-    iget-boolean v2, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
-
-    if-eqz v2, :cond_6
-
-    .line 1728
-    const/4 v2, 0x1
-
-    .line 1729
-    .local v2, "show":Z
-    iget-boolean v4, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshMenuContent:Z
-
-    if-eqz v4, :cond_4
-
-    .line 1732
-    iput-boolean v1, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
-
-    .line 1733
-    invoke-direct {p0, v3, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
-
-    move-result v2
-
-    .line 1736
-    :cond_4
-    if-eqz v2, :cond_6
-
-    .line 1738
-    invoke-direct {p0, v3, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->openPanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)V
-
-    .line 1739
     const/4 v0, 0x1
 
-    goto :goto_1
-
-    .line 1724
-    .end local v2    # "show":Z
-    :cond_5
-    :goto_0
-    iget-boolean v0, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
-
-    .line 1726
-    invoke-virtual {p0, v3, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
-
-    .line 1744
-    :cond_6
-    :goto_1
-    if-eqz v0, :cond_8
-
-    .line 1745
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    const-string v4, "audio"
-
-    invoke-virtual {v2, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    .line 2128
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
     move-result-object v2
 
-    check-cast v2, Landroid/media/AudioManager;
+    if-nez p1, :cond_2
 
-    .line 1747
-    .local v2, "audioManager":Landroid/media/AudioManager;
-    if-eqz v2, :cond_7
+    .line 2129
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    .line 1748
-    invoke-virtual {v2, v1}, Landroid/media/AudioManager;->playSoundEffect(I)V
+    if-eqz p1, :cond_2
+
+    .line 2130
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorContentParent;->canShowOverflowMenu()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
+
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    .line 2131
+    invoke-static {p1}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/view/ViewConfiguration;->hasPermanentMenuKey()Z
+
+    move-result p1
+
+    if-nez p1, :cond_2
+
+    .line 2132
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorContentParent;->isOverflowMenuShowing()Z
+
+    move-result p1
+
+    if-nez p1, :cond_1
+
+    .line 2133
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
+
+    if-nez p1, :cond_5
+
+    invoke-direct {p0, v2, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    .line 2134
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorContentParent;->showOverflowMenu()Z
+
+    move-result v0
 
     goto :goto_2
 
-    .line 1750
-    :cond_7
-    const-string v1, "AppCompatDelegate"
+    .line 2137
+    :cond_1
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    const-string v4, "Couldn\'t get audio manager"
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorContentParent;->hideOverflowMenu()Z
 
-    invoke-static {v1, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    move-result v0
 
-    .line 1753
-    .end local v2    # "audioManager":Landroid/media/AudioManager;
-    :cond_8
+    goto :goto_2
+
+    .line 2140
+    :cond_2
+    iget-boolean p1, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+
+    if-nez p1, :cond_6
+
+    iget-boolean p1, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
+
+    if-eqz p1, :cond_3
+
+    goto :goto_1
+
+    .line 2146
+    :cond_3
+    iget-boolean p1, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
+
+    if-eqz p1, :cond_5
+
+    .line 2148
+    iget-boolean p1, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshMenuContent:Z
+
+    if-eqz p1, :cond_4
+
+    .line 2151
+    iput-boolean v1, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
+
+    .line 2152
+    invoke-direct {p0, v2, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_4
+    move p1, v0
+
+    :goto_0
+    if-eqz p1, :cond_5
+
+    .line 2157
+    invoke-direct {p0, v2, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->openPanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)V
+
+    goto :goto_2
+
+    :cond_5
+    move v0, v1
+
+    goto :goto_2
+
+    .line 2143
+    :cond_6
+    :goto_1
+    iget-boolean p1, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+
+    .line 2145
+    invoke-virtual {p0, v2, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+
+    move v0, p1
+
     :goto_2
+    if-eqz v0, :cond_8
+
+    .line 2164
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    const-string p2, "audio"
+
+    .line 2165
+    invoke-virtual {p1, p2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/media/AudioManager;
+
+    if-eqz p1, :cond_7
+
+    .line 2167
+    invoke-virtual {p1, v1}, Landroid/media/AudioManager;->playSoundEffect(I)V
+
+    return v0
+
+    .line 2169
+    :cond_7
+    const-string p1, "AppCompatDelegate"
+
+    const-string p2, "Couldn\'t get audio manager"
+
+    invoke-static {p1, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_8
     return v0
 .end method
 
 .method private openPanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)V
-    .locals 19
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .param p2, "event"    # Landroid/view/KeyEvent;
+    .locals 11
 
-    .line 1329
-    move-object/from16 v0, p0
+    .line 1735
+    iget-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
-    move-object/from16 v1, p1
+    if-nez v0, :cond_e
 
-    iget-boolean v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
-    if-nez v2, :cond_11
+    if-eqz v0, :cond_0
 
-    iget-boolean v2, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    goto/16 :goto_3
 
-    if-eqz v2, :cond_0
-
-    goto/16 :goto_5
-
-    .line 1335
+    .line 1741
     :cond_0
-    iget v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
+    iget v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
-    const/4 v3, 0x0
+    if-nez v0, :cond_1
 
-    const/4 v4, 0x1
+    .line 1742
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    if-nez v2, :cond_2
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    .line 1336
-    iget-object v2, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    move-result-object v0
 
-    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+    .line 1743
+    iget v0, v0, Landroid/content/res/Configuration;->screenLayout:I
 
-    move-result-object v2
+    and-int/lit8 v0, v0, 0xf
 
-    .line 1337
-    .local v2, "config":Landroid/content/res/Configuration;
-    iget v5, v2, Landroid/content/res/Configuration;->screenLayout:I
+    const/4 v1, 0x4
 
-    and-int/lit8 v5, v5, 0xf
+    if-ne v0, v1, :cond_1
 
-    const/4 v6, 0x4
+    return-void
 
-    if-ne v5, v6, :cond_1
+    .line 1750
+    :cond_1
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
 
-    const/4 v5, 0x1
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_2
+
+    .line 1751
+    iget v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
+
+    iget-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+
+    invoke-interface {v0, v2, v3}, Landroid/view/Window$Callback;->onMenuOpened(ILandroid/view/Menu;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    .line 1753
+    invoke-virtual {p0, p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+
+    return-void
+
+    .line 1757
+    :cond_2
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    const-string v2, "window"
+
+    invoke-virtual {v0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/WindowManager;
+
+    if-nez v0, :cond_3
+
+    goto/16 :goto_3
+
+    .line 1763
+    :cond_3
+    invoke-direct {p0, p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_4
+
+    goto/16 :goto_3
+
+    .line 1768
+    :cond_4
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+
+    const/4 v2, -0x2
+
+    if-eqz p2, :cond_6
+
+    iget-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
+
+    if-eqz p2, :cond_5
 
     goto :goto_0
 
-    :cond_1
-    const/4 v5, 0x0
-
-    .line 1339
-    .local v5, "isXLarge":Z
-    :goto_0
-    if-eqz v5, :cond_2
-
-    .line 1340
-    return-void
-
-    .line 1344
-    .end local v2    # "config":Landroid/content/res/Configuration;
-    .end local v5    # "isXLarge":Z
-    :cond_2
-    invoke-virtual/range {p0 .. p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
-
-    move-result-object v2
-
-    .line 1345
-    .local v2, "cb":Landroid/view/Window$Callback;
-    if-eqz v2, :cond_3
-
-    iget v5, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
-
-    iget-object v6, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
-
-    invoke-interface {v2, v5, v6}, Landroid/view/Window$Callback;->onMenuOpened(ILandroid/view/Menu;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_3
-
-    .line 1347
-    invoke-virtual {v0, v1, v4}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
-
-    .line 1348
-    return-void
-
-    .line 1351
-    :cond_3
-    iget-object v5, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    const-string v6, "window"
-
-    invoke-virtual {v5, v6}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/view/WindowManager;
-
-    .line 1352
-    .local v5, "wm":Landroid/view/WindowManager;
-    if-nez v5, :cond_4
-
-    .line 1353
-    return-void
-
-    .line 1357
-    :cond_4
-    invoke-direct/range {p0 .. p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_5
-
-    .line 1358
-    return-void
-
-    .line 1361
+    .line 1807
     :cond_5
-    const/4 v6, -0x2
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
-    .line 1362
-    .local v6, "width":I
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+    if-eqz p2, :cond_c
 
-    if-eqz v7, :cond_8
+    .line 1810
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
-    iget-boolean v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    if-eqz v7, :cond_6
+    move-result-object p2
 
-    goto :goto_2
+    if-eqz p2, :cond_c
 
-    .line 1398
-    :cond_6
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
+    .line 1811
+    iget p2, p2, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    if-eqz v7, :cond_7
+    const/4 v3, -0x1
 
-    .line 1401
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
+    if-ne p2, v3, :cond_c
 
-    invoke-virtual {v7}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v7
-
-    .line 1402
-    .local v7, "lp":Landroid/view/ViewGroup$LayoutParams;
-    if-eqz v7, :cond_f
-
-    iget v8, v7, Landroid/view/ViewGroup$LayoutParams;->width:I
-
-    const/4 v9, -0x1
-
-    if-ne v8, v9, :cond_f
-
-    .line 1403
-    const/4 v6, -0x1
-
-    goto/16 :goto_3
-
-    .line 1398
-    .end local v7    # "lp":Landroid/view/ViewGroup$LayoutParams;
-    :cond_7
-    :goto_1
-    goto/16 :goto_3
-
-    .line 1363
-    :cond_8
-    :goto_2
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
-
-    if-nez v7, :cond_a
-
-    .line 1365
-    invoke-direct/range {p0 .. p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initializePanelDecor(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_9
-
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
-
-    if-nez v7, :cond_b
-
-    .line 1366
-    :cond_9
-    return-void
-
-    .line 1367
-    :cond_a
-    iget-boolean v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
-
-    if-eqz v7, :cond_b
-
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
-
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v7
-
-    if-lez v7, :cond_b
-
-    .line 1369
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
-
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->removeAllViews()V
-
-    .line 1373
-    :cond_b
-    invoke-direct/range {p0 .. p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initializePanelContent(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_10
-
-    invoke-virtual/range {p1 .. p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->hasPanelItems()Z
-
-    move-result v7
-
-    if-nez v7, :cond_c
-
-    goto :goto_4
-
-    .line 1377
-    :cond_c
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
-
-    invoke-virtual {v7}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v7
-
-    .line 1378
-    .restart local v7    # "lp":Landroid/view/ViewGroup$LayoutParams;
-    if-nez v7, :cond_d
-
-    .line 1379
-    new-instance v8, Landroid/view/ViewGroup$LayoutParams;
-
-    const/4 v9, -0x2
-
-    invoke-direct {v8, v9, v9}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
-
-    move-object v7, v8
-
-    .line 1382
-    :cond_d
-    iget v8, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->background:I
-
-    .line 1383
-    .local v8, "backgroundResId":I
-    iget-object v9, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
-
-    invoke-virtual {v9, v8}, Landroid/view/ViewGroup;->setBackgroundResource(I)V
-
-    .line 1385
-    iget-object v9, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
-
-    invoke-virtual {v9}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v9
-
-    .line 1386
-    .local v9, "shownPanelParent":Landroid/view/ViewParent;
-    if-eqz v9, :cond_e
-
-    instance-of v10, v9, Landroid/view/ViewGroup;
-
-    if-eqz v10, :cond_e
-
-    .line 1387
-    move-object v10, v9
-
-    check-cast v10, Landroid/view/ViewGroup;
-
-    iget-object v11, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
-
-    invoke-virtual {v10, v11}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
-
-    .line 1389
-    :cond_e
-    iget-object v10, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
-
-    iget-object v11, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
-
-    invoke-virtual {v10, v11, v7}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 1395
-    iget-object v10, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
-
-    invoke-virtual {v10}, Landroid/view/View;->hasFocus()Z
-
-    move-result v10
-
-    if-nez v10, :cond_7
-
-    .line 1396
-    iget-object v10, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
-
-    invoke-virtual {v10}, Landroid/view/View;->requestFocus()Z
+    move v4, v3
 
     goto :goto_1
 
-    .line 1407
-    .end local v7    # "lp":Landroid/view/ViewGroup$LayoutParams;
-    .end local v8    # "backgroundResId":I
-    .end local v9    # "shownPanelParent":Landroid/view/ViewParent;
-    :cond_f
-    :goto_3
-    iput-boolean v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
+    .line 1769
+    :cond_6
+    :goto_0
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
 
-    .line 1409
+    if-nez p2, :cond_7
+
+    .line 1771
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initializePanelDecor(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_e
+
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+
+    if-nez p2, :cond_8
+
+    goto/16 :goto_3
+
+    .line 1773
+    :cond_7
+    iget-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
+
+    if-eqz p2, :cond_8
+
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+
+    invoke-virtual {p2}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result p2
+
+    if-lez p2, :cond_8
+
+    .line 1775
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+
+    invoke-virtual {p2}, Landroid/view/ViewGroup;->removeAllViews()V
+
+    .line 1779
+    :cond_8
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initializePanelContent(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_d
+
+    invoke-virtual {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->hasPanelItems()Z
+
+    move-result p2
+
+    if-nez p2, :cond_9
+
+    goto :goto_2
+
+    .line 1786
+    :cond_9
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+
+    invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p2
+
+    if-nez p2, :cond_a
+
+    .line 1788
+    new-instance p2, Landroid/view/ViewGroup$LayoutParams;
+
+    invoke-direct {p2, v2, v2}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
+
+    .line 1791
+    :cond_a
+    iget v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->background:I
+
+    .line 1792
+    iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+
+    invoke-virtual {v4, v3}, Landroid/view/ViewGroup;->setBackgroundResource(I)V
+
+    .line 1794
+    iget-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+
+    invoke-virtual {v3}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v3
+
+    .line 1795
+    instance-of v4, v3, Landroid/view/ViewGroup;
+
+    if-eqz v4, :cond_b
+
+    .line 1796
+    check-cast v3, Landroid/view/ViewGroup;
+
+    iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+
+    invoke-virtual {v3, v4}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    .line 1798
+    :cond_b
+    iget-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+
+    iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+
+    invoke-virtual {v3, v4, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 1804
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+
+    invoke-virtual {p2}, Landroid/view/View;->hasFocus()Z
+
+    move-result p2
+
+    if-nez p2, :cond_c
+
+    .line 1805
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
+
+    invoke-virtual {p2}, Landroid/view/View;->requestFocus()Z
+
+    :cond_c
+    move v4, v2
+
+    :goto_1
+    const/4 p2, 0x0
+
+    .line 1816
+    iput-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
+
+    .line 1818
     new-instance v3, Landroid/view/WindowManager$LayoutParams;
 
-    const/4 v13, -0x2
+    iget v6, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->x:I
 
-    iget v14, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->x:I
+    iget v7, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->y:I
 
-    iget v15, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->y:I
+    const/high16 v9, 0x820000
 
-    const/16 v16, 0x3ea
+    const/4 v10, -0x3
 
-    const/high16 v17, 0x820000
+    const/4 v5, -0x2
 
-    const/16 v18, -0x3
+    const/16 v8, 0x3ea
 
-    move-object v11, v3
+    invoke-direct/range {v3 .. v10}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIIIII)V
 
-    move v12, v6
+    .line 1825
+    iget p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->gravity:I
 
-    invoke-direct/range {v11 .. v18}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIIIII)V
+    iput p2, v3, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
-    .line 1416
-    .local v3, "lp":Landroid/view/WindowManager$LayoutParams;
-    iget v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->gravity:I
+    .line 1826
+    iget p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->windowAnimations:I
 
-    iput v7, v3, Landroid/view/WindowManager$LayoutParams;->gravity:I
+    iput p2, v3, Landroid/view/WindowManager$LayoutParams;->windowAnimations:I
 
-    .line 1417
-    iget v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->windowAnimations:I
+    .line 1828
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
 
-    iput v7, v3, Landroid/view/WindowManager$LayoutParams;->windowAnimations:I
+    invoke-interface {v0, p2, v3}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1419
-    iget-object v7, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
+    .line 1829
+    iput-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
-    invoke-interface {v5, v7, v3}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 1832
+    iget p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
-    .line 1420
-    iput-boolean v4, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+    if-nez p1, :cond_e
 
-    .line 1421
+    .line 1833
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateBackInvokedCallbackState()V
+
     return-void
 
-    .line 1374
-    .end local v3    # "lp":Landroid/view/WindowManager$LayoutParams;
-    :cond_10
-    :goto_4
-    return-void
+    .line 1782
+    :cond_d
+    :goto_2
+    iput-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
 
-    .line 1330
-    .end local v2    # "cb":Landroid/view/Window$Callback;
-    .end local v5    # "wm":Landroid/view/WindowManager;
-    .end local v6    # "width":I
-    :cond_11
-    :goto_5
+    :cond_e
+    :goto_3
     return-void
 .end method
 
 .method private performPanelShortcut(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;ILandroid/view/KeyEvent;I)Z
     .locals 2
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .param p2, "keyCode"    # I
-    .param p3, "event"    # Landroid/view/KeyEvent;
-    .param p4, "flags"    # I
 
-    .line 1815
+    .line 2235
     invoke-virtual {p3}, Landroid/view/KeyEvent;->isSystem()Z
 
     move-result v0
-
-    if-eqz v0, :cond_0
-
-    .line 1816
-    const/4 v0, 0x0
-
-    return v0
-
-    .line 1819
-    :cond_0
-    const/4 v0, 0x0
-
-    .line 1823
-    .local v0, "handled":Z
-    iget-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
-
-    if-nez v1, :cond_1
-
-    invoke-direct {p0, p1, p3}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    :cond_1
-    iget-object v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
-
-    if-eqz v1, :cond_2
-
-    .line 1825
-    iget-object v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
-
-    invoke-virtual {v1, p2, p3, p4}, Landroidx/appcompat/view/menu/MenuBuilder;->performShortcut(ILandroid/view/KeyEvent;I)Z
-
-    move-result v0
-
-    .line 1828
-    :cond_2
-    if-eqz v0, :cond_3
-
-    .line 1830
-    and-int/lit8 v1, p4, 0x1
-
-    if-nez v1, :cond_3
-
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
-
-    if-nez v1, :cond_3
-
-    .line 1831
-    const/4 v1, 0x1
-
-    invoke-virtual {p0, p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
-
-    .line 1835
-    :cond_3
-    return v0
-.end method
-
-.method private preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
-    .locals 8
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .param p2, "event"    # Landroid/view/KeyEvent;
-
-    .line 1539
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_0
 
-    .line 1540
     return v1
 
-    .line 1544
+    .line 2243
+    :cond_0
+    iget-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
+
+    if-nez v0, :cond_1
+
+    invoke-direct {p0, p1, p3}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    :cond_1
+    iget-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+
+    if-eqz v0, :cond_2
+
+    .line 2245
+    iget-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+
+    invoke-virtual {v0, p2, p3, p4}, Landroidx/appcompat/view/menu/MenuBuilder;->performShortcut(ILandroid/view/KeyEvent;I)Z
+
+    move-result v1
+
+    :cond_2
+    if-eqz v1, :cond_3
+
+    const/4 p2, 0x1
+
+    and-int/lit8 p3, p4, 0x1
+
+    if-nez p3, :cond_3
+
+    .line 2250
+    iget-object p3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    if-nez p3, :cond_3
+
+    .line 2251
+    invoke-virtual {p0, p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+
+    :cond_3
+    return v1
+.end method
+
+.method private preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+    .locals 8
+
+    .line 1953
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    return v1
+
+    .line 1958
     :cond_0
     iget-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
 
@@ -2225,10 +2995,9 @@
 
     if-eqz v0, :cond_1
 
-    .line 1545
     return v2
 
-    .line 1548
+    .line 1962
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
@@ -2236,20 +3005,18 @@
 
     if-eq v0, p1, :cond_2
 
-    .line 1550
+    .line 1964
     invoke-virtual {p0, v0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
 
-    .line 1553
+    .line 1967
     :cond_2
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
 
     move-result-object v0
 
-    .line 1555
-    .local v0, "cb":Landroid/view/Window$Callback;
     if-eqz v0, :cond_3
 
-    .line 1556
+    .line 1970
     iget v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
     invoke-interface {v0, v3}, Landroid/view/Window$Callback;->onCreatePanelView(I)Landroid/view/View;
@@ -2258,7 +3025,7 @@
 
     iput-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
-    .line 1559
+    .line 1973
     :cond_3
     iget v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
@@ -2273,27 +3040,26 @@
     goto :goto_0
 
     :cond_4
-    const/4 v3, 0x0
+    move v3, v1
 
     goto :goto_1
 
     :cond_5
     :goto_0
-    const/4 v3, 0x1
+    move v3, v2
 
-    .line 1562
-    .local v3, "isActionBarMenu":Z
     :goto_1
     if-eqz v3, :cond_6
 
+    .line 1976
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     if-eqz v4, :cond_6
 
-    .line 1565
+    .line 1979
     invoke-interface {v4}, Landroidx/appcompat/widget/DecorContentParent;->setMenuPrepared()V
 
-    .line 1568
+    .line 1982
     :cond_6
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
@@ -2301,7 +3067,7 @@
 
     if-eqz v3, :cond_7
 
-    .line 1569
+    .line 1983
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v4
@@ -2310,7 +3076,7 @@
 
     if-nez v4, :cond_15
 
-    .line 1572
+    .line 1986
     :cond_7
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
@@ -2322,13 +3088,13 @@
 
     if-eqz v4, :cond_f
 
-    .line 1573
+    .line 1987
     :cond_8
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     if-nez v4, :cond_a
 
-    .line 1574
+    .line 1988
     invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initializePanelMenu(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;)Z
 
     move-result v4
@@ -2339,31 +3105,30 @@
 
     if-nez v4, :cond_a
 
-    .line 1575
     :cond_9
     return v1
 
-    .line 1579
     :cond_a
     if-eqz v3, :cond_c
 
+    .line 1993
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     if-eqz v4, :cond_c
 
-    .line 1580
+    .line 1994
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
 
     if-nez v4, :cond_b
 
-    .line 1581
+    .line 1995
     new-instance v4, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
 
     invoke-direct {v4, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
 
     iput-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
 
-    .line 1583
+    .line 1997
     :cond_b
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
@@ -2373,13 +3138,13 @@
 
     invoke-interface {v4, v6, v7}, Landroidx/appcompat/widget/DecorContentParent;->setMenu(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V
 
-    .line 1588
+    .line 2002
     :cond_c
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     invoke-virtual {v4}, Landroidx/appcompat/view/menu/MenuBuilder;->stopDispatchingItemsChanged()V
 
-    .line 1589
+    .line 2003
     iget v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
     iget-object v6, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
@@ -2390,51 +3155,50 @@
 
     if-nez v4, :cond_e
 
-    .line 1591
+    .line 2005
     invoke-virtual {p1, v5}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->setMenu(Landroidx/appcompat/view/menu/MenuBuilder;)V
 
-    .line 1593
     if-eqz v3, :cond_d
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+    .line 2007
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    if-eqz v2, :cond_d
+    if-eqz p1, :cond_d
 
-    .line 1595
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
+    .line 2009
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
 
-    invoke-interface {v2, v5, v4}, Landroidx/appcompat/widget/DecorContentParent;->setMenu(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V
+    invoke-interface {p1, v5, p2}, Landroidx/appcompat/widget/DecorContentParent;->setMenu(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V
 
-    .line 1598
     :cond_d
     return v1
 
-    .line 1601
+    .line 2015
     :cond_e
     iput-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshMenuContent:Z
 
-    .line 1606
+    .line 2020
     :cond_f
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     invoke-virtual {v4}, Landroidx/appcompat/view/menu/MenuBuilder;->stopDispatchingItemsChanged()V
 
-    .line 1610
+    .line 2024
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->frozenActionViewState:Landroid/os/Bundle;
 
     if-eqz v4, :cond_10
 
-    .line 1611
+    .line 2025
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     iget-object v6, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->frozenActionViewState:Landroid/os/Bundle;
 
     invoke-virtual {v4, v6}, Landroidx/appcompat/view/menu/MenuBuilder;->restoreActionViewStates(Landroid/os/Bundle;)V
 
-    .line 1612
+    .line 2026
     iput-object v5, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->frozenActionViewState:Landroid/os/Bundle;
 
-    .line 1616
+    .line 2030
     :cond_10
     iget-object v4, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
@@ -2442,102 +3206,95 @@
 
     invoke-interface {v0, v1, v4, v6}, Landroid/view/Window$Callback;->onPreparePanel(ILandroid/view/View;Landroid/view/Menu;)Z
 
-    move-result v4
+    move-result v0
 
-    if-nez v4, :cond_12
+    if-nez v0, :cond_12
 
-    .line 1617
     if-eqz v3, :cond_11
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+    .line 2031
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    if-eqz v2, :cond_11
+    if-eqz p2, :cond_11
 
-    .line 1620
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
+    .line 2034
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMenuPresenterCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionMenuPresenterCallback;
 
-    invoke-interface {v2, v5, v4}, Landroidx/appcompat/widget/DecorContentParent;->setMenu(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V
+    invoke-interface {p2, v5, v0}, Landroidx/appcompat/widget/DecorContentParent;->setMenu(Landroid/view/Menu;Landroidx/appcompat/view/menu/MenuPresenter$Callback;)V
 
-    .line 1622
+    .line 2036
     :cond_11
-    iget-object v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    iget-object p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-virtual {v2}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
+    invoke-virtual {p1}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
 
-    .line 1623
     return v1
 
-    .line 1627
     :cond_12
     if-eqz p2, :cond_13
 
-    .line 1628
+    .line 2042
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getDeviceId()I
 
-    move-result v4
+    move-result p2
 
     goto :goto_2
 
     :cond_13
-    const/4 v4, -0x1
+    const/4 p2, -0x1
 
-    .line 1627
+    .line 2041
     :goto_2
-    invoke-static {v4}, Landroid/view/KeyCharacterMap;->load(I)Landroid/view/KeyCharacterMap;
+    invoke-static {p2}, Landroid/view/KeyCharacterMap;->load(I)Landroid/view/KeyCharacterMap;
 
-    move-result-object v4
+    move-result-object p2
 
-    .line 1629
-    .local v4, "kmap":Landroid/view/KeyCharacterMap;
-    invoke-virtual {v4}, Landroid/view/KeyCharacterMap;->getKeyboardType()I
+    .line 2043
+    invoke-virtual {p2}, Landroid/view/KeyCharacterMap;->getKeyboardType()I
 
-    move-result v5
+    move-result p2
 
-    if-eq v5, v2, :cond_14
+    if-eq p2, v2, :cond_14
 
-    const/4 v5, 0x1
+    move p2, v2
 
     goto :goto_3
 
     :cond_14
-    const/4 v5, 0x0
+    move p2, v1
 
     :goto_3
-    iput-boolean v5, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->qwertyMode:Z
+    iput-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->qwertyMode:Z
 
-    .line 1630
-    iget-object v5, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 2044
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    iget-boolean v6, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->qwertyMode:Z
+    iget-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->qwertyMode:Z
 
-    invoke-virtual {v5, v6}, Landroidx/appcompat/view/menu/MenuBuilder;->setQwertyMode(Z)V
+    invoke-virtual {p2, v0}, Landroidx/appcompat/view/menu/MenuBuilder;->setQwertyMode(Z)V
 
-    .line 1631
-    iget-object v5, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 2045
+    iget-object p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-virtual {v5}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
+    invoke-virtual {p2}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
 
-    .line 1635
-    .end local v4    # "kmap":Landroid/view/KeyCharacterMap;
+    .line 2049
     :cond_15
     iput-boolean v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
 
-    .line 1636
+    .line 2050
     iput-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
 
-    .line 1637
+    .line 2051
     iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    .line 1639
     return v2
 .end method
 
-.method private reopenMenu(Landroidx/appcompat/view/menu/MenuBuilder;Z)V
-    .locals 6
-    .param p1, "menu"    # Landroidx/appcompat/view/menu/MenuBuilder;
-    .param p2, "toggleMenuMode"    # Z
+.method private reopenMenu(Z)V
+    .locals 5
 
-    .line 1431
+    .line 1845
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     const/4 v1, 0x1
@@ -2554,7 +3311,7 @@
 
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 1432
+    .line 1846
     invoke-static {v0}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
 
     move-result-object v0
@@ -2567,21 +3324,20 @@
 
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    .line 1433
+    .line 1847
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorContentParent;->isOverflowMenuShowPending()Z
 
     move-result v0
 
     if-eqz v0, :cond_5
 
-    .line 1435
+    .line 1849
     :cond_0
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
 
     move-result-object v0
 
-    .line 1437
-    .local v0, "cb":Landroid/view/Window$Callback;
+    .line 1851
     iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     invoke-interface {v3}, Landroidx/appcompat/widget/DecorContentParent;->isOverflowMenuShowing()Z
@@ -2592,192 +3348,173 @@
 
     if-eqz v3, :cond_2
 
-    if-nez p2, :cond_1
+    if-nez p1, :cond_1
 
     goto :goto_0
 
-    .line 1457
+    .line 1871
     :cond_1
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    invoke-interface {v3}, Landroidx/appcompat/widget/DecorContentParent;->hideOverflowMenu()Z
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorContentParent;->hideOverflowMenu()Z
 
-    .line 1458
-    iget-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    .line 1872
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
-    if-nez v3, :cond_4
+    if-nez p1, :cond_4
 
-    .line 1459
+    .line 1873
     invoke-virtual {p0, v2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 1460
-    .local v1, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    iget-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 1874
+    iget-object p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-interface {v0, v4, v2}, Landroid/view/Window$Callback;->onPanelClosed(ILandroid/view/Menu;)V
+    invoke-interface {v0, v4, p1}, Landroid/view/Window$Callback;->onPanelClosed(ILandroid/view/Menu;)V
 
-    goto :goto_1
+    return-void
 
-    .line 1438
-    .end local v1    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_2
     :goto_0
     if-eqz v0, :cond_4
 
-    iget-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    .line 1852
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
-    if-nez v3, :cond_4
+    if-nez p1, :cond_4
 
-    .line 1440
-    iget-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
+    .line 1854
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
 
-    if-eqz v3, :cond_3
+    if-eqz p1, :cond_3
 
-    iget v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuFeatures:I
+    iget p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuFeatures:I
 
-    and-int/2addr v3, v1
+    and-int/2addr p1, v1
 
-    if-eqz v3, :cond_3
+    if-eqz p1, :cond_3
 
-    .line 1442
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    .line 1856
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    invoke-virtual {v3}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v3
+    move-result-object p1
 
-    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
-
-    invoke-virtual {v3, v5}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
-
-    .line 1443
     iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
 
-    invoke-interface {v3}, Ljava/lang/Runnable;->run()V
+    invoke-virtual {p1, v3}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 1446
+    .line 1857
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuRunnable:Ljava/lang/Runnable;
+
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
+
+    .line 1860
     :cond_3
     invoke-virtual {p0, v2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 1450
-    .restart local v1    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    iget-object v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 1864
+    iget-object v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    if-eqz v3, :cond_4
+    if-eqz v1, :cond_4
 
-    iget-boolean v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshMenuContent:Z
+    iget-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshMenuContent:Z
 
-    if-nez v3, :cond_4
+    if-nez v1, :cond_4
 
-    iget-object v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
+    iget-object v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->createdPanelView:Landroid/view/View;
 
-    iget-object v5, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    iget-object v3, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    .line 1451
-    invoke-interface {v0, v2, v3, v5}, Landroid/view/Window$Callback;->onPreparePanel(ILandroid/view/View;Landroid/view/Menu;)Z
+    .line 1865
+    invoke-interface {v0, v2, v1, v3}, Landroid/view/Window$Callback;->onPreparePanel(ILandroid/view/View;Landroid/view/Menu;)Z
 
-    move-result v2
+    move-result v1
 
-    if-eqz v2, :cond_4
+    if-eqz v1, :cond_4
 
-    .line 1452
-    iget-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 1866
+    iget-object p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-interface {v0, v4, v2}, Landroid/view/Window$Callback;->onMenuOpened(ILandroid/view/Menu;)Z
+    invoke-interface {v0, v4, p1}, Landroid/view/Window$Callback;->onMenuOpened(ILandroid/view/Menu;)Z
 
-    .line 1453
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+    .line 1867
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
-    invoke-interface {v2}, Landroidx/appcompat/widget/DecorContentParent;->showOverflowMenu()Z
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorContentParent;->showOverflowMenu()Z
 
-    .line 1463
-    .end local v1    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_4
-    :goto_1
     return-void
 
-    .line 1466
-    .end local v0    # "cb":Landroid/view/Window$Callback;
+    .line 1880
     :cond_5
     invoke-virtual {p0, v2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 1468
-    .local v0, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    iput-boolean v1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
+    .line 1882
+    iput-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
 
-    .line 1469
-    invoke-virtual {p0, v0, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+    .line 1883
+    invoke-virtual {p0, p1, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
 
-    .line 1471
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-direct {p0, v0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->openPanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)V
+    .line 1885
+    invoke-direct {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->openPanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)V
 
-    .line 1472
     return-void
 .end method
 
 .method private sanitizeWindowFeatureId(I)I
     .locals 2
-    .param p1, "featureId"    # I
 
-    .line 1958
-    const-string v0, "AppCompatDelegate"
+    const/16 v0, 0x8
 
-    const/16 v1, 0x8
+    .line 2428
+    const-string v1, "AppCompatDelegate"
 
-    if-ne p1, v1, :cond_0
+    if-ne p1, v0, :cond_0
 
-    .line 1959
-    const-string v1, "You should now use the AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR id when requesting this feature."
+    .line 2429
+    const-string p1, "You should now use the AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR id when requesting this feature."
 
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1961
-    const/16 v0, 0x6c
+    const/16 p1, 0x6c
 
-    return v0
+    return p1
 
-    .line 1962
     :cond_0
-    const/16 v1, 0x9
+    const/16 v0, 0x9
 
-    if-ne p1, v1, :cond_1
+    if-ne p1, v0, :cond_1
 
-    .line 1963
-    const-string v1, "You should now use the AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY id when requesting this feature."
+    .line 2433
+    const-string p1, "You should now use the AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY id when requesting this feature."
 
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1965
-    const/16 v0, 0x6d
+    const/16 p1, 0x6d
 
-    return v0
-
-    .line 1968
     :cond_1
     return p1
 .end method
 
 .method private shouldInheritContext(Landroid/view/ViewParent;)Z
     .locals 3
-    .param p1, "parent"    # Landroid/view/ViewParent;
 
-    .line 1274
     const/4 v0, 0x0
 
     if-nez p1, :cond_0
 
-    .line 1276
     return v0
 
-    .line 1278
+    .line 1666
     :cond_0
     iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
@@ -2785,20 +3522,17 @@
 
     move-result-object v1
 
-    .line 1280
-    .local v1, "windowDecor":Landroid/view/View;
     :goto_0
     if-nez p1, :cond_1
 
-    .line 1285
-    const/4 v0, 0x1
+    const/4 p1, 0x1
 
-    return v0
+    return p1
 
-    .line 1286
     :cond_1
     if-eq p1, v1, :cond_3
 
+    .line 1674
     instance-of v2, p1, Landroid/view/View;
 
     if-eqz v2, :cond_3
@@ -2807,8 +3541,8 @@
 
     check-cast v2, Landroid/view/View;
 
-    .line 1287
-    invoke-static {v2}, Landroidx/core/view/ViewCompat;->isAttachedToWindow(Landroid/view/View;)Z
+    .line 1675
+    invoke-virtual {v2}, Landroid/view/View;->isAttachedToWindow()Z
 
     move-result v2
 
@@ -2816,7 +3550,7 @@
 
     goto :goto_1
 
-    .line 1294
+    .line 1682
     :cond_2
     invoke-interface {p1}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
 
@@ -2824,106 +3558,22 @@
 
     goto :goto_0
 
-    .line 1292
     :cond_3
     :goto_1
     return v0
 .end method
 
-.method private shouldRecreateOnNightModeChange()Z
-    .locals 6
-
-    .line 2129
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mApplyDayNightCalled:Z
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_1
-
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    instance-of v2, v0, Landroid/app/Activity;
-
-    if-eqz v2, :cond_1
-
-    .line 2132
-    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
-
-    move-result-object v0
-
-    .line 2134
-    .local v0, "pm":Landroid/content/pm/PackageManager;
-    const/4 v2, 0x1
-
-    :try_start_0
-    new-instance v3, Landroid/content/ComponentName;
-
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    .line 2135
-    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v5
-
-    invoke-direct {v3, v4, v5}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    .line 2134
-    invoke-virtual {v0, v3, v1}, Landroid/content/pm/PackageManager;->getActivityInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ActivityInfo;
-
-    move-result-object v3
-
-    .line 2138
-    .local v3, "info":Landroid/content/pm/ActivityInfo;
-    iget v4, v3, Landroid/content/pm/ActivityInfo;->configChanges:I
-    :try_end_0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
-
-    and-int/lit16 v4, v4, 0x200
-
-    if-nez v4, :cond_0
-
-    const/4 v1, 0x1
-
-    :cond_0
-    return v1
-
-    .line 2139
-    .end local v3    # "info":Landroid/content/pm/ActivityInfo;
-    :catch_0
-    move-exception v1
-
-    .line 2142
-    .local v1, "e":Landroid/content/pm/PackageManager$NameNotFoundException;
-    const-string v3, "AppCompatDelegate"
-
-    const-string v4, "Exception while getting ActivityInfo"
-
-    invoke-static {v3, v4, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 2143
-    return v2
-
-    .line 2146
-    .end local v0    # "pm":Landroid/content/pm/PackageManager;
-    .end local v1    # "e":Landroid/content/pm/PackageManager$NameNotFoundException;
-    :cond_1
-    return v1
-.end method
-
 .method private throwFeatureRequestIfSubDecorInstalled()V
     .locals 2
 
-    .line 1951
+    .line 2421
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecorInstalled:Z
 
     if-nez v0, :cond_0
 
-    .line 1955
     return-void
 
-    .line 1952
+    .line 2422
     :cond_0
     new-instance v0, Landroid/util/AndroidRuntimeException;
 
@@ -2934,129 +3584,513 @@
     throw v0
 .end method
 
-.method private updateForNightMode(I)Z
-    .locals 8
-    .param p1, "mode"    # I
+.method private tryUnwrapContext()Landroidx/appcompat/app/AppCompatActivity;
+    .locals 3
 
-    .line 2074
+    .line 1719
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    :goto_0
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_1
+
+    .line 1721
+    instance-of v2, v0, Landroidx/appcompat/app/AppCompatActivity;
+
+    if-eqz v2, :cond_0
+
+    .line 1722
+    check-cast v0, Landroidx/appcompat/app/AppCompatActivity;
+
+    return-object v0
+
+    .line 1724
+    :cond_0
+    instance-of v2, v0, Landroid/content/ContextWrapper;
+
+    if-eqz v2, :cond_1
+
+    .line 1725
+    check-cast v0, Landroid/content/ContextWrapper;
+
+    invoke-virtual {v0}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_1
+    return-object v1
+.end method
+
+.method private updateActivityConfiguration(Landroid/content/res/Configuration;)V
+    .locals 3
+
+    .line 2904
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    check-cast v0, Landroid/app/Activity;
+
+    .line 2905
+    instance-of v1, v0, Landroidx/lifecycle/LifecycleOwner;
+
+    if-eqz v1, :cond_0
+
+    .line 2908
+    move-object v1, v0
+
+    check-cast v1, Landroidx/lifecycle/LifecycleOwner;
+
+    invoke-interface {v1}, Landroidx/lifecycle/LifecycleOwner;->getLifecycle()Landroidx/lifecycle/Lifecycle;
+
+    move-result-object v1
+
+    .line 2909
+    invoke-virtual {v1}, Landroidx/lifecycle/Lifecycle;->getCurrentState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v1
+
+    sget-object v2, Landroidx/lifecycle/Lifecycle$State;->CREATED:Landroidx/lifecycle/Lifecycle$State;
+
+    invoke-virtual {v1, v2}, Landroidx/lifecycle/Lifecycle$State;->isAtLeast(Landroidx/lifecycle/Lifecycle$State;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    .line 2910
+    invoke-virtual {v0, p1}, Landroid/app/Activity;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+
+    return-void
+
+    .line 2914
+    :cond_0
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mCreated:Z
+
+    if-eqz v1, :cond_1
+
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
+
+    if-nez v1, :cond_1
+
+    .line 2915
+    invoke-virtual {v0, p1}, Landroid/app/Activity;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method private updateAppConfiguration(ILandroidx/core/os/LocaleListCompat;Z)Z
+    .locals 10
+
+    .line 2746
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move v2, p1
+
+    move-object v3, p2
+
+    .line 2747
+    invoke-direct/range {v0 .. v5}, Landroidx/appcompat/app/AppCompatDelegateImpl;->createOverrideAppConfiguration(Landroid/content/Context;ILandroidx/core/os/LocaleListCompat;Landroid/content/res/Configuration;Z)Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 2749
+    iget-object p2, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-direct {p0, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getActivityHandlesConfigChangesFlags(Landroid/content/Context;)I
+
+    move-result p2
+
+    .line 2750
+    iget-object v1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mEffectiveConfiguration:Landroid/content/res/Configuration;
+
+    if-nez v1, :cond_0
+
+    .line 2751
+    iget-object v1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v1
+
+    .line 2752
+    :cond_0
+    iget v4, v1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v4, v4, 0x30
+
+    .line 2754
+    iget v5, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v5, v5, 0x30
+
+    .line 2756
+    invoke-virtual {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getConfigurationLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v1
+
+    const/4 v6, 0x0
+
+    if-nez v3, :cond_1
+
+    move-object v7, v6
+
+    goto :goto_0
+
+    .line 2761
+    :cond_1
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getConfigurationLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v7
+
+    :goto_0
+    const/4 v8, 0x0
+
+    if-eq v4, v5, :cond_2
+
+    const/16 v4, 0x200
+
+    goto :goto_1
+
+    :cond_2
+    move v4, v8
+
+    :goto_1
+    if-eqz v7, :cond_3
+
+    .line 2770
+    invoke-virtual {v1, v7}, Landroidx/core/os/LocaleListCompat;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    or-int/lit16 v4, v4, 0x2004
+
+    :cond_3
+    not-int v1, p2
+
+    and-int/2addr v1, v4
+
+    const/4 v9, 0x1
+
+    if-eqz v1, :cond_6
+
+    if-eqz p3, :cond_6
+
+    .line 2793
+    iget-boolean p3, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBaseContextAttached:Z
+
+    if-eqz p3, :cond_6
+
+    sget-boolean p3, Landroidx/appcompat/app/AppCompatDelegateImpl;->sCanReturnDifferentContext:Z
+
+    if-nez p3, :cond_4
+
+    iget-boolean p3, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mCreated:Z
+
+    if-eqz p3, :cond_6
+
+    :cond_4
+    iget-object p3, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of v1, p3, Landroid/app/Activity;
+
+    if-eqz v1, :cond_6
+
+    check-cast p3, Landroid/app/Activity;
+
+    .line 2798
+    invoke-virtual {p3}, Landroid/app/Activity;->isChild()Z
+
+    move-result p3
+
+    if-nez p3, :cond_6
+
+    .line 2809
+    sget p3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1f
+
+    if-lt p3, v1, :cond_5
+
+    and-int/lit16 p3, v4, 0x2000
+
+    if-eqz p3, :cond_5
+
+    .line 2811
+    iget-object p3, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    check-cast p3, Landroid/app/Activity;
+
+    invoke-virtual {p3}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object p3
+
+    invoke-virtual {p3}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object p3
+
+    .line 2812
+    invoke-virtual {p1}, Landroid/content/res/Configuration;->getLayoutDirection()I
+
+    move-result p1
+
+    invoke-virtual {p3, p1}, Landroid/view/View;->setLayoutDirection(I)V
+
+    .line 2814
+    :cond_5
+    iget-object p1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    check-cast p1, Landroid/app/Activity;
+
+    invoke-static {p1}, Landroidx/core/app/ActivityCompat;->recreate(Landroid/app/Activity;)V
+
+    move p1, v9
+
+    goto :goto_2
+
+    :cond_6
+    move p1, v8
+
+    :goto_2
+    if-nez p1, :cond_8
+
+    if-eqz v4, :cond_8
+
+    and-int p1, v4, p2
+
+    if-ne p1, v4, :cond_7
+
+    move v8, v9
+
+    .line 2828
+    :cond_7
+    invoke-direct {p0, v5, v7, v8, v6}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateResourcesConfiguration(ILandroidx/core/os/LocaleListCompat;ZLandroid/content/res/Configuration;)V
+
+    goto :goto_3
+
+    :cond_8
+    move v9, p1
+
+    :goto_3
+    if-eqz v9, :cond_a
+
+    .line 2841
+    iget-object p1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of p2, p1, Landroidx/appcompat/app/AppCompatActivity;
+
+    if-eqz p2, :cond_a
+
+    and-int/lit16 p2, v4, 0x200
+
+    if-eqz p2, :cond_9
+
+    .line 2843
+    check-cast p1, Landroidx/appcompat/app/AppCompatActivity;
+
+    invoke-virtual {p1, v2}, Landroidx/appcompat/app/AppCompatActivity;->onNightModeChanged(I)V
+
+    :cond_9
+    and-int/lit8 p1, v4, 0x4
+
+    if-eqz p1, :cond_a
+
+    .line 2846
+    iget-object p1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    check-cast p1, Landroidx/appcompat/app/AppCompatActivity;
+
+    invoke-virtual {p1, v3}, Landroidx/appcompat/app/AppCompatActivity;->onLocalesChanged(Landroidx/core/os/LocaleListCompat;)V
+
+    :cond_a
+    if-eqz v7, :cond_b
+
+    .line 2855
+    iget-object p1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    .line 2856
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 2855
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getConfigurationLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->setDefaultLocalesForLocaleList(Landroidx/core/os/LocaleListCompat;)V
+
+    :cond_b
+    return v9
+.end method
+
+.method private updateResourcesConfiguration(ILandroidx/core/os/LocaleListCompat;ZLandroid/content/res/Configuration;)V
+    .locals 3
+
+    .line 2866
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 2075
-    .local v0, "res":Landroid/content/res/Resources;
+    .line 2867
+    new-instance v1, Landroid/content/res/Configuration;
+
     invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    move-result-object v1
+    move-result-object v2
 
-    .line 2076
-    .local v1, "conf":Landroid/content/res/Configuration;
-    iget v2, v1, Landroid/content/res/Configuration;->uiMode:I
+    invoke-direct {v1, v2}, Landroid/content/res/Configuration;-><init>(Landroid/content/res/Configuration;)V
 
-    and-int/lit8 v2, v2, 0x30
+    if-eqz p4, :cond_0
 
-    .line 2078
-    .local v2, "currentNightMode":I
-    const/4 v3, 0x2
+    .line 2869
+    invoke-virtual {v1, p4}, Landroid/content/res/Configuration;->updateFrom(Landroid/content/res/Configuration;)I
 
-    if-ne p1, v3, :cond_0
+    .line 2872
+    :cond_0
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    const/16 v3, 0x20
+    move-result-object p4
+
+    iget p4, p4, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 p4, p4, -0x31
+
+    or-int/2addr p1, p4
+
+    iput p1, v1, Landroid/content/res/Configuration;->uiMode:I
+
+    if-eqz p2, :cond_1
+
+    .line 2874
+    invoke-virtual {p0, v1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->setConfigurationLocales(Landroid/content/res/Configuration;Landroidx/core/os/LocaleListCompat;)V
+
+    :cond_1
+    const/4 p1, 0x0
+
+    .line 2876
+    invoke-virtual {v0, v1, p1}, Landroid/content/res/Resources;->updateConfiguration(Landroid/content/res/Configuration;Landroid/util/DisplayMetrics;)V
+
+    .line 2879
+    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 p2, 0x1a
+
+    if-ge p1, p2, :cond_2
+
+    .line 2880
+    invoke-static {v0}, Landroidx/appcompat/app/ResourcesFlusher;->flush(Landroid/content/res/Resources;)V
+
+    .line 2883
+    :cond_2
+    iget p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mThemeResId:I
+
+    if-eqz p1, :cond_3
+
+    .line 2886
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p2, p1}, Landroid/content/Context;->setTheme(I)V
+
+    .line 2894
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object p1
+
+    iget p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mThemeResId:I
+
+    const/4 p4, 0x1
+
+    invoke-virtual {p1, p2, p4}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
+
+    :cond_3
+    if-eqz p3, :cond_4
+
+    .line 2898
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of p1, p1, Landroid/app/Activity;
+
+    if-eqz p1, :cond_4
+
+    .line 2899
+    invoke-direct {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateActivityConfiguration(Landroid/content/res/Configuration;)V
+
+    :cond_4
+    return-void
+.end method
+
+.method private updateStatusGuardColor(Landroid/view/View;)V
+    .locals 2
+
+    .line 2413
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->getWindowSystemUiVisibility(Landroid/view/View;)I
+
+    move-result v0
+
+    and-int/lit16 v0, v0, 0x2000
+
+    if-eqz v0, :cond_0
+
+    .line 2416
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    sget v1, Landroidx/appcompat/R$color;->abc_decor_view_status_guard_light:I
+
+    invoke-static {v0, v1}, Landroidx/core/content/ContextCompat;->getColor(Landroid/content/Context;I)I
+
+    move-result v0
 
     goto :goto_0
 
+    .line 2417
     :cond_0
-    const/16 v3, 0x10
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 2082
-    .local v3, "newNightMode":I
+    sget v1, Landroidx/appcompat/R$color;->abc_decor_view_status_guard:I
+
+    invoke-static {v0, v1}, Landroidx/core/content/ContextCompat;->getColor(Landroid/content/Context;I)I
+
+    move-result v0
+
+    .line 2415
     :goto_0
-    if-eq v2, v3, :cond_3
+    invoke-virtual {p1, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 2083
-    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->shouldRecreateOnNightModeChange()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_1
-
-    .line 2089
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    check-cast v4, Landroid/app/Activity;
-
-    .line 2090
-    .local v4, "activity":Landroid/app/Activity;
-    invoke-virtual {v4}, Landroid/app/Activity;->recreate()V
-
-    .line 2091
-    .end local v4    # "activity":Landroid/app/Activity;
-    goto :goto_1
-
-    .line 2095
-    :cond_1
-    new-instance v4, Landroid/content/res/Configuration;
-
-    invoke-direct {v4, v1}, Landroid/content/res/Configuration;-><init>(Landroid/content/res/Configuration;)V
-
-    .line 2096
-    .local v4, "config":Landroid/content/res/Configuration;
-    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v5
-
-    .line 2099
-    .local v5, "metrics":Landroid/util/DisplayMetrics;
-    iget v6, v4, Landroid/content/res/Configuration;->uiMode:I
-
-    and-int/lit8 v6, v6, -0x31
-
-    or-int/2addr v6, v3
-
-    iput v6, v4, Landroid/content/res/Configuration;->uiMode:I
-
-    .line 2100
-    invoke-virtual {v0, v4, v5}, Landroid/content/res/Resources;->updateConfiguration(Landroid/content/res/Configuration;Landroid/util/DisplayMetrics;)V
-
-    .line 2103
-    sget v6, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v7, 0x1a
-
-    if-ge v6, v7, :cond_2
-
-    .line 2104
-    invoke-static {v0}, Landroidx/appcompat/app/ResourcesFlusher;->flush(Landroid/content/res/Resources;)V
-
-    .line 2107
-    .end local v4    # "config":Landroid/content/res/Configuration;
-    .end local v5    # "metrics":Landroid/util/DisplayMetrics;
-    :cond_2
-    :goto_1
-    const/4 v4, 0x1
-
-    return v4
-
-    .line 2113
-    :cond_3
-    const/4 v4, 0x0
-
-    return v4
+    return-void
 .end method
 
 
 # virtual methods
 .method public addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     .locals 2
-    .param p1, "v"    # Landroid/view/View;
-    .param p2, "lp"    # Landroid/view/ViewGroup$LayoutParams;
 
-    .line 484
+    .line 766
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 485
+    .line 767
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
     const v1, 0x1020002
@@ -3067,204 +4101,536 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 486
-    .local v0, "contentParent":Landroid/view/ViewGroup;
+    .line 768
     invoke-virtual {v0, p1, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 487
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 769
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    invoke-interface {v1}, Landroid/view/Window$Callback;->onContentChanged()V
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    .line 488
+    invoke-virtual {p2}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->bypassOnContentChanged(Landroid/view/Window$Callback;)V
+
     return-void
 .end method
 
-.method public applyDayNight()Z
-    .locals 4
+.method applyAppLocales()Z
+    .locals 2
 
-    .line 2002
-    const/4 v0, 0x0
+    .line 2483
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 2004
-    .local v0, "applied":Z
-    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getNightMode()I
-
-    move-result v1
-
-    .line 2005
-    .local v1, "nightMode":I
-    invoke-virtual {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->mapNightMode(I)I
-
-    move-result v2
-
-    .line 2006
-    .local v2, "modeToApply":I
-    const/4 v3, -0x1
-
-    if-eq v2, v3, :cond_0
-
-    .line 2007
-    invoke-direct {p0, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateForNightMode(I)Z
+    invoke-static {v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->isAutoStorageOptedIn(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 2010
+    if-eqz v0, :cond_0
+
+    .line 2484
+    invoke-static {}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getRequestedAppLocales()Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    .line 2485
+    invoke-static {}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getRequestedAppLocales()Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
+
+    invoke-static {}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getStoredAppLocales()Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroidx/core/os/LocaleListCompat;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    .line 2489
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->asyncExecuteSyncRequestedAndStoredLocales(Landroid/content/Context;)V
+
     :cond_0
-    if-nez v1, :cond_1
+    const/4 v0, 0x1
 
-    .line 2012
-    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureAutoNightModeManager()V
+    .line 2491
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyApplicationSpecificConfig(Z)Z
 
-    .line 2013
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+    move-result v0
 
-    invoke-virtual {v3}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->setup()V
-
-    .line 2016
-    :cond_1
-    const/4 v3, 0x1
-
-    iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mApplyDayNightCalled:Z
-
-    .line 2017
     return v0
+.end method
+
+.method public applyDayNight()Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    .line 2477
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyApplicationSpecificConfig(Z)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public attachBaseContext2(Landroid/content/Context;)Landroid/content/Context;
+    .locals 7
+
+    const/4 v0, 0x1
+
+    .line 384
+    iput-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBaseContextAttached:Z
+
+    .line 396
+    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->calculateNightMode()I
+
+    move-result v0
+
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->mapNightMode(Landroid/content/Context;I)I
+
+    move-result v3
+
+    .line 398
+    invoke-static {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->isAutoStorageOptedIn(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    .line 403
+    invoke-static {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->syncRequestedAndStoredLocales(Landroid/content/Context;)V
+
+    .line 405
+    :cond_0
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->calculateApplicationLocales(Landroid/content/Context;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v4
+
+    .line 410
+    instance-of v0, p1, Landroid/view/ContextThemeWrapper;
+
+    if-eqz v0, :cond_1
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    .line 411
+    invoke-direct/range {v1 .. v6}, Landroidx/appcompat/app/AppCompatDelegateImpl;->createOverrideAppConfiguration(Landroid/content/Context;ILandroidx/core/os/LocaleListCompat;Landroid/content/res/Configuration;Z)Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 419
+    :try_start_0
+    move-object v0, v2
+
+    check-cast v0, Landroid/view/ContextThemeWrapper;
+
+    invoke-virtual {v0, p1}, Landroid/view/ContextThemeWrapper;->applyOverrideConfiguration(Landroid/content/res/Configuration;)V
+    :try_end_0
+    .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v2
+
+    :cond_1
+    move-object v2, p1
+
+    .line 429
+    :catch_0
+    nop
+
+    instance-of p1, v2, Landroidx/appcompat/view/ContextThemeWrapper;
+
+    if-eqz p1, :cond_2
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    move-object v1, p0
+
+    .line 430
+    invoke-direct/range {v1 .. v6}, Landroidx/appcompat/app/AppCompatDelegateImpl;->createOverrideAppConfiguration(Landroid/content/Context;ILandroidx/core/os/LocaleListCompat;Landroid/content/res/Configuration;Z)Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 438
+    :try_start_1
+    move-object v0, v2
+
+    check-cast v0, Landroidx/appcompat/view/ContextThemeWrapper;
+
+    invoke-virtual {v0, p1}, Landroidx/appcompat/view/ContextThemeWrapper;->applyOverrideConfiguration(Landroid/content/res/Configuration;)V
+    :try_end_1
+    .catch Ljava/lang/IllegalStateException; {:try_start_1 .. :try_end_1} :catch_1
+
+    return-object v2
+
+    .line 452
+    :catch_1
+    :cond_2
+    sget-boolean p1, Landroidx/appcompat/app/AppCompatDelegateImpl;->sCanReturnDifferentContext:Z
+
+    if-nez p1, :cond_3
+
+    .line 453
+    invoke-super {p0, v2}, Landroidx/appcompat/app/AppCompatDelegate;->attachBaseContext2(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 463
+    :cond_3
+    new-instance p1, Landroid/content/res/Configuration;
+
+    invoke-direct {p1}, Landroid/content/res/Configuration;-><init>()V
+
+    const/4 v0, -0x1
+
+    .line 466
+    iput v0, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    const/4 v0, 0x0
+
+    .line 468
+    iput v0, p1, Landroid/content/res/Configuration;->fontScale:F
+
+    .line 470
+    invoke-virtual {v2, p1}, Landroid/content/Context;->createConfigurationContext(Landroid/content/res/Configuration;)Landroid/content/Context;
+
+    move-result-object p1
+
+    .line 471
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 473
+    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v0
+
+    .line 474
+    iget v1, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    iput v1, p1, Landroid/content/res/Configuration;->uiMode:I
+
+    .line 477
+    invoke-virtual {p1, v0}, Landroid/content/res/Configuration;->equals(Landroid/content/res/Configuration;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    .line 478
+    invoke-static {p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->generateConfigDelta(Landroid/content/res/Configuration;Landroid/content/res/Configuration;)Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_4
+    const/4 p1, 0x0
+
+    :goto_0
+    move-object v5, p1
+
+    const/4 v6, 0x1
+
+    move-object v1, p0
+
+    .line 485
+    invoke-direct/range {v1 .. v6}, Landroidx/appcompat/app/AppCompatDelegateImpl;->createOverrideAppConfiguration(Landroid/content/Context;ILandroidx/core/os/LocaleListCompat;Landroid/content/res/Configuration;Z)Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 494
+    new-instance v0, Landroidx/appcompat/view/ContextThemeWrapper;
+
+    sget v3, Landroidx/appcompat/R$style;->Theme_AppCompat_Empty:I
+
+    invoke-direct {v0, v2, v3}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
+
+    .line 496
+    invoke-virtual {v0, p1}, Landroidx/appcompat/view/ContextThemeWrapper;->applyOverrideConfiguration(Landroid/content/res/Configuration;)V
+
+    .line 503
+    :try_start_2
+    invoke-virtual {v2}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object p1
+    :try_end_2
+    .catch Ljava/lang/NullPointerException; {:try_start_2 .. :try_end_2} :catch_2
+
+    if-eqz p1, :cond_5
+
+    .line 513
+    invoke-virtual {v0}, Landroidx/appcompat/view/ContextThemeWrapper;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object p1
+
+    invoke-static {p1}, Landroidx/core/content/res/ResourcesCompat$ThemeCompat;->rebase(Landroid/content/res/Resources$Theme;)V
+
+    .line 516
+    :catch_2
+    :cond_5
+    invoke-super {p0, v0}, Landroidx/appcompat/app/AppCompatDelegate;->attachBaseContext2(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method calculateApplicationLocales(Landroid/content/Context;)Landroidx/core/os/LocaleListCompat;
+    .locals 3
+
+    .line 2563
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    const/4 v2, 0x0
+
+    if-lt v0, v1, :cond_0
+
+    return-object v2
+
+    .line 2566
+    :cond_0
+    invoke-static {}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getRequestedAppLocales()Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    return-object v2
+
+    .line 2571
+    :cond_1
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    .line 2572
+    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p1
+
+    .line 2570
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getConfigurationLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object p1
+
+    .line 2575
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x18
+
+    if-lt v1, v2, :cond_2
+
+    .line 2578
+    invoke-static {v0, p1}, Landroidx/appcompat/app/LocaleOverlayHelper;->combineLocalesIfOverlayExists(Landroidx/core/os/LocaleListCompat;Landroidx/core/os/LocaleListCompat;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    .line 2584
+    :cond_2
+    invoke-virtual {v0}, Landroidx/core/os/LocaleListCompat;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    .line 2585
+    invoke-static {}, Landroidx/core/os/LocaleListCompat;->getEmptyLocaleList()Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v1, 0x0
+
+    .line 2589
+    invoke-virtual {v0, v1}, Landroidx/core/os/LocaleListCompat;->get(I)Ljava/util/Locale;
+
+    move-result-object v0
+
+    .line 2588
+    invoke-static {v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api21Impl;->toLanguageTag(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->forLanguageTags(Ljava/lang/String;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
+
+    .line 2598
+    :goto_0
+    invoke-virtual {v0}, Landroidx/core/os/LocaleListCompat;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    return-object p1
+
+    :cond_4
+    return-object v0
 .end method
 
 .method callOnPanelClosed(ILandroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/Menu;)V
     .locals 2
-    .param p1, "featureId"    # I
-    .param p2, "panel"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .param p3, "menu"    # Landroid/view/Menu;
 
-    .line 1758
     if-nez p3, :cond_1
 
-    .line 1760
     if-nez p2, :cond_0
 
-    .line 1761
     if-ltz p1, :cond_0
 
+    .line 2180
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanels:[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
     array-length v1, v0
 
     if-ge p1, v1, :cond_0
 
-    .line 1762
+    .line 2181
     aget-object p2, v0, p1
 
-    .line 1766
     :cond_0
     if-eqz p2, :cond_1
 
-    .line 1768
+    .line 2187
     iget-object p3, p2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    .line 1773
     :cond_1
     if-eqz p2, :cond_2
 
-    iget-boolean v0, p2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+    .line 2192
+    iget-boolean p2, p2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
-    if-nez v0, :cond_2
+    if-nez p2, :cond_2
 
-    .line 1774
-    return-void
+    goto :goto_0
 
-    .line 1776
+    .line 2196
     :cond_2
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    iget-boolean p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
-    if-nez v0, :cond_3
+    if-nez p2, :cond_3
 
-    .line 1780
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 2200
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    invoke-interface {v0, p1, p3}, Landroid/view/Window$Callback;->onPanelClosed(ILandroid/view/Menu;)V
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    .line 1782
+    invoke-virtual {v0}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0, p1, p3}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->bypassOnPanelClosed(Landroid/view/Window$Callback;ILandroid/view/Menu;)V
+
     :cond_3
+    :goto_0
     return-void
 .end method
 
 .method checkCloseActionMenu(Landroidx/appcompat/view/menu/MenuBuilder;)V
     .locals 2
-    .param p1, "menu"    # Landroidx/appcompat/view/menu/MenuBuilder;
 
-    .line 1643
+    .line 2057
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mClosingActionMenu:Z
 
     if-eqz v0, :cond_0
 
-    .line 1644
     return-void
 
-    .line 1647
     :cond_0
     const/4 v0, 0x1
 
+    .line 2061
     iput-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mClosingActionMenu:Z
 
-    .line 1648
+    .line 2062
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorContentParent;->dismissPopups()V
 
-    .line 1649
+    .line 2063
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
 
     move-result-object v0
 
-    .line 1650
-    .local v0, "cb":Landroid/view/Window$Callback;
     if-eqz v0, :cond_1
 
-    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    .line 2064
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
     if-nez v1, :cond_1
 
-    .line 1651
     const/16 v1, 0x6c
 
+    .line 2065
     invoke-interface {v0, v1, p1}, Landroid/view/Window$Callback;->onPanelClosed(ILandroid/view/Menu;)V
 
-    .line 1653
     :cond_1
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mClosingActionMenu:Z
+    .line 2067
+    iput-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mClosingActionMenu:Z
 
-    .line 1654
     return-void
 .end method
 
 .method closePanel(I)V
-    .locals 2
-    .param p1, "featureId"    # I
+    .locals 1
 
-    .line 1657
     const/4 v0, 0x1
 
+    .line 2071
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
 
-    .line 1658
     return-void
 .end method
 
 .method closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
     .locals 3
-    .param p1, "st"    # Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .param p2, "doCallback"    # Z
 
-    .line 1661
     if-eqz p2, :cond_0
 
+    .line 2075
     iget v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
     if-nez v0, :cond_0
@@ -3273,22 +4639,21 @@
 
     if-eqz v0, :cond_0
 
-    .line 1662
+    .line 2076
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorContentParent;->isOverflowMenuShowing()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 1663
-    iget-object v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 2077
+    iget-object p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->checkCloseActionMenu(Landroidx/appcompat/view/menu/MenuBuilder;)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->checkCloseActionMenu(Landroidx/appcompat/view/menu/MenuBuilder;)V
 
-    .line 1664
     return-void
 
-    .line 1667
+    .line 2081
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
@@ -3300,12 +4665,11 @@
 
     check-cast v0, Landroid/view/WindowManager;
 
-    .line 1668
-    .local v0, "wm":Landroid/view/WindowManager;
     const/4 v1, 0x0
 
     if-eqz v0, :cond_1
 
+    .line 2082
     iget-boolean v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
     if-eqz v2, :cond_1
@@ -3314,67 +4678,70 @@
 
     if-eqz v2, :cond_1
 
-    .line 1669
+    .line 2083
     iget-object v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->decorView:Landroid/view/ViewGroup;
 
     invoke-interface {v0, v2}, Landroid/view/WindowManager;->removeView(Landroid/view/View;)V
 
-    .line 1671
     if-eqz p2, :cond_1
 
-    .line 1672
-    iget v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
+    .line 2086
+    iget p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
-    invoke-virtual {p0, v2, p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->callOnPanelClosed(ILandroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/Menu;)V
+    invoke-virtual {p0, p2, p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->callOnPanelClosed(ILandroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/Menu;)V
 
-    .line 1676
     :cond_1
-    const/4 v2, 0x0
+    const/4 p2, 0x0
 
-    iput-boolean v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
+    .line 2090
+    iput-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
 
-    .line 1677
-    iput-boolean v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
+    .line 2091
+    iput-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
 
-    .line 1678
-    iput-boolean v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+    .line 2092
+    iput-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
-    .line 1681
+    .line 2095
     iput-object v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->shownPanelView:Landroid/view/View;
 
-    .line 1685
-    const/4 v2, 0x1
+    const/4 p2, 0x1
 
-    iput-boolean v2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
+    .line 2099
+    iput-boolean p2, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
 
-    .line 1687
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 2101
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    if-ne v2, p1, :cond_2
+    if-ne p2, p1, :cond_2
 
-    .line 1688
+    .line 2102
     iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    .line 1690
+    .line 2106
     :cond_2
+    iget p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
+
+    if-nez p1, :cond_3
+
+    .line 2107
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateBackInvokedCallbackState()V
+
+    :cond_3
     return-void
 .end method
 
 .method public createView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;
-    .locals 10
-    .param p1, "parent"    # Landroid/view/View;
-    .param p2, "name"    # Ljava/lang/String;
-    .param p3, "context"    # Landroid/content/Context;
-    .param p4, "attrs"    # Landroid/util/AttributeSet;
+    .locals 11
 
-    .line 1234
+    .line 1612
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_1
 
-    .line 1235
+    .line 1613
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
     sget-object v2, Landroidx/appcompat/R$styleable;->AppCompatTheme:[I
@@ -3383,212 +4750,213 @@
 
     move-result-object v0
 
-    .line 1236
-    .local v0, "a":Landroid/content/res/TypedArray;
+    .line 1614
     sget v2, Landroidx/appcompat/R$styleable;->AppCompatTheme_viewInflaterClass:I
 
-    .line 1237
+    .line 1615
     invoke-virtual {v0, v2}, Landroid/content/res/TypedArray;->getString(I)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1238
-    .local v2, "viewInflaterClassName":Ljava/lang/String;
-    if-eqz v2, :cond_1
+    .line 1616
+    invoke-virtual {v0}, Landroid/content/res/TypedArray;->recycle()V
 
-    const-class v3, Landroidx/appcompat/app/AppCompatViewInflater;
+    if-nez v2, :cond_0
 
-    .line 1239
-    invoke-virtual {v3}, Ljava/lang/Class;->getName()Ljava/lang/String;
+    .line 1620
+    new-instance v0, Landroidx/appcompat/app/AppCompatViewInflater;
 
-    move-result-object v3
+    invoke-direct {v0}, Landroidx/appcompat/app/AppCompatViewInflater;-><init>()V
 
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_0
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
 
     goto :goto_0
 
-    .line 1245
+    .line 1623
     :cond_0
     :try_start_0
-    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    move-result-object v3
+    .line 1624
+    invoke-virtual {v0}, Landroid/content/Context;->getClassLoader()Ljava/lang/ClassLoader;
 
-    .line 1246
-    .local v3, "viewInflaterClass":Ljava/lang/Class;
-    new-array v4, v1, [Ljava/lang/Class;
+    move-result-object v0
 
-    .line 1247
-    invoke-virtual {v3, v4}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    invoke-virtual {v0, v2}, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;
 
-    move-result-object v4
+    move-result-object v0
 
-    new-array v5, v1, [Ljava/lang/Object;
+    .line 1625
+    new-array v3, v1, [Ljava/lang/Class;
 
-    .line 1248
-    invoke-virtual {v4, v5}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+    .line 1626
+    invoke-virtual {v0, v3}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
-    move-result-object v4
+    move-result-object v0
 
-    check-cast v4, Landroidx/appcompat/app/AppCompatViewInflater;
+    new-array v3, v1, [Ljava/lang/Object;
 
-    iput-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
+    .line 1627
+    invoke-virtual {v0, v3}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/appcompat/app/AppCompatViewInflater;
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1253
-    .end local v3    # "viewInflaterClass":Ljava/lang/Class;
-    goto :goto_1
+    goto :goto_0
 
-    .line 1249
     :catchall_0
-    move-exception v3
+    move-exception v0
 
-    .line 1250
-    .local v3, "t":Ljava/lang/Throwable;
-    new-instance v4, Ljava/lang/StringBuilder;
+    .line 1629
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v4, "Failed to instantiate custom view inflater "
 
-    const-string v5, "Failed to instantiate custom view inflater "
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, ". Falling back to default."
 
-    const-string v5, ". Falling back to default."
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v2
 
-    move-result-object v4
+    const-string v3, "AppCompatDelegate"
 
-    const-string v5, "AppCompatDelegate"
+    invoke-static {v3, v2, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    invoke-static {v5, v4, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    .line 1631
+    new-instance v0, Landroidx/appcompat/app/AppCompatViewInflater;
 
-    .line 1252
-    new-instance v4, Landroidx/appcompat/app/AppCompatViewInflater;
+    invoke-direct {v0}, Landroidx/appcompat/app/AppCompatViewInflater;-><init>()V
 
-    invoke-direct {v4}, Landroidx/appcompat/app/AppCompatViewInflater;-><init>()V
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
 
-    iput-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
-
-    goto :goto_1
-
-    .line 1242
-    .end local v3    # "t":Ljava/lang/Throwable;
+    .line 1637
     :cond_1
     :goto_0
-    new-instance v3, Landroidx/appcompat/app/AppCompatViewInflater;
+    sget-boolean v8, Landroidx/appcompat/app/AppCompatDelegateImpl;->IS_PRE_LOLLIPOP:Z
 
-    invoke-direct {v3}, Landroidx/appcompat/app/AppCompatViewInflater;-><init>()V
+    if-eqz v8, :cond_5
 
-    iput-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
+    .line 1638
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLayoutIncludeDetector:Landroidx/appcompat/app/LayoutIncludeDetector;
 
-    .line 1257
-    .end local v0    # "a":Landroid/content/res/TypedArray;
-    .end local v2    # "viewInflaterClassName":Ljava/lang/String;
+    if-nez v0, :cond_2
+
+    .line 1639
+    new-instance v0, Landroidx/appcompat/app/LayoutIncludeDetector;
+
+    invoke-direct {v0}, Landroidx/appcompat/app/LayoutIncludeDetector;-><init>()V
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLayoutIncludeDetector:Landroidx/appcompat/app/LayoutIncludeDetector;
+
+    .line 1641
     :cond_2
-    :goto_1
-    const/4 v0, 0x0
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLayoutIncludeDetector:Landroidx/appcompat/app/LayoutIncludeDetector;
 
-    .line 1258
-    .local v0, "inheritContext":Z
-    sget-boolean v2, Landroidx/appcompat/app/AppCompatDelegateImpl;->IS_PRE_LOLLIPOP:Z
+    invoke-virtual {v0, p4}, Landroidx/appcompat/app/LayoutIncludeDetector;->detect(Landroid/util/AttributeSet;)Z
 
-    if-eqz v2, :cond_5
+    move-result v0
 
-    .line 1259
-    instance-of v2, p4, Lorg/xmlpull/v1/XmlPullParser;
+    const/4 v2, 0x1
 
-    const/4 v3, 0x1
+    if-eqz v0, :cond_3
 
-    if-eqz v2, :cond_3
-
-    move-object v2, p4
-
-    check-cast v2, Lorg/xmlpull/v1/XmlPullParser;
-
-    .line 1261
-    invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->getDepth()I
-
-    move-result v2
-
-    if-le v2, v3, :cond_4
-
-    const/4 v1, 0x1
+    move v7, v2
 
     goto :goto_2
 
+    .line 1646
     :cond_3
-    move-object v1, p1
+    instance-of v0, p4, Lorg/xmlpull/v1/XmlPullParser;
 
-    check-cast v1, Landroid/view/ViewParent;
+    if-eqz v0, :cond_4
 
-    .line 1263
-    invoke-direct {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->shouldInheritContext(Landroid/view/ViewParent;)Z
+    .line 1648
+    move-object v0, p4
 
-    move-result v1
+    check-cast v0, Lorg/xmlpull/v1/XmlPullParser;
 
+    invoke-interface {v0}, Lorg/xmlpull/v1/XmlPullParser;->getDepth()I
+
+    move-result v0
+
+    if-le v0, v2, :cond_5
+
+    move v1, v2
+
+    goto :goto_1
+
+    .line 1650
     :cond_4
-    :goto_2
-    move v0, v1
+    move-object v0, p1
 
-    .line 1266
+    check-cast v0, Landroid/view/ViewParent;
+
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->shouldInheritContext(Landroid/view/ViewParent;)Z
+
+    move-result v0
+
+    move v1, v0
+
     :cond_5
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
+    :goto_1
+    move v7, v1
 
-    sget-boolean v7, Landroidx/appcompat/app/AppCompatDelegateImpl;->IS_PRE_LOLLIPOP:Z
+    .line 1654
+    :goto_2
+    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatViewInflater:Landroidx/appcompat/app/AppCompatViewInflater;
 
-    const/4 v8, 0x1
+    const/4 v9, 0x1
 
-    .line 1269
+    .line 1657
     invoke-static {}, Landroidx/appcompat/widget/VectorEnabledTintResources;->shouldBeUsed()Z
 
-    move-result v9
+    move-result v10
 
-    .line 1266
-    move-object v2, p1
+    move-object v3, p1
 
-    move-object v3, p2
+    move-object v4, p2
 
-    move-object v4, p3
+    move-object v5, p3
 
-    move-object v5, p4
+    move-object v6, p4
 
-    move v6, v0
+    .line 1654
+    invoke-virtual/range {v2 .. v10}, Landroidx/appcompat/app/AppCompatViewInflater;->createView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;ZZZZ)Landroid/view/View;
 
-    invoke-virtual/range {v1 .. v9}, Landroidx/appcompat/app/AppCompatViewInflater;->createView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;ZZZZ)Landroid/view/View;
+    move-result-object p1
 
-    move-result-object v1
-
-    return-object v1
+    return-object p1
 .end method
 
 .method dismissPopups()V
     .locals 2
 
-    .line 1976
+    .line 2446
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     if-eqz v0, :cond_0
 
-    .line 1977
+    .line 2447
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorContentParent;->dismissPopups()V
 
-    .line 1980
+    .line 2450
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
     if-eqz v0, :cond_2
 
-    .line 1981
+    .line 2451
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
@@ -3599,7 +4967,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 1982
+    .line 2452
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
     invoke-virtual {v0}, Landroid/widget/PopupWindow;->isShowing()Z
@@ -3608,7 +4976,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 1984
+    .line 2454
     :try_start_0
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
@@ -3616,55 +4984,45 @@
     :try_end_0
     .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 1988
-    goto :goto_0
-
-    .line 1985
     :catch_0
-    move-exception v0
-
-    .line 1990
     :cond_1
-    :goto_0
     const/4 v0, 0x0
 
+    .line 2460
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
-    .line 1992
+    .line 2462
     :cond_2
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->endOnGoingFadeAnimation()V
 
-    .line 1994
     const/4 v0, 0x0
 
+    .line 2464
     invoke-virtual {p0, v0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
     move-result-object v0
 
-    .line 1995
-    .local v0, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     if-eqz v0, :cond_3
 
+    .line 2465
     iget-object v1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     if-eqz v1, :cond_3
 
-    .line 1996
-    iget-object v1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 2466
+    iget-object v0, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-virtual {v1}, Landroidx/appcompat/view/menu/MenuBuilder;->close()V
+    invoke-virtual {v0}, Landroidx/appcompat/view/menu/MenuBuilder;->close()V
 
-    .line 1998
     :cond_3
     return-void
 .end method
 
 .method dispatchKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 4
-    .param p1, "event"    # Landroid/view/KeyEvent;
+    .locals 3
 
-    .line 1165
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 1555
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
     instance-of v1, v0, Landroidx/core/view/KeyEventDispatcher$Component;
 
@@ -3676,7 +5034,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 1167
+    .line 1556
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
@@ -3684,21 +5042,18 @@
 
     move-result-object v0
 
-    .line 1168
-    .local v0, "root":Landroid/view/View;
     if-eqz v0, :cond_1
 
+    .line 1557
     invoke-static {v0, p1}, Landroidx/core/view/KeyEventDispatcher;->dispatchBeforeHierarchy(Landroid/view/View;Landroid/view/KeyEvent;)Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_1
+    if-eqz v0, :cond_1
 
-    .line 1169
     return v2
 
-    .line 1173
-    .end local v0    # "root":Landroid/view/View;
+    .line 1562
     :cond_1
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
@@ -3708,151 +5063,133 @@
 
     if-ne v0, v1, :cond_2
 
-    .line 1175
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 1564
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    invoke-interface {v0, p1}, Landroid/view/Window$Callback;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+
+    invoke-virtual {v1}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->bypassDispatchKeyEvent(Landroid/view/Window$Callback;Landroid/view/KeyEvent;)Z
 
     move-result v0
 
     if-eqz v0, :cond_2
 
-    .line 1176
     return v2
 
-    .line 1180
+    .line 1569
     :cond_2
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result v0
 
-    .line 1181
-    .local v0, "keyCode":I
+    .line 1570
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v1
 
-    .line 1182
-    .local v1, "action":I
     if-nez v1, :cond_3
 
-    goto :goto_0
-
-    :cond_3
-    const/4 v2, 0x0
-
-    .line 1184
-    .local v2, "isDown":Z
-    :goto_0
-    if-eqz v2, :cond_4
-
+    .line 1573
     invoke-virtual {p0, v0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onKeyDown(ILandroid/view/KeyEvent;)Z
 
-    move-result v3
+    move-result p1
 
-    goto :goto_1
+    return p1
 
-    :cond_4
+    :cond_3
     invoke-virtual {p0, v0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onKeyUp(ILandroid/view/KeyEvent;)Z
 
-    move-result v3
+    move-result p1
 
-    :goto_1
-    return v3
+    return p1
 .end method
 
 .method doInvalidatePanelMenu(I)V
     .locals 4
-    .param p1, "featureId"    # I
 
-    .line 1848
     const/4 v0, 0x1
 
+    .line 2268
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
     move-result-object v1
 
-    .line 1849
-    .local v1, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    const/4 v2, 0x0
+    .line 2270
+    iget-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    .line 1850
-    .local v2, "savedActionViewStates":Landroid/os/Bundle;
-    iget-object v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    if-eqz v2, :cond_1
 
-    if-eqz v3, :cond_1
+    .line 2271
+    new-instance v2, Landroid/os/Bundle;
 
-    .line 1851
-    new-instance v3, Landroid/os/Bundle;
+    invoke-direct {v2}, Landroid/os/Bundle;-><init>()V
 
-    invoke-direct {v3}, Landroid/os/Bundle;-><init>()V
-
-    move-object v2, v3
-
-    .line 1852
+    .line 2272
     iget-object v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     invoke-virtual {v3, v2}, Landroidx/appcompat/view/menu/MenuBuilder;->saveActionViewStates(Landroid/os/Bundle;)V
 
-    .line 1853
+    .line 2273
     invoke-virtual {v2}, Landroid/os/Bundle;->size()I
 
     move-result v3
 
     if-lez v3, :cond_0
 
-    .line 1854
+    .line 2274
     iput-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->frozenActionViewState:Landroid/os/Bundle;
 
-    .line 1857
+    .line 2277
     :cond_0
-    iget-object v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    iget-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-virtual {v3}, Landroidx/appcompat/view/menu/MenuBuilder;->stopDispatchingItemsChanged()V
+    invoke-virtual {v2}, Landroidx/appcompat/view/menu/MenuBuilder;->stopDispatchingItemsChanged()V
 
-    .line 1858
-    iget-object v3, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
+    .line 2278
+    iget-object v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
-    invoke-virtual {v3}, Landroidx/appcompat/view/menu/MenuBuilder;->clear()V
+    invoke-virtual {v2}, Landroidx/appcompat/view/menu/MenuBuilder;->clear()V
 
-    .line 1860
+    .line 2280
     :cond_1
     iput-boolean v0, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshMenuContent:Z
 
-    .line 1861
+    .line 2281
     iput-boolean v0, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->refreshDecorView:Z
 
-    .line 1864
     const/16 v0, 0x6c
 
     if-eq p1, v0, :cond_2
 
     if-nez p1, :cond_3
 
+    .line 2284
     :cond_2
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
+
+    if-eqz p1, :cond_3
+
+    const/4 p1, 0x0
+
+    .line 2286
+    invoke-virtual {p0, p1, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+
+    move-result-object v0
 
     if-eqz v0, :cond_3
 
-    .line 1866
-    const/4 v0, 0x0
+    .line 2288
+    iput-boolean p1, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
 
-    invoke-virtual {p0, v0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    const/4 p1, 0x0
 
-    move-result-object v1
+    .line 2289
+    invoke-direct {p0, v0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
 
-    .line 1867
-    if-eqz v1, :cond_3
-
-    .line 1868
-    iput-boolean v0, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
-
-    .line 1869
-    const/4 v0, 0x0
-
-    invoke-direct {p0, v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
-
-    .line 1872
     :cond_3
     return-void
 .end method
@@ -3860,78 +5197,64 @@
 .method endOnGoingFadeAnimation()V
     .locals 1
 
-    .line 1104
+    .line 1452
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFadeAnim:Landroidx/core/view/ViewPropertyAnimatorCompat;
 
     if-eqz v0, :cond_0
 
-    .line 1105
+    .line 1453
     invoke-virtual {v0}, Landroidx/core/view/ViewPropertyAnimatorCompat;->cancel()V
 
-    .line 1107
     :cond_0
     return-void
 .end method
 
 .method findMenuPanel(Landroid/view/Menu;)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     .locals 5
-    .param p1, "menu"    # Landroid/view/Menu;
 
-    .line 1785
+    .line 2205
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanels:[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    .line 1786
-    .local v0, "panels":[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    const/4 v1, 0x0
+
     if-eqz v0, :cond_0
 
-    array-length v1, v0
+    .line 2206
+    array-length v2, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    move v2, v1
 
-    .line 1787
-    .local v1, "N":I
     :goto_0
-    const/4 v2, 0x0
+    if-ge v1, v2, :cond_2
 
-    .local v2, "i":I
-    :goto_1
-    if-ge v2, v1, :cond_2
+    .line 2208
+    aget-object v3, v0, v1
 
-    .line 1788
-    aget-object v3, v0, v2
-
-    .line 1789
-    .local v3, "panel":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     if-eqz v3, :cond_1
 
+    .line 2209
     iget-object v4, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->menu:Landroidx/appcompat/view/menu/MenuBuilder;
 
     if-ne v4, p1, :cond_1
 
-    .line 1790
     return-object v3
 
-    .line 1787
-    .end local v3    # "panel":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_1
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v1, v1, 0x1
 
-    goto :goto_1
+    goto :goto_0
 
-    .line 1793
-    .end local v2    # "i":I
     :cond_2
-    const/4 v2, 0x0
+    const/4 p1, 0x0
 
-    return-object v2
+    return-object p1
 .end method
 
 .method public findViewById(I)Landroid/view/View;
     .locals 1
-    .param p1, "id"    # I
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<T:",
@@ -3940,60 +5263,99 @@
         }
     .end annotation
 
-    .line 403
+    .line 667
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 404
+    .line 668
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
     invoke-virtual {v0, p1}, Landroid/view/Window;->findViewById(I)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method final getActionBarThemedContext()Landroid/content/Context;
-    .locals 2
+    .locals 1
 
-    .line 374
-    const/4 v0, 0x0
-
-    .line 377
-    .local v0, "context":Landroid/content/Context;
+    .line 641
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
-
-    move-result-object v1
-
-    .line 378
-    .local v1, "ab":Landroidx/appcompat/app/ActionBar;
-    if-eqz v1, :cond_0
-
-    .line 379
-    invoke-virtual {v1}, Landroidx/appcompat/app/ActionBar;->getThemedContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 382
+    if-eqz v0, :cond_0
+
+    .line 643
+    invoke-virtual {v0}, Landroidx/appcompat/app/ActionBar;->getThemedContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    goto :goto_0
+
     :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
     if-nez v0, :cond_1
 
-    .line 383
+    .line 647
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 385
     :cond_1
     return-object v0
 .end method
 
-.method final getAutoNightModeManager()Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+.method final getAutoTimeNightModeManager()Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
     .locals 1
 
-    .line 2124
-    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureAutoNightModeManager()V
+    .line 2926
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 2125
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getAutoTimeNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method getConfigurationLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+    .locals 2
+
+    .line 2673
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x18
+
+    if-lt v0, v1, :cond_0
+
+    .line 2674
+    invoke-static {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api24Impl;->getLocales(Landroid/content/res/Configuration;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 2676
+    :cond_0
+    iget-object p1, p1, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
+
+    invoke-static {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api21Impl;->toLanguageTag(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p1}, Landroidx/core/os/LocaleListCompat;->forLanguageTags(Ljava/lang/String;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public getContextForDelegate()Landroid/content/Context;
+    .locals 1
+
+    .line 2472
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
     return-object v0
 .end method
@@ -4001,7 +5363,7 @@
 .method public final getDrawerToggleDelegate()Landroidx/appcompat/app/ActionBarDrawerToggle$Delegate;
     .locals 1
 
-    .line 2728
+    .line 3723
     new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarDrawableToggleImpl;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarDrawableToggleImpl;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
@@ -4009,25 +5371,34 @@
     return-object v0
 .end method
 
+.method public getLocalNightMode()I
+    .locals 1
+
+    .line 2624
+    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+
+    return v0
+.end method
+
 .method public getMenuInflater()Landroid/view/MenuInflater;
     .locals 2
 
-    .line 391
+    .line 655
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mMenuInflater:Landroid/view/MenuInflater;
 
     if-nez v0, :cond_1
 
-    .line 392
+    .line 656
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initWindowDecorActionBar()V
 
-    .line 393
+    .line 657
     new-instance v0, Landroidx/appcompat/view/SupportMenuInflater;
 
+    .line 658
     iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
     if-eqz v1, :cond_0
 
-    .line 394
     invoke-virtual {v1}, Landroidx/appcompat/app/ActionBar;->getThemedContext()Landroid/content/Context;
 
     move-result-object v1
@@ -4042,7 +5413,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mMenuInflater:Landroid/view/MenuInflater;
 
-    .line 396
+    .line 660
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mMenuInflater:Landroid/view/MenuInflater;
 
@@ -4050,64 +5421,51 @@
 .end method
 
 .method protected getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .locals 4
-    .param p1, "featureId"    # I
-    .param p2, "required"    # Z
+    .locals 3
 
-    .line 1798
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanels:[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 2218
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanels:[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-object v1, v0
+    if-eqz p2, :cond_0
 
-    .local v1, "ar":[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    if-eqz v0, :cond_0
-
-    array-length v0, v1
+    array-length v0, p2
 
     if-gt v0, p1, :cond_2
 
-    .line 1799
     :cond_0
     add-int/lit8 v0, p1, 0x1
 
+    .line 2219
     new-array v0, v0, [Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    .line 1800
-    .local v0, "nar":[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    if-eqz v1, :cond_1
+    if-eqz p2, :cond_1
 
-    .line 1801
-    array-length v2, v1
+    .line 2221
+    array-length v1, p2
 
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    invoke-static {v1, v3, v0, v3, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    invoke-static {p2, v2, v0, v2, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 1803
+    .line 2223
     :cond_1
-    move-object v1, v0
-
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPanels:[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    .line 1806
-    .end local v0    # "nar":[Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    :cond_2
-    aget-object v0, v1, p1
+    move-object p2, v0
 
-    .line 1807
-    .local v0, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 2226
+    :cond_2
+    aget-object v0, p2, p1
+
     if-nez v0, :cond_3
 
-    .line 1808
-    new-instance v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 2228
+    new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    invoke-direct {v2, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;-><init>(I)V
+    invoke-direct {v0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;-><init>(I)V
 
-    move-object v0, v2
+    aput-object v0, p2, p1
 
-    aput-object v2, v1, p1
-
-    .line 1810
     :cond_3
     return-object v0
 .end method
@@ -4115,7 +5473,7 @@
 .method getSubDecor()Landroid/view/ViewGroup;
     .locals 1
 
-    .line 1972
+    .line 2442
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
     return-object v0
@@ -4124,10 +5482,10 @@
 .method public getSupportActionBar()Landroidx/appcompat/app/ActionBar;
     .locals 1
 
-    .line 306
+    .line 568
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->initWindowDecorActionBar()V
 
-    .line 307
+    .line 569
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
     return-object v0
@@ -4136,14 +5494,14 @@
 .method final getTitle()Ljava/lang/CharSequence;
     .locals 2
 
-    .line 850
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 1197
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
     instance-of v1, v0, Landroid/app/Activity;
 
     if-eqz v1, :cond_0
 
-    .line 851
+    .line 1198
     check-cast v0, Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getTitle()Ljava/lang/CharSequence;
@@ -4152,7 +5510,7 @@
 
     return-object v0
 
-    .line 854
+    .line 1201
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTitle:Ljava/lang/CharSequence;
 
@@ -4162,7 +5520,7 @@
 .method final getWindowCallback()Landroid/view/Window$Callback;
     .locals 1
 
-    .line 315
+    .line 577
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
     invoke-virtual {v0}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
@@ -4174,301 +5532,341 @@
 
 .method public hasWindowFeature(I)Z
     .locals 4
-    .param p1, "featureId"    # I
 
-    .line 811
-    const/4 v0, 0x0
-
-    .line 812
-    .local v0, "result":Z
+    .line 1159
     invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->sanitizeWindowFeatureId(I)I
 
-    move-result v1
+    move-result v0
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    if-eq v1, v2, :cond_5
+    const/4 v2, 0x0
+
+    if-eq v0, v1, :cond_5
 
     const/4 v3, 0x2
 
-    if-eq v1, v3, :cond_4
+    if-eq v0, v3, :cond_4
 
     const/4 v3, 0x5
 
-    if-eq v1, v3, :cond_3
+    if-eq v0, v3, :cond_3
 
     const/16 v3, 0xa
 
-    if-eq v1, v3, :cond_2
+    if-eq v0, v3, :cond_2
 
     const/16 v3, 0x6c
 
-    if-eq v1, v3, :cond_1
+    if-eq v0, v3, :cond_1
 
     const/16 v3, 0x6d
 
-    if-eq v1, v3, :cond_0
+    if-eq v0, v3, :cond_0
+
+    move v0, v2
 
     goto :goto_0
 
-    .line 817
+    .line 1164
     :cond_0
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
 
-    .line 818
     goto :goto_0
 
-    .line 814
+    .line 1161
     :cond_1
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    .line 815
     goto :goto_0
 
-    .line 820
+    .line 1167
     :cond_2
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
 
-    .line 821
     goto :goto_0
 
-    .line 826
+    .line 1173
     :cond_3
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureIndeterminateProgress:Z
 
-    .line 827
     goto :goto_0
 
-    .line 823
+    .line 1170
     :cond_4
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureProgress:Z
 
-    .line 824
     goto :goto_0
 
-    .line 829
+    .line 1176
     :cond_5
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
 
-    .line 832
     :goto_0
     if-nez v0, :cond_7
 
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    .line 1179
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    invoke-virtual {v1, p1}, Landroid/view/Window;->hasFeature(I)Z
+    invoke-virtual {v0, p1}, Landroid/view/Window;->hasFeature(I)Z
 
-    move-result v1
+    move-result p1
 
-    if-eqz v1, :cond_6
+    if-eqz p1, :cond_6
 
     goto :goto_1
 
     :cond_6
-    const/4 v2, 0x0
+    return v2
 
     :cond_7
     :goto_1
-    return v2
+    return v1
 .end method
 
 .method public installViewFactory()V
-    .locals 3
+    .locals 2
 
-    .line 1300
+    .line 1688
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
     invoke-static {v0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v0
 
-    .line 1301
-    .local v0, "layoutInflater":Landroid/view/LayoutInflater;
+    .line 1689
     invoke-virtual {v0}, Landroid/view/LayoutInflater;->getFactory()Landroid/view/LayoutInflater$Factory;
 
     move-result-object v1
 
     if-nez v1, :cond_0
 
-    .line 1302
+    .line 1690
     invoke-static {v0, p0}, Landroidx/core/view/LayoutInflaterCompat;->setFactory2(Landroid/view/LayoutInflater;Landroid/view/LayoutInflater$Factory2;)V
 
-    goto :goto_0
+    return-void
 
-    .line 1304
+    .line 1692
     :cond_0
     invoke-virtual {v0}, Landroid/view/LayoutInflater;->getFactory2()Landroid/view/LayoutInflater$Factory2;
 
-    move-result-object v1
+    move-result-object v0
 
-    instance-of v1, v1, Landroidx/appcompat/app/AppCompatDelegateImpl;
+    instance-of v0, v0, Landroidx/appcompat/app/AppCompatDelegateImpl;
 
-    if-nez v1, :cond_1
+    if-nez v0, :cond_1
 
-    .line 1305
-    const-string v1, "AppCompatDelegate"
+    .line 1693
+    const-string v0, "AppCompatDelegate"
 
-    const-string v2, "The Activity\'s LayoutInflater already has a Factory installed so we can not install AppCompat\'s"
+    const-string v1, "The Activity\'s LayoutInflater already has a Factory installed so we can not install AppCompat\'s"
 
-    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1309
     :cond_1
-    :goto_0
     return-void
 .end method
 
 .method public invalidateOptionsMenu()V
-    .locals 2
+    .locals 1
 
-    .line 929
+    .line 1279
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 930
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
-    if-eqz v0, :cond_0
-
     invoke-virtual {v0}, Landroidx/appcompat/app/ActionBar;->invalidateOptionsMenu()Z
 
-    move-result v1
+    move-result v0
 
-    if-eqz v1, :cond_0
+    if-eqz v0, :cond_0
 
-    return-void
+    goto :goto_0
 
-    .line 932
     :cond_0
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-direct {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->invalidatePanelMenu(I)V
+    .line 1281
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->invalidatePanelMenu(I)V
 
-    .line 933
+    :cond_1
+    :goto_0
     return-void
 .end method
 
 .method public isHandleNativeActionModesEnabled()Z
     .locals 1
 
-    .line 1100
+    .line 1448
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHandleNativeActionModes:Z
 
     return v0
 .end method
 
-.method mapNightMode(I)I
-    .locals 3
-    .param p1, "mode"    # I
+.method mapNightMode(Landroid/content/Context;I)I
+    .locals 2
 
-    .line 2044
     const/16 v0, -0x64
 
     const/4 v1, -0x1
 
-    if-eq p1, v0, :cond_2
+    if-eq p2, v0, :cond_4
 
-    if-eqz p1, :cond_0
+    if-eq p2, v1, :cond_3
 
-    .line 2060
+    if-eqz p2, :cond_1
+
+    const/4 v0, 0x1
+
+    if-eq p2, v0, :cond_3
+
+    const/4 v0, 0x2
+
+    if-eq p2, v0, :cond_3
+
+    const/4 v0, 0x3
+
+    if-ne p2, v0, :cond_0
+
+    .line 2648
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getAutoBatteryNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->getApplyableNightMode()I
+
+    move-result p1
+
     return p1
 
-    .line 2046
+    .line 2653
     :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const/16 v2, 0x17
+    const-string p2, "Unknown value set for night mode. Please use one of the MODE_NIGHT values from AppCompatDelegate."
 
-    if-lt v0, v2, :cond_1
+    invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    .line 2047
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    throw p1
 
-    const-class v2, Landroid/app/UiModeManager;
+    .line 2638
+    :cond_1
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
-    invoke-virtual {v0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object p2
 
-    move-result-object v0
+    const-string v0, "uimode"
 
-    check-cast v0, Landroid/app/UiModeManager;
+    .line 2639
+    invoke-virtual {p2, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
-    .line 2048
-    .local v0, "uiModeManager":Landroid/app/UiModeManager;
-    invoke-virtual {v0}, Landroid/app/UiModeManager;->getNightMode()I
+    move-result-object p2
 
-    move-result v2
+    check-cast p2, Landroid/app/UiModeManager;
 
-    if-nez v2, :cond_1
+    .line 2640
+    invoke-virtual {p2}, Landroid/app/UiModeManager;->getNightMode()I
 
-    .line 2051
+    move-result p2
+
+    if-nez p2, :cond_2
+
     return v1
 
-    .line 2054
-    .end local v0    # "uiModeManager":Landroid/app/UiModeManager;
-    :cond_1
-    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureAutoNightModeManager()V
-
-    .line 2055
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
-
-    invoke-virtual {v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->getApplyableNightMode()I
-
-    move-result v0
-
-    return v0
-
-    .line 2058
+    .line 2646
     :cond_2
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getAutoTimeNightModeManager(Landroid/content/Context;)Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->getApplyableNightMode()I
+
+    move-result p1
+
+    return p1
+
+    :cond_3
+    return p2
+
+    :cond_4
     return v1
 .end method
 
 .method onBackPressed()Z
-    .locals 3
+    .locals 5
 
-    .line 1111
+    .line 1488
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLongPressBackDown:Z
+
+    const/4 v1, 0x0
+
+    .line 1489
+    iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLongPressBackDown:Z
+
+    .line 1493
+    invoke-virtual {p0, v1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    if-eqz v2, :cond_1
+
+    .line 1494
+    iget-boolean v4, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+
+    if-eqz v4, :cond_1
+
+    if-nez v0, :cond_0
+
+    .line 1496
+    invoke-virtual {p0, v2, v3}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+
+    :cond_0
+    return v3
+
+    .line 1502
+    :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    const/4 v1, 0x1
+    if-eqz v0, :cond_2
 
-    if-eqz v0, :cond_0
-
-    .line 1112
+    .line 1503
     invoke-virtual {v0}, Landroidx/appcompat/view/ActionMode;->finish()V
 
-    .line 1113
-    return v1
+    return v3
 
-    .line 1117
-    :cond_0
+    .line 1508
+    :cond_2
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 1118
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
-    if-eqz v0, :cond_1
+    if-eqz v0, :cond_3
 
+    .line 1509
     invoke-virtual {v0}, Landroidx/appcompat/app/ActionBar;->collapseActionView()Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_1
+    if-eqz v0, :cond_3
 
-    .line 1119
-    return v1
+    return v3
 
-    .line 1123
-    :cond_1
-    const/4 v1, 0x0
-
+    :cond_3
     return v1
 .end method
 
 .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
-    .locals 2
-    .param p1, "newConfig"    # Landroid/content/res/Configuration;
+    .locals 1
 
-    .line 411
+    .line 675
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
     if-eqz v0, :cond_0
@@ -4477,52 +5875,75 @@
 
     if-eqz v0, :cond_0
 
-    .line 414
+    .line 678
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 415
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
     if-eqz v0, :cond_0
 
-    .line 416
+    .line 680
     invoke-virtual {v0, p1}, Landroidx/appcompat/app/ActionBar;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
-    .line 421
-    .end local v0    # "ab":Landroidx/appcompat/app/ActionBar;
+    .line 685
     :cond_0
     invoke-static {}, Landroidx/appcompat/widget/AppCompatDrawableManager;->get()Landroidx/appcompat/widget/AppCompatDrawableManager;
 
+    move-result-object p1
+
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/AppCompatDrawableManager;->onConfigurationChanged(Landroid/content/Context;)V
+
+    .line 689
+    new-instance p1, Landroid/content/res/Configuration;
+
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
     move-result-object v0
 
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/AppCompatDrawableManager;->onConfigurationChanged(Landroid/content/Context;)V
+    move-result-object v0
 
-    .line 424
-    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyDayNight()Z
+    invoke-direct {p1, v0}, Landroid/content/res/Configuration;-><init>(Landroid/content/res/Configuration;)V
 
-    .line 425
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mEffectiveConfiguration:Landroid/content/res/Configuration;
+
+    const/4 p1, 0x0
+
+    .line 702
+    invoke-direct {p0, p1, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyApplicationSpecificConfig(ZZ)Z
+
     return-void
 .end method
 
 .method public onCreate(Landroid/os/Bundle;)V
-    .locals 3
-    .param p1, "savedInstanceState"    # Landroid/os/Bundle;
+    .locals 2
 
-    .line 269
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    const/4 p1, 0x1
+
+    .line 523
+    iput-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBaseContextAttached:Z
+
+    const/4 v0, 0x0
+
+    .line 527
+    invoke-direct {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyApplicationSpecificConfig(Z)Z
+
+    .line 531
+    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureWindow()V
+
+    .line 533
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
     instance-of v1, v0, Landroid/app/Activity;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2
 
-    .line 270
-    const/4 v1, 0x0
-
-    .line 272
-    .local v1, "parentActivityName":Ljava/lang/String;
+    .line 536
     :try_start_0
     check-cast v0, Landroid/app/Activity;
 
@@ -4532,106 +5953,103 @@
     :try_end_0
     .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
 
-    move-object v1, v0
-
-    .line 276
     goto :goto_0
 
-    .line 274
     :catch_0
-    move-exception v0
+    const/4 v0, 0x0
 
-    .line 277
     :goto_0
-    if-eqz v1, :cond_1
+    if-eqz v0, :cond_1
 
-    .line 279
+    .line 542
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 280
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
-    const/4 v2, 0x1
-
     if-nez v0, :cond_0
 
-    .line 281
-    iput-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mEnableDefaultActionBarUp:Z
+    .line 544
+    iput-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mEnableDefaultActionBarUp:Z
 
     goto :goto_1
 
-    .line 283
+    .line 546
     :cond_0
-    invoke-virtual {v0, v2}, Landroidx/appcompat/app/ActionBar;->setDefaultDisplayHomeAsUpEnabled(Z)V
+    invoke-virtual {v0, p1}, Landroidx/appcompat/app/ActionBar;->setDefaultDisplayHomeAsUpEnabled(Z)V
 
-    .line 288
-    .end local v0    # "ab":Landroidx/appcompat/app/ActionBar;
-    .end local v1    # "parentActivityName":Ljava/lang/String;
+    .line 551
     :cond_1
     :goto_1
-    if-eqz p1, :cond_2
+    invoke-static {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->addActiveDelegate(Landroidx/appcompat/app/AppCompatDelegate;)V
 
-    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
-
-    const/16 v1, -0x64
-
-    if-ne v0, v1, :cond_2
-
-    .line 291
-    const-string v0, "appcompat:local_night_mode"
-
-    invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    iput v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
-
-    .line 294
+    .line 554
     :cond_2
+    new-instance v0, Landroid/content/res/Configuration;
+
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/content/res/Configuration;-><init>(Landroid/content/res/Configuration;)V
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mEffectiveConfiguration:Landroid/content/res/Configuration;
+
+    .line 555
+    iput-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mCreated:Z
+
     return-void
 .end method
 
 .method public final onCreateView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;
-    .locals 1
-    .param p1, "parent"    # Landroid/view/View;
-    .param p2, "name"    # Ljava/lang/String;
-    .param p3, "context"    # Landroid/content/Context;
-    .param p4, "attrs"    # Landroid/util/AttributeSet;
+    .locals 0
 
-    .line 1316
+    .line 1705
     invoke-virtual {p0, p1, p2, p3, p4}, Landroidx/appcompat/app/AppCompatDelegateImpl;->createView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public onCreateView(Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;
     .locals 1
-    .param p1, "name"    # Ljava/lang/String;
-    .param p2, "context"    # Landroid/content/Context;
-    .param p3, "attrs"    # Landroid/util/AttributeSet;
 
-    .line 1324
     const/4 v0, 0x0
 
+    .line 1714
     invoke-virtual {p0, v0, p1, p2, p3}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onCreateView(Landroid/view/View;Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public onDestroy()V
-    .locals 2
+    .locals 3
 
-    .line 500
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
+    .line 778
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of v0, v0, Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
-    .line 501
+    .line 779
+    invoke-static {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->removeActivityDelegate(Landroidx/appcompat/app/AppCompatDelegate;)V
+
+    .line 782
+    :cond_0
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mInvalidatePanelMenuPosted:Z
+
+    if-eqz v0, :cond_1
+
+    .line 783
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
@@ -4642,40 +6060,92 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 504
-    :cond_0
+    :cond_1
     const/4 v0, 0x1
 
-    iput-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    .line 786
+    iput-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
-    .line 506
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+    .line 788
+    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
 
-    if-eqz v0, :cond_1
+    const/16 v1, -0x64
 
-    .line 507
-    invoke-virtual {v0}, Landroidx/appcompat/app/ActionBar;->onDestroy()V
+    if-eq v0, v1, :cond_2
 
-    .line 511
-    :cond_1
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of v1, v0, Landroid/app/Activity;
+
+    if-eqz v1, :cond_2
+
+    check-cast v0, Landroid/app/Activity;
+
+    .line 790
+    invoke-virtual {v0}, Landroid/app/Activity;->isChangingConfigurations()Z
+
+    move-result v0
 
     if-eqz v0, :cond_2
 
-    .line 512
-    invoke-virtual {v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->cleanup()V
+    .line 792
+    sget-object v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sLocalNightModes:Landroidx/collection/SimpleArrayMap;
 
-    .line 514
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    .line 794
     :cond_2
+    sget-object v0, Landroidx/appcompat/app/AppCompatDelegateImpl;->sLocalNightModes:Landroidx/collection/SimpleArrayMap;
+
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroidx/collection/SimpleArrayMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 797
+    :goto_0
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+
+    if-eqz v0, :cond_3
+
+    .line 798
+    invoke-virtual {v0}, Landroidx/appcompat/app/ActionBar;->onDestroy()V
+
+    .line 802
+    :cond_3
+    invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->cleanupAutoManagers()V
+
     return-void
 .end method
 
 .method onKeyDown(ILandroid/view/KeyEvent;)Z
     .locals 3
-    .param p1, "keyCode"    # I
-    .param p2, "event"    # Landroid/view/KeyEvent;
 
-    .line 1215
     const/4 v0, 0x4
 
     const/4 v1, 0x1
@@ -4690,142 +6160,122 @@
 
     goto :goto_1
 
-    .line 1217
+    .line 1593
     :cond_0
     invoke-direct {p0, v2, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onKeyDownPanel(ILandroid/view/KeyEvent;)Z
 
-    .line 1221
     return v1
 
-    .line 1225
+    .line 1603
     :cond_1
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getFlags()I
 
-    move-result v0
+    move-result p1
 
-    and-int/lit16 v0, v0, 0x80
+    and-int/lit16 p1, p1, 0x80
 
-    if-eqz v0, :cond_2
+    if-eqz p1, :cond_2
 
     goto :goto_0
 
     :cond_2
-    const/4 v1, 0x0
+    move v1, v2
 
     :goto_0
     iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLongPressBackDown:Z
 
-    .line 1228
     :goto_1
     return v2
 .end method
 
 .method onKeyShortcut(ILandroid/view/KeyEvent;)Z
-    .locals 5
-    .param p1, "keyCode"    # I
-    .param p2, "ev"    # Landroid/view/KeyEvent;
+    .locals 3
 
-    .line 1128
+    .line 1519
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 1129
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
     const/4 v1, 0x1
 
     if-eqz v0, :cond_0
 
+    .line 1520
     invoke-virtual {v0, p1, p2}, Landroidx/appcompat/app/ActionBar;->onKeyShortcut(ILandroid/view/KeyEvent;)Z
 
-    move-result v2
+    move-result p1
 
-    if-eqz v2, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 1130
     return v1
 
-    .line 1135
+    .line 1526
     :cond_0
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    if-eqz v2, :cond_2
+    if-eqz p1, :cond_2
 
-    .line 1136
+    .line 1527
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getKeyCode()I
 
-    move-result v3
+    move-result v0
 
-    invoke-direct {p0, v2, v3, p2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->performPanelShortcut(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;ILandroid/view/KeyEvent;I)Z
+    invoke-direct {p0, p1, v0, p2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->performPanelShortcut(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;ILandroid/view/KeyEvent;I)Z
 
-    move-result v2
+    move-result p1
 
-    .line 1138
-    .local v2, "handled":Z
-    if-eqz v2, :cond_2
+    if-eqz p1, :cond_2
 
-    .line 1139
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 1530
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    if-eqz v3, :cond_1
+    if-eqz p1, :cond_1
 
-    .line 1140
-    iput-boolean v1, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
+    .line 1531
+    iput-boolean v1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isHandled:Z
 
-    .line 1142
     :cond_1
     return v1
 
-    .line 1150
-    .end local v2    # "handled":Z
+    .line 1541
     :cond_2
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mPreparedPanel:Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    const/4 v3, 0x0
+    const/4 v0, 0x0
 
-    if-nez v2, :cond_3
+    if-nez p1, :cond_3
 
-    .line 1151
-    invoke-virtual {p0, v3, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 1542
+    invoke-virtual {p0, v0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v2
+    move-result-object p1
 
-    .line 1152
-    .local v2, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    invoke-direct {p0, v2, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
+    .line 1543
+    invoke-direct {p0, p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->preparePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Landroid/view/KeyEvent;)Z
 
-    .line 1153
+    .line 1544
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getKeyCode()I
 
-    move-result v4
+    move-result v2
 
-    invoke-direct {p0, v2, v4, p2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->performPanelShortcut(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;ILandroid/view/KeyEvent;I)Z
+    invoke-direct {p0, p1, v2, p2, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->performPanelShortcut(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;ILandroid/view/KeyEvent;I)Z
 
-    move-result v4
+    move-result p2
 
-    .line 1154
-    .local v4, "handled":Z
-    iput-boolean v3, v2, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
+    .line 1545
+    iput-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isPrepared:Z
 
-    .line 1155
-    if-eqz v4, :cond_3
+    if-eqz p2, :cond_3
 
-    .line 1156
     return v1
 
-    .line 1159
-    .end local v2    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    .end local v4    # "handled":Z
     :cond_3
-    return v3
+    return v0
 .end method
 
 .method onKeyUp(ILandroid/view/KeyEvent;)Z
-    .locals 5
-    .param p1, "keyCode"    # I
-    .param p2, "event"    # Landroid/view/KeyEvent;
+    .locals 3
 
-    .line 1188
     const/4 v0, 0x4
 
     const/4 v1, 0x1
@@ -4840,320 +6290,221 @@
 
     goto :goto_0
 
-    .line 1190
+    .line 1579
     :cond_0
     invoke-direct {p0, v2, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onKeyUpPanel(ILandroid/view/KeyEvent;)Z
 
-    .line 1191
     return v1
 
-    .line 1193
+    .line 1582
     :cond_1
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLongPressBackDown:Z
-
-    .line 1194
-    .local v0, "wasLongPressBackDown":Z
-    iput-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLongPressBackDown:Z
-
-    .line 1196
-    invoke-virtual {p0, v2, v2}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-
-    move-result-object v3
-
-    .line 1197
-    .local v3, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    if-eqz v3, :cond_3
-
-    iget-boolean v4, v3, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
-
-    if-eqz v4, :cond_3
-
-    .line 1198
-    if-nez v0, :cond_2
-
-    .line 1202
-    invoke-virtual {p0, v3, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
-
-    .line 1204
-    :cond_2
-    return v1
-
-    .line 1206
-    :cond_3
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->onBackPressed()Z
 
-    move-result v4
+    move-result p1
 
-    if-eqz v4, :cond_4
+    if-eqz p1, :cond_2
 
-    .line 1207
     return v1
 
-    .line 1211
-    .end local v0    # "wasLongPressBackDown":Z
-    .end local v3    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    :cond_4
+    :cond_2
     :goto_0
     return v2
 .end method
 
 .method public onMenuItemSelected(Landroidx/appcompat/view/menu/MenuBuilder;Landroid/view/MenuItem;)Z
-    .locals 3
-    .param p1, "menu"    # Landroidx/appcompat/view/menu/MenuBuilder;
-    .param p2, "item"    # Landroid/view/MenuItem;
+    .locals 2
 
-    .line 884
+    .line 1231
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getWindowCallback()Landroid/view/Window$Callback;
 
     move-result-object v0
 
-    .line 885
-    .local v0, "cb":Landroid/view/Window$Callback;
     if-eqz v0, :cond_0
 
-    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    .line 1232
+    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
     if-nez v1, :cond_0
 
-    .line 886
+    .line 1233
     invoke-virtual {p1}, Landroidx/appcompat/view/menu/MenuBuilder;->getRootMenu()Landroidx/appcompat/view/menu/MenuBuilder;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-virtual {p0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->findMenuPanel(Landroid/view/Menu;)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->findMenuPanel(Landroid/view/Menu;)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 887
-    .local v1, "panel":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    if-eqz v1, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 888
-    iget v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
+    .line 1235
+    iget p1, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->featureId:I
 
-    invoke-interface {v0, v2, p2}, Landroid/view/Window$Callback;->onMenuItemSelected(ILandroid/view/MenuItem;)Z
+    invoke-interface {v0, p1, p2}, Landroid/view/Window$Callback;->onMenuItemSelected(ILandroid/view/MenuItem;)Z
 
-    move-result v2
+    move-result p1
 
-    return v2
+    return p1
 
-    .line 891
-    .end local v1    # "panel":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    return v1
+    return p1
 .end method
 
 .method public onMenuModeChange(Landroidx/appcompat/view/menu/MenuBuilder;)V
-    .locals 1
-    .param p1, "menu"    # Landroidx/appcompat/view/menu/MenuBuilder;
+    .locals 0
 
-    .line 896
-    const/4 v0, 0x1
+    const/4 p1, 0x1
 
-    invoke-direct {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->reopenMenu(Landroidx/appcompat/view/menu/MenuBuilder;Z)V
+    .line 1243
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->reopenMenu(Z)V
 
-    .line 897
     return-void
 .end method
 
 .method onMenuOpened(I)V
-    .locals 2
-    .param p1, "featureId"    # I
+    .locals 1
 
-    .line 874
     const/16 v0, 0x6c
 
     if-ne p1, v0, :cond_0
 
-    .line 875
+    .line 1222
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 876
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 877
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    invoke-virtual {v0, v1}, Landroidx/appcompat/app/ActionBar;->dispatchMenuVisibilityChanged(Z)V
+    .line 1224
+    invoke-virtual {p1, v0}, Landroidx/appcompat/app/ActionBar;->dispatchMenuVisibilityChanged(Z)V
 
-    .line 880
-    .end local v0    # "ab":Landroidx/appcompat/app/ActionBar;
     :cond_0
     return-void
 .end method
 
 .method onPanelClosed(I)V
-    .locals 3
-    .param p1, "featureId"    # I
+    .locals 2
 
-    .line 858
-    const/4 v0, 0x0
+    const/16 v0, 0x6c
 
-    const/16 v1, 0x6c
+    const/4 v1, 0x0
 
-    if-ne p1, v1, :cond_0
+    if-ne p1, v0, :cond_0
 
-    .line 859
+    .line 1206
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 860
-    .local v1, "ab":Landroidx/appcompat/app/ActionBar;
-    if-eqz v1, :cond_1
+    if-eqz p1, :cond_1
 
-    .line 861
-    invoke-virtual {v1, v0}, Landroidx/appcompat/app/ActionBar;->dispatchMenuVisibilityChanged(Z)V
+    .line 1208
+    invoke-virtual {p1, v1}, Landroidx/appcompat/app/ActionBar;->dispatchMenuVisibilityChanged(Z)V
 
-    goto :goto_0
+    return-void
 
-    .line 863
-    .end local v1    # "ab":Landroidx/appcompat/app/ActionBar;
     :cond_0
     if-nez p1, :cond_1
 
-    .line 866
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    invoke-virtual {p0, p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+    .line 1213
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 867
-    .local v1, "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
-    iget-boolean v2, v1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+    .line 1214
+    iget-boolean v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
 
-    if-eqz v2, :cond_2
+    if-eqz v0, :cond_1
 
-    .line 868
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
+    .line 1215
+    invoke-virtual {p0, p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->closePanel(Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;Z)V
 
-    goto :goto_1
-
-    .line 863
-    .end local v1    # "st":Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
     :cond_1
-    :goto_0
-    nop
-
-    .line 871
-    :cond_2
-    :goto_1
     return-void
 .end method
 
 .method public onPostCreate(Landroid/os/Bundle;)V
     .locals 0
-    .param p1, "savedInstanceState"    # Landroid/os/Bundle;
 
-    .line 299
+    .line 561
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 300
     return-void
 .end method
 
 .method public onPostResume()V
     .locals 2
 
-    .line 449
+    .line 731
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 450
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
     if-eqz v0, :cond_0
 
-    .line 451
     const/4 v1, 0x1
 
+    .line 733
     invoke-virtual {v0, v1}, Landroidx/appcompat/app/ActionBar;->setShowHideAnimationEnabled(Z)V
 
-    .line 453
     :cond_0
     return-void
 .end method
 
 .method public onSaveInstanceState(Landroid/os/Bundle;)V
-    .locals 2
-    .param p1, "outState"    # Landroid/os/Bundle;
+    .locals 0
 
-    .line 492
-    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
-
-    const/16 v1, -0x64
-
-    if-eq v0, v1, :cond_0
-
-    .line 494
-    const-string v1, "appcompat:local_night_mode"
-
-    invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
-
-    .line 496
-    :cond_0
     return-void
 .end method
 
 .method public onStart()V
-    .locals 0
+    .locals 2
 
-    .line 431
-    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyDayNight()Z
+    const/4 v0, 0x1
 
-    .line 432
+    const/4 v1, 0x0
+
+    .line 717
+    invoke-direct {p0, v0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyApplicationSpecificConfig(ZZ)Z
+
     return-void
 .end method
 
 .method public onStop()V
     .locals 2
 
-    .line 436
+    .line 723
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 437
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
     if-eqz v0, :cond_0
 
-    .line 438
     const/4 v1, 0x0
 
+    .line 725
     invoke-virtual {v0, v1}, Landroidx/appcompat/app/ActionBar;->setShowHideAnimationEnabled(Z)V
 
-    .line 442
     :cond_0
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAutoNightModeManager:Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;
-
-    if-eqz v1, :cond_1
-
-    .line 443
-    invoke-virtual {v1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AutoNightModeManager;->cleanup()V
-
-    .line 445
-    :cond_1
     return-void
 .end method
 
 .method onSubDecorInstalled(Landroid/view/ViewGroup;)V
     .locals 0
-    .param p1, "subDecor"    # Landroid/view/ViewGroup;
 
-    .line 728
     return-void
 .end method
 
 .method final peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
     .locals 1
 
-    .line 311
+    .line 573
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
     return-object v0
@@ -5161,14 +6512,13 @@
 
 .method public requestWindowFeature(I)Z
     .locals 4
-    .param p1, "featureId"    # I
 
-    .line 769
+    .line 1116
     invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->sanitizeWindowFeatureId(I)I
 
     move-result p1
 
-    .line 771
+    .line 1118
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
 
     const/4 v1, 0x0
@@ -5179,10 +6529,9 @@
 
     if-ne p1, v2, :cond_0
 
-    .line 772
     return v1
 
-    .line 774
+    .line 1121
     :cond_0
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
@@ -5192,10 +6541,9 @@
 
     if-ne p1, v3, :cond_1
 
-    .line 776
+    .line 1123
     iput-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    .line 779
     :cond_1
     if-eq p1, v3, :cond_7
 
@@ -5217,84 +6565,112 @@
 
     if-eq p1, v0, :cond_2
 
-    .line 806
+    .line 1153
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
     invoke-virtual {v0, p1}, Landroid/view/Window;->requestFeature(I)Z
 
-    move-result v0
+    move-result p1
 
-    return v0
+    return p1
 
-    .line 785
+    .line 1132
     :cond_2
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->throwFeatureRequestIfSubDecorInstalled()V
 
-    .line 786
+    .line 1133
     iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionBar:Z
 
-    .line 787
     return v3
 
-    .line 781
+    .line 1128
     :cond_3
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->throwFeatureRequestIfSubDecorInstalled()V
 
-    .line 782
+    .line 1129
     iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHasActionBar:Z
 
-    .line 783
     return v3
 
-    .line 789
+    .line 1136
     :cond_4
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->throwFeatureRequestIfSubDecorInstalled()V
 
-    .line 790
+    .line 1137
     iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
 
-    .line 791
     return v3
 
-    .line 797
+    .line 1144
     :cond_5
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->throwFeatureRequestIfSubDecorInstalled()V
 
-    .line 798
+    .line 1145
     iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureIndeterminateProgress:Z
 
-    .line 799
     return v3
 
-    .line 793
+    .line 1140
     :cond_6
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->throwFeatureRequestIfSubDecorInstalled()V
 
-    .line 794
+    .line 1141
     iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFeatureProgress:Z
 
-    .line 795
     return v3
 
-    .line 801
+    .line 1148
     :cond_7
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->throwFeatureRequestIfSubDecorInstalled()V
 
-    .line 802
+    .line 1149
     iput-boolean v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindowNoTitle:Z
 
-    .line 803
     return v3
+.end method
+
+.method setConfigurationLocales(Landroid/content/res/Configuration;Landroidx/core/os/LocaleListCompat;)V
+    .locals 2
+
+    .line 2664
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x18
+
+    if-lt v0, v1, :cond_0
+
+    .line 2665
+    invoke-static {p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api24Impl;->setLocales(Landroid/content/res/Configuration;Landroidx/core/os/LocaleListCompat;)V
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 2667
+    invoke-virtual {p2, v0}, Landroidx/core/os/LocaleListCompat;->get(I)Ljava/util/Locale;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v1}, Landroid/content/res/Configuration;->setLocale(Ljava/util/Locale;)V
+
+    .line 2668
+    invoke-virtual {p2, v0}, Landroidx/core/os/LocaleListCompat;->get(I)Ljava/util/Locale;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Landroid/content/res/Configuration;->setLayoutDirection(Ljava/util/Locale;)V
+
+    return-void
 .end method
 
 .method public setContentView(I)V
     .locals 2
-    .param p1, "resId"    # I
 
-    .line 466
+    .line 748
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 467
+    .line 749
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
     const v1, 0x1020002
@@ -5305,11 +6681,10 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 468
-    .local v0, "contentParent":Landroid/view/ViewGroup;
+    .line 750
     invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
 
-    .line 469
+    .line 751
     iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
     invoke-static {v1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
@@ -5318,23 +6693,27 @@
 
     invoke-virtual {v1, p1, v0}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
 
-    .line 470
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 752
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    invoke-interface {v1}, Landroid/view/Window$Callback;->onContentChanged()V
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    .line 471
+    invoke-virtual {v0}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->bypassOnContentChanged(Landroid/view/Window$Callback;)V
+
     return-void
 .end method
 
 .method public setContentView(Landroid/view/View;)V
     .locals 2
-    .param p1, "v"    # Landroid/view/View;
 
-    .line 457
+    .line 739
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 458
+    .line 740
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
     const v1, 0x1020002
@@ -5345,31 +6724,33 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 459
-    .local v0, "contentParent":Landroid/view/ViewGroup;
+    .line 741
     invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
 
-    .line 460
+    .line 742
     invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 461
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 743
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    invoke-interface {v1}, Landroid/view/Window$Callback;->onContentChanged()V
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    .line 462
+    invoke-virtual {v0}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->bypassOnContentChanged(Landroid/view/Window$Callback;)V
+
     return-void
 .end method
 
 .method public setContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     .locals 2
-    .param p1, "v"    # Landroid/view/View;
-    .param p2, "lp"    # Landroid/view/ViewGroup$LayoutParams;
 
-    .line 475
+    .line 757
     invoke-direct {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->ensureSubDecor()V
 
-    .line 476
+    .line 758
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
     const v1, 0x1020002
@@ -5380,205 +6761,268 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 477
-    .local v0, "contentParent":Landroid/view/ViewGroup;
+    .line 759
     invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
 
-    .line 478
+    .line 760
     invoke-virtual {v0, p1, p2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 479
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 761
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    invoke-interface {v1}, Landroid/view/Window$Callback;->onContentChanged()V
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    .line 480
+    invoke-virtual {p2}, Landroid/view/Window;->getCallback()Landroid/view/Window$Callback;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->bypassOnContentChanged(Landroid/view/Window$Callback;)V
+
+    return-void
+.end method
+
+.method setDefaultLocalesForLocaleList(Landroidx/core/os/LocaleListCompat;)V
+    .locals 2
+
+    .line 2683
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x18
+
+    if-lt v0, v1, :cond_0
+
+    .line 2684
+    invoke-static {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api24Impl;->setDefaultLocales(Landroidx/core/os/LocaleListCompat;)V
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 2686
+    invoke-virtual {p1, v0}, Landroidx/core/os/LocaleListCompat;->get(I)Ljava/util/Locale;
+
+    move-result-object p1
+
+    invoke-static {p1}, Ljava/util/Locale;->setDefault(Ljava/util/Locale;)V
+
     return-void
 .end method
 
 .method public setHandleNativeActionModesEnabled(Z)V
     .locals 0
-    .param p1, "enabled"    # Z
 
-    .line 1095
+    .line 1443
     iput-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHandleNativeActionModes:Z
 
-    .line 1096
     return-void
 .end method
 
 .method public setLocalNightMode(I)V
-    .locals 2
-    .param p1, "mode"    # I
+    .locals 1
 
-    .line 2022
-    const/4 v0, -0x1
+    .line 2612
+    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
 
-    if-eq p1, v0, :cond_0
+    if-eq v0, p1, :cond_0
+
+    .line 2613
+    iput p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+
+    .line 2614
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBaseContextAttached:Z
 
     if-eqz p1, :cond_0
 
-    const/4 v0, 0x1
+    .line 2617
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyDayNight()Z
 
-    if-eq p1, v0, :cond_0
-
-    const/4 v0, 0x2
-
-    if-eq p1, v0, :cond_0
-
-    .line 2037
-    const-string v0, "AppCompatDelegate"
-
-    const-string v1, "setLocalNightMode() called with an unknown mode"
-
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    goto :goto_0
-
-    .line 2027
     :cond_0
-    iget v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+    return-void
+.end method
 
-    if-eq v0, p1, :cond_1
+.method public setOnBackInvokedDispatcher(Landroid/window/OnBackInvokedDispatcher;)V
+    .locals 2
 
-    .line 2028
-    iput p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mLocalNightMode:I
+    .line 349
+    invoke-super {p0, p1}, Landroidx/appcompat/app/AppCompatDelegate;->setOnBackInvokedDispatcher(Landroid/window/OnBackInvokedDispatcher;)V
 
-    .line 2029
-    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mApplyDayNightCalled:Z
+    .line 352
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    if-eqz v0, :cond_0
+
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBackCallback:Landroid/window/OnBackInvokedCallback;
+
+    if-eqz v1, :cond_0
+
+    .line 353
+    invoke-static {v0, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api33Impl;->unregisterOnBackInvokedCallback(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    const/4 v0, 0x0
+
+    .line 354
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBackCallback:Landroid/window/OnBackInvokedCallback;
+
+    :cond_0
+    if-nez p1, :cond_1
+
+    .line 357
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
+
+    instance-of v1, v0, Landroid/app/Activity;
+
+    if-eqz v1, :cond_1
+
+    check-cast v0, Landroid/app/Activity;
+
+    .line 358
+    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
 
     if-eqz v0, :cond_1
 
-    .line 2032
-    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->applyDayNight()Z
+    .line 359
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
-    .line 2040
+    check-cast p1, Landroid/app/Activity;
+
+    invoke-static {p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api33Impl;->getOnBackInvokedDispatcher(Landroid/app/Activity;)Landroid/window/OnBackInvokedDispatcher;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    goto :goto_0
+
+    .line 361
     :cond_1
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    .line 365
     :goto_0
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateBackInvokedCallbackState()V
+
     return-void
 .end method
 
 .method public setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V
-    .locals 4
-    .param p1, "toolbar"    # Landroidx/appcompat/widget/Toolbar;
+    .locals 3
 
-    .line 338
-    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    .line 599
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mHost:Ljava/lang/Object;
 
     instance-of v0, v0, Landroid/app/Activity;
 
     if-nez v0, :cond_0
 
-    .line 340
     return-void
 
-    .line 343
+    .line 604
     :cond_0
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
-    .line 344
-    .local v0, "ab":Landroidx/appcompat/app/ActionBar;
+    .line 605
     instance-of v1, v0, Landroidx/appcompat/app/WindowDecorActionBar;
 
     if-nez v1, :cond_3
 
-    .line 352
     const/4 v1, 0x0
 
+    .line 613
     iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mMenuInflater:Landroid/view/MenuInflater;
 
-    .line 355
     if-eqz v0, :cond_1
 
-    .line 356
+    .line 617
     invoke-virtual {v0}, Landroidx/appcompat/app/ActionBar;->onDestroy()V
 
-    .line 359
+    .line 619
     :cond_1
+    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+
     if-eqz p1, :cond_2
 
-    .line 360
-    new-instance v1, Landroidx/appcompat/app/ToolbarActionBar;
+    .line 622
+    new-instance v0, Landroidx/appcompat/app/ToolbarActionBar;
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOriginalWindowCallback:Landroid/view/Window$Callback;
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getTitle()Ljava/lang/CharSequence;
 
-    check-cast v2, Landroid/app/Activity;
+    move-result-object v1
 
-    .line 361
-    invoke-virtual {v2}, Landroid/app/Activity;->getTitle()Ljava/lang/CharSequence;
+    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    move-result-object v2
+    invoke-direct {v0, p1, v1, v2}, Landroidx/appcompat/app/ToolbarActionBar;-><init>(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;Landroid/view/Window$Callback;)V
 
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroid/view/Window$Callback;
+    .line 624
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
 
-    invoke-direct {v1, p1, v2, v3}, Landroidx/appcompat/app/ToolbarActionBar;-><init>(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;Landroid/view/Window$Callback;)V
+    .line 626
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    .line 362
-    .local v1, "tbab":Landroidx/appcompat/app/ToolbarActionBar;
-    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+    iget-object v0, v0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarMenuCallback;
 
-    .line 363
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    invoke-virtual {v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->setActionBarCallback(Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarMenuCallback;)V
 
-    invoke-virtual {v1}, Landroidx/appcompat/app/ToolbarActionBar;->getWrappedWindowCallback()Landroid/view/Window$Callback;
+    const/4 v0, 0x1
 
-    move-result-object v3
+    .line 628
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/Toolbar;->setBackInvokedCallbackEnabled(Z)V
 
-    invoke-virtual {v2, v3}, Landroid/view/Window;->setCallback(Landroid/view/Window$Callback;)V
-
-    .line 364
-    .end local v1    # "tbab":Landroidx/appcompat/app/ToolbarActionBar;
     goto :goto_0
 
-    .line 365
+    .line 631
     :cond_2
-    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionBar:Landroidx/appcompat/app/ActionBar;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;
 
-    .line 367
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    invoke-virtual {p1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl$AppCompatWindowCallback;->setActionBarCallback(Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarMenuCallback;)V
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatWindowCallback:Landroid/view/Window$Callback;
-
-    invoke-virtual {v1, v2}, Landroid/view/Window;->setCallback(Landroid/view/Window$Callback;)V
-
-    .line 370
+    .line 634
     :goto_0
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->invalidateOptionsMenu()V
 
-    .line 371
     return-void
 
-    .line 345
+    .line 606
     :cond_3
-    new-instance v1, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v2, "This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead."
+    const-string v0, "This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead."
 
-    invoke-direct {v1, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw v1
+    throw p1
+.end method
+
+.method public setTheme(I)V
+    .locals 0
+
+    .line 817
+    iput p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mThemeResId:I
+
+    return-void
 .end method
 
 .method public final setTitle(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "title"    # Ljava/lang/CharSequence;
 
-    .line 837
+    .line 1184
     iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTitle:Ljava/lang/CharSequence;
 
-    .line 839
+    .line 1186
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDecorContentParent:Landroidx/appcompat/widget/DecorContentParent;
 
     if-eqz v0, :cond_0
 
-    .line 840
+    .line 1187
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorContentParent;->setWindowTitle(Ljava/lang/CharSequence;)V
 
-    goto :goto_0
+    return-void
 
-    .line 841
+    .line 1188
     :cond_0
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
@@ -5586,34 +7030,32 @@
 
     if-eqz v0, :cond_1
 
-    .line 842
+    .line 1189
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->peekSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/app/ActionBar;->setWindowTitle(Ljava/lang/CharSequence;)V
 
-    goto :goto_0
+    return-void
 
-    .line 843
+    .line 1190
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTitleView:Landroid/widget/TextView;
 
     if-eqz v0, :cond_2
 
-    .line 844
+    .line 1191
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 846
     :cond_2
-    :goto_0
     return-void
 .end method
 
 .method final shouldAnimateActionModeView()Z
     .locals 1
 
-    .line 1090
+    .line 1438
     iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecorInstalled:Z
 
     if-eqz v0, :cond_0
@@ -5622,7 +7064,7 @@
 
     if-eqz v0, :cond_0
 
-    invoke-static {v0}, Landroidx/core/view/ViewCompat;->isLaidOut(Landroid/view/View;)Z
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->isLaidOut()Z
 
     move-result v0
 
@@ -5630,822 +7072,1004 @@
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
-.method public startSupportActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
-    .locals 4
-    .param p1, "callback"    # Landroidx/appcompat/view/ActionMode$Callback;
+.method shouldRegisterBackInvokedCallback()Z
+    .locals 3
 
-    .line 901
+    .line 1464
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return v1
+
+    .line 1468
+    :cond_0
+    invoke-virtual {p0, v1, v1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getPanelState(IZ)Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;
+
+    move-result-object v0
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_1
+
+    .line 1469
+    iget-boolean v0, v0, Landroidx/appcompat/app/AppCompatDelegateImpl$PanelFeatureState;->isOpen:Z
+
+    if-eqz v0, :cond_1
+
+    return v2
+
+    .line 1473
+    :cond_1
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+
+    if-eqz v0, :cond_2
+
+    return v2
+
+    :cond_2
+    return v1
+.end method
+
+.method public startSupportActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
+    .locals 2
+
     if-eqz p1, :cond_3
 
-    .line 905
+    .line 1252
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
     if-eqz v0, :cond_0
 
-    .line 906
+    .line 1253
     invoke-virtual {v0}, Landroidx/appcompat/view/ActionMode;->finish()V
 
-    .line 909
+    .line 1256
     :cond_0
     new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;
 
     invoke-direct {v0, p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroidx/appcompat/view/ActionMode$Callback;)V
 
-    .line 911
-    .local v0, "wrappedCallback":Landroidx/appcompat/view/ActionMode$Callback;
+    .line 1258
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getSupportActionBar()Landroidx/appcompat/app/ActionBar;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 912
-    .local v1, "ab":Landroidx/appcompat/app/ActionBar;
+    if-eqz p1, :cond_1
+
+    .line 1260
+    invoke-virtual {p1, v0}, Landroidx/appcompat/app/ActionBar;->startActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+
+    if-eqz p1, :cond_1
+
+    .line 1261
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
+
     if-eqz v1, :cond_1
 
-    .line 913
-    invoke-virtual {v1, v0}, Landroidx/appcompat/app/ActionBar;->startActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
+    .line 1262
+    invoke-interface {v1, p1}, Landroidx/appcompat/app/AppCompatCallback;->onSupportActionModeStarted(Landroidx/appcompat/view/ActionMode;)V
 
-    move-result-object v2
-
-    iput-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
-
-    .line 914
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
-
-    if-eqz v2, :cond_1
-
-    iget-object v3, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
-
-    if-eqz v3, :cond_1
-
-    .line 915
-    invoke-interface {v3, v2}, Landroidx/appcompat/app/AppCompatCallback;->onSupportActionModeStarted(Landroidx/appcompat/view/ActionMode;)V
-
-    .line 919
+    .line 1266
     :cond_1
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    if-nez v2, :cond_2
+    if-nez p1, :cond_2
 
-    .line 921
+    .line 1268
     invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->startSupportActionModeFromWindow(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
 
-    move-result-object v2
+    move-result-object p1
 
-    iput-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    .line 924
+    .line 1272
     :cond_2
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateBackInvokedCallbackState()V
 
-    return-object v2
+    .line 1274
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    .line 902
-    .end local v0    # "wrappedCallback":Landroidx/appcompat/view/ActionMode$Callback;
-    .end local v1    # "ab":Landroidx/appcompat/app/ActionBar;
+    return-object p1
+
+    .line 1249
     :cond_3
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "ActionMode callback can not be null."
+    const-string v0, "ActionMode callback can not be null."
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method startSupportActionModeFromWindow(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
-    .locals 10
-    .param p1, "callback"    # Landroidx/appcompat/view/ActionMode$Callback;
+    .locals 7
 
-    .line 936
+    .line 1285
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->endOnGoingFadeAnimation()V
 
-    .line 937
+    .line 1286
     iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
     if-eqz v0, :cond_0
 
-    .line 938
+    .line 1287
     invoke-virtual {v0}, Landroidx/appcompat/view/ActionMode;->finish()V
 
-    .line 941
+    .line 1290
     :cond_0
     instance-of v0, p1, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;
 
     if-nez v0, :cond_1
 
-    .line 943
+    .line 1292
     new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;
 
     invoke-direct {v0, p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl$ActionModeCallbackWrapperV9;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;Landroidx/appcompat/view/ActionMode$Callback;)V
 
     move-object p1, v0
 
-    .line 946
+    .line 1296
     :cond_1
-    const/4 v0, 0x0
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
 
-    .line 947
-    .local v0, "mode":Landroidx/appcompat/view/ActionMode;
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
+    const/4 v1, 0x0
 
-    if-eqz v1, :cond_2
+    if-eqz v0, :cond_2
 
-    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsDestroyed:Z
+    iget-boolean v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDestroyed:Z
 
     if-nez v2, :cond_2
 
-    .line 949
+    .line 1298
     :try_start_0
-    invoke-interface {v1, p1}, Landroidx/appcompat/app/AppCompatCallback;->onWindowStartingSupportActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
+    invoke-interface {v0, p1}, Landroidx/appcompat/app/AppCompatCallback;->onWindowStartingSupportActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
 
-    move-result-object v1
+    move-result-object v0
     :try_end_0
     .catch Ljava/lang/AbstractMethodError; {:try_start_0 .. :try_end_0} :catch_0
 
-    move-object v0, v1
-
-    .line 952
     goto :goto_0
 
-    .line 950
     :catch_0
-    move-exception v1
-
-    .line 955
     :cond_2
+    move-object v0, v1
+
     :goto_0
     if-eqz v0, :cond_3
 
-    .line 956
+    .line 1305
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
     goto/16 :goto_5
 
-    .line 958
+    .line 1307
     :cond_3
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    const/4 v3, 0x1
 
-    const/4 v4, 0x1
+    if-nez v0, :cond_6
 
-    if-nez v1, :cond_6
+    .line 1308
+    iget-boolean v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
 
-    .line 959
-    iget-boolean v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mIsFloating:Z
+    if-eqz v0, :cond_5
 
-    if-eqz v1, :cond_5
+    .line 1310
+    new-instance v0, Landroid/util/TypedValue;
 
-    .line 961
-    new-instance v1, Landroid/util/TypedValue;
+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    invoke-direct {v1}, Landroid/util/TypedValue;-><init>()V
+    .line 1311
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 962
-    .local v1, "outValue":Landroid/util/TypedValue;
+    invoke-virtual {v4}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v4
+
+    .line 1312
+    sget v5, Landroidx/appcompat/R$attr;->actionBarTheme:I
+
+    invoke-virtual {v4, v5, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+
+    .line 1315
+    iget v5, v0, Landroid/util/TypedValue;->resourceId:I
+
+    if-eqz v5, :cond_4
+
+    .line 1316
     iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    invoke-virtual {v5}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+    invoke-virtual {v5}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v5
 
-    .line 963
-    .local v5, "baseTheme":Landroid/content/res/Resources$Theme;
-    sget v6, Landroidx/appcompat/R$attr;->actionBarTheme:I
+    invoke-virtual {v5}, Landroid/content/res/Resources;->newTheme()Landroid/content/res/Resources$Theme;
 
-    invoke-virtual {v5, v6, v1, v4}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+    move-result-object v5
 
-    .line 966
-    iget v6, v1, Landroid/util/TypedValue;->resourceId:I
+    .line 1317
+    invoke-virtual {v5, v4}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
 
-    if-eqz v6, :cond_4
+    .line 1318
+    iget v4, v0, Landroid/util/TypedValue;->resourceId:I
 
-    .line 967
+    invoke-virtual {v5, v4, v3}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
+
+    .line 1320
+    new-instance v4, Landroidx/appcompat/view/ContextThemeWrapper;
+
     iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    invoke-direct {v4, v6, v2}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
+
+    .line 1321
+    invoke-virtual {v4}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v6
 
-    invoke-virtual {v6}, Landroid/content/res/Resources;->newTheme()Landroid/content/res/Resources$Theme;
-
-    move-result-object v6
-
-    .line 968
-    .local v6, "actionBarTheme":Landroid/content/res/Resources$Theme;
     invoke-virtual {v6, v5}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
 
-    .line 969
-    iget v7, v1, Landroid/util/TypedValue;->resourceId:I
-
-    invoke-virtual {v6, v7, v4}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
-
-    .line 971
-    new-instance v7, Landroidx/appcompat/view/ContextThemeWrapper;
-
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    invoke-direct {v7, v8, v3}, Landroidx/appcompat/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
-
-    .line 972
-    .local v7, "actionBarContext":Landroid/content/Context;
-    invoke-virtual {v7}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
-
-    move-result-object v8
-
-    invoke-virtual {v8, v6}, Landroid/content/res/Resources$Theme;->setTo(Landroid/content/res/Resources$Theme;)V
-
-    .line 973
-    .end local v6    # "actionBarTheme":Landroid/content/res/Resources$Theme;
     goto :goto_1
 
-    .line 974
-    .end local v7    # "actionBarContext":Landroid/content/Context;
+    .line 1323
     :cond_4
-    iget-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
 
-    .line 977
-    .restart local v7    # "actionBarContext":Landroid/content/Context;
+    .line 1326
     :goto_1
-    new-instance v6, Landroidx/appcompat/widget/ActionBarContextView;
+    new-instance v5, Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-direct {v6, v7}, Landroidx/appcompat/widget/ActionBarContextView;-><init>(Landroid/content/Context;)V
-
-    iput-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
-
-    .line 978
-    new-instance v6, Landroid/widget/PopupWindow;
-
-    sget v8, Landroidx/appcompat/R$attr;->actionModePopupWindowStyle:I
-
-    invoke-direct {v6, v7, v2, v8}, Landroid/widget/PopupWindow;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    iput-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
-
-    .line 980
-    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
-
-    const/4 v8, 0x2
-
-    invoke-static {v6, v8}, Landroidx/core/widget/PopupWindowCompat;->setWindowLayoutType(Landroid/widget/PopupWindow;I)V
-
-    .line 982
-    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
-
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
-
-    invoke-virtual {v6, v8}, Landroid/widget/PopupWindow;->setContentView(Landroid/view/View;)V
-
-    .line 983
-    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
-
-    const/4 v8, -0x1
-
-    invoke-virtual {v6, v8}, Landroid/widget/PopupWindow;->setWidth(I)V
-
-    .line 985
-    invoke-virtual {v7}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
-
-    move-result-object v6
-
-    sget v8, Landroidx/appcompat/R$attr;->actionBarSize:I
-
-    invoke-virtual {v6, v8, v1, v4}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
-
-    .line 987
-    iget v6, v1, Landroid/util/TypedValue;->data:I
-
-    .line 988
-    invoke-virtual {v7}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v8
-
-    invoke-virtual {v8}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v8
-
-    .line 987
-    invoke-static {v6, v8}, Landroid/util/TypedValue;->complexToDimensionPixelSize(ILandroid/util/DisplayMetrics;)I
-
-    move-result v6
-
-    .line 989
-    .local v6, "height":I
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
-
-    invoke-virtual {v8, v6}, Landroidx/appcompat/widget/ActionBarContextView;->setContentHeight(I)V
-
-    .line 990
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
-
-    const/4 v9, -0x2
-
-    invoke-virtual {v8, v9}, Landroid/widget/PopupWindow;->setHeight(I)V
-
-    .line 991
-    new-instance v8, Landroidx/appcompat/app/AppCompatDelegateImpl$6;
-
-    invoke-direct {v8, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$6;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
-
-    iput-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mShowActionModePopup:Ljava/lang/Runnable;
-
-    .line 1021
-    .end local v1    # "outValue":Landroid/util/TypedValue;
-    .end local v5    # "baseTheme":Landroid/content/res/Resources$Theme;
-    .end local v6    # "height":I
-    .end local v7    # "actionBarContext":Landroid/content/Context;
-    goto :goto_2
-
-    .line 1022
-    :cond_5
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
-
-    sget v5, Landroidx/appcompat/R$id;->action_mode_bar_stub:I
-
-    .line 1023
-    invoke-virtual {v1, v5}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    check-cast v1, Landroidx/appcompat/widget/ViewStubCompat;
-
-    .line 1024
-    .local v1, "stub":Landroidx/appcompat/widget/ViewStubCompat;
-    if-eqz v1, :cond_6
-
-    .line 1026
-    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getActionBarThemedContext()Landroid/content/Context;
-
-    move-result-object v5
-
-    invoke-static {v5}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
-
-    move-result-object v5
-
-    invoke-virtual {v1, v5}, Landroidx/appcompat/widget/ViewStubCompat;->setLayoutInflater(Landroid/view/LayoutInflater;)V
-
-    .line 1027
-    invoke-virtual {v1}, Landroidx/appcompat/widget/ViewStubCompat;->inflate()Landroid/view/View;
-
-    move-result-object v5
-
-    check-cast v5, Landroidx/appcompat/widget/ActionBarContextView;
+    invoke-direct {v5, v4}, Landroidx/appcompat/widget/ActionBarContextView;-><init>(Landroid/content/Context;)V
 
     iput-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    .line 1032
-    .end local v1    # "stub":Landroidx/appcompat/widget/ViewStubCompat;
-    :cond_6
-    :goto_2
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 1327
+    new-instance v5, Landroid/widget/PopupWindow;
 
-    if-eqz v1, :cond_b
+    sget v6, Landroidx/appcompat/R$attr;->actionModePopupWindowStyle:I
 
-    .line 1033
-    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->endOnGoingFadeAnimation()V
+    invoke-direct {v5, v4, v1, v6}, Landroid/widget/PopupWindow;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    .line 1034
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    iput-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
-    invoke-virtual {v1}, Landroidx/appcompat/widget/ActionBarContextView;->killMode()V
+    const/4 v6, 0x2
 
-    .line 1035
-    new-instance v1, Landroidx/appcompat/view/StandaloneActionMode;
+    .line 1329
+    invoke-static {v5, v6}, Landroidx/core/widget/PopupWindowCompat;->setWindowLayoutType(Landroid/widget/PopupWindow;I)V
 
-    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
-
-    invoke-virtual {v5}, Landroidx/appcompat/widget/ActionBarContextView;->getContext()Landroid/content/Context;
-
-    move-result-object v5
+    .line 1331
+    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
     iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    iget-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
+    invoke-virtual {v5, v6}, Landroid/widget/PopupWindow;->setContentView(Landroid/view/View;)V
 
-    if-nez v7, :cond_7
+    .line 1332
+    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
+
+    const/4 v6, -0x1
+
+    invoke-virtual {v5, v6}, Landroid/widget/PopupWindow;->setWidth(I)V
+
+    .line 1334
+    invoke-virtual {v4}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v5
+
+    sget v6, Landroidx/appcompat/R$attr;->actionBarSize:I
+
+    invoke-virtual {v5, v6, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
+
+    .line 1336
+    iget v0, v0, Landroid/util/TypedValue;->data:I
+
+    .line 1337
+    invoke-virtual {v4}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v4
+
+    .line 1336
+    invoke-static {v0, v4}, Landroid/util/TypedValue;->complexToDimensionPixelSize(ILandroid/util/DisplayMetrics;)I
+
+    move-result v0
+
+    .line 1338
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    invoke-virtual {v4, v0}, Landroidx/appcompat/widget/ActionBarContextView;->setContentHeight(I)V
+
+    .line 1339
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
+
+    const/4 v4, -0x2
+
+    invoke-virtual {v0, v4}, Landroid/widget/PopupWindow;->setHeight(I)V
+
+    .line 1340
+    new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$6;
+
+    invoke-direct {v0, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$6;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mShowActionModePopup:Ljava/lang/Runnable;
+
+    goto :goto_2
+
+    .line 1371
+    :cond_5
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
+
+    sget v4, Landroidx/appcompat/R$id;->action_mode_bar_stub:I
+
+    invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/appcompat/widget/ViewStubCompat;
+
+    if-eqz v0, :cond_6
+
+    .line 1374
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->getActionBarThemedContext()Landroid/content/Context;
+
+    move-result-object v4
+
+    invoke-static {v4}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Landroidx/appcompat/widget/ViewStubCompat;->setLayoutInflater(Landroid/view/LayoutInflater;)V
+
+    .line 1375
+    invoke-virtual {v0}, Landroidx/appcompat/widget/ViewStubCompat;->inflate()Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/appcompat/widget/ActionBarContextView;
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    .line 1380
+    :cond_6
+    :goto_2
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    if-eqz v0, :cond_b
+
+    .line 1381
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->endOnGoingFadeAnimation()V
+
+    .line 1382
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarContextView;->killMode()V
+
+    .line 1383
+    new-instance v0, Landroidx/appcompat/view/StandaloneActionMode;
+
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    invoke-virtual {v4}, Landroidx/appcompat/widget/ActionBarContextView;->getContext()Landroid/content/Context;
+
+    move-result-object v4
+
+    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
+
+    if-nez v6, :cond_7
 
     goto :goto_3
 
     :cond_7
-    const/4 v4, 0x0
+    move v3, v2
 
     :goto_3
-    invoke-direct {v1, v5, v6, p1, v4}, Landroidx/appcompat/view/StandaloneActionMode;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/ActionBarContextView;Landroidx/appcompat/view/ActionMode$Callback;Z)V
+    invoke-direct {v0, v4, v5, p1, v3}, Landroidx/appcompat/view/StandaloneActionMode;-><init>(Landroid/content/Context;Landroidx/appcompat/widget/ActionBarContextView;Landroidx/appcompat/view/ActionMode$Callback;Z)V
 
-    move-object v0, v1
-
-    .line 1037
+    .line 1385
     invoke-virtual {v0}, Landroidx/appcompat/view/ActionMode;->getMenu()Landroid/view/Menu;
 
-    move-result-object v1
+    move-result-object v3
 
-    invoke-interface {p1, v0, v1}, Landroidx/appcompat/view/ActionMode$Callback;->onCreateActionMode(Landroidx/appcompat/view/ActionMode;Landroid/view/Menu;)Z
+    invoke-interface {p1, v0, v3}, Landroidx/appcompat/view/ActionMode$Callback;->onCreateActionMode(Landroidx/appcompat/view/ActionMode;Landroid/view/Menu;)Z
 
-    move-result v1
+    move-result p1
 
-    if-eqz v1, :cond_a
+    if-eqz p1, :cond_a
 
-    .line 1038
+    .line 1386
     invoke-virtual {v0}, Landroidx/appcompat/view/ActionMode;->invalidate()V
 
-    .line 1039
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 1387
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v1, v0}, Landroidx/appcompat/widget/ActionBarContextView;->initForMode(Landroidx/appcompat/view/ActionMode;)V
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContextView;->initForMode(Landroidx/appcompat/view/ActionMode;)V
 
-    .line 1040
+    .line 1388
     iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    .line 1042
+    .line 1390
     invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->shouldAnimateActionModeView()Z
 
-    move-result v1
+    move-result p1
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    const/high16 v0, 0x3f800000    # 1.0f
 
-    if-eqz v1, :cond_8
+    if-eqz p1, :cond_8
 
-    .line 1043
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 1391
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    const/4 v3, 0x0
+    const/4 v1, 0x0
 
-    invoke-virtual {v1, v3}, Landroidx/appcompat/widget/ActionBarContextView;->setAlpha(F)V
+    invoke-virtual {p1, v1}, Landroidx/appcompat/widget/ActionBarContextView;->setAlpha(F)V
 
-    .line 1044
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 1392
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-static {v1}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-virtual {v1, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->alpha(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-virtual {p1, v0}, Landroidx/core/view/ViewPropertyAnimatorCompat;->alpha(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    move-result-object v1
+    move-result-object p1
 
-    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFadeAnim:Landroidx/core/view/ViewPropertyAnimatorCompat;
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFadeAnim:Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    .line 1045
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mFadeAnim:Landroidx/core/view/ViewPropertyAnimatorCompat;
+    .line 1393
+    new-instance v0, Landroidx/appcompat/app/AppCompatDelegateImpl$7;
 
-    new-instance v2, Landroidx/appcompat/app/AppCompatDelegateImpl$7;
+    invoke-direct {v0, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$7;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
 
-    invoke-direct {v2, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$7;-><init>(Landroidx/appcompat/app/AppCompatDelegateImpl;)V
-
-    invoke-virtual {v1, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->setListener(Landroidx/core/view/ViewPropertyAnimatorListener;)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-virtual {p1, v0}, Landroidx/core/view/ViewPropertyAnimatorCompat;->setListener(Landroidx/core/view/ViewPropertyAnimatorListener;)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
     goto :goto_4
 
-    .line 1064
+    .line 1410
     :cond_8
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ActionBarContextView;->setAlpha(F)V
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContextView;->setAlpha(F)V
 
-    .line 1065
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 1411
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v1, v3}, Landroidx/appcompat/widget/ActionBarContextView;->setVisibility(I)V
+    invoke-virtual {p1, v2}, Landroidx/appcompat/widget/ActionBarContextView;->setVisibility(I)V
 
-    .line 1066
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 1412
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    const/16 v2, 0x20
+    invoke-virtual {p1}, Landroidx/appcompat/widget/ActionBarContextView;->getParent()Landroid/view/ViewParent;
 
-    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ActionBarContextView;->sendAccessibilityEvent(I)V
+    move-result-object p1
 
-    .line 1068
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    instance-of p1, p1, Landroid/view/View;
 
-    invoke-virtual {v1}, Landroidx/appcompat/widget/ActionBarContextView;->getParent()Landroid/view/ViewParent;
+    if-eqz p1, :cond_9
 
-    move-result-object v1
+    .line 1413
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    instance-of v1, v1, Landroid/view/View;
+    invoke-virtual {p1}, Landroidx/appcompat/widget/ActionBarContextView;->getParent()Landroid/view/ViewParent;
 
-    if-eqz v1, :cond_9
+    move-result-object p1
 
-    .line 1069
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    check-cast p1, Landroid/view/View;
 
-    invoke-virtual {v1}, Landroidx/appcompat/widget/ActionBarContextView;->getParent()Landroid/view/ViewParent;
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
 
-    move-result-object v1
-
-    check-cast v1, Landroid/view/View;
-
-    invoke-static {v1}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
-
-    .line 1073
+    .line 1417
     :cond_9
     :goto_4
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModePopup:Landroid/widget/PopupWindow;
 
-    if-eqz v1, :cond_b
+    if-eqz p1, :cond_b
 
-    .line 1074
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
+    .line 1418
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mWindow:Landroid/view/Window;
 
-    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v1
+    move-result-object p1
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mShowActionModePopup:Ljava/lang/Runnable;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mShowActionModePopup:Ljava/lang/Runnable;
 
-    invoke-virtual {v1, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {p1, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
     goto :goto_5
 
-    .line 1077
+    .line 1421
     :cond_a
-    iput-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+    iput-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    .line 1081
+    .line 1425
     :cond_b
     :goto_5
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
 
-    if-eqz v1, :cond_c
+    if-eqz p1, :cond_c
 
-    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mAppCompatCallback:Landroidx/appcompat/app/AppCompatCallback;
 
-    if-eqz v2, :cond_c
+    if-eqz v0, :cond_c
 
-    .line 1082
-    invoke-interface {v2, v1}, Landroidx/appcompat/app/AppCompatCallback;->onSupportActionModeStarted(Landroidx/appcompat/view/ActionMode;)V
+    .line 1426
+    invoke-interface {v0, p1}, Landroidx/appcompat/app/AppCompatCallback;->onSupportActionModeStarted(Landroidx/appcompat/view/ActionMode;)V
 
-    .line 1084
+    .line 1430
     :cond_c
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateBackInvokedCallbackState()V
 
-    return-object v1
+    .line 1432
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionMode:Landroidx/appcompat/view/ActionMode;
+
+    return-object p1
 .end method
 
-.method updateStatusGuard(I)I
-    .locals 11
-    .param p1, "insetTop"    # I
+.method updateBackInvokedCallbackState()V
+    .locals 2
 
-    .line 1881
+    .line 369
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_1
+
+    .line 370
+    invoke-virtual {p0}, Landroidx/appcompat/app/AppCompatDelegateImpl;->shouldRegisterBackInvokedCallback()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    .line 371
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBackCallback:Landroid/window/OnBackInvokedCallback;
+
+    if-nez v1, :cond_0
+
+    .line 372
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    invoke-static {v0, p0}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api33Impl;->registerOnBackPressedCallback(Ljava/lang/Object;Landroidx/appcompat/app/AppCompatDelegateImpl;)Landroid/window/OnBackInvokedCallback;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBackCallback:Landroid/window/OnBackInvokedCallback;
+
+    return-void
+
+    :cond_0
+    if-nez v0, :cond_1
+
+    .line 373
+    iget-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBackCallback:Landroid/window/OnBackInvokedCallback;
+
+    if-eqz v0, :cond_1
+
+    .line 374
+    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mDispatcher:Landroid/window/OnBackInvokedDispatcher;
+
+    invoke-static {v1, v0}, Landroidx/appcompat/app/AppCompatDelegateImpl$Api33Impl;->unregisterOnBackInvokedCallback(Ljava/lang/Object;Ljava/lang/Object;)V
+
     const/4 v0, 0x0
 
-    .line 1883
-    .local v0, "showStatusGuard":Z
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 375
+    iput-object v0, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mBackCallback:Landroid/window/OnBackInvokedCallback;
 
-    const/4 v2, 0x0
+    :cond_1
+    return-void
+.end method
 
-    if-eqz v1, :cond_8
+.method final updateStatusGuard(Landroidx/core/view/WindowInsetsCompat;Landroid/graphics/Rect;)I
+    .locals 10
 
-    .line 1884
-    invoke-virtual {v1}, Landroidx/appcompat/widget/ActionBarContextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    const/4 v0, 0x0
 
-    move-result-object v1
+    if-eqz p1, :cond_0
 
-    instance-of v1, v1, Landroid/view/ViewGroup$MarginLayoutParams;
+    .line 2305
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetTop()I
 
-    if-eqz v1, :cond_8
+    move-result v1
 
-    .line 1885
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    goto :goto_0
 
-    .line 1886
-    invoke-virtual {v1}, Landroidx/appcompat/widget/ActionBarContextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    :cond_0
+    if-eqz p2, :cond_1
 
-    move-result-object v1
+    .line 2307
+    iget v1, p2, Landroid/graphics/Rect;->top:I
 
-    check-cast v1, Landroid/view/ViewGroup$MarginLayoutParams;
+    goto :goto_0
 
-    .line 1887
-    .local v1, "mlp":Landroid/view/ViewGroup$MarginLayoutParams;
-    const/4 v3, 0x0
+    :cond_1
+    move v1, v0
 
-    .line 1889
-    .local v3, "mlpChanged":Z
+    .line 2312
+    :goto_0
+    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    const/16 v3, 0x8
+
+    if-eqz v2, :cond_10
+
+    .line 2313
+    invoke-virtual {v2}, Landroidx/appcompat/widget/ActionBarContextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    instance-of v2, v2, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v2, :cond_10
+
+    .line 2314
+    iget-object v2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    .line 2315
+    invoke-virtual {v2}, Landroidx/appcompat/widget/ActionBarContextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    .line 2318
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
 
     invoke-virtual {v4}, Landroidx/appcompat/widget/ActionBarContextView;->isShown()Z
 
     move-result v4
 
-    if-eqz v4, :cond_6
+    const/4 v5, 0x1
 
-    .line 1890
+    if-eqz v4, :cond_e
+
+    .line 2319
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTempRect1:Landroid/graphics/Rect;
 
-    if-nez v4, :cond_0
+    if-nez v4, :cond_2
 
-    .line 1891
+    .line 2320
     new-instance v4, Landroid/graphics/Rect;
 
     invoke-direct {v4}, Landroid/graphics/Rect;-><init>()V
 
     iput-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTempRect1:Landroid/graphics/Rect;
 
-    .line 1892
+    .line 2321
     new-instance v4, Landroid/graphics/Rect;
 
     invoke-direct {v4}, Landroid/graphics/Rect;-><init>()V
 
     iput-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTempRect2:Landroid/graphics/Rect;
 
-    .line 1894
-    :cond_0
+    .line 2323
+    :cond_2
     iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTempRect1:Landroid/graphics/Rect;
 
-    .line 1895
-    .local v4, "insets":Landroid/graphics/Rect;
-    iget-object v5, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTempRect2:Landroid/graphics/Rect;
+    .line 2324
+    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mTempRect2:Landroid/graphics/Rect;
 
-    .line 1896
-    .local v5, "localInsets":Landroid/graphics/Rect;
-    invoke-virtual {v4, v2, p1, v2, v2}, Landroid/graphics/Rect;->set(IIII)V
+    if-nez p1, :cond_3
 
-    .line 1898
-    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
-
-    invoke-static {v6, v4, v5}, Landroidx/appcompat/widget/ViewUtils;->computeFitSystemWindows(Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Rect;)V
-
-    .line 1899
-    iget v6, v5, Landroid/graphics/Rect;->top:I
-
-    if-nez v6, :cond_1
-
-    move v6, p1
-
-    goto :goto_0
-
-    :cond_1
-    const/4 v6, 0x0
-
-    .line 1900
-    .local v6, "newMargin":I
-    :goto_0
-    iget v7, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
-
-    if-eq v7, v6, :cond_3
-
-    .line 1901
-    const/4 v3, 0x1
-
-    .line 1902
-    iput p1, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
-
-    .line 1904
-    iget-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
-
-    if-nez v7, :cond_2
-
-    .line 1905
-    new-instance v7, Landroid/view/View;
-
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    invoke-direct {v7, v8}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    iput-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
-
-    .line 1906
-    iget-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
-
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
-
-    invoke-virtual {v8}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v8
-
-    sget v9, Landroidx/appcompat/R$color;->abc_input_method_navigation_guard:I
-
-    .line 1907
-    invoke-virtual {v8, v9}, Landroid/content/res/Resources;->getColor(I)I
-
-    move-result v8
-
-    .line 1906
-    invoke-virtual {v7, v8}, Landroid/view/View;->setBackgroundColor(I)V
-
-    .line 1908
-    iget-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
-
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
-
-    new-instance v9, Landroid/view/ViewGroup$LayoutParams;
-
-    const/4 v10, -0x1
-
-    invoke-direct {v9, v10, p1}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v7, v8, v10, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    .line 2326
+    invoke-virtual {v4, p2}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
 
     goto :goto_1
 
-    .line 1912
-    :cond_2
-    invoke-virtual {v7}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
-
-    move-result-object v7
-
-    .line 1913
-    .local v7, "lp":Landroid/view/ViewGroup$LayoutParams;
-    iget v8, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    if-eq v8, p1, :cond_3
-
-    .line 1914
-    iput p1, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    .line 1915
-    iget-object v8, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
-
-    invoke-virtual {v8, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 1922
-    .end local v7    # "lp":Landroid/view/ViewGroup$LayoutParams;
+    .line 2329
     :cond_3
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetLeft()I
+
+    move-result p2
+
+    .line 2330
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetTop()I
+
+    move-result v7
+
+    .line 2331
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetRight()I
+
+    move-result v8
+
+    .line 2332
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetBottom()I
+
+    move-result p1
+
+    .line 2328
+    invoke-virtual {v4, p2, v7, v8, p1}, Landroid/graphics/Rect;->set(IIII)V
+
+    .line 2335
     :goto_1
-    iget-object v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
 
-    if-eqz v7, :cond_4
+    invoke-static {p1, v4, v6}, Landroidx/appcompat/widget/ViewUtils;->computeFitSystemWindows(Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Rect;)V
 
-    const/4 v7, 0x1
+    .line 2336
+    iget p1, v4, Landroid/graphics/Rect;->top:I
+
+    .line 2337
+    iget p2, v4, Landroid/graphics/Rect;->left:I
+
+    .line 2338
+    iget v4, v4, Landroid/graphics/Rect;->right:I
+
+    .line 2343
+    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
+
+    invoke-static {v6}, Landroidx/core/view/ViewCompat;->getRootWindowInsets(Landroid/view/View;)Landroidx/core/view/WindowInsetsCompat;
+
+    move-result-object v6
+
+    if-nez v6, :cond_4
+
+    move v7, v0
 
     goto :goto_2
 
+    .line 2345
     :cond_4
-    const/4 v7, 0x0
+    invoke-virtual {v6}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetLeft()I
+
+    move-result v7
 
     :goto_2
-    move v0, v7
+    if-nez v6, :cond_5
 
-    .line 1928
-    iget-boolean v7, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
+    move v6, v0
 
-    if-nez v7, :cond_5
-
-    if-eqz v0, :cond_5
-
-    .line 1929
-    const/4 p1, 0x0
-
-    .line 1931
-    .end local v4    # "insets":Landroid/graphics/Rect;
-    .end local v5    # "localInsets":Landroid/graphics/Rect;
-    .end local v6    # "newMargin":I
-    :cond_5
     goto :goto_3
 
-    .line 1933
-    :cond_6
-    iget v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+    .line 2347
+    :cond_5
+    invoke-virtual {v6}, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetRight()I
 
-    if-eqz v4, :cond_7
+    move-result v6
 
-    .line 1934
-    const/4 v3, 0x1
-
-    .line 1935
-    iput v2, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
-
-    .line 1938
-    :cond_7
+    .line 2349
     :goto_3
-    if-eqz v3, :cond_8
+    iget v8, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 1939
-    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+    if-ne v8, p1, :cond_7
 
-    invoke-virtual {v4, v1}, Landroidx/appcompat/widget/ActionBarContextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    iget v8, v2, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 1943
-    .end local v1    # "mlp":Landroid/view/ViewGroup$MarginLayoutParams;
-    .end local v3    # "mlpChanged":Z
-    :cond_8
-    iget-object v1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+    if-ne v8, p2, :cond_7
 
-    if-eqz v1, :cond_a
+    iget v8, v2, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    .line 1944
-    if-eqz v0, :cond_9
+    if-eq v8, v4, :cond_6
 
     goto :goto_4
 
-    :cond_9
-    const/16 v2, 0x8
+    :cond_6
+    move p2, v0
 
+    goto :goto_5
+
+    .line 2352
+    :cond_7
     :goto_4
-    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+    iput p1, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 1947
+    .line 2353
+    iput p2, v2, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    .line 2354
+    iput v4, v2, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    move p2, v5
+
+    :goto_5
+    if-lez p1, :cond_8
+
+    .line 2357
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    if-nez p1, :cond_8
+
+    .line 2358
+    new-instance p1, Landroid/view/View;
+
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mContext:Landroid/content/Context;
+
+    invoke-direct {p1, v4}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    iput-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    .line 2359
+    invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
+
+    .line 2360
+    new-instance p1, Landroid/widget/FrameLayout$LayoutParams;
+
+    iget v4, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    const/16 v8, 0x33
+
+    const/4 v9, -0x1
+
+    invoke-direct {p1, v9, v4, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 2362
+    iput v7, p1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    .line 2363
+    iput v6, p1, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    .line 2364
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mSubDecor:Landroid/view/ViewGroup;
+
+    iget-object v6, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    invoke-virtual {v4, v6, v9, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_6
+
+    .line 2365
+    :cond_8
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    if-eqz p1, :cond_a
+
+    .line 2367
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    .line 2368
+    iget v4, p1, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    iget v8, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    if-ne v4, v8, :cond_9
+
+    iget v4, p1, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    if-ne v4, v7, :cond_9
+
+    iget v4, p1, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    if-eq v4, v6, :cond_a
+
+    .line 2370
+    :cond_9
+    iget v4, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    iput v4, p1, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
+
+    .line 2371
+    iput v7, p1, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
+
+    .line 2372
+    iput v6, p1, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    .line 2373
+    iget-object v4, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    invoke-virtual {v4, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 2379
     :cond_a
-    return p1
+    :goto_6
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    if-eqz p1, :cond_b
+
+    goto :goto_7
+
+    :cond_b
+    move v5, v0
+
+    :goto_7
+    if-eqz v5, :cond_c
+
+    .line 2381
+    invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
+
+    move-result p1
+
+    if-eqz p1, :cond_c
+
+    .line 2383
+    iget-object p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/AppCompatDelegateImpl;->updateStatusGuardColor(Landroid/view/View;)V
+
+    .line 2390
+    :cond_c
+    iget-boolean p1, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mOverlayActionMode:Z
+
+    if-nez p1, :cond_d
+
+    if-eqz v5, :cond_d
+
+    move v1, v0
+
+    :cond_d
+    move p1, v5
+
+    move v5, p2
+
+    goto :goto_8
+
+    .line 2395
+    :cond_e
+    iget p1, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    if-eqz p1, :cond_f
+
+    .line 2397
+    iput v0, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    move p1, v0
+
+    goto :goto_8
+
+    :cond_f
+    move p1, v0
+
+    move v5, p1
+
+    :goto_8
+    if-eqz v5, :cond_11
+
+    .line 2401
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mActionModeView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    invoke-virtual {p2, v2}, Landroidx/appcompat/widget/ActionBarContextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_9
+
+    :cond_10
+    move p1, v0
+
+    .line 2405
+    :cond_11
+    :goto_9
+    iget-object p2, p0, Landroidx/appcompat/app/AppCompatDelegateImpl;->mStatusGuard:Landroid/view/View;
+
+    if-eqz p2, :cond_13
+
+    if-eqz p1, :cond_12
+
+    goto :goto_a
+
+    :cond_12
+    move v0, v3
+
+    .line 2406
+    :goto_a
+    invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_13
+    return v1
 .end method

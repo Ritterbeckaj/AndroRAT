@@ -6,220 +6,359 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/core/os/LocaleListCompat$LocaleListCompatApi24Impl;,
-        Landroidx/core/os/LocaleListCompat$LocaleListCompatBaseImpl;
+        Landroidx/core/os/LocaleListCompat$Api24Impl;,
+        Landroidx/core/os/LocaleListCompat$Api21Impl;
     }
 .end annotation
 
 
 # static fields
-.field static final IMPL:Landroidx/core/os/LocaleListInterface;
-
 .field private static final sEmptyLocaleList:Landroidx/core/os/LocaleListCompat;
+
+
+# instance fields
+.field private final mImpl:Landroidx/core/os/LocaleListInterface;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 1
 
-    .line 35
-    new-instance v0, Landroidx/core/os/LocaleListCompat;
+    const/4 v0, 0x0
 
-    invoke-direct {v0}, Landroidx/core/os/LocaleListCompat;-><init>()V
+    .line 36
+    new-array v0, v0, [Ljava/util/Locale;
+
+    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object v0
 
     sput-object v0, Landroidx/core/os/LocaleListCompat;->sEmptyLocaleList:Landroidx/core/os/LocaleListCompat;
 
-    .line 170
+    return-void
+.end method
+
+.method private constructor <init>(Landroidx/core/os/LocaleListInterface;)V
+    .locals 0
+
+    .line 40
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 41
+    iput-object p1, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
+
+    return-void
+.end method
+
+.method public static varargs create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
+    .locals 2
+
+    .line 75
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 171
-    new-instance v0, Landroidx/core/os/LocaleListCompat$LocaleListCompatApi24Impl;
+    .line 76
+    invoke-static {p0}, Landroidx/core/os/LocaleListCompat$Api24Impl;->createLocaleList([Ljava/util/Locale;)Landroid/os/LocaleList;
 
-    invoke-direct {v0}, Landroidx/core/os/LocaleListCompat$LocaleListCompatApi24Impl;-><init>()V
+    move-result-object p0
 
-    sput-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    invoke-static {p0}, Landroidx/core/os/LocaleListCompat;->wrap(Landroid/os/LocaleList;)Landroidx/core/os/LocaleListCompat;
 
-    goto :goto_0
+    move-result-object p0
 
-    .line 173
+    return-object p0
+
+    .line 78
     :cond_0
-    new-instance v0, Landroidx/core/os/LocaleListCompat$LocaleListCompatBaseImpl;
-
-    invoke-direct {v0}, Landroidx/core/os/LocaleListCompat$LocaleListCompatBaseImpl;-><init>()V
-
-    sput-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
-
-    .line 175
-    :goto_0
-    return-void
-.end method
-
-.method private constructor <init>()V
-    .locals 0
-
-    .line 177
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    return-void
-.end method
-
-.method public static varargs create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
-    .locals 1
-    .param p0, "localeList"    # [Ljava/util/Locale;
-
-    .line 206
     new-instance v0, Landroidx/core/os/LocaleListCompat;
 
-    invoke-direct {v0}, Landroidx/core/os/LocaleListCompat;-><init>()V
+    new-instance v1, Landroidx/core/os/LocaleListCompatWrapper;
 
-    .line 207
-    .local v0, "instance":Landroidx/core/os/LocaleListCompat;
-    invoke-direct {v0, p0}, Landroidx/core/os/LocaleListCompat;->setLocaleListArray([Ljava/util/Locale;)V
+    invoke-direct {v1, p0}, Landroidx/core/os/LocaleListCompatWrapper;-><init>([Ljava/util/Locale;)V
 
-    .line 208
+    invoke-direct {v0, v1}, Landroidx/core/os/LocaleListCompat;-><init>(Landroidx/core/os/LocaleListInterface;)V
+
+    return-object v0
+.end method
+
+.method static forLanguageTagCompat(Ljava/lang/String;)Ljava/util/Locale;
+    .locals 6
+
+    .line 177
+    const-string v0, "-"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    const/4 v2, -0x1
+
+    const/4 v3, 0x2
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x1
+
+    if-eqz v1, :cond_2
+
+    .line 178
+    invoke-virtual {p0, v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 179
+    array-length v1, v0
+
+    if-le v1, v3, :cond_0
+
+    .line 180
+    new-instance p0, Ljava/util/Locale;
+
+    aget-object v1, v0, v4
+
+    aget-object v2, v0, v5
+
+    aget-object v0, v0, v3
+
+    invoke-direct {p0, v1, v2, v0}, Ljava/util/Locale;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    return-object p0
+
+    .line 181
+    :cond_0
+    array-length v1, v0
+
+    if-le v1, v5, :cond_1
+
+    .line 182
+    new-instance p0, Ljava/util/Locale;
+
+    aget-object v1, v0, v4
+
+    aget-object v0, v0, v5
+
+    invoke-direct {p0, v1, v0}, Ljava/util/Locale;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-object p0
+
+    .line 183
+    :cond_1
+    array-length v1, v0
+
+    if-ne v1, v5, :cond_5
+
+    .line 184
+    new-instance p0, Ljava/util/Locale;
+
+    aget-object v0, v0, v4
+
+    invoke-direct {p0, v0}, Ljava/util/Locale;-><init>(Ljava/lang/String;)V
+
+    return-object p0
+
+    .line 186
+    :cond_2
+    const-string v0, "_"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    .line 187
+    invoke-virtual {p0, v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 188
+    array-length v1, v0
+
+    if-le v1, v3, :cond_3
+
+    .line 189
+    new-instance p0, Ljava/util/Locale;
+
+    aget-object v1, v0, v4
+
+    aget-object v2, v0, v5
+
+    aget-object v0, v0, v3
+
+    invoke-direct {p0, v1, v2, v0}, Ljava/util/Locale;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    return-object p0
+
+    .line 190
+    :cond_3
+    array-length v1, v0
+
+    if-le v1, v5, :cond_4
+
+    .line 191
+    new-instance p0, Ljava/util/Locale;
+
+    aget-object v1, v0, v4
+
+    aget-object v0, v0, v5
+
+    invoke-direct {p0, v1, v0}, Ljava/util/Locale;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-object p0
+
+    .line 192
+    :cond_4
+    array-length v1, v0
+
+    if-ne v1, v5, :cond_5
+
+    .line 193
+    new-instance p0, Ljava/util/Locale;
+
+    aget-object v0, v0, v4
+
+    invoke-direct {p0, v0}, Ljava/util/Locale;-><init>(Ljava/lang/String;)V
+
+    return-object p0
+
+    .line 199
+    :cond_5
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Can not parse language tag: ["
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "]"
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 196
+    :cond_6
+    new-instance v0, Ljava/util/Locale;
+
+    invoke-direct {v0, p0}, Ljava/util/Locale;-><init>(Ljava/lang/String;)V
+
     return-object v0
 .end method
 
 .method public static forLanguageTags(Ljava/lang/String;)Landroidx/core/os/LocaleListCompat;
-    .locals 5
-    .param p0, "list"    # Ljava/lang/String;
+    .locals 4
 
-    .line 289
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_2
 
+    .line 161
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    goto :goto_2
-
-    .line 292
-    :cond_0
-    const/4 v0, -0x1
-
-    const-string v1, ","
-
-    invoke-virtual {p0, v1, v0}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 293
-    .local v0, "tags":[Ljava/lang/String;
-    array-length v1, v0
-
-    new-array v1, v1, [Ljava/util/Locale;
-
-    .line 294
-    .local v1, "localeArray":[Ljava/util/Locale;
-    const/4 v2, 0x0
-
-    .local v2, "i":I
-    :goto_0
-    array-length v3, v1
-
-    if-ge v2, v3, :cond_2
-
-    .line 295
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v4, 0x15
-
-    if-lt v3, v4, :cond_1
-
-    aget-object v3, v0, v2
-
-    .line 296
-    invoke-static {v3}, Ljava/util/Locale;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
-
-    move-result-object v3
-
     goto :goto_1
 
-    :cond_1
-    aget-object v3, v0, v2
+    .line 164
+    :cond_0
+    const-string v0, ","
 
-    .line 297
-    invoke-static {v3}, Landroidx/core/os/LocaleHelper;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
+    const/4 v1, -0x1
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 165
+    array-length v0, p0
+
+    new-array v1, v0, [Ljava/util/Locale;
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v0, :cond_1
+
+    .line 168
+    aget-object v3, p0, v2
+
+    invoke-static {v3}, Landroidx/core/os/LocaleListCompat$Api21Impl;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
 
     move-result-object v3
 
-    :goto_1
+    .line 169
     aput-object v3, v1, v2
 
-    .line 294
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 299
-    .end local v2    # "i":I
+    .line 171
+    :cond_1
+    invoke-static {v1}, Landroidx/core/os/LocaleListCompat;->create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 162
     :cond_2
-    new-instance v2, Landroidx/core/os/LocaleListCompat;
-
-    invoke-direct {v2}, Landroidx/core/os/LocaleListCompat;-><init>()V
-
-    .line 300
-    .local v2, "instance":Landroidx/core/os/LocaleListCompat;
-    invoke-direct {v2, v1}, Landroidx/core/os/LocaleListCompat;->setLocaleListArray([Ljava/util/Locale;)V
-
-    .line 301
-    return-object v2
-
-    .line 290
-    .end local v0    # "tags":[Ljava/lang/String;
-    .end local v1    # "localeArray":[Ljava/util/Locale;
-    .end local v2    # "instance":Landroidx/core/os/LocaleListCompat;
-    :cond_3
-    :goto_2
+    :goto_1
     invoke-static {}, Landroidx/core/os/LocaleListCompat;->getEmptyLocaleList()Landroidx/core/os/LocaleListCompat;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getAdjustedDefault()Landroidx/core/os/LocaleListCompat;
     .locals 3
 
-    .line 311
+    .line 208
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 312
-    invoke-static {}, Landroid/os/LocaleList;->getAdjustedDefault()Landroid/os/LocaleList;
+    .line 209
+    invoke-static {}, Landroidx/core/os/LocaleListCompat$Api24Impl;->getAdjustedDefault()Landroid/os/LocaleList;
 
     move-result-object v0
 
-    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->wrap(Ljava/lang/Object;)Landroidx/core/os/LocaleListCompat;
+    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->wrap(Landroid/os/LocaleList;)Landroidx/core/os/LocaleListCompat;
 
     move-result-object v0
 
     return-object v0
 
-    .line 314
+    .line 211
     :cond_0
-    const/4 v0, 0x1
-
-    new-array v0, v0, [Ljava/util/Locale;
-
-    const/4 v1, 0x0
-
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
-    move-result-object v2
+    move-result-object v0
 
-    aput-object v2, v0, v1
+    const/4 v1, 0x1
 
-    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
+    new-array v1, v1, [Ljava/util/Locale;
+
+    const/4 v2, 0x0
+
+    aput-object v0, v1, v2
+
+    invoke-static {v1}, Landroidx/core/os/LocaleListCompat;->create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
 
     move-result-object v0
 
@@ -229,39 +368,39 @@
 .method public static getDefault()Landroidx/core/os/LocaleListCompat;
     .locals 3
 
-    .line 331
+    .line 228
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 332
-    invoke-static {}, Landroid/os/LocaleList;->getDefault()Landroid/os/LocaleList;
+    .line 229
+    invoke-static {}, Landroidx/core/os/LocaleListCompat$Api24Impl;->getDefault()Landroid/os/LocaleList;
 
     move-result-object v0
 
-    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->wrap(Ljava/lang/Object;)Landroidx/core/os/LocaleListCompat;
+    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->wrap(Landroid/os/LocaleList;)Landroidx/core/os/LocaleListCompat;
 
     move-result-object v0
 
     return-object v0
 
-    .line 334
+    .line 231
     :cond_0
-    const/4 v0, 0x1
-
-    new-array v0, v0, [Ljava/util/Locale;
-
-    const/4 v1, 0x0
-
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
-    move-result-object v2
+    move-result-object v0
 
-    aput-object v2, v0, v1
+    const/4 v1, 0x1
 
-    invoke-static {v0}, Landroidx/core/os/LocaleListCompat;->create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
+    new-array v1, v1, [Ljava/util/Locale;
+
+    const/4 v2, 0x0
+
+    aput-object v0, v1, v2
+
+    invoke-static {v1}, Landroidx/core/os/LocaleListCompat;->create([Ljava/util/Locale;)Landroidx/core/os/LocaleListCompat;
 
     move-result-object v0
 
@@ -271,152 +410,135 @@
 .method public static getEmptyLocaleList()Landroidx/core/os/LocaleListCompat;
     .locals 1
 
-    .line 276
+    .line 148
     sget-object v0, Landroidx/core/os/LocaleListCompat;->sEmptyLocaleList:Landroidx/core/os/LocaleListCompat;
 
     return-object v0
 .end method
 
-.method private setLocaleList(Landroid/os/LocaleList;)V
-    .locals 4
-    .param p1, "localeList"    # Landroid/os/LocaleList;
+.method public static matchesLanguageAndScript(Ljava/util/Locale;Ljava/util/Locale;)Z
+    .locals 2
 
-    .line 355
-    invoke-virtual {p1}, Landroid/os/LocaleList;->size()I
+    .line 250
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    move-result v0
+    const/16 v1, 0x21
 
-    .line 356
-    .local v0, "localeListSize":I
-    if-lez v0, :cond_1
+    if-lt v0, v1, :cond_0
 
-    .line 357
-    new-array v1, v0, [Ljava/util/Locale;
+    .line 251
+    invoke-static {p0, p1}, Landroidx/core/util/HalfKt$$ExternalSyntheticApiModelOutline0;->m(Ljava/util/Locale;Ljava/util/Locale;)Z
 
-    .line 358
-    .local v1, "localeArrayList":[Ljava/util/Locale;
-    const/4 v2, 0x0
+    move-result p0
 
-    .local v2, "i":I
-    :goto_0
-    if-ge v2, v0, :cond_0
+    return p0
 
-    .line 359
-    invoke-virtual {p1, v2}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
-
-    move-result-object v3
-
-    aput-object v3, v1, v2
-
-    .line 358
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_0
-
-    .line 361
-    .end local v2    # "i":I
+    .line 253
     :cond_0
-    sget-object v2, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    invoke-static {p0, p1}, Landroidx/core/os/LocaleListCompat$Api21Impl;->matchesLanguageAndScript(Ljava/util/Locale;Ljava/util/Locale;)Z
 
-    invoke-interface {v2, v1}, Landroidx/core/os/LocaleListInterface;->setLocaleList([Ljava/util/Locale;)V
+    move-result p0
 
-    .line 363
-    .end local v1    # "localeArrayList":[Ljava/util/Locale;
-    :cond_1
-    return-void
+    return p0
 .end method
 
-.method private varargs setLocaleListArray([Ljava/util/Locale;)V
-    .locals 1
-    .param p1, "localeArrayList"    # [Ljava/util/Locale;
+.method public static wrap(Landroid/os/LocaleList;)Landroidx/core/os/LocaleListCompat;
+    .locals 2
 
-    .line 366
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 57
+    new-instance v0, Landroidx/core/os/LocaleListCompat;
 
-    invoke-interface {v0, p1}, Landroidx/core/os/LocaleListInterface;->setLocaleList([Ljava/util/Locale;)V
+    new-instance v1, Landroidx/core/os/LocaleListPlatformWrapper;
 
-    .line 367
-    return-void
+    invoke-direct {v1, p0}, Landroidx/core/os/LocaleListPlatformWrapper;-><init>(Ljava/lang/Object;)V
+
+    invoke-direct {v0, v1}, Landroidx/core/os/LocaleListCompat;-><init>(Landroidx/core/os/LocaleListInterface;)V
+
+    return-object v0
 .end method
 
 .method public static wrap(Ljava/lang/Object;)Landroidx/core/os/LocaleListCompat;
-    .locals 2
-    .param p0, "object"    # Ljava/lang/Object;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 184
-    new-instance v0, Landroidx/core/os/LocaleListCompat;
+    .line 48
+    invoke-static {p0}, Landroidx/core/util/HalfKt$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/os/LocaleList;
 
-    invoke-direct {v0}, Landroidx/core/os/LocaleListCompat;-><init>()V
+    move-result-object p0
 
-    .line 185
-    .local v0, "instance":Landroidx/core/os/LocaleListCompat;
-    instance-of v1, p0, Landroid/os/LocaleList;
+    invoke-static {p0}, Landroidx/core/os/LocaleListCompat;->wrap(Landroid/os/LocaleList;)Landroidx/core/os/LocaleListCompat;
 
-    if-eqz v1, :cond_0
+    move-result-object p0
 
-    .line 186
-    move-object v1, p0
-
-    check-cast v1, Landroid/os/LocaleList;
-
-    invoke-direct {v0, v1}, Landroidx/core/os/LocaleListCompat;->setLocaleList(Landroid/os/LocaleList;)V
-
-    .line 189
-    :cond_0
-    return-object v0
+    return-object p0
 .end method
 
 
 # virtual methods
 .method public equals(Ljava/lang/Object;)Z
     .locals 1
-    .param p1, "other"    # Ljava/lang/Object;
 
-    .line 340
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 317
+    instance-of v0, p1, Landroidx/core/os/LocaleListCompat;
 
-    invoke-interface {v0, p1}, Landroidx/core/os/LocaleListInterface;->equals(Ljava/lang/Object;)Z
+    if-eqz v0, :cond_0
 
-    move-result v0
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
-    return v0
+    check-cast p1, Landroidx/core/os/LocaleListCompat;
+
+    iget-object p1, p1, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
+
+    invoke-virtual {v0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
 .end method
 
 .method public get(I)Ljava/util/Locale;
     .locals 1
-    .param p1, "index"    # I
 
-    .line 218
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 89
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0, p1}, Landroidx/core/os/LocaleListInterface;->get(I)Ljava/util/Locale;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public getFirstMatch([Ljava/lang/String;)Ljava/util/Locale;
     .locals 1
-    .param p1, "supportedLocales"    # [Ljava/lang/String;
 
-    .line 268
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 140
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0, p1}, Landroidx/core/os/LocaleListInterface;->getFirstMatch([Ljava/lang/String;)Ljava/util/Locale;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public hashCode()I
     .locals 1
 
-    .line 345
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 322
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
-    invoke-interface {v0}, Landroidx/core/os/LocaleListInterface;->hashCode()I
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
 
     move-result v0
 
@@ -425,23 +547,22 @@
 
 .method public indexOf(Ljava/util/Locale;)I
     .locals 1
-    .param p1, "locale"    # Ljava/util/Locale;
 
-    .line 249
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 120
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0, p1}, Landroidx/core/os/LocaleListInterface;->indexOf(Ljava/util/Locale;)I
 
-    move-result v0
+    move-result p1
 
-    return v0
+    return p1
 .end method
 
 .method public isEmpty()Z
     .locals 1
 
-    .line 228
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 99
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0}, Landroidx/core/os/LocaleListInterface;->isEmpty()Z
 
@@ -453,8 +574,8 @@
 .method public size()I
     .locals 1
 
-    .line 236
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 107
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0}, Landroidx/core/os/LocaleListInterface;->size()I
 
@@ -466,8 +587,8 @@
 .method public toLanguageTags()Ljava/lang/String;
     .locals 1
 
-    .line 257
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 128
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0}, Landroidx/core/os/LocaleListInterface;->toLanguageTags()Ljava/lang/String;
 
@@ -479,10 +600,10 @@
 .method public toString()Ljava/lang/String;
     .locals 1
 
-    .line 350
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 328
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
-    invoke-interface {v0}, Landroidx/core/os/LocaleListInterface;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v0
 
@@ -492,8 +613,8 @@
 .method public unwrap()Ljava/lang/Object;
     .locals 1
 
-    .line 199
-    sget-object v0, Landroidx/core/os/LocaleListCompat;->IMPL:Landroidx/core/os/LocaleListInterface;
+    .line 67
+    iget-object v0, p0, Landroidx/core/os/LocaleListCompat;->mImpl:Landroidx/core/os/LocaleListInterface;
 
     invoke-interface {v0}, Landroidx/core/os/LocaleListInterface;->getLocaleList()Ljava/lang/Object;
 

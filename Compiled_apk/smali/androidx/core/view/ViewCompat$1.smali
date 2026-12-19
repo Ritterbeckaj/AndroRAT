@@ -1,64 +1,113 @@
-.class final Landroidx/core/view/ViewCompat$1;
-.super Ljava/lang/Object;
+.class Landroidx/core/view/ViewCompat$1;
+.super Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
 .source "ViewCompat.java"
-
-# interfaces
-.implements Landroid/view/View$OnApplyWindowInsetsListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
+    value = Landroidx/core/view/ViewCompat;->screenReaderFocusableProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x8
+    accessFlags = 0x0
     name = null
 .end annotation
 
-
-# instance fields
-.field final synthetic val$listener:Landroidx/core/view/OnApplyWindowInsetsListener;
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroidx/core/view/ViewCompat$AccessibilityViewProperty<",
+        "Ljava/lang/Boolean;",
+        ">;"
+    }
+.end annotation
 
 
 # direct methods
-.method constructor <init>(Landroidx/core/view/OnApplyWindowInsetsListener;)V
+.method constructor <init>(ILjava/lang/Class;I)V
     .locals 0
 
-    .line 2209
-    iput-object p1, p0, Landroidx/core/view/ViewCompat$1;->val$listener:Landroidx/core/view/OnApplyWindowInsetsListener;
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 4623
+    invoke-direct {p0, p1, p2, p3}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;-><init>(ILjava/lang/Class;I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-    .locals 2
-    .param p1, "view"    # Landroid/view/View;
-    .param p2, "insets"    # Landroid/view/WindowInsets;
+.method frameworkGet(Landroid/view/View;)Ljava/lang/Boolean;
+    .locals 0
 
-    .line 2212
-    invoke-static {p2}, Landroidx/core/view/WindowInsetsCompat;->wrap(Ljava/lang/Object;)Landroidx/core/view/WindowInsetsCompat;
+    .line 4628
+    invoke-static {p1}, Landroidx/core/view/ViewCompat$Api28Impl;->isScreenReaderFocusable(Landroid/view/View;)Z
 
-    move-result-object v0
+    move-result p1
 
-    .line 2213
-    .local v0, "compatInsets":Landroidx/core/view/WindowInsetsCompat;
-    iget-object v1, p0, Landroidx/core/view/ViewCompat$1;->val$listener:Landroidx/core/view/OnApplyWindowInsetsListener;
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    invoke-interface {v1, p1, v0}, Landroidx/core/view/OnApplyWindowInsetsListener;->onApplyWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
+    move-result-object p1
 
-    move-result-object v0
+    return-object p1
+.end method
 
-    .line 2214
-    invoke-static {v0}, Landroidx/core/view/WindowInsetsCompat;->unwrap(Landroidx/core/view/WindowInsetsCompat;)Ljava/lang/Object;
+.method bridge synthetic frameworkGet(Landroid/view/View;)Ljava/lang/Object;
+    .locals 0
 
-    move-result-object v1
+    .line 4623
+    invoke-virtual {p0, p1}, Landroidx/core/view/ViewCompat$1;->frameworkGet(Landroid/view/View;)Ljava/lang/Boolean;
 
-    check-cast v1, Landroid/view/WindowInsets;
+    move-result-object p1
 
-    return-object v1
+    return-object p1
+.end method
+
+.method frameworkSet(Landroid/view/View;Ljava/lang/Boolean;)V
+    .locals 0
+
+    .line 4634
+    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p2
+
+    invoke-static {p1, p2}, Landroidx/core/view/ViewCompat$Api28Impl;->setScreenReaderFocusable(Landroid/view/View;Z)V
+
+    return-void
+.end method
+
+.method bridge synthetic frameworkSet(Landroid/view/View;Ljava/lang/Object;)V
+    .locals 0
+
+    .line 4623
+    check-cast p2, Ljava/lang/Boolean;
+
+    invoke-virtual {p0, p1, p2}, Landroidx/core/view/ViewCompat$1;->frameworkSet(Landroid/view/View;Ljava/lang/Boolean;)V
+
+    return-void
+.end method
+
+.method shouldUpdate(Ljava/lang/Boolean;Ljava/lang/Boolean;)Z
+    .locals 0
+
+    .line 4639
+    invoke-virtual {p0, p1, p2}, Landroidx/core/view/ViewCompat$1;->booleanNullToFalseEquals(Ljava/lang/Boolean;Ljava/lang/Boolean;)Z
+
+    move-result p1
+
+    xor-int/lit8 p1, p1, 0x1
+
+    return p1
+.end method
+
+.method bridge synthetic shouldUpdate(Ljava/lang/Object;Ljava/lang/Object;)Z
+    .locals 0
+
+    .line 4623
+    check-cast p1, Ljava/lang/Boolean;
+
+    check-cast p2, Ljava/lang/Boolean;
+
+    invoke-virtual {p0, p1, p2}, Landroidx/core/view/ViewCompat$1;->shouldUpdate(Ljava/lang/Boolean;Ljava/lang/Boolean;)Z
+
+    move-result p1
+
+    return p1
 .end method

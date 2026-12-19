@@ -6,9 +6,20 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;,
-        Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerWrapper;,
+        Landroidx/core/view/ViewCompat$Api29Impl;,
+        Landroidx/core/view/ViewCompat$Api26Impl;,
+        Landroidx/core/view/ViewCompat$Api28Impl;,
+        Landroidx/core/view/ViewCompat$Api30Impl;,
+        Landroidx/core/view/ViewCompat$Api21Impl;,
+        Landroidx/core/view/ViewCompat$AccessibilityViewProperty;,
+        Landroidx/core/view/ViewCompat$Api24Impl;,
+        Landroidx/core/view/ViewCompat$Api20Impl;,
+        Landroidx/core/view/ViewCompat$Api23Impl;,
+        Landroidx/core/view/ViewCompat$Api31Impl;,
         Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;,
+        Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;,
+        Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;,
+        Landroidx/core/view/ViewCompat$OnReceiveContentListenerAdapter;,
         Landroidx/core/view/ViewCompat$ScrollIndicators;,
         Landroidx/core/view/ViewCompat$NestedScrollType;,
         Landroidx/core/view/ViewCompat$ScrollAxis;,
@@ -20,6 +31,8 @@
 
 
 # static fields
+.field private static final ACCESSIBILITY_ACTIONS_RESOURCE_IDS:[I
+
 .field public static final ACCESSIBILITY_LIVE_REGION_ASSERTIVE:I = 0x2
 
 .field public static final ACCESSIBILITY_LIVE_REGION_NONE:I = 0x0
@@ -27,12 +40,34 @@
 .field public static final ACCESSIBILITY_LIVE_REGION_POLITE:I = 0x1
 
 .field public static final IMPORTANT_FOR_ACCESSIBILITY_AUTO:I = 0x0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final IMPORTANT_FOR_ACCESSIBILITY_NO:I = 0x2
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS:I = 0x4
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final IMPORTANT_FOR_ACCESSIBILITY_YES:I = 0x1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
+
+.field public static final IMPORTANT_FOR_CONTENT_CAPTURE_AUTO:I = 0x0
+
+.field public static final IMPORTANT_FOR_CONTENT_CAPTURE_NO:I = 0x2
+
+.field public static final IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS:I = 0x8
+
+.field public static final IMPORTANT_FOR_CONTENT_CAPTURE_YES:I = 0x1
+
+.field public static final IMPORTANT_FOR_CONTENT_CAPTURE_YES_EXCLUDE_DESCENDANTS:I = 0x4
 
 .field public static final LAYER_TYPE_HARDWARE:I = 0x2
     .annotation runtime Ljava/lang/Deprecated;
@@ -50,12 +85,24 @@
 .end field
 
 .field public static final LAYOUT_DIRECTION_INHERIT:I = 0x2
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final LAYOUT_DIRECTION_LOCALE:I = 0x3
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final LAYOUT_DIRECTION_LTR:I = 0x0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final LAYOUT_DIRECTION_RTL:I = 0x1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
 
 .field public static final MEASURED_HEIGHT_STATE_SHIFT:I = 0x10
     .annotation runtime Ljava/lang/Deprecated;
@@ -76,6 +123,8 @@
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 .end field
+
+.field private static final NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR:Landroidx/core/view/OnReceiveContentViewBehavior;
 
 .field public static final OVER_SCROLL_ALWAYS:I = 0x0
     .annotation runtime Ljava/lang/Deprecated;
@@ -114,27 +163,19 @@
 
 .field public static final TYPE_NON_TOUCH:I = 0x1
 
-.field public static final TYPE_TOUCH:I
+.field public static final TYPE_TOUCH:I = 0x0
 
-.field private static sAccessibilityDelegateCheckFailed:Z
+.field private static sAccessibilityDelegateCheckFailed:Z = false
 
 .field private static sAccessibilityDelegateField:Ljava/lang/reflect/Field;
+
+.field private static final sAccessibilityPaneVisibilityManager:Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;
 
 .field private static sChildrenDrawingOrderMethod:Ljava/lang/reflect/Method;
 
 .field private static sDispatchFinishTemporaryDetach:Ljava/lang/reflect/Method;
 
 .field private static sDispatchStartTemporaryDetach:Ljava/lang/reflect/Method;
-
-.field private static sMinHeightField:Ljava/lang/reflect/Field;
-
-.field private static sMinHeightFieldFetched:Z
-
-.field private static sMinWidthField:Ljava/lang/reflect/Field;
-
-.field private static sMinWidthFieldFetched:Z
-
-.field private static final sNextGeneratedId:Ljava/util/concurrent/atomic/AtomicInteger;
 
 .field private static sTempDetachBound:Z
 
@@ -173,43 +214,186 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 33
 
-    .line 452
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
+    .line 1582
+    sget v1, Landroidx/core/R$id;->accessibility_custom_action_0:I
 
-    const/4 v1, 0x1
+    sget v2, Landroidx/core/R$id;->accessibility_custom_action_1:I
 
-    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
+    sget v3, Landroidx/core/R$id;->accessibility_custom_action_2:I
 
-    sput-object v0, Landroidx/core/view/ViewCompat;->sNextGeneratedId:Ljava/util/concurrent/atomic/AtomicInteger;
+    sget v4, Landroidx/core/R$id;->accessibility_custom_action_3:I
 
-    .line 464
-    const/4 v0, 0x0
+    sget v5, Landroidx/core/R$id;->accessibility_custom_action_4:I
 
-    sput-object v0, Landroidx/core/view/ViewCompat;->sViewPropertyAnimatorMap:Ljava/util/WeakHashMap;
+    sget v6, Landroidx/core/R$id;->accessibility_custom_action_5:I
 
-    .line 468
-    const/4 v0, 0x0
+    sget v7, Landroidx/core/R$id;->accessibility_custom_action_6:I
 
-    sput-boolean v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
+    sget v8, Landroidx/core/R$id;->accessibility_custom_action_7:I
+
+    sget v9, Landroidx/core/R$id;->accessibility_custom_action_8:I
+
+    sget v10, Landroidx/core/R$id;->accessibility_custom_action_9:I
+
+    sget v11, Landroidx/core/R$id;->accessibility_custom_action_10:I
+
+    sget v12, Landroidx/core/R$id;->accessibility_custom_action_11:I
+
+    sget v13, Landroidx/core/R$id;->accessibility_custom_action_12:I
+
+    sget v14, Landroidx/core/R$id;->accessibility_custom_action_13:I
+
+    sget v15, Landroidx/core/R$id;->accessibility_custom_action_14:I
+
+    sget v16, Landroidx/core/R$id;->accessibility_custom_action_15:I
+
+    sget v17, Landroidx/core/R$id;->accessibility_custom_action_16:I
+
+    sget v18, Landroidx/core/R$id;->accessibility_custom_action_17:I
+
+    sget v19, Landroidx/core/R$id;->accessibility_custom_action_18:I
+
+    sget v20, Landroidx/core/R$id;->accessibility_custom_action_19:I
+
+    sget v21, Landroidx/core/R$id;->accessibility_custom_action_20:I
+
+    sget v22, Landroidx/core/R$id;->accessibility_custom_action_21:I
+
+    sget v23, Landroidx/core/R$id;->accessibility_custom_action_22:I
+
+    sget v24, Landroidx/core/R$id;->accessibility_custom_action_23:I
+
+    sget v25, Landroidx/core/R$id;->accessibility_custom_action_24:I
+
+    sget v26, Landroidx/core/R$id;->accessibility_custom_action_25:I
+
+    sget v27, Landroidx/core/R$id;->accessibility_custom_action_26:I
+
+    sget v28, Landroidx/core/R$id;->accessibility_custom_action_27:I
+
+    sget v29, Landroidx/core/R$id;->accessibility_custom_action_28:I
+
+    sget v30, Landroidx/core/R$id;->accessibility_custom_action_29:I
+
+    sget v31, Landroidx/core/R$id;->accessibility_custom_action_30:I
+
+    sget v32, Landroidx/core/R$id;->accessibility_custom_action_31:I
+
+    filled-new-array/range {v1 .. v32}, [I
+
+    move-result-object v0
+
+    sput-object v0, Landroidx/core/view/ViewCompat;->ACCESSIBILITY_ACTIONS_RESOURCE_IDS:[I
+
+    .line 3225
+    new-instance v0, Landroidx/core/view/ViewCompat$$ExternalSyntheticLambda1;
+
+    invoke-direct {v0}, Landroidx/core/view/ViewCompat$$ExternalSyntheticLambda1;-><init>()V
+
+    sput-object v0, Landroidx/core/view/ViewCompat;->NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR:Landroidx/core/view/OnReceiveContentViewBehavior;
+
+    .line 4920
+    new-instance v0, Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;
+
+    invoke-direct {v0}, Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;-><init>()V
+
+    sput-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityPaneVisibilityManager:Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;
 
     return-void
 .end method
 
 .method protected constructor <init>()V
     .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 3464
+    .line 4540
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method private static accessibilityHeadingProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Landroidx/core/view/ViewCompat$AccessibilityViewProperty<",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+
+    .line 4783
+    new-instance v0, Landroidx/core/view/ViewCompat$4;
+
+    sget v1, Landroidx/core/R$id;->tag_accessibility_heading:I
+
+    const-class v2, Ljava/lang/Boolean;
+
+    const/16 v3, 0x1c
+
+    invoke-direct {v0, v1, v2, v3}, Landroidx/core/view/ViewCompat$4;-><init>(ILjava/lang/Class;I)V
+
+    return-object v0
+.end method
+
+.method public static addAccessibilityAction(Landroid/view/View;Ljava/lang/CharSequence;Landroidx/core/view/accessibility/AccessibilityViewCommand;)I
+    .locals 2
+
+    .line 1573
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->getAvailableActionIdFromResources(Landroid/view/View;Ljava/lang/CharSequence;)I
+
+    move-result v0
+
+    const/4 v1, -0x1
+
+    if-eq v0, v1, :cond_0
+
+    .line 1575
+    new-instance v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    invoke-direct {v1, v0, p1, p2}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;-><init>(ILjava/lang/CharSequence;Landroidx/core/view/accessibility/AccessibilityViewCommand;)V
+
+    .line 1577
+    invoke-static {p0, v1}, Landroidx/core/view/ViewCompat;->addAccessibilityAction(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
+
+    :cond_0
+    return v0
+.end method
+
+.method private static addAccessibilityAction(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
+    .locals 1
+
+    .line 1668
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->ensureAccessibilityDelegateCompat(Landroid/view/View;)V
+
+    .line 1669
+    invoke-virtual {p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->getId()I
+
+    move-result v0
+
+    invoke-static {v0, p0}, Landroidx/core/view/ViewCompat;->removeActionWithId(ILandroid/view/View;)V
+
+    .line 1670
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getActionList(Landroid/view/View;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    const/4 p1, 0x0
+
+    .line 1671
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->notifyViewAccessibilityStateChangedIfNeeded(Landroid/view/View;I)V
 
     return-void
 .end method
 
 .method public static addKeyboardNavigationClusters(Landroid/view/View;Ljava/util/Collection;I)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p2, "direction"    # I
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -220,143 +404,96 @@
         }
     .end annotation
 
-    .line 3330
-    .local p1, "views":Ljava/util/Collection;, "Ljava/util/Collection<Landroid/view/View;>;"
+    .line 4426
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3331
-    invoke-virtual {p0, p1, p2}, Landroid/view/View;->addKeyboardNavigationClusters(Ljava/util/Collection;I)V
+    .line 4427
+    invoke-static {p0, p1, p2}, Landroidx/core/view/ViewCompat$Api26Impl;->addKeyboardNavigationClusters(Landroid/view/View;Ljava/util/Collection;I)V
 
-    .line 3333
     :cond_0
     return-void
 .end method
 
 .method public static addOnUnhandledKeyEventListener(Landroid/view/View;Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;)V
-    .locals 3
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "listener"    # Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;
+    .locals 2
 
-    .line 3402
+    .line 4492
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
 
-    if-lt v0, v1, :cond_1
+    if-lt v0, v1, :cond_0
 
-    .line 3404
-    sget v0, Landroidx/core/R$id;->tag_unhandled_key_listeners:I
+    .line 4493
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api28Impl;->addOnUnhandledKeyEventListener(Landroid/view/View;Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;)V
 
-    .line 3406
-    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/util/Map;
-
-    .line 3407
-    .local v0, "viewListeners":Ljava/util/Map;, "Ljava/util/Map<Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;Landroid/view/View$OnUnhandledKeyEventListener;>;"
-    if-nez v0, :cond_0
-
-    .line 3408
-    new-instance v1, Landroidx/collection/ArrayMap;
-
-    invoke-direct {v1}, Landroidx/collection/ArrayMap;-><init>()V
-
-    move-object v0, v1
-
-    .line 3409
-    sget v1, Landroidx/core/R$id;->tag_unhandled_key_listeners:I
-
-    invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
-
-    .line 3411
-    :cond_0
-    new-instance v1, Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerWrapper;
-
-    invoke-direct {v1, p1}, Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerWrapper;-><init>(Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;)V
-
-    .line 3413
-    .local v1, "fwListener":Landroid/view/View$OnUnhandledKeyEventListener;
-    invoke-interface {v0, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 3414
-    invoke-virtual {p0, v1}, Landroid/view/View;->addOnUnhandledKeyEventListener(Landroid/view/View$OnUnhandledKeyEventListener;)V
-
-    .line 3415
     return-void
 
-    .line 3417
-    .end local v0    # "viewListeners":Ljava/util/Map;, "Ljava/util/Map<Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;Landroid/view/View$OnUnhandledKeyEventListener;>;"
-    .end local v1    # "fwListener":Landroid/view/View$OnUnhandledKeyEventListener;
-    :cond_1
+    .line 4497
+    :cond_0
     sget v0, Landroidx/core/R$id;->tag_unhandled_key_listeners:I
 
-    .line 3419
+    .line 4499
     invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/ArrayList;
 
-    .line 3420
-    .local v0, "viewListeners":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;>;"
-    if-nez v0, :cond_2
+    if-nez v0, :cond_1
 
-    .line 3421
-    new-instance v1, Ljava/util/ArrayList;
+    .line 4501
+    new-instance v0, Ljava/util/ArrayList;
 
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    move-object v0, v1
-
-    .line 3422
+    .line 4502
     sget v1, Landroidx/core/R$id;->tag_unhandled_key_listeners:I
 
     invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 3424
-    :cond_2
+    .line 4504
+    :cond_1
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 3425
+    .line 4505
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    move-result v1
+    move-result p1
 
-    const/4 v2, 0x1
+    const/4 v0, 0x1
 
-    if-ne v1, v2, :cond_3
+    if-ne p1, v0, :cond_2
 
-    .line 3426
+    .line 4506
     invoke-static {p0}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->registerListeningView(Landroid/view/View;)V
 
-    .line 3428
-    :cond_3
+    :cond_2
     return-void
 .end method
 
 .method public static animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1754
+    .line 2406
     sget-object v0, Landroidx/core/view/ViewCompat;->sViewPropertyAnimatorMap:Ljava/util/WeakHashMap;
 
     if-nez v0, :cond_0
 
-    .line 1755
+    .line 2407
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Landroidx/core/view/ViewCompat;->sViewPropertyAnimatorMap:Ljava/util/WeakHashMap;
 
-    .line 1757
+    .line 2409
     :cond_0
     sget-object v0, Landroidx/core/view/ViewCompat;->sViewPropertyAnimatorMap:Ljava/util/WeakHashMap;
 
@@ -366,23 +503,18 @@
 
     check-cast v0, Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    .line 1758
-    .local v0, "vpa":Landroidx/core/view/ViewPropertyAnimatorCompat;
     if-nez v0, :cond_1
 
-    .line 1759
-    new-instance v1, Landroidx/core/view/ViewPropertyAnimatorCompat;
+    .line 2411
+    new-instance v0, Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    invoke-direct {v1, p0}, Landroidx/core/view/ViewPropertyAnimatorCompat;-><init>(Landroid/view/View;)V
+    invoke-direct {v0, p0}, Landroidx/core/view/ViewPropertyAnimatorCompat;-><init>(Landroid/view/View;)V
 
-    move-object v0, v1
-
-    .line 1760
+    .line 2412
     sget-object v1, Landroidx/core/view/ViewCompat;->sViewPropertyAnimatorMap:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, p0, v0}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1762
     :cond_1
     return-object v0
 .end method
@@ -390,7 +522,7 @@
 .method private static bindTempDetach()V
     .locals 4
 
-    .line 1572
+    .line 2260
     :try_start_0
     const-class v0, Landroid/view/View;
 
@@ -406,7 +538,7 @@
 
     sput-object v0, Landroidx/core/view/ViewCompat;->sDispatchStartTemporaryDetach:Ljava/lang/reflect/Method;
 
-    .line 1574
+    .line 2262
     const-class v0, Landroid/view/View;
 
     const-string v1, "dispatchFinishTemporaryDetach"
@@ -421,265 +553,230 @@
     :try_end_0
     .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 1578
     goto :goto_0
 
-    .line 1576
     :catch_0
     move-exception v0
 
-    .line 1577
-    .local v0, "e":Ljava/lang/NoSuchMethodException;
+    .line 2265
     const-string v1, "ViewCompat"
 
     const-string v2, "Couldn\'t find method"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1579
-    .end local v0    # "e":Ljava/lang/NoSuchMethodException;
     :goto_0
     const/4 v0, 0x1
 
+    .line 2267
     sput-boolean v0, Landroidx/core/view/ViewCompat;->sTempDetachBound:Z
 
-    .line 1580
     return-void
 .end method
 
 .method public static canScrollHorizontally(Landroid/view/View;I)Z
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "direction"    # I
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 496
+    .line 600
     invoke-virtual {p0, p1}, Landroid/view/View;->canScrollHorizontally(I)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static canScrollVertically(Landroid/view/View;I)Z
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "direction"    # I
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 510
+    .line 613
     invoke-virtual {p0, p1}, Landroid/view/View;->canScrollVertically(I)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static cancelDragAndDrop(Landroid/view/View;)V
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
 
-    .line 3201
+    .line 4288
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 3202
-    invoke-virtual {p0}, Landroid/view/View;->cancelDragAndDrop()V
+    .line 4289
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api24Impl;->cancelDragAndDrop(Landroid/view/View;)V
 
-    .line 3204
     :cond_0
     return-void
 .end method
 
 .method public static combineMeasuredStates(II)I
-    .locals 1
-    .param p0, "curState"    # I
-    .param p1, "newState"    # I
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1462
+    .line 2143
     invoke-static {p0, p1}, Landroid/view/View;->combineMeasuredStates(II)I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method private static compatOffsetLeftAndRight(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "offset"    # I
+    .locals 0
 
-    .line 2995
+    .line 4082
     invoke-virtual {p0, p1}, Landroid/view/View;->offsetLeftAndRight(I)V
 
-    .line 2996
+    .line 4083
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
 
-    move-result v0
+    move-result p1
 
-    if-nez v0, :cond_0
+    if-nez p1, :cond_0
 
-    .line 2997
+    .line 4084
     invoke-static {p0}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
 
-    .line 2999
+    .line 4086
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v0
+    move-result-object p0
 
-    .line 3000
-    .local v0, "parent":Landroid/view/ViewParent;
-    instance-of v1, v0, Landroid/view/View;
+    .line 4087
+    instance-of p1, p0, Landroid/view/View;
 
-    if-eqz v1, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 3001
-    move-object v1, v0
+    .line 4088
+    check-cast p0, Landroid/view/View;
 
-    check-cast v1, Landroid/view/View;
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
 
-    invoke-static {v1}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
-
-    .line 3004
-    .end local v0    # "parent":Landroid/view/ViewParent;
     :cond_0
     return-void
 .end method
 
 .method private static compatOffsetTopAndBottom(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "offset"    # I
+    .locals 0
 
-    .line 2947
+    .line 4033
     invoke-virtual {p0, p1}, Landroid/view/View;->offsetTopAndBottom(I)V
 
-    .line 2948
+    .line 4034
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    .line 4035
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
+
+    .line 4037
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object p0
+
+    .line 4038
+    instance-of p1, p0, Landroid/view/View;
+
+    if-eqz p1, :cond_0
+
+    .line 4039
+    check-cast p0, Landroid/view/View;
+
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public static computeSystemWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;Landroid/graphics/Rect;)Landroidx/core/view/WindowInsetsCompat;
+    .locals 0
+
+    .line 3031
+    invoke-static {p0, p1, p2}, Landroidx/core/view/ViewCompat$Api21Impl;->computeSystemWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;Landroid/graphics/Rect;)Landroidx/core/view/WindowInsetsCompat;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static dispatchApplyWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
+    .locals 2
+
+    .line 2948
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->toWindowInsets()Landroid/view/WindowInsets;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    .line 2950
+    invoke-static {p0, v0}, Landroidx/core/view/ViewCompat$Api20Impl;->dispatchApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+
+    move-result-object v1
+
+    .line 2951
+    invoke-virtual {v1, v0}, Landroid/view/WindowInsets;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
     if-nez v0, :cond_0
 
-    .line 2949
-    invoke-static {p0}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
-
-    .line 2951
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    .line 2952
-    .local v0, "parent":Landroid/view/ViewParent;
-    instance-of v1, v0, Landroid/view/View;
-
-    if-eqz v1, :cond_0
-
     .line 2953
-    move-object v1, v0
+    invoke-static {v1, p0}, Landroidx/core/view/WindowInsetsCompat;->toWindowInsetsCompat(Landroid/view/WindowInsets;Landroid/view/View;)Landroidx/core/view/WindowInsetsCompat;
 
-    check-cast v1, Landroid/view/View;
+    move-result-object p0
 
-    invoke-static {v1}, Landroidx/core/view/ViewCompat;->tickleInvalidationFlag(Landroid/view/View;)V
+    return-object p0
 
-    .line 2956
-    .end local v0    # "parent":Landroid/view/ViewParent;
     :cond_0
-    return-void
-.end method
-
-.method public static dispatchApplyWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "insets"    # Landroidx/core/view/WindowInsetsCompat;
-
-    .line 2259
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_1
-
-    .line 2260
-    invoke-static {p1}, Landroidx/core/view/WindowInsetsCompat;->unwrap(Landroidx/core/view/WindowInsetsCompat;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/WindowInsets;
-
-    .line 2261
-    .local v0, "unwrapped":Landroid/view/WindowInsets;
-    invoke-virtual {p0, v0}, Landroid/view/View;->dispatchApplyWindowInsets(Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-
-    move-result-object v1
-
-    .line 2262
-    .local v1, "result":Landroid/view/WindowInsets;
-    if-eq v1, v0, :cond_0
-
-    .line 2263
-    new-instance v2, Landroid/view/WindowInsets;
-
-    invoke-direct {v2, v1}, Landroid/view/WindowInsets;-><init>(Landroid/view/WindowInsets;)V
-
-    move-object v0, v2
-
-    .line 2265
-    :cond_0
-    invoke-static {v0}, Landroidx/core/view/WindowInsetsCompat;->wrap(Ljava/lang/Object;)Landroidx/core/view/WindowInsetsCompat;
-
-    move-result-object v2
-
-    return-object v2
-
-    .line 2267
-    .end local v0    # "unwrapped":Landroid/view/WindowInsets;
-    .end local v1    # "result":Landroid/view/WindowInsets;
-    :cond_1
     return-object p1
 .end method
 
 .method public static dispatchFinishTemporaryDetach(Landroid/view/View;)V
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
+    .locals 2
 
-    .line 1609
+    .line 2297
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 1610
-    invoke-virtual {p0}, Landroid/view/View;->dispatchFinishTemporaryDetach()V
+    .line 2298
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api24Impl;->dispatchFinishTemporaryDetach(Landroid/view/View;)V
 
-    goto :goto_1
+    return-void
 
-    .line 1612
+    .line 2300
     :cond_0
     sget-boolean v0, Landroidx/core/view/ViewCompat;->sTempDetachBound:Z
 
     if-nez v0, :cond_1
 
-    .line 1613
+    .line 2301
     invoke-static {}, Landroidx/core/view/ViewCompat;->bindTempDetach()V
 
-    .line 1615
+    .line 2303
     :cond_1
     sget-object v0, Landroidx/core/view/ViewCompat;->sDispatchFinishTemporaryDetach:Ljava/lang/reflect/Method;
 
     if-eqz v0, :cond_2
 
-    .line 1617
     const/4 v1, 0x0
 
+    .line 2305
     :try_start_0
     new-array v1, v1, [Ljava/lang/Object;
 
@@ -687,369 +784,218 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    return-void
 
-    .line 1618
     :catch_0
-    move-exception v0
+    move-exception p0
 
-    .line 1619
-    .local v0, "e":Ljava/lang/Exception;
-    const-string v1, "ViewCompat"
+    .line 2307
+    const-string v0, "ViewCompat"
 
-    const-string v2, "Error calling dispatchFinishTemporaryDetach"
+    const-string v1, "Error calling dispatchFinishTemporaryDetach"
 
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1620
-    .end local v0    # "e":Ljava/lang/Exception;
-    :goto_0
-    goto :goto_1
+    return-void
 
-    .line 1623
+    .line 2311
     :cond_2
     invoke-virtual {p0}, Landroid/view/View;->onFinishTemporaryDetach()V
 
-    .line 1626
-    :goto_1
     return-void
 .end method
 
 .method public static dispatchNestedFling(Landroid/view/View;FFZ)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "velocityX"    # F
-    .param p2, "velocityY"    # F
-    .param p3, "consumed"    # Z
+    .locals 0
 
-    .line 2779
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3864
+    invoke-static {p0, p1, p2, p3}, Landroidx/core/view/ViewCompat$Api21Impl;->dispatchNestedFling(Landroid/view/View;FFZ)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2780
-    invoke-virtual {p0, p1, p2, p3}, Landroid/view/View;->dispatchNestedFling(FFZ)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2782
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2783
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0, p1, p2, p3}, Landroidx/core/view/NestedScrollingChild;->dispatchNestedFling(FFZ)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2786
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static dispatchNestedPreFling(Landroid/view/View;FF)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "velocityX"    # F
-    .param p2, "velocityY"    # F
+    .locals 0
 
-    .line 2822
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3908
+    invoke-static {p0, p1, p2}, Landroidx/core/view/ViewCompat$Api21Impl;->dispatchNestedPreFling(Landroid/view/View;FF)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2823
-    invoke-virtual {p0, p1, p2}, Landroid/view/View;->dispatchNestedPreFling(FF)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2825
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2826
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0, p1, p2}, Landroidx/core/view/NestedScrollingChild;->dispatchNestedPreFling(FF)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2828
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static dispatchNestedPreScroll(Landroid/view/View;II[I[I)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "dx"    # I
-    .param p2, "dy"    # I
-    .param p3, "consumed"    # [I
-    .param p4, "offsetInWindow"    # [I
+    .locals 0
 
-    .line 2597
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3633
+    invoke-static {p0, p1, p2, p3, p4}, Landroidx/core/view/ViewCompat$Api21Impl;->dispatchNestedPreScroll(Landroid/view/View;II[I[I)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2598
-    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->dispatchNestedPreScroll(II[I[I)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2600
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2601
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0, p1, p2, p3, p4}, Landroidx/core/view/NestedScrollingChild;->dispatchNestedPreScroll(II[I[I)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2604
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static dispatchNestedPreScroll(Landroid/view/View;II[I[II)Z
-    .locals 7
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "dx"    # I
-    .param p2, "dy"    # I
-    .param p3, "consumed"    # [I
-    .param p4, "offsetInWindow"    # [I
-    .param p5, "type"    # I
+    .locals 1
 
-    .line 2749
+    .line 3832
     instance-of v0, p0, Landroidx/core/view/NestedScrollingChild2;
 
     if-eqz v0, :cond_0
 
-    .line 2750
-    move-object v1, p0
+    .line 3833
+    check-cast p0, Landroidx/core/view/NestedScrollingChild2;
 
-    check-cast v1, Landroidx/core/view/NestedScrollingChild2;
+    invoke-interface/range {p0 .. p5}, Landroidx/core/view/NestedScrollingChild2;->dispatchNestedPreScroll(II[I[II)Z
 
-    move v2, p1
+    move-result p0
 
-    move v3, p2
+    return p0
 
-    move-object v4, p3
-
-    move-object v5, p4
-
-    move v6, p5
-
-    invoke-interface/range {v1 .. v6}, Landroidx/core/view/NestedScrollingChild2;->dispatchNestedPreScroll(II[I[II)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2752
     :cond_0
     if-nez p5, :cond_1
 
-    .line 2753
+    .line 3836
     invoke-static {p0, p1, p2, p3, p4}, Landroidx/core/view/ViewCompat;->dispatchNestedPreScroll(Landroid/view/View;II[I[I)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 2755
     :cond_1
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
+.end method
+
+.method public static dispatchNestedScroll(Landroid/view/View;IIII[II[I)V
+    .locals 1
+
+    .line 3762
+    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild3;
+
+    if-eqz v0, :cond_0
+
+    .line 3763
+    check-cast p0, Landroidx/core/view/NestedScrollingChild3;
+
+    invoke-interface/range {p0 .. p7}, Landroidx/core/view/NestedScrollingChild3;->dispatchNestedScroll(IIII[II[I)V
+
+    return-void
+
+    :cond_0
+    move p7, p6
+
+    move-object p6, p5
+
+    move p5, p4
+
+    move p4, p3
+
+    move p3, p2
+
+    move p2, p1
+
+    move-object p1, p0
+
+    .line 3766
+    invoke-static/range {p1 .. p7}, Landroidx/core/view/ViewCompat;->dispatchNestedScroll(Landroid/view/View;IIII[II)Z
+
+    return-void
 .end method
 
 .method public static dispatchNestedScroll(Landroid/view/View;IIII[I)Z
-    .locals 7
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "dxConsumed"    # I
-    .param p2, "dyConsumed"    # I
-    .param p3, "dxUnconsumed"    # I
-    .param p4, "dyUnconsumed"    # I
-    .param p5, "offsetInWindow"    # [I
+    .locals 0
 
-    .line 2566
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3601
+    invoke-static/range {p0 .. p5}, Landroidx/core/view/ViewCompat$Api21Impl;->dispatchNestedScroll(Landroid/view/View;IIII[I)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2567
-    invoke-virtual/range {p0 .. p5}, Landroid/view/View;->dispatchNestedScroll(IIII[I)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2570
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2571
-    move-object v1, p0
-
-    check-cast v1, Landroidx/core/view/NestedScrollingChild;
-
-    move v2, p1
-
-    move v3, p2
-
-    move v4, p3
-
-    move v5, p4
-
-    move-object v6, p5
-
-    invoke-interface/range {v1 .. v6}, Landroidx/core/view/NestedScrollingChild;->dispatchNestedScroll(IIII[I)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2574
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static dispatchNestedScroll(Landroid/view/View;IIII[II)Z
-    .locals 8
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "dxConsumed"    # I
-    .param p2, "dyConsumed"    # I
-    .param p3, "dxUnconsumed"    # I
-    .param p4, "dyUnconsumed"    # I
-    .param p5, "offsetInWindow"    # [I
-    .param p6, "type"    # I
+    .locals 1
 
-    .line 2717
+    .line 3799
     instance-of v0, p0, Landroidx/core/view/NestedScrollingChild2;
 
     if-eqz v0, :cond_0
 
-    .line 2718
-    move-object v1, p0
+    .line 3800
+    check-cast p0, Landroidx/core/view/NestedScrollingChild2;
 
-    check-cast v1, Landroidx/core/view/NestedScrollingChild2;
+    invoke-interface/range {p0 .. p6}, Landroidx/core/view/NestedScrollingChild2;->dispatchNestedScroll(IIII[II)Z
 
-    move v2, p1
+    move-result p0
 
-    move v3, p2
+    return p0
 
-    move v4, p3
-
-    move v5, p4
-
-    move-object v6, p5
-
-    move v7, p6
-
-    invoke-interface/range {v1 .. v7}, Landroidx/core/view/NestedScrollingChild2;->dispatchNestedScroll(IIII[II)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2720
     :cond_0
     if-nez p6, :cond_1
 
-    .line 2721
-    invoke-static/range {p0 .. p5}, Landroidx/core/view/ViewCompat;->dispatchNestedScroll(Landroid/view/View;IIII[I)Z
+    move-object p6, p5
 
-    move-result v0
+    move p5, p4
 
-    return v0
+    move p4, p3
 
-    .line 2724
+    move p3, p2
+
+    move p2, p1
+
+    move-object p1, p0
+
+    .line 3803
+    invoke-static/range {p1 .. p6}, Landroidx/core/view/ViewCompat;->dispatchNestedScroll(Landroid/view/View;IIII[I)Z
+
+    move-result p0
+
+    return p0
+
     :cond_1
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
 .method public static dispatchStartTemporaryDetach(Landroid/view/View;)V
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
+    .locals 2
 
-    .line 1586
+    .line 2274
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 1587
-    invoke-virtual {p0}, Landroid/view/View;->dispatchStartTemporaryDetach()V
+    .line 2275
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api24Impl;->dispatchStartTemporaryDetach(Landroid/view/View;)V
 
-    goto :goto_1
+    return-void
 
-    .line 1589
+    .line 2277
     :cond_0
     sget-boolean v0, Landroidx/core/view/ViewCompat;->sTempDetachBound:Z
 
     if-nez v0, :cond_1
 
-    .line 1590
+    .line 2278
     invoke-static {}, Landroidx/core/view/ViewCompat;->bindTempDetach()V
 
-    .line 1592
+    .line 2280
     :cond_1
     sget-object v0, Landroidx/core/view/ViewCompat;->sDispatchStartTemporaryDetach:Ljava/lang/reflect/Method;
 
     if-eqz v0, :cond_2
 
-    .line 1594
     const/4 v1, 0x0
 
+    .line 2282
     :try_start_0
     new-array v1, v1, [Ljava/lang/Object;
 
@@ -1057,52 +1003,42 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    goto :goto_0
+    return-void
 
-    .line 1595
     :catch_0
-    move-exception v0
+    move-exception p0
 
-    .line 1596
-    .local v0, "e":Ljava/lang/Exception;
-    const-string v1, "ViewCompat"
+    .line 2284
+    const-string v0, "ViewCompat"
 
-    const-string v2, "Error calling dispatchStartTemporaryDetach"
+    const-string v1, "Error calling dispatchStartTemporaryDetach"
 
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1597
-    .end local v0    # "e":Ljava/lang/Exception;
-    :goto_0
-    goto :goto_1
+    return-void
 
-    .line 1600
+    .line 2288
     :cond_2
     invoke-virtual {p0}, Landroid/view/View;->onStartTemporaryDetach()V
 
-    .line 1603
-    :goto_1
     return-void
 .end method
 
 .method static dispatchUnhandledKeyEventBeforeCallback(Landroid/view/View;Landroid/view/KeyEvent;)Z
     .locals 2
-    .param p0, "root"    # Landroid/view/View;
-    .param p1, "evt"    # Landroid/view/KeyEvent;
 
-    .line 3505
+    .line 4570
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
 
     if-lt v0, v1, :cond_0
 
-    .line 3506
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 
-    .line 3508
+    .line 4573
     :cond_0
     invoke-static {p0}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->at(Landroid/view/View;)Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;
 
@@ -1110,378 +1046,592 @@
 
     invoke-virtual {v0, p0, p1}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->dispatch(Landroid/view/View;Landroid/view/KeyEvent;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method static dispatchUnhandledKeyEventBeforeHierarchy(Landroid/view/View;Landroid/view/KeyEvent;)Z
     .locals 2
-    .param p0, "root"    # Landroid/view/View;
-    .param p1, "evt"    # Landroid/view/KeyEvent;
 
-    .line 3497
+    .line 4562
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
 
     if-lt v0, v1, :cond_0
 
-    .line 3498
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 
-    .line 3500
+    .line 4565
     :cond_0
     invoke-static {p0}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->at(Landroid/view/View;)Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;
 
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->preDispatch(Landroid/view/KeyEvent;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static enableAccessibleClickableSpanSupport(Landroid/view/View;)V
+    .locals 0
+
+    .line 1787
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->ensureAccessibilityDelegateCompat(Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method static ensureAccessibilityDelegateCompat(Landroid/view/View;)V
+    .locals 1
+
+    .line 1239
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityDelegate(Landroid/view/View;)Landroidx/core/view/AccessibilityDelegateCompat;
+
     move-result-object v0
 
-    invoke-virtual {v0, p1}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->preDispatch(Landroid/view/KeyEvent;)Z
+    if-nez v0, :cond_0
 
-    move-result v0
+    .line 1241
+    new-instance v0, Landroidx/core/view/AccessibilityDelegateCompat;
 
-    return v0
+    invoke-direct {v0}, Landroidx/core/view/AccessibilityDelegateCompat;-><init>()V
+
+    .line 1243
+    :cond_0
+    invoke-static {p0, v0}, Landroidx/core/view/ViewCompat;->setAccessibilityDelegate(Landroid/view/View;Landroidx/core/view/AccessibilityDelegateCompat;)V
+
+    return-void
 .end method
 
 .method public static generateViewId()I
-    .locals 3
+    .locals 1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 3379
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 3380
+    .line 4479
     invoke-static {}, Landroid/view/View;->generateViewId()I
 
     move-result v0
 
     return v0
+.end method
 
-    .line 3383
+.method public static getAccessibilityDelegate(Landroid/view/View;)Landroidx/core/view/AccessibilityDelegateCompat;
+    .locals 1
+
+    .line 1228
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityDelegateInternal(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
+
+    move-result-object p0
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    .line 1232
     :cond_0
-    :goto_0
-    sget-object v0, Landroidx/core/view/ViewCompat;->sNextGeneratedId:Ljava/util/concurrent/atomic/AtomicInteger;
+    instance-of v0, p0, Landroidx/core/view/AccessibilityDelegateCompat$AccessibilityDelegateAdapter;
 
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+    if-eqz v0, :cond_1
 
-    move-result v0
+    .line 1233
+    check-cast p0, Landroidx/core/view/AccessibilityDelegateCompat$AccessibilityDelegateAdapter;
 
-    .line 3385
-    .local v0, "result":I
-    add-int/lit8 v1, v0, 0x1
+    iget-object p0, p0, Landroidx/core/view/AccessibilityDelegateCompat$AccessibilityDelegateAdapter;->mCompat:Landroidx/core/view/AccessibilityDelegateCompat;
 
-    .line 3386
-    .local v1, "newValue":I
-    const v2, 0xffffff
+    return-object p0
 
-    if-le v1, v2, :cond_1
-
-    const/4 v1, 0x1
-
-    .line 3387
+    .line 1235
     :cond_1
-    sget-object v2, Landroidx/core/view/ViewCompat;->sNextGeneratedId:Ljava/util/concurrent/atomic/AtomicInteger;
+    new-instance v0, Landroidx/core/view/AccessibilityDelegateCompat;
 
-    invoke-virtual {v2, v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->compareAndSet(II)Z
+    invoke-direct {v0, p0}, Landroidx/core/view/AccessibilityDelegateCompat;-><init>(Landroid/view/View$AccessibilityDelegate;)V
 
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    .line 3388
-    return v0
-
-    .line 3390
-    .end local v0    # "result":I
-    .end local v1    # "newValue":I
-    :cond_2
-    goto :goto_0
+    return-object v0
 .end method
 
-.method public static getAccessibilityLiveRegion(Landroid/view/View;)I
+.method private static getAccessibilityDelegateInternal(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 1475
+    .line 1248
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x13
+    const/16 v1, 0x1d
 
     if-lt v0, v1, :cond_0
 
-    .line 1476
-    invoke-virtual {p0}, Landroid/view/View;->getAccessibilityLiveRegion()I
+    .line 1249
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api29Impl;->getAccessibilityDelegate(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
 
-    move-result v0
+    move-result-object p0
 
-    return v0
+    return-object p0
 
-    .line 1478
+    .line 1251
     :cond_0
-    const/4 v0, 0x0
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityDelegateThroughReflection(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
 
-    return v0
+    move-result-object p0
+
+    return-object p0
 .end method
 
-.method public static getAccessibilityNodeProvider(Landroid/view/View;)Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+.method private static getAccessibilityDelegateThroughReflection(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
+    .locals 4
 
-    .line 1129
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 1259
+    sget-boolean v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
 
-    const/16 v1, 0x10
+    const/4 v1, 0x0
 
-    if-lt v0, v1, :cond_0
-
-    .line 1130
-    invoke-virtual {p0}, Landroid/view/View;->getAccessibilityNodeProvider()Landroid/view/accessibility/AccessibilityNodeProvider;
-
-    move-result-object v0
-
-    .line 1131
-    .local v0, "provider":Landroid/view/accessibility/AccessibilityNodeProvider;
     if-eqz v0, :cond_0
-
-    .line 1132
-    new-instance v1, Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;
-
-    invoke-direct {v1, v0}, Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;-><init>(Ljava/lang/Object;)V
 
     return-object v1
 
-    .line 1135
-    .end local v0    # "provider":Landroid/view/accessibility/AccessibilityNodeProvider;
+    .line 1262
     :cond_0
-    const/4 v0, 0x0
+    sget-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
 
+    const/4 v2, 0x1
+
+    if-nez v0, :cond_1
+
+    .line 1264
+    :try_start_0
+    const-class v0, Landroid/view/View;
+
+    const-string v3, "mAccessibilityDelegate"
+
+    .line 1265
+    invoke-virtual {v0, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v0
+
+    sput-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
+
+    .line 1266
+    invoke-virtual {v0, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 1268
+    :catchall_0
+    sput-boolean v2, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
+
+    return-object v1
+
+    .line 1273
+    :cond_1
+    :goto_0
+    :try_start_1
+    sget-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
+
+    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 1274
+    instance-of v0, p0, Landroid/view/View$AccessibilityDelegate;
+
+    if-eqz v0, :cond_2
+
+    .line 1275
+    check-cast p0, Landroid/view/View$AccessibilityDelegate;
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    return-object p0
+
+    :cond_2
+    return-object v1
+
+    .line 1279
+    :catchall_1
+    sput-boolean v2, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
+
+    return-object v1
+.end method
+
+.method public static getAccessibilityLiveRegion(Landroid/view/View;)I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 2158
+    invoke-virtual {p0}, Landroid/view/View;->getAccessibilityLiveRegion()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static getAccessibilityNodeProvider(Landroid/view/View;)Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;
+    .locals 1
+
+    .line 1815
+    invoke-virtual {p0}, Landroid/view/View;->getAccessibilityNodeProvider()Landroid/view/accessibility/AccessibilityNodeProvider;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    .line 1817
+    new-instance v0, Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;
+
+    invoke-direct {v0, p0}, Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;-><init>(Ljava/lang/Object;)V
+
+    return-object v0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static getAccessibilityPaneTitle(Landroid/view/View;)Ljava/lang/CharSequence;
+    .locals 1
+
+    .line 4699
+    invoke-static {}, Landroidx/core/view/ViewCompat;->paneTitleProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->get(Landroid/view/View;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/CharSequence;
+
+    return-object p0
+.end method
+
+.method private static getActionList(Landroid/view/View;)Ljava/util/List;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/view/View;",
+            ")",
+            "Ljava/util/List<",
+            "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1703
+    sget v0, Landroidx/core/R$id;->tag_accessibility_actions:I
+
+    .line 1704
+    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/ArrayList;
+
+    if-nez v0, :cond_0
+
+    .line 1706
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 1707
+    sget v1, Landroidx/core/R$id;->tag_accessibility_actions:I
+
+    invoke-virtual {p0, v1, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    :cond_0
     return-object v0
 .end method
 
 .method public static getAlpha(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1149
+    .line 1833
     invoke-virtual {p0}, Landroid/view/View;->getAlpha()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
+.end method
+
+.method public static getAutofillId(Landroid/view/View;)Landroidx/core/view/autofill/AutofillIdCompat;
+    .locals 2
+
+    .line 991
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_0
+
+    .line 992
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->getAutofillId(Landroid/view/View;)Landroid/view/autofill/AutofillId;
+
+    move-result-object p0
+
+    invoke-static {p0}, Landroidx/core/view/autofill/AutofillIdCompat;->toAutofillIdCompat(Landroid/view/autofill/AutofillId;)Landroidx/core/view/autofill/AutofillIdCompat;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private static getAvailableActionIdFromResources(Landroid/view/View;Ljava/lang/CharSequence;)I
+    .locals 8
+
+    .line 1619
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getActionList(Landroid/view/View;)Ljava/util/List;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    .line 1620
+    :goto_0
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_1
+
+    .line 1621
+    invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    invoke-virtual {v2}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->getLabel()Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    invoke-static {p1, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    .line 1622
+    invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    invoke-virtual {p0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->getId()I
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, -0x1
+
+    move v2, p1
+
+    move v1, v0
+
+    .line 1626
+    :goto_1
+    sget-object v3, Landroidx/core/view/ViewCompat;->ACCESSIBILITY_ACTIONS_RESOURCE_IDS:[I
+
+    array-length v4, v3
+
+    if-ge v1, v4, :cond_5
+
+    if-ne v2, p1, :cond_5
+
+    .line 1628
+    aget v3, v3, v1
+
+    const/4 v4, 0x1
+
+    move v5, v0
+
+    move v6, v4
+
+    .line 1630
+    :goto_2
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    if-ge v5, v7, :cond_3
+
+    .line 1631
+    invoke-interface {p0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    invoke-virtual {v7}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->getId()I
+
+    move-result v7
+
+    if-eq v7, v3, :cond_2
+
+    move v7, v4
+
+    goto :goto_3
+
+    :cond_2
+    move v7, v0
+
+    :goto_3
+    and-int/2addr v6, v7
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_2
+
+    :cond_3
+    if-eqz v6, :cond_4
+
+    move v2, v3
+
+    :cond_4
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1
+
+    :cond_5
+    return v2
 .end method
 
 .method public static getBackgroundTintList(Landroid/view/View;)Landroid/content/res/ColorStateList;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2355
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3382
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->getBackgroundTintList(Landroid/view/View;)Landroid/content/res/ColorStateList;
 
-    const/16 v1, 0x15
+    move-result-object p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2356
-    invoke-virtual {p0}, Landroid/view/View;->getBackgroundTintList()Landroid/content/res/ColorStateList;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 2358
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/TintableBackgroundView;
-
-    if-eqz v0, :cond_1
-
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/TintableBackgroundView;
-
-    .line 2359
-    invoke-interface {v0}, Landroidx/core/view/TintableBackgroundView;->getSupportBackgroundTintList()Landroid/content/res/ColorStateList;
-
-    move-result-object v0
-
-    goto :goto_0
-
-    :cond_1
-    const/4 v0, 0x0
-
-    :goto_0
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getBackgroundTintMode(Landroid/view/View;)Landroid/graphics/PorterDuff$Mode;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2400
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3429
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->getBackgroundTintMode(Landroid/view/View;)Landroid/graphics/PorterDuff$Mode;
 
-    const/16 v1, 0x15
+    move-result-object p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2401
-    invoke-virtual {p0}, Landroid/view/View;->getBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 2403
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/TintableBackgroundView;
-
-    if-eqz v0, :cond_1
-
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/TintableBackgroundView;
-
-    .line 2404
-    invoke-interface {v0}, Landroidx/core/view/TintableBackgroundView;->getSupportBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-
-    move-result-object v0
-
-    goto :goto_0
-
-    :cond_1
-    const/4 v0, 0x0
-
-    :goto_0
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getClipBounds(Landroid/view/View;)Landroid/graphics/Rect;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 3039
+    .line 4128
+    invoke-virtual {p0}, Landroid/view/View;->getClipBounds()Landroid/graphics/Rect;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static getContentCaptureSession(Landroid/view/View;)Landroidx/core/view/contentcapture/ContentCaptureSessionCompat;
+    .locals 3
+
+    .line 1156
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x12
+    const/16 v1, 0x1d
 
-    if-lt v0, v1, :cond_0
+    const/4 v2, 0x0
 
-    .line 3040
-    invoke-virtual {p0}, Landroid/view/View;->getClipBounds()Landroid/graphics/Rect;
+    if-lt v0, v1, :cond_1
+
+    .line 1157
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api29Impl;->getContentCaptureSession(Landroid/view/View;)Landroid/view/contentcapture/ContentCaptureSession;
 
     move-result-object v0
 
-    return-object v0
+    if-nez v0, :cond_0
 
-    .line 3042
+    return-object v2
+
+    .line 1161
     :cond_0
-    const/4 v0, 0x0
+    invoke-static {v0, p0}, Landroidx/core/view/contentcapture/ContentCaptureSessionCompat;->toContentCaptureSessionCompat(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/View;)Landroidx/core/view/contentcapture/ContentCaptureSessionCompat;
 
-    return-object v0
+    move-result-object p0
+
+    return-object p0
+
+    :cond_1
+    return-object v2
 .end method
 
 .method public static getDisplay(Landroid/view/View;)Landroid/view/Display;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 3160
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 3161
+    .line 4252
     invoke-virtual {p0}, Landroid/view/View;->getDisplay()Landroid/view/Display;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
-
-    .line 3163
-    :cond_0
-    invoke-static {p0}, Landroidx/core/view/ViewCompat;->isAttachedToWindow(Landroid/view/View;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    .line 3164
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    const-string v1, "window"
-
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/WindowManager;
-
-    .line 3166
-    .local v0, "wm":Landroid/view/WindowManager;
-    invoke-interface {v0}, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
-
-    move-result-object v1
-
-    return-object v1
-
-    .line 3168
-    .end local v0    # "wm":Landroid/view/WindowManager;
-    :cond_1
-    const/4 v0, 0x0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getElevation(Landroid/view/View;)F
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2038
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 2715
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->getElevation(Landroid/view/View;)F
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2039
-    invoke-virtual {p0}, Landroid/view/View;->getElevation()F
-
-    move-result v0
-
-    return v0
-
-    .line 2041
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method private static getEmptyTempRect()Landroid/graphics/Rect;
     .locals 2
 
-    .line 473
+    .line 551
     sget-object v0, Landroidx/core/view/ViewCompat;->sThreadLocalRect:Ljava/lang/ThreadLocal;
 
     if-nez v0, :cond_0
 
-    .line 474
+    .line 552
     new-instance v0, Ljava/lang/ThreadLocal;
 
     invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
 
     sput-object v0, Landroidx/core/view/ViewCompat;->sThreadLocalRect:Ljava/lang/ThreadLocal;
 
-    .line 476
+    .line 554
     :cond_0
     sget-object v0, Landroidx/core/view/ViewCompat;->sThreadLocalRect:Ljava/lang/ThreadLocal;
 
@@ -1491,2103 +1641,1794 @@
 
     check-cast v0, Landroid/graphics/Rect;
 
-    .line 477
-    .local v0, "rect":Landroid/graphics/Rect;
     if-nez v0, :cond_1
 
-    .line 478
-    new-instance v1, Landroid/graphics/Rect;
+    .line 556
+    new-instance v0, Landroid/graphics/Rect;
 
-    invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
+    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
 
-    move-object v0, v1
-
-    .line 479
+    .line 557
     sget-object v1, Landroidx/core/view/ViewCompat;->sThreadLocalRect:Ljava/lang/ThreadLocal;
 
     invoke-virtual {v1, v0}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
 
-    .line 481
+    .line 559
     :cond_1
     invoke-virtual {v0}, Landroid/graphics/Rect;->setEmpty()V
 
-    .line 482
     return-object v0
 .end method
 
+.method private static getFallback(Landroid/view/View;)Landroidx/core/view/OnReceiveContentViewBehavior;
+    .locals 1
+
+    .line 3219
+    instance-of v0, p0, Landroidx/core/view/OnReceiveContentViewBehavior;
+
+    if-eqz v0, :cond_0
+
+    .line 3220
+    check-cast p0, Landroidx/core/view/OnReceiveContentViewBehavior;
+
+    return-object p0
+
+    .line 3222
+    :cond_0
+    sget-object p0, Landroidx/core/view/ViewCompat;->NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR:Landroidx/core/view/OnReceiveContentViewBehavior;
+
+    return-object p0
+.end method
+
 .method public static getFitsSystemWindows(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "v"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 2164
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 2165
+    .line 2854
     invoke-virtual {p0}, Landroid/view/View;->getFitsSystemWindows()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 2167
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getImportantForAccessibility(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 999
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 1000
+    .line 1400
     invoke-virtual {p0}, Landroid/view/View;->getImportantForAccessibility()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1002
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getImportantForAutofill(Landroid/view/View;)I
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
 
-    .line 730
+    .line 852
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 731
-    invoke-virtual {p0}, Landroid/view/View;->getImportantForAutofill()I
+    .line 853
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->getImportantForAutofill(Landroid/view/View;)I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 733
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
+.end method
+
+.method public static getImportantForContentCapture(Landroid/view/View;)I
+    .locals 2
+
+    .line 1104
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :cond_0
+
+    .line 1105
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api30Impl;->getImportantForContentCapture(Landroid/view/View;)I
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
 .end method
 
 .method public static getLabelFor(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1224
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1225
+    .line 1910
     invoke-virtual {p0}, Landroid/view/View;->getLabelFor()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1227
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getLayerType(Landroid/view/View;)I
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1213
+    .line 1897
     invoke-virtual {p0}, Landroid/view/View;->getLayerType()I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getLayoutDirection(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1297
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1298
+    .line 1977
     invoke-virtual {p0}, Landroid/view/View;->getLayoutDirection()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1300
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getMatrix(Landroid/view/View;)Landroid/graphics/Matrix;
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1675
+    .line 2363
     invoke-virtual {p0}, Landroid/view/View;->getMatrix()Landroid/graphics/Matrix;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getMeasuredHeightAndState(Landroid/view/View;)I
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1433
+    .line 2114
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredHeightAndState()I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getMeasuredState(Landroid/view/View;)I
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1447
+    .line 2128
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredState()I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getMeasuredWidthAndState(Landroid/view/View;)I
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1416
+    .line 2097
     invoke-virtual {p0}, Landroid/view/View;->getMeasuredWidthAndState()I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getMinimumHeight(Landroid/view/View;)I
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1720
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 1721
+    .line 2393
     invoke-virtual {p0}, Landroid/view/View;->getMinimumHeight()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1724
-    :cond_0
-    sget-boolean v0, Landroidx/core/view/ViewCompat;->sMinHeightFieldFetched:Z
-
-    if-nez v0, :cond_1
-
-    .line 1726
-    const/4 v0, 0x1
-
-    :try_start_0
-    const-class v1, Landroid/view/View;
-
-    const-string v2, "mMinHeight"
-
-    invoke-virtual {v1, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v1
-
-    sput-object v1, Landroidx/core/view/ViewCompat;->sMinHeightField:Ljava/lang/reflect/Field;
-
-    .line 1727
-    sget-object v1, Landroidx/core/view/ViewCompat;->sMinHeightField:Ljava/lang/reflect/Field;
-
-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
-    :try_end_0
-    .catch Ljava/lang/NoSuchFieldException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 1730
-    goto :goto_0
-
-    .line 1728
-    :catch_0
-    move-exception v1
-
-    .line 1731
-    :goto_0
-    sput-boolean v0, Landroidx/core/view/ViewCompat;->sMinHeightFieldFetched:Z
-
-    .line 1734
-    :cond_1
-    sget-object v0, Landroidx/core/view/ViewCompat;->sMinHeightField:Ljava/lang/reflect/Field;
-
-    if-eqz v0, :cond_2
-
-    .line 1736
-    :try_start_1
-    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/Integer;
-
-    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
-
-    move-result v0
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
-
-    return v0
-
-    .line 1737
-    :catch_1
-    move-exception v0
-
-    .line 1743
-    :cond_2
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getMinimumWidth(Landroid/view/View;)I
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1686
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 1687
+    .line 2378
     invoke-virtual {p0}, Landroid/view/View;->getMinimumWidth()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1690
-    :cond_0
-    sget-boolean v0, Landroidx/core/view/ViewCompat;->sMinWidthFieldFetched:Z
-
-    if-nez v0, :cond_1
-
-    .line 1692
-    const/4 v0, 0x1
-
-    :try_start_0
-    const-class v1, Landroid/view/View;
-
-    const-string v2, "mMinWidth"
-
-    invoke-virtual {v1, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v1
-
-    sput-object v1, Landroidx/core/view/ViewCompat;->sMinWidthField:Ljava/lang/reflect/Field;
-
-    .line 1693
-    sget-object v1, Landroidx/core/view/ViewCompat;->sMinWidthField:Ljava/lang/reflect/Field;
-
-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
-    :try_end_0
-    .catch Ljava/lang/NoSuchFieldException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 1696
-    goto :goto_0
-
-    .line 1694
-    :catch_0
-    move-exception v1
-
-    .line 1697
-    :goto_0
-    sput-boolean v0, Landroidx/core/view/ViewCompat;->sMinWidthFieldFetched:Z
-
-    .line 1700
-    :cond_1
-    sget-object v0, Landroidx/core/view/ViewCompat;->sMinWidthField:Ljava/lang/reflect/Field;
-
-    if-eqz v0, :cond_2
-
-    .line 1702
-    :try_start_1
-    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/Integer;
-
-    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
-
-    move-result v0
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
-
-    return v0
-
-    .line 1703
-    :catch_1
-    move-exception v0
-
-    .line 1709
-    :cond_2
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getNextClusterForwardId(Landroid/view/View;)I
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 3222
+    .line 4310
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3223
-    invoke-virtual {p0}, Landroid/view/View;->getNextClusterForwardId()I
+    .line 4311
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->getNextClusterForwardId(Landroid/view/View;)I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 3225
     :cond_0
-    const/4 v0, -0x1
+    const/4 p0, -0x1
 
-    return v0
+    return p0
+.end method
+
+.method public static getOnReceiveContentMimeTypes(Landroid/view/View;)[Ljava/lang/String;
+    .locals 2
+
+    .line 3176
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1f
+
+    if-lt v0, v1, :cond_0
+
+    .line 3177
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api31Impl;->getReceiveContentMimeTypes(Landroid/view/View;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 3179
+    :cond_0
+    sget v0, Landroidx/core/R$id;->tag_on_receive_content_mime_types:I
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, [Ljava/lang/String;
+
+    return-object p0
 .end method
 
 .method public static getOverScrollMode(Landroid/view/View;)I
-    .locals 1
-    .param p0, "v"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 528
+    .line 631
     invoke-virtual {p0}, Landroid/view/View;->getOverScrollMode()I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getPaddingEnd(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1542
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1543
+    .line 2235
     invoke-virtual {p0}, Landroid/view/View;->getPaddingEnd()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1545
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
-
-    move-result v0
-
-    return v0
+    return p0
 .end method
 
 .method public static getPaddingStart(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1526
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1527
+    .line 2220
     invoke-virtual {p0}, Landroid/view/View;->getPaddingStart()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 1529
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result v0
-
-    return v0
+    return p0
 .end method
 
 .method public static getParentForAccessibility(Landroid/view/View;)Landroid/view/ViewParent;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1335
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 1336
+    .line 2016
     invoke-virtual {p0}, Landroid/view/View;->getParentForAccessibility()Landroid/view/ViewParent;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
-
-    .line 1338
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getPivotX(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1919
+    .line 2582
     invoke-virtual {p0}, Landroid/view/View;->getPivotX()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getPivotY(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1948
+    .line 2613
     invoke-virtual {p0}, Landroid/view/View;->getPivotY()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
+.end method
+
+.method public static getRootWindowInsets(Landroid/view/View;)Landroidx/core/view/WindowInsetsCompat;
+    .locals 0
+
+    .line 3008
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api23Impl;->getRootWindowInsets(Landroid/view/View;)Landroidx/core/view/WindowInsetsCompat;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method public static getRotation(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1972
+    .line 2639
     invoke-virtual {p0}, Landroid/view/View;->getRotation()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getRotationX(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1980
+    .line 2648
     invoke-virtual {p0}, Landroid/view/View;->getRotationX()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getRotationY(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1988
+    .line 2657
     invoke-virtual {p0}, Landroid/view/View;->getRotationY()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getScaleX(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1996
+    .line 2666
     invoke-virtual {p0}, Landroid/view/View;->getScaleX()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getScaleY(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2004
+    .line 2675
     invoke-virtual {p0}, Landroid/view/View;->getScaleY()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getScrollIndicators(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 3131
+    .line 4221
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api23Impl;->getScrollIndicators(Landroid/view/View;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static getStateDescription(Landroid/view/View;)Ljava/lang/CharSequence;
+    .locals 1
+
+    .line 1758
+    invoke-static {}, Landroidx/core/view/ViewCompat;->stateDescriptionProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->get(Landroid/view/View;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/CharSequence;
+
+    return-object p0
+.end method
+
+.method public static getSystemGestureExclusionRects(Landroid/view/View;)Ljava/util/List;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/view/View;",
+            ")",
+            "Ljava/util/List<",
+            "Landroid/graphics/Rect;",
+            ">;"
+        }
+    .end annotation
+
+    .line 2991
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x17
+    const/16 v1, 0x1d
 
     if-lt v0, v1, :cond_0
 
-    .line 3132
-    invoke-virtual {p0}, Landroid/view/View;->getScrollIndicators()I
+    .line 2992
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api29Impl;->getSystemGestureExclusionRects(Landroid/view/View;)Ljava/util/List;
 
-    move-result v0
+    move-result-object p0
 
-    return v0
+    return-object p0
 
-    .line 3134
+    .line 2994
     :cond_0
-    const/4 v0, 0x0
+    sget-object p0, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
 
-    return v0
+    return-object p0
 .end method
 
 .method public static getTransitionName(Landroid/view/View;)Ljava/lang/String;
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2095
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 2775
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->getTransitionName(Landroid/view/View;)Ljava/lang/String;
 
-    const/16 v1, 0x15
+    move-result-object p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2096
-    invoke-virtual {p0}, Landroid/view/View;->getTransitionName()Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 2098
-    :cond_0
-    sget-object v0, Landroidx/core/view/ViewCompat;->sTransitionNameMap:Ljava/util/WeakHashMap;
-
-    if-nez v0, :cond_1
-
-    .line 2099
-    const/4 v0, 0x0
-
-    return-object v0
-
-    .line 2101
-    :cond_1
-    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/String;
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getTranslationX(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1639
+    .line 2327
     invoke-virtual {p0}, Landroid/view/View;->getTranslationX()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getTranslationY(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1653
+    .line 2341
     invoke-virtual {p0}, Landroid/view/View;->getTranslationY()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getTranslationZ(Landroid/view/View;)F
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2059
+    .line 2739
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->getTranslationZ(Landroid/view/View;)F
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static getWindowInsetsController(Landroid/view/View;)Landroidx/core/view/WindowInsetsControllerCompat;
+    .locals 3
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 3048
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x15
+    const/16 v1, 0x1e
 
     if-lt v0, v1, :cond_0
 
-    .line 2060
-    invoke-virtual {p0}, Landroid/view/View;->getTranslationZ()F
+    .line 3049
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api30Impl;->getWindowInsetsController(Landroid/view/View;)Landroidx/core/view/WindowInsetsControllerCompat;
 
-    move-result v0
+    move-result-object p0
 
-    return v0
+    return-object p0
 
-    .line 2062
+    .line 3051
     :cond_0
-    const/4 v0, 0x0
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    return v0
+    move-result-object v0
+
+    .line 3052
+    :goto_0
+    instance-of v1, v0, Landroid/content/ContextWrapper;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_3
+
+    .line 3053
+    instance-of v1, v0, Landroid/app/Activity;
+
+    if-eqz v1, :cond_2
+
+    .line 3054
+    check-cast v0, Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    .line 3055
+    invoke-static {v0, p0}, Landroidx/core/view/WindowCompat;->getInsetsController(Landroid/view/Window;Landroid/view/View;)Landroidx/core/view/WindowInsetsControllerCompat;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_1
+    return-object v2
+
+    .line 3057
+    :cond_2
+    check-cast v0, Landroid/content/ContextWrapper;
+
+    invoke-virtual {v0}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_3
+    return-object v2
 .end method
 
 .method public static getWindowSystemUiVisibility(Landroid/view/View;)I
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 2108
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 2109
+    .line 2793
     invoke-virtual {p0}, Landroid/view/View;->getWindowSystemUiVisibility()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 2111
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static getX(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2012
+    .line 2684
     invoke-virtual {p0}, Landroid/view/View;->getX()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getY(Landroid/view/View;)F
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2020
+    .line 2693
     invoke-virtual {p0}, Landroid/view/View;->getY()F
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static getZ(Landroid/view/View;)F
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2886
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3971
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->getZ(Landroid/view/View;)F
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2887
-    invoke-virtual {p0}, Landroid/view/View;->getZ()F
-
-    move-result v0
-
-    return v0
-
-    .line 2889
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static hasAccessibilityDelegate(Landroid/view/View;)Z
-    .locals 4
-    .param p0, "v"    # Landroid/view/View;
+    .locals 0
 
-    .line 856
-    sget-boolean v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
+    .line 1214
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityDelegateInternal(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
 
-    const/4 v1, 0x0
+    move-result-object p0
 
-    if-eqz v0, :cond_0
+    if-eqz p0, :cond_0
 
-    .line 857
-    return v1
+    const/4 p0, 0x1
 
-    .line 859
+    return p0
+
     :cond_0
-    sget-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
+    const/4 p0, 0x0
 
-    const/4 v2, 0x1
-
-    if-nez v0, :cond_1
-
-    .line 861
-    :try_start_0
-    const-class v0, Landroid/view/View;
-
-    const-string v3, "mAccessibilityDelegate"
-
-    .line 862
-    invoke-virtual {v0, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v0
-
-    sput-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
-
-    .line 863
-    sget-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
-
-    invoke-virtual {v0, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 867
-    goto :goto_0
-
-    .line 864
-    :catchall_0
-    move-exception v0
-
-    .line 865
-    .local v0, "t":Ljava/lang/Throwable;
-    sput-boolean v2, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
-
-    .line 866
-    return v1
-
-    .line 870
-    .end local v0    # "t":Ljava/lang/Throwable;
-    :cond_1
-    :goto_0
-    :try_start_1
-    sget-object v0, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateField:Ljava/lang/reflect/Field;
-
-    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    if-eqz v0, :cond_2
-
-    const/4 v1, 0x1
-
-    :cond_2
-    return v1
-
-    .line 871
-    :catchall_1
-    move-exception v0
-
-    .line 872
-    .restart local v0    # "t":Ljava/lang/Throwable;
-    sput-boolean v2, Landroidx/core/view/ViewCompat;->sAccessibilityDelegateCheckFailed:Z
-
-    .line 873
-    return v1
+    return p0
 .end method
 
 .method public static hasExplicitFocusable(Landroid/view/View;)Z
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 3366
+    .line 4464
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3367
-    invoke-virtual {p0}, Landroid/view/View;->hasExplicitFocusable()Z
+    .line 4465
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->hasExplicitFocusable(Landroid/view/View;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 3369
+    .line 4467
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->hasFocusable()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static hasNestedScrollingParent(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2537
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3571
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->hasNestedScrollingParent(Landroid/view/View;)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2538
-    invoke-virtual {p0}, Landroid/view/View;->hasNestedScrollingParent()Z
-
-    move-result v0
-
-    return v0
-
-    .line 2540
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2541
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0}, Landroidx/core/view/NestedScrollingChild;->hasNestedScrollingParent()Z
-
-    move-result v0
-
-    return v0
-
-    .line 2543
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static hasNestedScrollingParent(Landroid/view/View;I)Z
     .locals 1
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "type"    # I
 
-    .line 2682
+    .line 3720
     instance-of v0, p0, Landroidx/core/view/NestedScrollingChild2;
 
     if-eqz v0, :cond_0
 
-    .line 2683
-    move-object v0, p0
+    .line 3721
+    check-cast p0, Landroidx/core/view/NestedScrollingChild2;
 
-    check-cast v0, Landroidx/core/view/NestedScrollingChild2;
-
-    invoke-interface {v0, p1}, Landroidx/core/view/NestedScrollingChild2;->hasNestedScrollingParent(I)Z
+    invoke-interface {p0, p1}, Landroidx/core/view/NestedScrollingChild2;->hasNestedScrollingParent(I)Z
 
     goto :goto_0
 
-    .line 2684
     :cond_0
     if-nez p1, :cond_1
 
-    .line 2685
+    .line 3723
     invoke-static {p0}, Landroidx/core/view/ViewCompat;->hasNestedScrollingParent(Landroid/view/View;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 2687
     :cond_1
     :goto_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
 .method public static hasOnClickListeners(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 3061
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0xf
-
-    if-lt v0, v1, :cond_0
-
-    .line 3062
+    .line 4148
     invoke-virtual {p0}, Landroid/view/View;->hasOnClickListeners()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 3064
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static hasOverlappingRendering(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 2315
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 2316
+    .line 3343
     invoke-virtual {p0}, Landroid/view/View;->hasOverlappingRendering()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 2318
-    :cond_0
-    const/4 v0, 0x1
-
-    return v0
+    return p0
 .end method
 
 .method public static hasTransientState(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 886
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 887
+    .line 1295
     invoke-virtual {p0}, Landroid/view/View;->hasTransientState()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 889
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
-.method public static isAttachedToWindow(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+.method public static isAccessibilityHeading(Landroid/view/View;)Z
+    .locals 1
 
-    .line 3049
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_0
-
-    .line 3050
-    invoke-virtual {p0}, Landroid/view/View;->isAttachedToWindow()Z
-
-    move-result v0
-
-    return v0
-
-    .line 3052
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
+    .line 4762
+    invoke-static {}, Landroidx/core/view/ViewCompat;->accessibilityHeadingProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
 
     move-result-object v0
 
-    if-eqz v0, :cond_1
+    invoke-virtual {v0, p0}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->get(Landroid/view/View;)Ljava/lang/Object;
 
-    const/4 v0, 0x1
+    move-result-object p0
 
-    goto :goto_0
+    check-cast p0, Ljava/lang/Boolean;
 
-    :cond_1
-    const/4 v0, 0x0
+    if-eqz p0, :cond_0
 
-    :goto_0
-    return v0
+    .line 4763
+    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static isAttachedToWindow(Landroid/view/View;)Z
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 4137
+    invoke-virtual {p0}, Landroid/view/View;->isAttachedToWindow()Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method public static isFocusedByDefault(Landroid/view/View;)Z
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 3277
+    .line 4369
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3278
-    invoke-virtual {p0}, Landroid/view/View;->isFocusedByDefault()Z
+    .line 4370
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->isFocusedByDefault(Landroid/view/View;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 3280
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
 .method public static isImportantForAccessibility(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 1077
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 1469
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->isImportantForAccessibility(Landroid/view/View;)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 1078
-    invoke-virtual {p0}, Landroid/view/View;->isImportantForAccessibility()Z
-
-    move-result v0
-
-    return v0
-
-    .line 1080
-    :cond_0
-    const/4 v0, 0x1
-
-    return v0
+    return p0
 .end method
 
 .method public static isImportantForAutofill(Landroid/view/View;)Z
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
 
-    .line 843
+    .line 966
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 844
-    invoke-virtual {p0}, Landroid/view/View;->isImportantForAutofill()Z
+    .line 967
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->isImportantForAutofill(Landroid/view/View;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 846
     :cond_0
-    const/4 v0, 0x1
+    const/4 p0, 0x1
 
-    return v0
+    return p0
 .end method
 
-.method public static isInLayout(Landroid/view/View;)Z
+.method public static isImportantForContentCapture(Landroid/view/View;)Z
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 2844
+    .line 1134
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x12
+    const/16 v1, 0x1e
 
     if-lt v0, v1, :cond_0
 
-    .line 2845
+    .line 1135
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api30Impl;->isImportantForContentCapture(Landroid/view/View;)Z
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static isInLayout(Landroid/view/View;)Z
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 3931
     invoke-virtual {p0}, Landroid/view/View;->isInLayout()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 2847
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static isKeyboardNavigationCluster(Landroid/view/View;)Z
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 3248
+    .line 4338
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3249
-    invoke-virtual {p0}, Landroid/view/View;->isKeyboardNavigationCluster()Z
+    .line 4339
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->isKeyboardNavigationCluster(Landroid/view/View;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 3251
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
 .method public static isLaidOut(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-
-    .line 2855
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_0
-
-    .line 2856
-    invoke-virtual {p0}, Landroid/view/View;->isLaidOut()Z
-
-    move-result v0
-
-    return v0
-
-    .line 2858
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-
-    move-result v0
-
-    if-lez v0, :cond_1
-
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-
-    move-result v0
-
-    if-lez v0, :cond_1
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    const/4 v0, 0x0
-
-    :goto_0
-    return v0
-.end method
-
-.method public static isLayoutDirectionResolved(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-
-    .line 2872
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_0
-
-    .line 2873
-    invoke-virtual {p0}, Landroid/view/View;->isLayoutDirectionResolved()Z
-
-    move-result v0
-
-    return v0
-
-    .line 2875
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public static isNestedScrollingEnabled(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-
-    .line 2479
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_0
-
-    .line 2480
-    invoke-virtual {p0}, Landroid/view/View;->isNestedScrollingEnabled()Z
-
-    move-result v0
-
-    return v0
-
-    .line 2482
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2483
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0}, Landroidx/core/view/NestedScrollingChild;->isNestedScrollingEnabled()Z
-
-    move-result v0
-
-    return v0
-
-    .line 2485
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public static isOpaque(Landroid/view/View;)Z
-    .locals 1
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1379
+    .line 3941
+    invoke-virtual {p0}, Landroid/view/View;->isLaidOut()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static isLayoutDirectionResolved(Landroid/view/View;)Z
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 3957
+    invoke-virtual {p0}, Landroid/view/View;->isLayoutDirectionResolved()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static isNestedScrollingEnabled(Landroid/view/View;)Z
+    .locals 0
+
+    .line 3509
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->isNestedScrollingEnabled(Landroid/view/View;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static isOpaque(Landroid/view/View;)Z
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 2059
     invoke-virtual {p0}, Landroid/view/View;->isOpaque()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static isPaddingRelative(Landroid/view/View;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 2328
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 2329
+    .line 3356
     invoke-virtual {p0}, Landroid/view/View;->isPaddingRelative()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
+.end method
 
-    .line 2331
+.method public static isScreenReaderFocusable(Landroid/view/View;)Z
+    .locals 1
+
+    .line 4617
+    invoke-static {}, Landroidx/core/view/ViewCompat;->screenReaderFocusableProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->get(Landroid/view/View;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Boolean;
+
+    if-eqz p0, :cond_0
+
+    .line 4618
+    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
 .method public static jumpDrawablesToCurrentState(Landroid/view/View;)V
     .locals 0
-    .param p0, "v"    # Landroid/view/View;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2194
+    .line 2886
     invoke-virtual {p0}, Landroid/view/View;->jumpDrawablesToCurrentState()V
 
-    .line 2195
     return-void
 .end method
 
 .method public static keyboardNavigationClusterSearch(Landroid/view/View;Landroid/view/View;I)Landroid/view/View;
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "currentCluster"    # Landroid/view/View;
-    .param p2, "direction"    # I
 
-    .line 3314
+    .line 4409
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3315
-    invoke-virtual {p0, p1, p2}, Landroid/view/View;->keyboardNavigationClusterSearch(Landroid/view/View;I)Landroid/view/View;
+    .line 4410
+    invoke-static {p0, p1, p2}, Landroidx/core/view/ViewCompat$Api26Impl;->keyboardNavigationClusterSearch(Landroid/view/View;Landroid/view/View;I)Landroid/view/View;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method static synthetic lambda$static$0(Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;
+    .locals 0
+
+    return-object p0
+.end method
+
+.method static notifyViewAccessibilityStateChangedIfNeeded(Landroid/view/View;I)V
+    .locals 4
+
+    .line 4874
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    return-object v0
+    const-string v1, "accessibility"
 
-    .line 3317
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/accessibility/AccessibilityManager;
+
+    .line 4875
+    invoke-virtual {v0}, Landroid/view/accessibility/AccessibilityManager;->isEnabled()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    goto/16 :goto_1
+
+    .line 4878
     :cond_0
-    const/4 v0, 0x0
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityPaneTitle(Landroid/view/View;)Ljava/lang/CharSequence;
 
-    return-object v0
+    move-result-object v1
+
+    if-eqz v1, :cond_1
+
+    .line 4879
+    invoke-virtual {p0}, Landroid/view/View;->isShown()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {p0}, Landroid/view/View;->getWindowVisibility()I
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v1, 0x0
+
+    .line 4882
+    :goto_0
+    invoke-virtual {p0}, Landroid/view/View;->getAccessibilityLiveRegion()I
+
+    move-result v2
+
+    const/16 v3, 0x20
+
+    if-nez v2, :cond_5
+
+    if-eqz v1, :cond_2
+
+    goto :goto_2
+
+    :cond_2
+    if-ne p1, v3, :cond_3
+
+    .line 4895
+    invoke-static {}, Landroid/view/accessibility/AccessibilityEvent;->obtain()Landroid/view/accessibility/AccessibilityEvent;
+
+    move-result-object v1
+
+    .line 4896
+    invoke-virtual {p0, v1}, Landroid/view/View;->onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+
+    .line 4897
+    invoke-virtual {v1, v3}, Landroid/view/accessibility/AccessibilityEvent;->setEventType(I)V
+
+    .line 4898
+    invoke-virtual {v1, p1}, Landroid/view/accessibility/AccessibilityEvent;->setContentChangeTypes(I)V
+
+    .line 4899
+    invoke-virtual {v1, p0}, Landroid/view/accessibility/AccessibilityEvent;->setSource(Landroid/view/View;)V
+
+    .line 4900
+    invoke-virtual {p0, v1}, Landroid/view/View;->onPopulateAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+
+    .line 4901
+    invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityPaneTitle(Landroid/view/View;)Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    invoke-interface {p1, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 4902
+    invoke-virtual {v0, v1}, Landroid/view/accessibility/AccessibilityManager;->sendAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+
+    return-void
+
+    .line 4903
+    :cond_3
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_4
+
+    .line 4904
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v0
+
+    .line 4906
+    :try_start_0
+    invoke-interface {v0, p0, p0, p1}, Landroid/view/ViewParent;->notifySubtreeAccessibilityStateChanged(Landroid/view/View;Landroid/view/View;I)V
+    :try_end_0
+    .catch Ljava/lang/AbstractMethodError; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception p1
+
+    .line 4908
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, " does not fully implement ViewParent"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, "ViewCompat"
+
+    invoke-static {v0, p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_4
+    :goto_1
+    return-void
+
+    .line 4884
+    :cond_5
+    :goto_2
+    invoke-static {}, Landroid/view/accessibility/AccessibilityEvent;->obtain()Landroid/view/accessibility/AccessibilityEvent;
+
+    move-result-object v0
+
+    if-eqz v1, :cond_6
+
+    goto :goto_3
+
+    :cond_6
+    const/16 v3, 0x800
+
+    .line 4885
+    :goto_3
+    invoke-virtual {v0, v3}, Landroid/view/accessibility/AccessibilityEvent;->setEventType(I)V
+
+    .line 4888
+    invoke-virtual {v0, p1}, Landroid/view/accessibility/AccessibilityEvent;->setContentChangeTypes(I)V
+
+    if-eqz v1, :cond_7
+
+    .line 4890
+    invoke-virtual {v0}, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityPaneTitle(Landroid/view/View;)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 4891
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->setImportantForAccessibilityIfNeeded(Landroid/view/View;)V
+
+    .line 4893
+    :cond_7
+    invoke-virtual {p0, v0}, Landroid/view/View;->sendAccessibilityEventUnchecked(Landroid/view/accessibility/AccessibilityEvent;)V
+
+    return-void
 .end method
 
 .method public static offsetLeftAndRight(Landroid/view/View;I)V
-    .locals 8
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "offset"    # I
+    .locals 0
 
-    .line 2964
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_0
-
-    .line 2965
+    .line 4052
     invoke-virtual {p0, p1}, Landroid/view/View;->offsetLeftAndRight(I)V
 
-    goto :goto_0
-
-    .line 2966
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_3
-
-    .line 2967
-    invoke-static {}, Landroidx/core/view/ViewCompat;->getEmptyTempRect()Landroid/graphics/Rect;
-
-    move-result-object v0
-
-    .line 2968
-    .local v0, "parentRect":Landroid/graphics/Rect;
-    const/4 v1, 0x0
-
-    .line 2970
-    .local v1, "needInvalidateWorkaround":Z
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v2
-
-    .line 2971
-    .local v2, "parent":Landroid/view/ViewParent;
-    instance-of v3, v2, Landroid/view/View;
-
-    if-eqz v3, :cond_1
-
-    .line 2972
-    move-object v3, v2
-
-    check-cast v3, Landroid/view/View;
-
-    .line 2973
-    .local v3, "p":Landroid/view/View;
-    invoke-virtual {v3}, Landroid/view/View;->getLeft()I
-
-    move-result v4
-
-    invoke-virtual {v3}, Landroid/view/View;->getTop()I
-
-    move-result v5
-
-    invoke-virtual {v3}, Landroid/view/View;->getRight()I
-
-    move-result v6
-
-    invoke-virtual {v3}, Landroid/view/View;->getBottom()I
-
-    move-result v7
-
-    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Rect;->set(IIII)V
-
-    .line 2976
-    invoke-virtual {p0}, Landroid/view/View;->getLeft()I
-
-    move-result v4
-
-    invoke-virtual {p0}, Landroid/view/View;->getTop()I
-
-    move-result v5
-
-    .line 2977
-    invoke-virtual {p0}, Landroid/view/View;->getRight()I
-
-    move-result v6
-
-    invoke-virtual {p0}, Landroid/view/View;->getBottom()I
-
-    move-result v7
-
-    .line 2976
-    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Rect;->intersects(IIII)Z
-
-    move-result v4
-
-    xor-int/lit8 v4, v4, 0x1
-
-    move v1, v4
-
-    .line 2981
-    .end local v3    # "p":Landroid/view/View;
-    :cond_1
-    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->compatOffsetLeftAndRight(Landroid/view/View;I)V
-
-    .line 2985
-    if-eqz v1, :cond_2
-
-    invoke-virtual {p0}, Landroid/view/View;->getLeft()I
-
-    move-result v3
-
-    invoke-virtual {p0}, Landroid/view/View;->getTop()I
-
-    move-result v4
-
-    .line 2986
-    invoke-virtual {p0}, Landroid/view/View;->getRight()I
-
-    move-result v5
-
-    invoke-virtual {p0}, Landroid/view/View;->getBottom()I
-
-    move-result v6
-
-    .line 2985
-    invoke-virtual {v0, v3, v4, v5, v6}, Landroid/graphics/Rect;->intersect(IIII)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2
-
-    .line 2987
-    move-object v3, v2
-
-    check-cast v3, Landroid/view/View;
-
-    invoke-virtual {v3, v0}, Landroid/view/View;->invalidate(Landroid/graphics/Rect;)V
-
-    .line 2989
-    .end local v0    # "parentRect":Landroid/graphics/Rect;
-    .end local v1    # "needInvalidateWorkaround":Z
-    .end local v2    # "parent":Landroid/view/ViewParent;
-    :cond_2
-    goto :goto_0
-
-    .line 2990
-    :cond_3
-    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->compatOffsetLeftAndRight(Landroid/view/View;I)V
-
-    .line 2992
-    :goto_0
     return-void
 .end method
 
 .method public static offsetTopAndBottom(Landroid/view/View;I)V
-    .locals 8
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "offset"    # I
+    .locals 0
 
-    .line 2916
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_0
-
-    .line 2917
+    .line 4003
     invoke-virtual {p0, p1}, Landroid/view/View;->offsetTopAndBottom(I)V
 
-    goto :goto_0
-
-    .line 2918
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_3
-
-    .line 2919
-    invoke-static {}, Landroidx/core/view/ViewCompat;->getEmptyTempRect()Landroid/graphics/Rect;
-
-    move-result-object v0
-
-    .line 2920
-    .local v0, "parentRect":Landroid/graphics/Rect;
-    const/4 v1, 0x0
-
-    .line 2922
-    .local v1, "needInvalidateWorkaround":Z
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v2
-
-    .line 2923
-    .local v2, "parent":Landroid/view/ViewParent;
-    instance-of v3, v2, Landroid/view/View;
-
-    if-eqz v3, :cond_1
-
-    .line 2924
-    move-object v3, v2
-
-    check-cast v3, Landroid/view/View;
-
-    .line 2925
-    .local v3, "p":Landroid/view/View;
-    invoke-virtual {v3}, Landroid/view/View;->getLeft()I
-
-    move-result v4
-
-    invoke-virtual {v3}, Landroid/view/View;->getTop()I
-
-    move-result v5
-
-    invoke-virtual {v3}, Landroid/view/View;->getRight()I
-
-    move-result v6
-
-    invoke-virtual {v3}, Landroid/view/View;->getBottom()I
-
-    move-result v7
-
-    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Rect;->set(IIII)V
-
-    .line 2928
-    invoke-virtual {p0}, Landroid/view/View;->getLeft()I
-
-    move-result v4
-
-    invoke-virtual {p0}, Landroid/view/View;->getTop()I
-
-    move-result v5
-
-    .line 2929
-    invoke-virtual {p0}, Landroid/view/View;->getRight()I
-
-    move-result v6
-
-    invoke-virtual {p0}, Landroid/view/View;->getBottom()I
-
-    move-result v7
-
-    .line 2928
-    invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Rect;->intersects(IIII)Z
-
-    move-result v4
-
-    xor-int/lit8 v4, v4, 0x1
-
-    move v1, v4
-
-    .line 2933
-    .end local v3    # "p":Landroid/view/View;
-    :cond_1
-    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->compatOffsetTopAndBottom(Landroid/view/View;I)V
-
-    .line 2937
-    if-eqz v1, :cond_2
-
-    invoke-virtual {p0}, Landroid/view/View;->getLeft()I
-
-    move-result v3
-
-    invoke-virtual {p0}, Landroid/view/View;->getTop()I
-
-    move-result v4
-
-    .line 2938
-    invoke-virtual {p0}, Landroid/view/View;->getRight()I
-
-    move-result v5
-
-    invoke-virtual {p0}, Landroid/view/View;->getBottom()I
-
-    move-result v6
-
-    .line 2937
-    invoke-virtual {v0, v3, v4, v5, v6}, Landroid/graphics/Rect;->intersect(IIII)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2
-
-    .line 2939
-    move-object v3, v2
-
-    check-cast v3, Landroid/view/View;
-
-    invoke-virtual {v3, v0}, Landroid/view/View;->invalidate(Landroid/graphics/Rect;)V
-
-    .line 2941
-    .end local v0    # "parentRect":Landroid/graphics/Rect;
-    .end local v1    # "needInvalidateWorkaround":Z
-    .end local v2    # "parent":Landroid/view/ViewParent;
-    :cond_2
-    goto :goto_0
-
-    .line 2942
-    :cond_3
-    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->compatOffsetTopAndBottom(Landroid/view/View;I)V
-
-    .line 2944
-    :goto_0
     return-void
 .end method
 
 .method public static onApplyWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "insets"    # Landroidx/core/view/WindowInsetsCompat;
+    .locals 2
 
-    .line 2234
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_1
-
-    .line 2235
-    invoke-static {p1}, Landroidx/core/view/WindowInsetsCompat;->unwrap(Landroidx/core/view/WindowInsetsCompat;)Ljava/lang/Object;
+    .line 2919
+    invoke-virtual {p1}, Landroidx/core/view/WindowInsetsCompat;->toWindowInsets()Landroid/view/WindowInsets;
 
     move-result-object v0
 
-    check-cast v0, Landroid/view/WindowInsets;
+    if-eqz v0, :cond_0
 
-    .line 2236
-    .local v0, "unwrapped":Landroid/view/WindowInsets;
-    invoke-virtual {p0, v0}, Landroid/view/View;->onApplyWindowInsets(Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    .line 2921
+    invoke-static {p0, v0}, Landroidx/core/view/ViewCompat$Api20Impl;->onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 
     move-result-object v1
 
-    .line 2237
-    .local v1, "result":Landroid/view/WindowInsets;
-    if-eq v1, v0, :cond_0
+    .line 2922
+    invoke-virtual {v1, v0}, Landroid/view/WindowInsets;->equals(Ljava/lang/Object;)Z
 
-    .line 2238
-    new-instance v2, Landroid/view/WindowInsets;
+    move-result v0
 
-    invoke-direct {v2, v1}, Landroid/view/WindowInsets;-><init>(Landroid/view/WindowInsets;)V
+    if-nez v0, :cond_0
 
-    move-object v0, v2
+    .line 2924
+    invoke-static {v1, p0}, Landroidx/core/view/WindowInsetsCompat;->toWindowInsetsCompat(Landroid/view/WindowInsets;Landroid/view/View;)Landroidx/core/view/WindowInsetsCompat;
 
-    .line 2240
+    move-result-object p0
+
+    return-object p0
+
     :cond_0
-    invoke-static {v0}, Landroidx/core/view/WindowInsetsCompat;->wrap(Ljava/lang/Object;)Landroidx/core/view/WindowInsetsCompat;
-
-    move-result-object v2
-
-    return-object v2
-
-    .line 2242
-    .end local v0    # "unwrapped":Landroid/view/WindowInsets;
-    .end local v1    # "result":Landroid/view/WindowInsets;
-    :cond_1
     return-object p1
 .end method
 
 .method public static onInitializeAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
     .locals 0
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "event"    # Landroid/view/accessibility/AccessibilityEvent;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 619
+    .line 725
     invoke-virtual {p0, p1}, Landroid/view/View;->onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
 
-    .line 620
     return-void
 .end method
 
 .method public static onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
-    .locals 1
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "info"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 650
+    .line 760
     invoke-virtual {p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->unwrap()Landroid/view/accessibility/AccessibilityNodeInfo;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+    invoke-virtual {p0, p1}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
 
-    .line 651
     return-void
 .end method
 
 .method public static onPopulateAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
     .locals 0
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "event"    # Landroid/view/accessibility/AccessibilityEvent;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 587
+    .line 693
     invoke-virtual {p0, p1}, Landroid/view/View;->onPopulateAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
 
-    .line 588
     return-void
 .end method
 
+.method private static paneTitleProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Landroidx/core/view/ViewCompat$AccessibilityViewProperty<",
+            "Ljava/lang/CharSequence;",
+            ">;"
+        }
+    .end annotation
+
+    .line 4703
+    new-instance v0, Landroidx/core/view/ViewCompat$2;
+
+    sget v1, Landroidx/core/R$id;->tag_accessibility_pane_title:I
+
+    const-class v2, Ljava/lang/CharSequence;
+
+    const/16 v3, 0x8
+
+    const/16 v4, 0x1c
+
+    invoke-direct {v0, v1, v2, v3, v4}, Landroidx/core/view/ViewCompat$2;-><init>(ILjava/lang/Class;II)V
+
+    return-object v0
+.end method
+
 .method public static performAccessibilityAction(Landroid/view/View;ILandroid/os/Bundle;)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "action"    # I
-    .param p2, "arguments"    # Landroid/os/Bundle;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1099
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 1100
+    .line 1498
     invoke-virtual {p0, p1, p2}, Landroid/view/View;->performAccessibilityAction(ILandroid/os/Bundle;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static performHapticFeedback(Landroid/view/View;I)Z
+    .locals 1
+
+    .line 1520
+    invoke-static {p1}, Landroidx/core/view/HapticFeedbackConstantsCompat;->getFeedbackConstantOrFallback(I)I
+
+    move-result p1
+
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    .line 1525
+    :cond_0
+    invoke-virtual {p0, p1}, Landroid/view/View;->performHapticFeedback(I)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static performHapticFeedback(Landroid/view/View;II)Z
+    .locals 1
+
+    .line 1545
+    invoke-static {p1}, Landroidx/core/view/HapticFeedbackConstantsCompat;->getFeedbackConstantOrFallback(I)I
+
+    move-result p1
+
+    const/4 v0, -0x1
+
+    if-ne p1, v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    .line 1550
+    :cond_0
+    invoke-virtual {p0, p1, p2}, Landroid/view/View;->performHapticFeedback(II)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static performReceiveContent(Landroid/view/View;Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;
+    .locals 3
+
+    const/4 v0, 0x3
+
+    .line 3202
+    const-string v1, "ViewCompat"
+
+    invoke-static {v1, v0}, Landroid/util/Log;->isLoggable(Ljava/lang/String;I)Z
 
     move-result v0
 
-    return v0
+    if-eqz v0, :cond_0
 
-    .line 1102
+    .line 3203
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "performReceiveContent: "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", view="
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 3204
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, "["
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Landroid/view/View;->getId()I
+
+    move-result v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, "]"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 3203
+    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 3206
     :cond_0
-    const/4 v0, 0x0
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    return v0
+    const/16 v1, 0x1f
+
+    if-lt v0, v1, :cond_1
+
+    .line 3207
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api31Impl;->performReceiveContent(Landroid/view/View;Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 3209
+    :cond_1
+    sget v0, Landroidx/core/R$id;->tag_on_receive_content_listener:I
+
+    .line 3210
+    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/core/view/OnReceiveContentListener;
+
+    if-eqz v0, :cond_3
+
+    .line 3212
+    invoke-interface {v0, p0, p1}, Landroidx/core/view/OnReceiveContentListener;->onReceiveContent(Landroid/view/View;Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;
+
+    move-result-object p1
+
+    if-nez p1, :cond_2
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    .line 3213
+    :cond_2
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getFallback(Landroid/view/View;)Landroidx/core/view/OnReceiveContentViewBehavior;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Landroidx/core/view/OnReceiveContentViewBehavior;->onReceiveContent(Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 3215
+    :cond_3
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getFallback(Landroid/view/View;)Landroidx/core/view/OnReceiveContentViewBehavior;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Landroidx/core/view/OnReceiveContentViewBehavior;->onReceiveContent(Landroidx/core/view/ContentInfoCompat;)Landroidx/core/view/ContentInfoCompat;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method public static postInvalidateOnAnimation(Landroid/view/View;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 915
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 916
+    .line 1323
     invoke-virtual {p0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
-    goto :goto_0
-
-    .line 918
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->postInvalidate()V
-
-    .line 920
-    :goto_0
     return-void
 .end method
 
 .method public static postInvalidateOnAnimation(Landroid/view/View;IIII)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "left"    # I
-    .param p2, "top"    # I
-    .param p3, "right"    # I
-    .param p4, "bottom"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 937
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 938
+    .line 1343
     invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->postInvalidateOnAnimation(IIII)V
 
-    goto :goto_0
-
-    .line 940
-    :cond_0
-    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->postInvalidate(IIII)V
-
-    .line 942
-    :goto_0
     return-void
 .end method
 
 .method public static postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "action"    # Ljava/lang/Runnable;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 955
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 956
+    .line 1359
     invoke-virtual {p0, p1}, Landroid/view/View;->postOnAnimation(Ljava/lang/Runnable;)V
 
-    goto :goto_0
-
-    .line 958
-    :cond_0
-    invoke-static {}, Landroid/animation/ValueAnimator;->getFrameDelay()J
-
-    move-result-wide v0
-
-    invoke-virtual {p0, p1, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 960
-    :goto_0
     return-void
 .end method
 
 .method public static postOnAnimationDelayed(Landroid/view/View;Ljava/lang/Runnable;J)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "action"    # Ljava/lang/Runnable;
-    .param p2, "delayMillis"    # J
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 977
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 978
+    .line 1380
     invoke-virtual {p0, p1, p2, p3}, Landroid/view/View;->postOnAnimationDelayed(Ljava/lang/Runnable;J)V
+
+    return-void
+.end method
+
+.method public static removeAccessibilityAction(Landroid/view/View;I)V
+    .locals 0
+
+    .line 1685
+    invoke-static {p1, p0}, Landroidx/core/view/ViewCompat;->removeActionWithId(ILandroid/view/View;)V
+
+    const/4 p1, 0x0
+
+    .line 1686
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->notifyViewAccessibilityStateChangedIfNeeded(Landroid/view/View;I)V
+
+    return-void
+.end method
+
+.method private static removeActionWithId(ILandroid/view/View;)V
+    .locals 2
+
+    .line 1692
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->getActionList(Landroid/view/View;)Ljava/util/List;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    .line 1693
+    :goto_0
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge v0, v1, :cond_1
+
+    .line 1694
+    invoke-interface {p1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    invoke-virtual {v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->getId()I
+
+    move-result v1
+
+    if-ne v1, p0, :cond_0
+
+    .line 1695
+    invoke-interface {p1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    return-void
+
+    :cond_0
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 980
-    :cond_0
-    invoke-static {}, Landroid/animation/ValueAnimator;->getFrameDelay()J
-
-    move-result-wide v0
-
-    add-long/2addr v0, p2
-
-    invoke-virtual {p0, p1, v0, v1}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 982
-    :goto_0
+    :cond_1
     return-void
 .end method
 
 .method public static removeOnUnhandledKeyEventListener(Landroid/view/View;Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;)V
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "listener"    # Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;
 
-    .line 3439
+    .line 4520
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
 
-    if-lt v0, v1, :cond_2
+    if-lt v0, v1, :cond_0
 
-    .line 3441
-    sget v0, Landroidx/core/R$id;->tag_unhandled_key_listeners:I
+    .line 4521
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api28Impl;->removeOnUnhandledKeyEventListener(Landroid/view/View;Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;)V
 
-    .line 3443
-    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/util/Map;
-
-    .line 3444
-    .local v0, "viewListeners":Ljava/util/Map;, "Ljava/util/Map<Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;Landroid/view/View$OnUnhandledKeyEventListener;>;"
-    if-nez v0, :cond_0
-
-    .line 3445
     return-void
 
-    .line 3447
+    .line 4525
     :cond_0
-    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/view/View$OnUnhandledKeyEventListener;
-
-    .line 3448
-    .local v1, "fwListener":Landroid/view/View$OnUnhandledKeyEventListener;
-    if-eqz v1, :cond_1
-
-    .line 3449
-    invoke-virtual {p0, v1}, Landroid/view/View;->removeOnUnhandledKeyEventListener(Landroid/view/View$OnUnhandledKeyEventListener;)V
-
-    .line 3451
-    :cond_1
-    return-void
-
-    .line 3453
-    .end local v0    # "viewListeners":Ljava/util/Map;, "Ljava/util/Map<Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;Landroid/view/View$OnUnhandledKeyEventListener;>;"
-    .end local v1    # "fwListener":Landroid/view/View$OnUnhandledKeyEventListener;
-    :cond_2
     sget v0, Landroidx/core/R$id;->tag_unhandled_key_listeners:I
 
-    .line 3455
+    .line 4527
     invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/ArrayList;
 
-    .line 3456
-    .local v0, "viewListeners":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/core/view/ViewCompat$OnUnhandledKeyEventListenerCompat;>;"
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_1
 
-    .line 3457
+    .line 4529
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    .line 3458
+    .line 4530
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    move-result v1
+    move-result p1
 
-    if-nez v1, :cond_3
+    if-nez p1, :cond_1
 
-    .line 3459
+    .line 4531
     invoke-static {p0}, Landroidx/core/view/ViewCompat$UnhandledKeyEventManager;->unregisterListeningView(Landroid/view/View;)V
 
-    .line 3462
-    :cond_3
+    :cond_1
+    return-void
+.end method
+
+.method public static replaceAccessibilityAction(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;Ljava/lang/CharSequence;Landroidx/core/view/accessibility/AccessibilityViewCommand;)V
+    .locals 0
+
+    if-nez p3, :cond_0
+
+    if-nez p2, :cond_0
+
+    .line 1659
+    invoke-virtual {p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->getId()I
+
+    move-result p1
+
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->removeAccessibilityAction(Landroid/view/View;I)V
+
+    return-void
+
+    .line 1661
+    :cond_0
+    invoke-virtual {p1, p2, p3}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->createReplacementAction(Ljava/lang/CharSequence;Landroidx/core/view/accessibility/AccessibilityViewCommand;)Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->addAccessibilityAction(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
+
     return-void
 .end method
 
 .method public static requestApplyInsets(Landroid/view/View;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2119
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 2804
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api20Impl;->requestApplyInsets(Landroid/view/View;)V
 
-    const/16 v1, 0x14
-
-    if-lt v0, v1, :cond_0
-
-    .line 2120
-    invoke-virtual {p0}, Landroid/view/View;->requestApplyInsets()V
-
-    goto :goto_0
-
-    .line 2121
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_1
-
-    .line 2122
-    invoke-virtual {p0}, Landroid/view/View;->requestFitSystemWindows()V
-
-    .line 2124
-    :cond_1
-    :goto_0
     return-void
 .end method
 
 .method public static requireViewById(Landroid/view/View;I)Landroid/view/View;
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "id"    # I
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<T:",
@@ -3598,415 +3439,312 @@
         }
     .end annotation
 
-    .line 1358
+    .line 2037
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
 
     if-lt v0, v1, :cond_0
 
-    .line 1359
-    invoke-virtual {p0, p1}, Landroid/view/View;->requireViewById(I)Landroid/view/View;
+    .line 2038
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api28Impl;->requireViewById(Landroid/view/View;I)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    check-cast p0, Landroid/view/View;
 
-    .line 1362
+    return-object p0
+
+    .line 2041
     :cond_0
     invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p0
 
-    .line 1363
-    .local v0, "targetView":Landroid/view/View;, "TT;"
-    if-eqz v0, :cond_1
+    if-eqz p0, :cond_1
 
-    .line 1366
-    return-object v0
+    return-object p0
 
-    .line 1364
+    .line 2043
     :cond_1
-    new-instance v1, Ljava/lang/IllegalArgumentException;
+    new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "ID does not reference a View inside this View"
+    const-string p1, "ID does not reference a View inside this View"
 
-    invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    throw v1
+    throw p0
 .end method
 
 .method public static resolveSizeAndState(III)I
-    .locals 1
-    .param p0, "size"    # I
-    .param p1, "measureSpec"    # I
-    .param p2, "childMeasuredState"    # I
+    .locals 0
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1399
+    .line 2080
     invoke-static {p0, p1, p2}, Landroid/view/View;->resolveSizeAndState(III)I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static restoreDefaultFocus(Landroid/view/View;)Z
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 3344
+    .line 4441
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3345
-    invoke-virtual {p0}, Landroid/view/View;->restoreDefaultFocus()Z
+    .line 4442
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api26Impl;->restoreDefaultFocus(Landroid/view/View;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 3347
+    .line 4444
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->requestFocus()Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
+.end method
+
+.method public static saveAttributeDataForStyleable(Landroid/view/View;Landroid/content/Context;[ILandroid/util/AttributeSet;Landroid/content/res/TypedArray;II)V
+    .locals 2
+
+    .line 583
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1d
+
+    if-lt v0, v1, :cond_0
+
+    .line 584
+    invoke-static/range {p0 .. p6}, Landroidx/core/view/ViewCompat$Api29Impl;->saveAttributeDataForStyleable(Landroid/view/View;Landroid/content/Context;[ILandroid/util/AttributeSet;Landroid/content/res/TypedArray;II)V
+
+    :cond_0
+    return-void
+.end method
+
+.method private static screenReaderFocusableProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Landroidx/core/view/ViewCompat$AccessibilityViewProperty<",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+
+    .line 4622
+    new-instance v0, Landroidx/core/view/ViewCompat$1;
+
+    sget v1, Landroidx/core/R$id;->tag_screen_reader_focusable:I
+
+    const-class v2, Ljava/lang/Boolean;
+
+    const/16 v3, 0x1c
+
+    invoke-direct {v0, v1, v2, v3}, Landroidx/core/view/ViewCompat$1;-><init>(ILjava/lang/Class;I)V
+
+    return-object v0
 .end method
 
 .method public static setAccessibilityDelegate(Landroid/view/View;Landroidx/core/view/AccessibilityDelegateCompat;)V
     .locals 1
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "delegate"    # Landroidx/core/view/AccessibilityDelegateCompat;
 
-    .line 676
     if-nez p1, :cond_0
 
-    const/4 v0, 0x0
-
-    goto :goto_0
-
-    :cond_0
-    invoke-virtual {p1}, Landroidx/core/view/AccessibilityDelegateCompat;->getBridge()Landroid/view/View$AccessibilityDelegate;
+    .line 792
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->getAccessibilityDelegateInternal(Landroid/view/View;)Landroid/view/View$AccessibilityDelegate;
 
     move-result-object v0
 
-    :goto_0
-    invoke-virtual {p0, v0}, Landroid/view/View;->setAccessibilityDelegate(Landroid/view/View$AccessibilityDelegate;)V
+    instance-of v0, v0, Landroidx/core/view/AccessibilityDelegateCompat$AccessibilityDelegateAdapter;
 
-    .line 677
+    if-eqz v0, :cond_0
+
+    .line 793
+    new-instance p1, Landroidx/core/view/AccessibilityDelegateCompat;
+
+    invoke-direct {p1}, Landroidx/core/view/AccessibilityDelegateCompat;-><init>()V
+
+    .line 795
+    :cond_0
+    invoke-static {p0}, Landroidx/core/view/ViewCompat;->setImportantForAccessibilityIfNeeded(Landroid/view/View;)V
+
+    if-nez p1, :cond_1
+
+    const/4 p1, 0x0
+
+    goto :goto_0
+
+    .line 796
+    :cond_1
+    invoke-virtual {p1}, Landroidx/core/view/AccessibilityDelegateCompat;->getBridge()Landroid/view/View$AccessibilityDelegate;
+
+    move-result-object p1
+
+    :goto_0
+    invoke-virtual {p0, p1}, Landroid/view/View;->setAccessibilityDelegate(Landroid/view/View$AccessibilityDelegate;)V
+
+    return-void
+.end method
+
+.method public static setAccessibilityHeading(Landroid/view/View;Z)V
+    .locals 1
+
+    .line 4779
+    invoke-static {}, Landroidx/core/view/ViewCompat;->accessibilityHeadingProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p0, p1}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->set(Landroid/view/View;Ljava/lang/Object;)V
+
     return-void
 .end method
 
 .method public static setAccessibilityLiveRegion(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "mode"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1511
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_0
-
-    .line 1512
+    .line 2205
     invoke-virtual {p0, p1}, Landroid/view/View;->setAccessibilityLiveRegion(I)V
 
-    .line 1514
+    return-void
+.end method
+
+.method public static setAccessibilityPaneTitle(Landroid/view/View;Ljava/lang/CharSequence;)V
+    .locals 1
+
+    .line 4674
+    invoke-static {}, Landroidx/core/view/ViewCompat;->paneTitleProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0, p1}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->set(Landroid/view/View;Ljava/lang/Object;)V
+
+    if-eqz p1, :cond_0
+
+    .line 4676
+    sget-object p1, Landroidx/core/view/ViewCompat;->sAccessibilityPaneVisibilityManager:Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;
+
+    invoke-virtual {p1, p0}, Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;->addAccessibilityPane(Landroid/view/View;)V
+
+    return-void
+
+    .line 4678
     :cond_0
+    sget-object p1, Landroidx/core/view/ViewCompat;->sAccessibilityPaneVisibilityManager:Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;
+
+    invoke-virtual {p1, p0}, Landroidx/core/view/ViewCompat$AccessibilityPaneVisibilityManager;->removeAccessibilityPane(Landroid/view/View;)V
+
     return-void
 .end method
 
 .method public static setActivated(Landroid/view/View;Z)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "activated"    # Z
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2297
+    .line 3322
     invoke-virtual {p0, p1}, Landroid/view/View;->setActivated(Z)V
 
-    .line 2298
     return-void
 .end method
 
 .method public static setAlpha(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1811
+    .line 2466
     invoke-virtual {p0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    .line 1812
     return-void
 .end method
 
 .method public static varargs setAutofillHints(Landroid/view/View;[Ljava/lang/String;)V
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "autofillHints"    # [Ljava/lang/String;
 
-    .line 709
+    .line 830
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 710
-    invoke-virtual {p0, p1}, Landroid/view/View;->setAutofillHints([Ljava/lang/String;)V
+    .line 831
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api26Impl;->setAutofillHints(Landroid/view/View;[Ljava/lang/String;)V
 
-    .line 712
+    :cond_0
+    return-void
+.end method
+
+.method public static setAutofillId(Landroid/view/View;Landroidx/core/view/autofill/AutofillIdCompat;)V
+    .locals 2
+
+    .line 1052
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1c
+
+    if-lt v0, v1, :cond_0
+
+    .line 1053
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api28Impl;->setAutofillId(Landroid/view/View;Landroidx/core/view/autofill/AutofillIdCompat;)V
+
     :cond_0
     return-void
 .end method
 
 .method public static setBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "background"    # Landroid/graphics/drawable/Drawable;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 2341
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 2342
+    .line 3370
     invoke-virtual {p0, p1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_0
-
-    .line 2344
-    :cond_0
-    invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 2346
-    :goto_0
     return-void
 .end method
 
 .method public static setBackgroundTintList(Landroid/view/View;Landroid/content/res/ColorStateList;)V
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "tintList"    # Landroid/content/res/ColorStateList;
+    .locals 0
 
-    .line 2371
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3399
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setBackgroundTintList(Landroid/view/View;Landroid/content/res/ColorStateList;)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_4
-
-    .line 2372
-    invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
-
-    .line 2374
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-ne v0, v1, :cond_5
-
-    .line 2377
-    invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    .line 2378
-    .local v0, "background":Landroid/graphics/drawable/Drawable;
-    invoke-virtual {p0}, Landroid/view/View;->getBackgroundTintList()Landroid/content/res/ColorStateList;
-
-    move-result-object v1
-
-    if-nez v1, :cond_1
-
-    .line 2379
-    invoke-virtual {p0}, Landroid/view/View;->getBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 v1, 0x1
-
-    .line 2380
-    .local v1, "hasTint":Z
-    :goto_1
-    if-eqz v0, :cond_3
-
-    if-eqz v1, :cond_3
-
-    .line 2381
-    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->isStateful()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    .line 2382
-    invoke-virtual {p0}, Landroid/view/View;->getDrawableState()[I
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Landroid/graphics/drawable/Drawable;->setState([I)Z
-
-    .line 2384
-    :cond_2
-    invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 2386
-    .end local v0    # "background":Landroid/graphics/drawable/Drawable;
-    .end local v1    # "hasTint":Z
-    :cond_3
-    goto :goto_2
-
-    .line 2387
-    :cond_4
-    instance-of v0, p0, Landroidx/core/view/TintableBackgroundView;
-
-    if-eqz v0, :cond_5
-
-    .line 2388
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/TintableBackgroundView;
-
-    invoke-interface {v0, p1}, Landroidx/core/view/TintableBackgroundView;->setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
-
-    .line 2390
-    :cond_5
-    :goto_2
     return-void
 .end method
 
 .method public static setBackgroundTintMode(Landroid/view/View;Landroid/graphics/PorterDuff$Mode;)V
-    .locals 3
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "mode"    # Landroid/graphics/PorterDuff$Mode;
+    .locals 0
 
-    .line 2418
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3447
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setBackgroundTintMode(Landroid/view/View;Landroid/graphics/PorterDuff$Mode;)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_4
-
-    .line 2419
-    invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-
-    .line 2421
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-ne v0, v1, :cond_5
-
-    .line 2424
-    invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    .line 2425
-    .local v0, "background":Landroid/graphics/drawable/Drawable;
-    invoke-virtual {p0}, Landroid/view/View;->getBackgroundTintList()Landroid/content/res/ColorStateList;
-
-    move-result-object v1
-
-    if-nez v1, :cond_1
-
-    .line 2426
-    invoke-virtual {p0}, Landroid/view/View;->getBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 v1, 0x1
-
-    .line 2427
-    .local v1, "hasTint":Z
-    :goto_1
-    if-eqz v0, :cond_3
-
-    if-eqz v1, :cond_3
-
-    .line 2428
-    invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->isStateful()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    .line 2429
-    invoke-virtual {p0}, Landroid/view/View;->getDrawableState()[I
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Landroid/graphics/drawable/Drawable;->setState([I)Z
-
-    .line 2431
-    :cond_2
-    invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 2433
-    .end local v0    # "background":Landroid/graphics/drawable/Drawable;
-    .end local v1    # "hasTint":Z
-    :cond_3
-    goto :goto_2
-
-    .line 2434
-    :cond_4
-    instance-of v0, p0, Landroidx/core/view/TintableBackgroundView;
-
-    if-eqz v0, :cond_5
-
-    .line 2435
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/TintableBackgroundView;
-
-    invoke-interface {v0, p1}, Landroidx/core/view/TintableBackgroundView;->setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-
-    .line 2437
-    :cond_5
-    :goto_2
     return-void
 .end method
 
 .method public static setChildrenDrawingOrderEnabled(Landroid/view/ViewGroup;Z)V
     .locals 8
-    .param p0, "viewGroup"    # Landroid/view/ViewGroup;
-    .param p1, "enabled"    # Z
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2139
+    .line 2825
     const-string v0, "Unable to invoke childrenDrawingOrderEnabled"
 
     sget-object v1, Landroidx/core/view/ViewCompat;->sChildrenDrawingOrderMethod:Ljava/lang/reflect/Method;
@@ -4019,7 +3757,7 @@
 
     if-nez v1, :cond_0
 
-    .line 2141
+    .line 2827
     :try_start_0
     const-class v1, Landroid/view/ViewGroup;
 
@@ -4031,7 +3769,7 @@
 
     aput-object v7, v6, v2
 
-    .line 2142
+    .line 2828
     invoke-virtual {v1, v5, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
@@ -4040,38 +3778,34 @@
     :try_end_0
     .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 2145
     goto :goto_0
 
-    .line 2143
     :catch_0
     move-exception v1
 
-    .line 2144
-    .local v1, "e":Ljava/lang/NoSuchMethodException;
+    .line 2830
     const-string v5, "Unable to find childrenDrawingOrderEnabled"
 
     invoke-static {v4, v5, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2146
-    .end local v1    # "e":Ljava/lang/NoSuchMethodException;
+    .line 2832
     :goto_0
     sget-object v1, Landroidx/core/view/ViewCompat;->sChildrenDrawingOrderMethod:Ljava/lang/reflect/Method;
 
     invoke-virtual {v1, v3}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 2149
+    .line 2835
     :cond_0
     :try_start_1
     sget-object v1, Landroidx/core/view/ViewCompat;->sChildrenDrawingOrderMethod:Ljava/lang/reflect/Method;
 
-    new-array v3, v3, [Ljava/lang/Object;
-
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object v5
+    move-result-object p1
 
-    aput-object v5, v3, v2
+    new-array v3, v3, [Ljava/lang/Object;
+
+    aput-object p1, v3, v2
 
     invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_1
@@ -4081,1015 +3815,866 @@
 
     goto :goto_1
 
-    .line 2154
     :catch_1
-    move-exception v1
+    move-exception p0
 
-    .line 2155
-    .local v1, "e":Ljava/lang/reflect/InvocationTargetException;
-    invoke-static {v4, v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    .line 2841
+    invoke-static {v4, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    goto :goto_2
-
-    .line 2152
-    .end local v1    # "e":Ljava/lang/reflect/InvocationTargetException;
-    :catch_2
-    move-exception v1
-
-    .line 2153
-    .local v1, "e":Ljava/lang/IllegalArgumentException;
-    invoke-static {v4, v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .end local v1    # "e":Ljava/lang/IllegalArgumentException;
     goto :goto_1
 
-    .line 2150
+    :catch_2
+    move-exception p0
+
+    .line 2839
+    invoke-static {v4, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    goto :goto_1
+
     :catch_3
-    move-exception v1
+    move-exception p0
 
-    .line 2151
-    .local v1, "e":Ljava/lang/IllegalAccessException;
-    invoke-static {v4, v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    .line 2837
+    invoke-static {v4, v0, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2156
-    .end local v1    # "e":Ljava/lang/IllegalAccessException;
     :goto_1
-    nop
-
-    .line 2157
-    :goto_2
     return-void
 .end method
 
 .method public static setClipBounds(Landroid/view/View;Landroid/graphics/Rect;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "clipBounds"    # Landroid/graphics/Rect;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 3024
+    .line 4113
+    invoke-virtual {p0, p1}, Landroid/view/View;->setClipBounds(Landroid/graphics/Rect;)V
+
+    return-void
+.end method
+
+.method public static setContentCaptureSession(Landroid/view/View;Landroidx/core/view/contentcapture/ContentCaptureSessionCompat;)V
+    .locals 2
+
+    .line 1202
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x12
+    const/16 v1, 0x1d
 
     if-lt v0, v1, :cond_0
 
-    .line 3025
-    invoke-virtual {p0, p1}, Landroid/view/View;->setClipBounds(Landroid/graphics/Rect;)V
+    .line 1203
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api29Impl;->setContentCaptureSession(Landroid/view/View;Landroidx/core/view/contentcapture/ContentCaptureSessionCompat;)V
 
-    .line 3027
     :cond_0
     return-void
 .end method
 
 .method public static setElevation(Landroid/view/View;F)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "elevation"    # F
+    .locals 0
 
-    .line 2027
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 2703
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setElevation(Landroid/view/View;F)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_0
-
-    .line 2028
-    invoke-virtual {p0, p1}, Landroid/view/View;->setElevation(F)V
-
-    .line 2030
-    :cond_0
     return-void
 .end method
 
 .method public static setFitsSystemWindows(Landroid/view/View;Z)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "fitSystemWindows"    # Z
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2180
+    .line 2871
     invoke-virtual {p0, p1}, Landroid/view/View;->setFitsSystemWindows(Z)V
 
-    .line 2181
     return-void
 .end method
 
 .method public static setFocusedByDefault(Landroid/view/View;Z)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "isFocusedByDefault"    # Z
 
-    .line 3296
+    .line 4389
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3297
-    invoke-virtual {p0, p1}, Landroid/view/View;->setFocusedByDefault(Z)V
+    .line 4390
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api26Impl;->setFocusedByDefault(Landroid/view/View;Z)V
 
-    .line 3299
     :cond_0
     return-void
 .end method
 
 .method public static setHasTransientState(Landroid/view/View;Z)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "hasTransientState"    # Z
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 900
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
-
-    .line 901
+    .line 1308
     invoke-virtual {p0, p1}, Landroid/view/View;->setHasTransientState(Z)V
 
-    .line 903
-    :cond_0
     return-void
 .end method
 
 .method public static setImportantForAccessibility(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "mode"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1026
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_0
-
-    .line 1027
+    .line 1427
     invoke-virtual {p0, p1}, Landroid/view/View;->setImportantForAccessibility(I)V
 
-    goto :goto_0
+    return-void
+.end method
 
-    .line 1028
+.method private static setImportantForAccessibilityIfNeeded(Landroid/view/View;)V
+    .locals 1
+
+    .line 4915
+    invoke-virtual {p0}, Landroid/view/View;->getImportantForAccessibility()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    .line 4916
+    invoke-virtual {p0, v0}, Landroid/view/View;->setImportantForAccessibility(I)V
+
     :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_2
-
-    .line 1032
-    const/4 v0, 0x4
-
-    if-ne p1, v0, :cond_1
-
-    .line 1033
-    const/4 p1, 0x2
-
-    .line 1036
-    :cond_1
-    invoke-virtual {p0, p1}, Landroid/view/View;->setImportantForAccessibility(I)V
-
-    .line 1038
-    :cond_2
-    :goto_0
     return-void
 .end method
 
 .method public static setImportantForAutofill(Landroid/view/View;I)V
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "mode"    # I
 
-    .line 774
+    .line 896
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 775
-    invoke-virtual {p0, p1}, Landroid/view/View;->setImportantForAutofill(I)V
+    .line 897
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api26Impl;->setImportantForAutofill(Landroid/view/View;I)V
 
-    .line 777
+    :cond_0
+    return-void
+.end method
+
+.method public static setImportantForContentCapture(Landroid/view/View;I)V
+    .locals 2
+
+    .line 1080
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :cond_0
+
+    .line 1081
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api30Impl;->setImportantForContentCapture(Landroid/view/View;I)V
+
     :cond_0
     return-void
 .end method
 
 .method public static setKeyboardNavigationCluster(Landroid/view/View;Z)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "isCluster"    # Z
 
-    .line 3262
+    .line 4353
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3263
-    invoke-virtual {p0, p1}, Landroid/view/View;->setKeyboardNavigationCluster(Z)V
+    .line 4354
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api26Impl;->setKeyboardNavigationCluster(Landroid/view/View;Z)V
 
-    .line 3265
     :cond_0
     return-void
 .end method
 
 .method public static setLabelFor(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "labeledId"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1238
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1239
+    .line 1923
     invoke-virtual {p0, p1}, Landroid/view/View;->setLabelFor(I)V
 
-    .line 1241
-    :cond_0
     return-void
 .end method
 
 .method public static setLayerPaint(Landroid/view/View;Landroid/graphics/Paint;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "paint"    # Landroid/graphics/Paint;
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1274
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1275
+    .line 1959
     invoke-virtual {p0, p1}, Landroid/view/View;->setLayerPaint(Landroid/graphics/Paint;)V
 
-    goto :goto_0
-
-    .line 1279
-    :cond_0
-    invoke-virtual {p0}, Landroid/view/View;->getLayerType()I
-
-    move-result v0
-
-    invoke-virtual {p0, v0, p1}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
-
-    .line 1281
-    invoke-virtual {p0}, Landroid/view/View;->invalidate()V
-
-    .line 1283
-    :goto_0
     return-void
 .end method
 
 .method public static setLayerType(Landroid/view/View;ILandroid/graphics/Paint;)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "layerType"    # I
-    .param p2, "paint"    # Landroid/graphics/Paint;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1188
+    .line 1872
     invoke-virtual {p0, p1, p2}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
 
-    .line 1189
     return-void
 .end method
 
 .method public static setLayoutDirection(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "layoutDirection"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1321
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1322
+    .line 2001
     invoke-virtual {p0, p1}, Landroid/view/View;->setLayoutDirection(I)V
 
-    .line 1324
-    :cond_0
     return-void
 .end method
 
 .method public static setNestedScrollingEnabled(Landroid/view/View;Z)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "enabled"    # Z
+    .locals 0
 
-    .line 2456
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3486
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setNestedScrollingEnabled(Landroid/view/View;Z)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_0
-
-    .line 2457
-    invoke-virtual {p0, p1}, Landroid/view/View;->setNestedScrollingEnabled(Z)V
-
-    goto :goto_0
-
-    .line 2459
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2460
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0, p1}, Landroidx/core/view/NestedScrollingChild;->setNestedScrollingEnabled(Z)V
-
-    .line 2463
-    :cond_1
-    :goto_0
     return-void
 .end method
 
 .method public static setNextClusterForwardId(Landroid/view/View;I)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "nextClusterForwardId"    # I
 
-    .line 3236
+    .line 4325
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3237
-    invoke-virtual {p0, p1}, Landroid/view/View;->setNextClusterForwardId(I)V
+    .line 4326
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api26Impl;->setNextClusterForwardId(Landroid/view/View;I)V
 
-    .line 3239
     :cond_0
     return-void
 .end method
 
 .method public static setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
-    .locals 2
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "listener"    # Landroidx/core/view/OnApplyWindowInsetsListener;
+    .locals 0
 
-    .line 2203
+    .line 2899
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
+
+    return-void
+.end method
+
+.method public static setOnReceiveContentListener(Landroid/view/View;[Ljava/lang/String;Landroidx/core/view/OnReceiveContentListener;)V
+    .locals 6
+
+    .line 3127
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x15
+    const/16 v1, 0x1f
 
-    if-lt v0, v1, :cond_1
+    if-lt v0, v1, :cond_0
 
-    .line 2204
-    if-nez p1, :cond_0
+    .line 3128
+    invoke-static {p0, p1, p2}, Landroidx/core/view/ViewCompat$Api31Impl;->setOnReceiveContentListener(Landroid/view/View;[Ljava/lang/String;Landroidx/core/view/OnReceiveContentListener;)V
 
-    .line 2205
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
-
-    .line 2206
     return-void
 
-    .line 2209
     :cond_0
-    new-instance v0, Landroidx/core/view/ViewCompat$1;
+    if-eqz p1, :cond_1
 
-    invoke-direct {v0, p1}, Landroidx/core/view/ViewCompat$1;-><init>(Landroidx/core/view/OnApplyWindowInsetsListener;)V
+    .line 3131
+    array-length v0, p1
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
+    if-nez v0, :cond_2
 
-    .line 2218
     :cond_1
+    const/4 p1, 0x0
+
+    :cond_2
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    if-eqz p2, :cond_4
+
+    if-eqz p1, :cond_3
+
+    move v2, v1
+
+    goto :goto_0
+
+    :cond_3
+    move v2, v0
+
+    .line 3133
+    :goto_0
+    const-string v3, "When the listener is set, MIME types must also be set"
+
+    invoke-static {v2, v3}, Landroidx/core/util/Preconditions;->checkArgument(ZLjava/lang/Object;)V
+
+    :cond_4
+    if-eqz p1, :cond_7
+
+    .line 3138
+    array-length v2, p1
+
+    move v3, v0
+
+    :goto_1
+    if-ge v3, v2, :cond_6
+
+    aget-object v4, p1, v3
+
+    .line 3139
+    const-string v5, "*"
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_5
+
+    move v0, v1
+
+    goto :goto_2
+
+    :cond_5
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_1
+
+    :cond_6
+    :goto_2
+    xor-int/2addr v0, v1
+
+    .line 3144
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "A MIME type set here must not start with *: "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 3145
+    invoke-static {p1}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 3144
+    invoke-static {v0, v1}, Landroidx/core/util/Preconditions;->checkArgument(ZLjava/lang/Object;)V
+
+    .line 3147
+    :cond_7
+    sget v0, Landroidx/core/R$id;->tag_on_receive_content_mime_types:I
+
+    invoke-virtual {p0, v0, p1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
+    .line 3148
+    sget p1, Landroidx/core/R$id;->tag_on_receive_content_listener:I
+
+    invoke-virtual {p0, p1, p2}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+
     return-void
 .end method
 
 .method public static setOverScrollMode(Landroid/view/View;I)V
     .locals 0
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "overScrollMode"    # I
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 547
+    .line 650
     invoke-virtual {p0, p1}, Landroid/view/View;->setOverScrollMode(I)V
 
-    .line 548
     return-void
 .end method
 
 .method public static setPaddingRelative(Landroid/view/View;IIII)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "start"    # I
-    .param p2, "top"    # I
-    .param p3, "end"    # I
-    .param p4, "bottom"    # I
+    .locals 0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 1563
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x11
-
-    if-lt v0, v1, :cond_0
-
-    .line 1564
+    .line 2255
     invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->setPaddingRelative(IIII)V
 
-    goto :goto_0
-
-    .line 1566
-    :cond_0
-    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 1568
-    :goto_0
     return-void
 .end method
 
 .method public static setPivotX(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1935
+    .line 2599
     invoke-virtual {p0, p1}, Landroid/view/View;->setPivotX(F)V
 
-    .line 1936
     return-void
 .end method
 
 .method public static setPivotY(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1964
+    .line 2630
     invoke-virtual {p0, p1}, Landroid/view/View;->setPivotY(F)V
 
-    .line 1965
     return-void
 .end method
 
 .method public static setPointerIcon(Landroid/view/View;Landroidx/core/view/PointerIconCompat;)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "pointerIcon"    # Landroidx/core/view/PointerIconCompat;
 
-    .line 3142
+    .line 4232
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_1
 
-    .line 3143
     if-eqz p1, :cond_0
 
-    .line 3144
+    .line 4234
     invoke-virtual {p1}, Landroidx/core/view/PointerIconCompat;->getPointerIcon()Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
     :goto_0
-    check-cast v0, Landroid/view/PointerIcon;
+    invoke-static {p1}, Landroidx/core/view/ViewCompat$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/view/PointerIcon;
 
-    check-cast v0, Landroid/view/PointerIcon;
+    move-result-object p1
 
-    .line 3143
-    invoke-virtual {p0, v0}, Landroid/view/View;->setPointerIcon(Landroid/view/PointerIcon;)V
+    .line 4233
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api24Impl;->setPointerIcon(Landroid/view/View;Landroid/view/PointerIcon;)V
 
-    .line 3146
     :cond_1
     return-void
 .end method
 
 .method public static setRotation(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1854
+    .line 2512
     invoke-virtual {p0, p1}, Landroid/view/View;->setRotation(F)V
 
-    .line 1855
     return-void
 .end method
 
 .method public static setRotationX(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1868
+    .line 2527
     invoke-virtual {p0, p1}, Landroid/view/View;->setRotationX(F)V
 
-    .line 1869
     return-void
 .end method
 
 .method public static setRotationY(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1882
+    .line 2542
     invoke-virtual {p0, p1}, Landroid/view/View;->setRotationY(F)V
 
-    .line 1883
     return-void
 .end method
 
 .method public static setSaveFromParentEnabled(Landroid/view/View;Z)V
     .locals 0
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "enabled"    # Z
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2281
+    .line 3305
     invoke-virtual {p0, p1}, Landroid/view/View;->setSaveFromParentEnabled(Z)V
 
-    .line 2282
     return-void
 .end method
 
 .method public static setScaleX(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1895
+    .line 2556
     invoke-virtual {p0, p1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 1896
     return-void
 .end method
 
 .method public static setScaleY(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1908
+    .line 2570
     invoke-virtual {p0, p1}, Landroid/view/View;->setScaleY(F)V
 
-    .line 1909
+    return-void
+.end method
+
+.method public static setScreenReaderFocusable(Landroid/view/View;Z)V
+    .locals 1
+
+    .line 4598
+    invoke-static {}, Landroidx/core/view/ViewCompat;->screenReaderFocusableProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p0, p1}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->set(Landroid/view/View;Ljava/lang/Object;)V
+
     return-void
 .end method
 
 .method public static setScrollIndicators(Landroid/view/View;I)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "indicators"    # I
+    .locals 0
 
-    .line 3079
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 4165
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api23Impl;->setScrollIndicators(Landroid/view/View;I)V
 
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_0
-
-    .line 3080
-    invoke-virtual {p0, p1}, Landroid/view/View;->setScrollIndicators(I)V
-
-    .line 3082
-    :cond_0
     return-void
 .end method
 
 .method public static setScrollIndicators(Landroid/view/View;II)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "indicators"    # I
-    .param p2, "mask"    # I
+    .locals 0
 
-    .line 3113
+    .line 4201
+    invoke-static {p0, p1, p2}, Landroidx/core/view/ViewCompat$Api23Impl;->setScrollIndicators(Landroid/view/View;II)V
+
+    return-void
+.end method
+
+.method public static setStateDescription(Landroid/view/View;Ljava/lang/CharSequence;)V
+    .locals 1
+
+    .line 1740
+    invoke-static {}, Landroidx/core/view/ViewCompat;->stateDescriptionProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0, p1}, Landroidx/core/view/ViewCompat$AccessibilityViewProperty;->set(Landroid/view/View;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static setSystemGestureExclusionRects(Landroid/view/View;Ljava/util/List;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/view/View;",
+            "Ljava/util/List<",
+            "Landroid/graphics/Rect;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 2974
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x17
+    const/16 v1, 0x1d
 
     if-lt v0, v1, :cond_0
 
-    .line 3114
-    invoke-virtual {p0, p1, p2}, Landroid/view/View;->setScrollIndicators(II)V
+    .line 2975
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api29Impl;->setSystemGestureExclusionRects(Landroid/view/View;Ljava/util/List;)V
 
-    .line 3116
     :cond_0
     return-void
 .end method
 
 .method public static setTooltipText(Landroid/view/View;Ljava/lang/CharSequence;)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "tooltipText"    # Ljava/lang/CharSequence;
 
-    .line 3180
+    .line 4265
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 3181
-    invoke-virtual {p0, p1}, Landroid/view/View;->setTooltipText(Ljava/lang/CharSequence;)V
+    .line 4266
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api26Impl;->setTooltipText(Landroid/view/View;Ljava/lang/CharSequence;)V
 
-    .line 3183
     :cond_0
     return-void
 .end method
 
 .method public static setTransitionName(Landroid/view/View;Ljava/lang/String;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "transitionName"    # Ljava/lang/String;
+    .locals 0
 
-    .line 2073
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 2753
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setTransitionName(Landroid/view/View;Ljava/lang/String;)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_0
-
-    .line 2074
-    invoke-virtual {p0, p1}, Landroid/view/View;->setTransitionName(Ljava/lang/String;)V
-
-    goto :goto_0
-
-    .line 2076
-    :cond_0
-    sget-object v0, Landroidx/core/view/ViewCompat;->sTransitionNameMap:Ljava/util/WeakHashMap;
-
-    if-nez v0, :cond_1
-
-    .line 2077
-    new-instance v0, Ljava/util/WeakHashMap;
-
-    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
-
-    sput-object v0, Landroidx/core/view/ViewCompat;->sTransitionNameMap:Ljava/util/WeakHashMap;
-
-    .line 2079
-    :cond_1
-    sget-object v0, Landroidx/core/view/ViewCompat;->sTransitionNameMap:Ljava/util/WeakHashMap;
-
-    invoke-virtual {v0, p0, p1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 2081
-    :goto_0
     return-void
 .end method
 
 .method public static setTranslationX(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1777
+    .line 2430
     invoke-virtual {p0, p1}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 1778
     return-void
 .end method
 
 .method public static setTranslationY(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1794
+    .line 2448
     invoke-virtual {p0, p1}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 1795
     return-void
 .end method
 
 .method public static setTranslationZ(Landroid/view/View;F)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "translationZ"    # F
+    .locals 0
 
-    .line 2048
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 2727
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setTranslationZ(Landroid/view/View;F)V
 
-    const/16 v1, 0x15
+    return-void
+.end method
 
-    if-lt v0, v1, :cond_0
+.method public static setWindowInsetsAnimationCallback(Landroid/view/View;Landroidx/core/view/WindowInsetsAnimationCompat$Callback;)V
+    .locals 0
 
-    .line 2049
-    invoke-virtual {p0, p1}, Landroid/view/View;->setTranslationZ(F)V
+    .line 3087
+    invoke-static {p0, p1}, Landroidx/core/view/WindowInsetsAnimationCompat;->setCallback(Landroid/view/View;Landroidx/core/view/WindowInsetsAnimationCompat$Callback;)V
 
-    .line 2051
-    :cond_0
     return-void
 .end method
 
 .method public static setX(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1826
+    .line 2482
     invoke-virtual {p0, p1}, Landroid/view/View;->setX(F)V
 
-    .line 1827
     return-void
 .end method
 
 .method public static setY(Landroid/view/View;F)V
     .locals 0
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "value"    # F
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 1841
+    .line 2498
     invoke-virtual {p0, p1}, Landroid/view/View;->setY(F)V
 
-    .line 1842
     return-void
 .end method
 
 .method public static setZ(Landroid/view/View;F)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "z"    # F
+    .locals 0
 
-    .line 2905
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3991
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->setZ(Landroid/view/View;F)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_0
-
-    .line 2906
-    invoke-virtual {p0, p1}, Landroid/view/View;->setZ(F)V
-
-    .line 2908
-    :cond_0
     return-void
 .end method
 
 .method public static startDragAndDrop(Landroid/view/View;Landroid/content/ClipData;Landroid/view/View$DragShadowBuilder;Ljava/lang/Object;I)Z
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "data"    # Landroid/content/ClipData;
-    .param p2, "shadowBuilder"    # Landroid/view/View$DragShadowBuilder;
-    .param p3, "localState"    # Ljava/lang/Object;
-    .param p4, "flags"    # I
 
-    .line 3190
+    .line 4277
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 3191
-    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->startDragAndDrop(Landroid/content/ClipData;Landroid/view/View$DragShadowBuilder;Ljava/lang/Object;I)Z
+    .line 4278
+    invoke-static {p0, p1, p2, p3, p4}, Landroidx/core/view/ViewCompat$Api24Impl;->startDragAndDrop(Landroid/view/View;Landroid/content/ClipData;Landroid/view/View$DragShadowBuilder;Ljava/lang/Object;I)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 3193
+    .line 4280
     :cond_0
     invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/View;->startDrag(Landroid/content/ClipData;Landroid/view/View$DragShadowBuilder;Ljava/lang/Object;I)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 .end method
 
 .method public static startNestedScroll(Landroid/view/View;I)Z
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "axes"    # I
+    .locals 0
 
-    .line 2501
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3532
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api21Impl;->startNestedScroll(Landroid/view/View;I)Z
 
-    const/16 v1, 0x15
+    move-result p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 2502
-    invoke-virtual {p0, p1}, Landroid/view/View;->startNestedScroll(I)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2504
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2505
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0, p1}, Landroidx/core/view/NestedScrollingChild;->startNestedScroll(I)Z
-
-    move-result v0
-
-    return v0
-
-    .line 2507
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static startNestedScroll(Landroid/view/View;II)Z
     .locals 1
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "axes"    # I
-    .param p2, "type"    # I
 
-    .line 2648
+    .line 3684
     instance-of v0, p0, Landroidx/core/view/NestedScrollingChild2;
 
     if-eqz v0, :cond_0
 
-    .line 2649
-    move-object v0, p0
+    .line 3685
+    check-cast p0, Landroidx/core/view/NestedScrollingChild2;
 
-    check-cast v0, Landroidx/core/view/NestedScrollingChild2;
+    invoke-interface {p0, p1, p2}, Landroidx/core/view/NestedScrollingChild2;->startNestedScroll(II)Z
 
-    invoke-interface {v0, p1, p2}, Landroidx/core/view/NestedScrollingChild2;->startNestedScroll(II)Z
+    move-result p0
 
-    move-result v0
+    return p0
 
-    return v0
-
-    .line 2650
     :cond_0
     if-nez p2, :cond_1
 
-    .line 2651
+    .line 3687
     invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->startNestedScroll(Landroid/view/View;I)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 2653
     :cond_1
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
+.end method
+
+.method private static stateDescriptionProperty()Landroidx/core/view/ViewCompat$AccessibilityViewProperty;
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Landroidx/core/view/ViewCompat$AccessibilityViewProperty<",
+            "Ljava/lang/CharSequence;",
+            ">;"
+        }
+    .end annotation
+
+    .line 4726
+    new-instance v0, Landroidx/core/view/ViewCompat$3;
+
+    sget v1, Landroidx/core/R$id;->tag_state_description:I
+
+    const-class v2, Ljava/lang/CharSequence;
+
+    const/16 v3, 0x40
+
+    const/16 v4, 0x1e
+
+    invoke-direct {v0, v1, v2, v3, v4}, Landroidx/core/view/ViewCompat$3;-><init>(ILjava/lang/Class;II)V
+
+    return-object v0
 .end method
 
 .method public static stopNestedScroll(Landroid/view/View;)V
-    .locals 2
-    .param p0, "view"    # Landroid/view/View;
+    .locals 0
 
-    .line 2520
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 3553
+    invoke-static {p0}, Landroidx/core/view/ViewCompat$Api21Impl;->stopNestedScroll(Landroid/view/View;)V
 
-    const/16 v1, 0x15
-
-    if-lt v0, v1, :cond_0
-
-    .line 2521
-    invoke-virtual {p0}, Landroid/view/View;->stopNestedScroll()V
-
-    goto :goto_0
-
-    .line 2522
-    :cond_0
-    instance-of v0, p0, Landroidx/core/view/NestedScrollingChild;
-
-    if-eqz v0, :cond_1
-
-    .line 2523
-    move-object v0, p0
-
-    check-cast v0, Landroidx/core/view/NestedScrollingChild;
-
-    invoke-interface {v0}, Landroidx/core/view/NestedScrollingChild;->stopNestedScroll()V
-
-    .line 2525
-    :cond_1
-    :goto_0
     return-void
 .end method
 
 .method public static stopNestedScroll(Landroid/view/View;I)V
     .locals 1
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "type"    # I
 
-    .line 2665
+    .line 3702
     instance-of v0, p0, Landroidx/core/view/NestedScrollingChild2;
 
     if-eqz v0, :cond_0
 
-    .line 2666
-    move-object v0, p0
+    .line 3703
+    check-cast p0, Landroidx/core/view/NestedScrollingChild2;
 
-    check-cast v0, Landroidx/core/view/NestedScrollingChild2;
+    invoke-interface {p0, p1}, Landroidx/core/view/NestedScrollingChild2;->stopNestedScroll(I)V
 
-    invoke-interface {v0, p1}, Landroidx/core/view/NestedScrollingChild2;->stopNestedScroll(I)V
+    return-void
 
-    goto :goto_0
-
-    .line 2667
     :cond_0
     if-nez p1, :cond_1
 
-    .line 2668
+    .line 3705
     invoke-static {p0}, Landroidx/core/view/ViewCompat;->stopNestedScroll(Landroid/view/View;)V
 
-    .line 2670
     :cond_1
-    :goto_0
     return-void
 .end method
 
 .method private static tickleInvalidationFlag(Landroid/view/View;)V
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
 
-    .line 3007
+    .line 4094
     invoke-virtual {p0}, Landroid/view/View;->getTranslationY()F
 
     move-result v0
 
-    .line 3008
-    .local v0, "y":F
     const/high16 v1, 0x3f800000    # 1.0f
 
     add-float/2addr v1, v0
 
+    .line 4095
     invoke-virtual {p0, v1}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 3009
+    .line 4096
     invoke-virtual {p0, v0}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 3010
     return-void
 .end method
 
 .method public static updateDragShadow(Landroid/view/View;Landroid/view/View$DragShadowBuilder;)V
     .locals 2
-    .param p0, "v"    # Landroid/view/View;
-    .param p1, "shadowBuilder"    # Landroid/view/View$DragShadowBuilder;
 
-    .line 3210
+    .line 4298
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 3211
-    invoke-virtual {p0, p1}, Landroid/view/View;->updateDragShadow(Landroid/view/View$DragShadowBuilder;)V
+    .line 4299
+    invoke-static {p0, p1}, Landroidx/core/view/ViewCompat$Api24Impl;->updateDragShadow(Landroid/view/View;Landroid/view/View$DragShadowBuilder;)V
 
-    .line 3213
     :cond_0
     return-void
 .end method

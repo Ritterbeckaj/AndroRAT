@@ -25,11 +25,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\u0011\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010(\n\u0000*\u0001\u0000\u0008\n\u0018\u00002\u0008\u0012\u0004\u0012\u00028\u00000\u0001J\u000f\u0010\u0002\u001a\u0008\u0012\u0004\u0012\u00028\u00000\u0003H\u0096\u0002\u00a8\u0006\u0004"
     }
@@ -43,38 +38,51 @@
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
 # instance fields
 .field final synthetic $elements:Ljava/lang/Iterable;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/Iterable<",
+            "TT;>;"
+        }
+    .end annotation
+.end field
 
 .field final synthetic $this_minus:Lkotlin/sequences/Sequence;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlin/sequences/Sequence<",
+            "TT;>;"
+        }
+    .end annotation
+.end field
 
 
 # direct methods
-.method constructor <init>(Lkotlin/sequences/Sequence;Ljava/lang/Iterable;)V
+.method constructor <init>(Ljava/lang/Iterable;Lkotlin/sequences/Sequence;)V
     .locals 0
-    .param p1, "$receiver"    # Lkotlin/sequences/Sequence;
-    .param p2, "$captured_local_variable$1"    # Ljava/lang/Iterable;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
-            "Lkotlin/sequences/Sequence<",
+            "Ljava/lang/Iterable<",
             "+TT;>;",
-            "Ljava/lang/Iterable;",
-            ")V"
+            "Lkotlin/sequences/Sequence<",
+            "+TT;>;)V"
         }
     .end annotation
 
-    .line 1484
-    iput-object p1, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$this_minus:Lkotlin/sequences/Sequence;
+    iput-object p1, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$elements:Ljava/lang/Iterable;
 
-    iput-object p2, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$elements:Ljava/lang/Iterable;
+    iput-object p2, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$this_minus:Lkotlin/sequences/Sequence;
 
+    .line 2638
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -92,31 +100,30 @@
         }
     .end annotation
 
-    .line 1486
+    .line 2640
     iget-object v0, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$elements:Ljava/lang/Iterable;
 
-    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->convertToSetForSetOperation(Ljava/lang/Iterable;)Ljava/util/Collection;
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->convertToListIfNotCollection(Ljava/lang/Iterable;)Ljava/util/Collection;
 
     move-result-object v0
 
-    .line 1487
-    .local v0, "other":Ljava/util/Collection;
+    .line 2641
     invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_0
 
-    .line 1488
-    iget-object v1, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$this_minus:Lkotlin/sequences/Sequence;
+    .line 2642
+    iget-object v0, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$this_minus:Lkotlin/sequences/Sequence;
 
-    invoke-interface {v1}, Lkotlin/sequences/Sequence;->iterator()Ljava/util/Iterator;
+    invoke-interface {v0}, Lkotlin/sequences/Sequence;->iterator()Ljava/util/Iterator;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 
-    .line 1490
+    .line 2644
     :cond_0
     iget-object v1, p0, Lkotlin/sequences/SequencesKt___SequencesKt$minus$3;->$this_minus:Lkotlin/sequences/Sequence;
 
@@ -128,11 +135,11 @@
 
     invoke-static {v1, v2}, Lkotlin/sequences/SequencesKt;->filterNot(Lkotlin/sequences/Sequence;Lkotlin/jvm/functions/Function1;)Lkotlin/sequences/Sequence;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-interface {v1}, Lkotlin/sequences/Sequence;->iterator()Ljava/util/Iterator;
+    invoke-interface {v0}, Lkotlin/sequences/Sequence;->iterator()Ljava/util/Iterator;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 .end method

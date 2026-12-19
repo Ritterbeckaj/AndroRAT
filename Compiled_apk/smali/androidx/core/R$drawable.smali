@@ -1,6 +1,5 @@
 .class public final Landroidx/core/R$drawable;
 .super Ljava/lang/Object;
-.source "R.java"
 
 
 # annotations
@@ -15,36 +14,49 @@
 
 
 # static fields
-.field public static final notification_action_background:I = 0x7f060057
+.field public static ic_call_answer:I = 0x7f070058
 
-.field public static final notification_bg:I = 0x7f060058
+.field public static ic_call_answer_low:I = 0x7f070059
 
-.field public static final notification_bg_low:I = 0x7f060059
+.field public static ic_call_answer_video:I = 0x7f07005a
 
-.field public static final notification_bg_low_normal:I = 0x7f06005a
+.field public static ic_call_answer_video_low:I = 0x7f07005b
 
-.field public static final notification_bg_low_pressed:I = 0x7f06005b
+.field public static ic_call_decline:I = 0x7f07005c
 
-.field public static final notification_bg_normal:I = 0x7f06005c
+.field public static ic_call_decline_low:I = 0x7f07005d
 
-.field public static final notification_bg_normal_pressed:I = 0x7f06005d
+.field public static notification_action_background:I = 0x7f070060
 
-.field public static final notification_icon_background:I = 0x7f06005e
+.field public static notification_bg:I = 0x7f070061
 
-.field public static final notification_template_icon_bg:I = 0x7f06005f
+.field public static notification_bg_low:I = 0x7f070062
 
-.field public static final notification_template_icon_low_bg:I = 0x7f060060
+.field public static notification_bg_low_normal:I = 0x7f070063
 
-.field public static final notification_tile_bg:I = 0x7f060061
+.field public static notification_bg_low_pressed:I = 0x7f070064
 
-.field public static final notify_panel_notification_icon_bg:I = 0x7f060062
+.field public static notification_bg_normal:I = 0x7f070065
+
+.field public static notification_bg_normal_pressed:I = 0x7f070066
+
+.field public static notification_icon_background:I = 0x7f070067
+
+.field public static notification_oversize_large_icon_bg:I = 0x7f070068
+
+.field public static notification_template_icon_bg:I = 0x7f070069
+
+.field public static notification_template_icon_low_bg:I = 0x7f07006a
+
+.field public static notification_tile_bg:I = 0x7f07006b
+
+.field public static notify_panel_notification_icon_bg:I = 0x7f07006c
 
 
 # direct methods
 .method private constructor <init>()V
     .locals 0
 
-    .line 63
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

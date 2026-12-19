@@ -24,9 +24,16 @@
 # direct methods
 .method constructor <init>(Landroidx/appcompat/view/menu/StandardMenuPopup;)V
     .locals 0
-    .param p1, "this$0"    # Landroidx/appcompat/view/menu/StandardMenuPopup;
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 61
+    .line 60
     iput-object p1, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,9 +44,9 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .locals 2
+    .locals 1
 
-    .line 67
+    .line 66
     iget-object v0, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
 
     invoke-virtual {v0}, Landroidx/appcompat/view/menu/StandardMenuPopup;->isShowing()Z
@@ -58,43 +65,39 @@
 
     if-nez v0, :cond_2
 
-    .line 68
+    .line 67
     iget-object v0, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
 
     iget-object v0, v0, Landroidx/appcompat/view/menu/StandardMenuPopup;->mShownAnchorView:Landroid/view/View;
 
-    .line 69
-    .local v0, "anchor":Landroid/view/View;
     if-eqz v0, :cond_1
 
+    .line 68
     invoke-virtual {v0}, Landroid/view/View;->isShown()Z
 
-    move-result v1
+    move-result v0
 
-    if-nez v1, :cond_0
+    if-nez v0, :cond_0
 
     goto :goto_0
 
-    .line 73
+    .line 72
     :cond_0
-    iget-object v1, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
+    iget-object v0, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
 
-    iget-object v1, v1, Landroidx/appcompat/view/menu/StandardMenuPopup;->mPopup:Landroidx/appcompat/widget/MenuPopupWindow;
+    iget-object v0, v0, Landroidx/appcompat/view/menu/StandardMenuPopup;->mPopup:Landroidx/appcompat/widget/MenuPopupWindow;
 
-    invoke-virtual {v1}, Landroidx/appcompat/widget/MenuPopupWindow;->show()V
+    invoke-virtual {v0}, Landroidx/appcompat/widget/MenuPopupWindow;->show()V
 
-    goto :goto_1
+    return-void
 
-    .line 70
+    .line 69
     :cond_1
     :goto_0
-    iget-object v1, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
+    iget-object v0, p0, Landroidx/appcompat/view/menu/StandardMenuPopup$1;->this$0:Landroidx/appcompat/view/menu/StandardMenuPopup;
 
-    invoke-virtual {v1}, Landroidx/appcompat/view/menu/StandardMenuPopup;->dismiss()V
+    invoke-virtual {v0}, Landroidx/appcompat/view/menu/StandardMenuPopup;->dismiss()V
 
-    .line 76
-    .end local v0    # "anchor":Landroid/view/View;
     :cond_2
-    :goto_1
     return-void
 .end method

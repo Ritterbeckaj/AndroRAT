@@ -27,11 +27,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\r\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\u0008\u0004"
     }
@@ -45,9 +40,10 @@
     k = 0x3
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -83,6 +79,7 @@
 .method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 0
 
+    .line 2382
     check-cast p1, Ljava/lang/CharSequence;
 
     invoke-virtual {p0, p1}, Lkotlin/text/StringsKt___StringsKt$windowedSequence$1;->invoke(Ljava/lang/CharSequence;)Ljava/lang/String;
@@ -94,16 +91,15 @@
 
 .method public final invoke(Ljava/lang/CharSequence;)Ljava/lang/String;
     .locals 1
-    .param p1, "it"    # Ljava/lang/CharSequence;
 
     const-string v0, "it"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 1405
+    .line 2382
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method

@@ -1,5 +1,5 @@
 .class Landroidx/appcompat/view/menu/MenuItemWrapperICS$OnMenuItemClickListenerWrapper;
-.super Landroidx/appcompat/view/menu/BaseWrapper;
+.super Ljava/lang/Object;
 .source "MenuItemWrapperICS.java"
 
 # interfaces
@@ -16,32 +16,35 @@
     name = "OnMenuItemClickListenerWrapper"
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Landroidx/appcompat/view/menu/BaseWrapper<",
-        "Landroid/view/MenuItem$OnMenuItemClickListener;",
-        ">;",
-        "Landroid/view/MenuItem$OnMenuItemClickListener;"
-    }
-.end annotation
-
 
 # instance fields
+.field private final mObject:Landroid/view/MenuItem$OnMenuItemClickListener;
+
 .field final synthetic this$0:Landroidx/appcompat/view/menu/MenuItemWrapperICS;
 
 
 # direct methods
 .method constructor <init>(Landroidx/appcompat/view/menu/MenuItemWrapperICS;Landroid/view/MenuItem$OnMenuItemClickListener;)V
     .locals 0
-    .param p2, "object"    # Landroid/view/MenuItem$OnMenuItemClickListener;
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x1010,
+            0x0
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
 
-    .line 391
+    .line 395
     iput-object p1, p0, Landroidx/appcompat/view/menu/MenuItemWrapperICS$OnMenuItemClickListenerWrapper;->this$0:Landroidx/appcompat/view/menu/MenuItemWrapperICS;
 
-    .line 392
-    invoke-direct {p0, p2}, Landroidx/appcompat/view/menu/BaseWrapper;-><init>(Ljava/lang/Object;)V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 393
+    .line 396
+    iput-object p2, p0, Landroidx/appcompat/view/menu/MenuItemWrapperICS$OnMenuItemClickListenerWrapper;->mObject:Landroid/view/MenuItem$OnMenuItemClickListener;
+
     return-void
 .end method
 
@@ -49,22 +52,19 @@
 # virtual methods
 .method public onMenuItemClick(Landroid/view/MenuItem;)Z
     .locals 2
-    .param p1, "item"    # Landroid/view/MenuItem;
 
-    .line 397
-    iget-object v0, p0, Landroidx/appcompat/view/menu/MenuItemWrapperICS$OnMenuItemClickListenerWrapper;->mWrappedObject:Ljava/lang/Object;
-
-    check-cast v0, Landroid/view/MenuItem$OnMenuItemClickListener;
+    .line 401
+    iget-object v0, p0, Landroidx/appcompat/view/menu/MenuItemWrapperICS$OnMenuItemClickListenerWrapper;->mObject:Landroid/view/MenuItem$OnMenuItemClickListener;
 
     iget-object v1, p0, Landroidx/appcompat/view/menu/MenuItemWrapperICS$OnMenuItemClickListenerWrapper;->this$0:Landroidx/appcompat/view/menu/MenuItemWrapperICS;
 
     invoke-virtual {v1, p1}, Landroidx/appcompat/view/menu/MenuItemWrapperICS;->getMenuItemWrapper(Landroid/view/MenuItem;)Landroid/view/MenuItem;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-interface {v0, v1}, Landroid/view/MenuItem$OnMenuItemClickListener;->onMenuItemClick(Landroid/view/MenuItem;)Z
+    invoke-interface {v0, p1}, Landroid/view/MenuItem$OnMenuItemClickListener;->onMenuItemClick(Landroid/view/MenuItem;)Z
 
-    move-result v0
+    move-result p1
 
-    return v0
+    return p1
 .end method

@@ -21,7 +21,7 @@
 
 .field mAnimatingAway:Landroid/view/View;
 
-.field mAnimator:Landroid/animation/Animator;
+.field mEnterAnim:I
 
 .field mEnterTransition:Ljava/lang/Object;
 
@@ -29,17 +29,23 @@
 
 .field mEnterTransitionPostponed:Z
 
+.field mExitAnim:I
+
 .field mExitTransition:Ljava/lang/Object;
 
 .field mExitTransitionCallback:Landroidx/core/app/SharedElementCallback;
 
-.field mIsHideReplaced:Z
+.field mFocusedView:Landroid/view/View;
 
-.field mNextAnim:I
+.field mIsPop:Z
 
 .field mNextTransition:I
 
-.field mNextTransitionStyle:I
+.field mPopEnterAnim:I
+
+.field mPopExitAnim:I
+
+.field mPostOnViewCreatedAlpha:F
 
 .field mReenterTransition:Ljava/lang/Object;
 
@@ -49,49 +55,73 @@
 
 .field mSharedElementReturnTransition:Ljava/lang/Object;
 
-.field mStartEnterTransitionListener:Landroidx/fragment/app/Fragment$OnStartEnterTransitionListener;
+.field mSharedElementSourceNames:Ljava/util/ArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/ArrayList<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
 
-.field mStateAfterAnimating:I
+.field mSharedElementTargetNames:Ljava/util/ArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/ArrayList<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 
 # direct methods
 .method constructor <init>()V
     .locals 2
 
-    .line 2869
+    .line 3650
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2892
     const/4 v0, 0x0
 
+    .line 3672
     iput-object v0, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mEnterTransition:Ljava/lang/Object;
 
-    .line 2893
+    .line 3673
     sget-object v1, Landroidx/fragment/app/Fragment;->USE_DEFAULT_TRANSITION:Ljava/lang/Object;
 
     iput-object v1, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mReturnTransition:Ljava/lang/Object;
 
-    .line 2894
+    .line 3674
     iput-object v0, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mExitTransition:Ljava/lang/Object;
 
-    .line 2895
+    .line 3675
     sget-object v1, Landroidx/fragment/app/Fragment;->USE_DEFAULT_TRANSITION:Ljava/lang/Object;
 
     iput-object v1, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mReenterTransition:Ljava/lang/Object;
 
-    .line 2896
+    .line 3676
     iput-object v0, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mSharedElementEnterTransition:Ljava/lang/Object;
 
-    .line 2897
+    .line 3677
     sget-object v1, Landroidx/fragment/app/Fragment;->USE_DEFAULT_TRANSITION:Ljava/lang/Object;
 
     iput-object v1, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mSharedElementReturnTransition:Ljava/lang/Object;
 
-    .line 2901
+    .line 3681
     iput-object v0, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mEnterTransitionCallback:Landroidx/core/app/SharedElementCallback;
 
-    .line 2902
+    .line 3682
     iput-object v0, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mExitTransitionCallback:Landroidx/core/app/SharedElementCallback;
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    .line 3684
+    iput v1, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mPostOnViewCreatedAlpha:F
+
+    .line 3685
+    iput-object v0, p0, Landroidx/fragment/app/Fragment$AnimationInfo;->mFocusedView:Landroid/view/View;
 
     return-void
 .end method

@@ -6,17 +6,19 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/appcompat/app/ToolbarActionBar$MenuBuilderCallback;,
+        Landroidx/appcompat/app/ToolbarActionBar$ToolbarMenuCallback;,
         Landroidx/appcompat/app/ToolbarActionBar$ActionMenuPresenterCallback;,
-        Landroidx/appcompat/app/ToolbarActionBar$ToolbarCallbackWrapper;
+        Landroidx/appcompat/app/ToolbarActionBar$MenuBuilderCallback;
     }
 .end annotation
 
 
 # instance fields
-.field mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+.field final mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
 .field private mLastMenuVisibility:Z
+
+.field final mMenuCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarMenuCallback;
 
 .field private mMenuCallbackSet:Z
 
@@ -36,86 +38,86 @@
 
 .field mToolbarMenuPrepared:Z
 
-.field mWindowCallback:Landroid/view/Window$Callback;
+.field final mWindowCallback:Landroid/view/Window$Callback;
 
 
 # direct methods
 .method constructor <init>(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;Landroid/view/Window$Callback;)V
-    .locals 2
-    .param p1, "toolbar"    # Landroidx/appcompat/widget/Toolbar;
-    .param p2, "title"    # Ljava/lang/CharSequence;
-    .param p3, "windowCallback"    # Landroid/view/Window$Callback;
+    .locals 3
 
-    .line 68
+    .line 71
     invoke-direct {p0}, Landroidx/appcompat/app/ActionBar;-><init>()V
 
-    .line 51
+    .line 53
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
-    .line 53
+    .line 55
     new-instance v0, Landroidx/appcompat/app/ToolbarActionBar$1;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/ToolbarActionBar$1;-><init>(Landroidx/appcompat/app/ToolbarActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuInvalidator:Ljava/lang/Runnable;
 
-    .line 60
+    .line 62
     new-instance v0, Landroidx/appcompat/app/ToolbarActionBar$2;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/ToolbarActionBar$2;-><init>(Landroidx/appcompat/app/ToolbarActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuClicker:Landroidx/appcompat/widget/Toolbar$OnMenuItemClickListener;
 
-    .line 69
-    new-instance v0, Landroidx/appcompat/widget/ToolbarWidgetWrapper;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, p1, v1}, Landroidx/appcompat/widget/ToolbarWidgetWrapper;-><init>(Landroidx/appcompat/widget/Toolbar;Z)V
-
-    iput-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
-
-    .line 70
-    new-instance v0, Landroidx/appcompat/app/ToolbarActionBar$ToolbarCallbackWrapper;
-
-    invoke-direct {v0, p0, p3}, Landroidx/appcompat/app/ToolbarActionBar$ToolbarCallbackWrapper;-><init>(Landroidx/appcompat/app/ToolbarActionBar;Landroid/view/Window$Callback;)V
-
-    iput-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mWindowCallback:Landroid/view/Window$Callback;
-
-    .line 71
-    iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
-
-    iget-object v1, p0, Landroidx/appcompat/app/ToolbarActionBar;->mWindowCallback:Landroid/view/Window$Callback;
-
-    invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setWindowCallback(Landroid/view/Window$Callback;)V
-
     .line 72
-    iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuClicker:Landroidx/appcompat/widget/Toolbar$OnMenuItemClickListener;
-
-    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/Toolbar;->setOnMenuItemClickListener(Landroidx/appcompat/widget/Toolbar$OnMenuItemClickListener;)V
+    invoke-static {p1}, Landroidx/core/util/Preconditions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 73
-    iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    new-instance v1, Landroidx/appcompat/widget/ToolbarWidgetWrapper;
 
-    invoke-interface {v0, p2}, Landroidx/appcompat/widget/DecorToolbar;->setWindowTitle(Ljava/lang/CharSequence;)V
+    const/4 v2, 0x0
 
-    .line 74
+    invoke-direct {v1, p1, v2}, Landroidx/appcompat/widget/ToolbarWidgetWrapper;-><init>(Landroidx/appcompat/widget/Toolbar;Z)V
+
+    iput-object v1, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+
+    .line 75
+    invoke-static {p3}, Landroidx/core/util/Preconditions;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/view/Window$Callback;
+
+    iput-object v2, p0, Landroidx/appcompat/app/ToolbarActionBar;->mWindowCallback:Landroid/view/Window$Callback;
+
+    .line 76
+    invoke-interface {v1, p3}, Landroidx/appcompat/widget/DecorToolbar;->setWindowCallback(Landroid/view/Window$Callback;)V
+
+    .line 77
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/Toolbar;->setOnMenuItemClickListener(Landroidx/appcompat/widget/Toolbar$OnMenuItemClickListener;)V
+
+    .line 78
+    invoke-interface {v1, p2}, Landroidx/appcompat/widget/DecorToolbar;->setWindowTitle(Ljava/lang/CharSequence;)V
+
+    .line 80
+    new-instance p1, Landroidx/appcompat/app/ToolbarActionBar$ToolbarMenuCallback;
+
+    invoke-direct {p1, p0}, Landroidx/appcompat/app/ToolbarActionBar$ToolbarMenuCallback;-><init>(Landroidx/appcompat/app/ToolbarActionBar;)V
+
+    iput-object p1, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuCallback:Landroidx/appcompat/app/AppCompatDelegateImpl$ActionBarMenuCallback;
+
     return-void
 .end method
 
 .method private getMenu()Landroid/view/Menu;
     .locals 3
 
-    .line 543
+    .line 545
     iget-boolean v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuCallbackSet:Z
 
     if-nez v0, :cond_0
 
-    .line 544
+    .line 546
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     new-instance v1, Landroidx/appcompat/app/ToolbarActionBar$ActionMenuPresenterCallback;
@@ -128,12 +130,12 @@
 
     invoke-interface {v0, v1, v2}, Landroidx/appcompat/widget/DecorToolbar;->setMenuCallbacks(Landroidx/appcompat/view/menu/MenuPresenter$Callback;Landroidx/appcompat/view/menu/MenuBuilder$Callback;)V
 
-    .line 546
     const/4 v0, 0x1
 
+    .line 548
     iput-boolean v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuCallbackSet:Z
 
-    .line 548
+    .line 550
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
@@ -148,81 +150,71 @@
 # virtual methods
 .method public addOnMenuVisibilityListener(Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;)V
     .locals 1
-    .param p1, "listener"    # Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;
 
-    .line 494
+    .line 497
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 495
     return-void
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;)V
-    .locals 2
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
+    .locals 1
 
-    .line 334
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 337
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string v0, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;I)V
-    .locals 2
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "position"    # I
+    .locals 0
 
-    .line 346
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 349
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string p2, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;IZ)V
-    .locals 2
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "position"    # I
-    .param p3, "setSelected"    # Z
+    .locals 0
 
-    .line 352
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 355
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string p2, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;Z)V
-    .locals 2
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "setSelected"    # Z
+    .locals 0
 
-    .line 340
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 343
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string p2, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public closeOptionsMenu()Z
     .locals 1
 
-    .line 428
+    .line 431
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->hideOverflowMenu()Z
@@ -235,7 +227,7 @@
 .method public collapseActionView()Z
     .locals 1
 
-    .line 440
+    .line 443
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->hasExpandedActionView()Z
@@ -244,17 +236,15 @@
 
     if-eqz v0, :cond_0
 
-    .line 441
+    .line 444
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->collapseActionView()V
 
-    .line 442
     const/4 v0, 0x1
 
     return v0
 
-    .line 444
     :cond_0
     const/4 v0, 0x0
 
@@ -263,36 +253,31 @@
 
 .method public dispatchMenuVisibilityChanged(Z)V
     .locals 3
-    .param p1, "isVisible"    # Z
 
-    .line 504
+    .line 507
     iget-boolean v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mLastMenuVisibility:Z
 
     if-ne p1, v0, :cond_0
 
-    .line 505
-    return-void
+    goto :goto_1
 
-    .line 507
+    .line 510
     :cond_0
     iput-boolean p1, p0, Landroidx/appcompat/app/ToolbarActionBar;->mLastMenuVisibility:Z
 
-    .line 509
+    .line 512
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 510
-    .local v0, "count":I
     const/4 v1, 0x0
 
-    .local v1, "i":I
     :goto_0
     if-ge v1, v0, :cond_1
 
-    .line 511
+    .line 514
     iget-object v2, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -303,21 +288,19 @@
 
     invoke-interface {v2, p1}, Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;->onMenuVisibilityChanged(Z)V
 
-    .line 510
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 513
-    .end local v1    # "i":I
     :cond_1
+    :goto_1
     return-void
 .end method
 
 .method public getCustomView()Landroid/view/View;
     .locals 1
 
-    .line 295
+    .line 298
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getCustomView()Landroid/view/View;
@@ -330,7 +313,7 @@
 .method public getDisplayOptions()I
     .locals 1
 
-    .line 323
+    .line 326
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getDisplayOptions()I
@@ -343,7 +326,7 @@
 .method public getElevation()F
     .locals 1
 
-    .line 141
+    .line 144
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
@@ -360,7 +343,7 @@
 .method public getHeight()I
     .locals 1
 
-    .line 399
+    .line 402
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getHeight()I
@@ -373,7 +356,6 @@
 .method public getNavigationItemCount()I
     .locals 1
 
-    .line 213
     const/4 v0, 0x0
 
     return v0
@@ -382,7 +364,6 @@
 .method public getNavigationMode()I
     .locals 1
 
-    .line 310
     const/4 v0, 0x0
 
     return v0
@@ -391,7 +372,6 @@
 .method public getSelectedNavigationIndex()I
     .locals 1
 
-    .line 208
     const/4 v0, -0x1
 
     return v0
@@ -400,7 +380,7 @@
 .method public getSelectedTab()Landroidx/appcompat/app/ActionBar$Tab;
     .locals 2
 
-    .line 382
+    .line 385
     new-instance v0, Ljava/lang/UnsupportedOperationException;
 
     const-string v1, "Tabs are not supported in toolbar action bars"
@@ -413,7 +393,7 @@
 .method public getSubtitle()Ljava/lang/CharSequence;
     .locals 1
 
-    .line 305
+    .line 308
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getSubtitle()Ljava/lang/CharSequence;
@@ -424,23 +404,21 @@
 .end method
 
 .method public getTabAt(I)Landroidx/appcompat/app/ActionBar$Tab;
-    .locals 2
-    .param p1, "index"    # I
+    .locals 1
 
-    .line 388
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 391
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string v0, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public getTabCount()I
     .locals 1
 
-    .line 394
     const/4 v0, 0x0
 
     return v0
@@ -449,7 +427,7 @@
 .method public getThemedContext()Landroid/content/Context;
     .locals 1
 
-    .line 146
+    .line 149
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getContext()Landroid/content/Context;
@@ -462,7 +440,7 @@
 .method public getTitle()Ljava/lang/CharSequence;
     .locals 1
 
-    .line 300
+    .line 303
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getTitle()Ljava/lang/CharSequence;
@@ -472,33 +450,23 @@
     return-object v0
 .end method
 
-.method public getWrappedWindowCallback()Landroid/view/Window$Callback;
-    .locals 1
-
-    .line 77
-    iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mWindowCallback:Landroid/view/Window$Callback;
-
-    return-object v0
-.end method
-
 .method public hide()V
     .locals 2
 
-    .line 413
+    .line 416
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     const/16 v1, 0x8
 
     invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setVisibility(I)V
 
-    .line 414
     return-void
 .end method
 
 .method public invalidateOptionsMenu()Z
     .locals 2
 
-    .line 433
+    .line 436
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
@@ -509,7 +477,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 434
+    .line 437
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
@@ -520,7 +488,6 @@
 
     invoke-static {v0, v1}, Landroidx/core/view/ViewCompat;->postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
 
-    .line 435
     const/4 v0, 0x1
 
     return v0
@@ -529,7 +496,7 @@
 .method public isShowing()Z
     .locals 1
 
-    .line 418
+    .line 421
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getVisibility()I
@@ -540,19 +507,18 @@
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
 .method public isTitleTruncated()Z
     .locals 1
 
-    .line 151
+    .line 154
     invoke-super {p0}, Landroidx/appcompat/app/ActionBar;->isTitleTruncated()Z
 
     move-result v0
@@ -563,7 +529,7 @@
 .method public newTab()Landroidx/appcompat/app/ActionBar$Tab;
     .locals 2
 
-    .line 328
+    .line 331
     new-instance v0, Ljava/lang/UnsupportedOperationException;
 
     const-string v1, "Tabs are not supported in toolbar action bars"
@@ -575,19 +541,17 @@
 
 .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
     .locals 0
-    .param p1, "config"    # Landroid/content/res/Configuration;
 
-    .line 186
+    .line 189
     invoke-super {p0, p1}, Landroidx/appcompat/app/ActionBar;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
-    .line 187
     return-void
 .end method
 
 .method onDestroy()V
     .locals 2
 
-    .line 489
+    .line 492
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
@@ -598,30 +562,24 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 490
     return-void
 .end method
 
 .method public onKeyShortcut(ILandroid/view/KeyEvent;)Z
-    .locals 5
-    .param p1, "keyCode"    # I
-    .param p2, "ev"    # Landroid/view/KeyEvent;
+    .locals 4
 
-    .line 476
+    .line 479
     invoke-direct {p0}, Landroidx/appcompat/app/ToolbarActionBar;->getMenu()Landroid/view/Menu;
 
     move-result-object v0
 
-    .line 477
-    .local v0, "menu":Landroid/view/Menu;
     const/4 v1, 0x0
 
     if-eqz v0, :cond_2
 
-    .line 478
     if-eqz p2, :cond_0
 
-    .line 479
+    .line 482
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getDeviceId()I
 
     move-result v2
@@ -631,68 +589,63 @@
     :cond_0
     const/4 v2, -0x1
 
-    .line 478
+    .line 481
     :goto_0
     invoke-static {v2}, Landroid/view/KeyCharacterMap;->load(I)Landroid/view/KeyCharacterMap;
 
     move-result-object v2
 
-    .line 480
-    .local v2, "kmap":Landroid/view/KeyCharacterMap;
+    .line 483
     invoke-virtual {v2}, Landroid/view/KeyCharacterMap;->getKeyboardType()I
 
-    move-result v3
+    move-result v2
 
-    const/4 v4, 0x1
+    const/4 v3, 0x1
 
-    if-eq v3, v4, :cond_1
+    if-eq v2, v3, :cond_1
 
     goto :goto_1
 
     :cond_1
-    const/4 v4, 0x0
+    move v3, v1
 
     :goto_1
-    invoke-interface {v0, v4}, Landroid/view/Menu;->setQwertyMode(Z)V
+    invoke-interface {v0, v3}, Landroid/view/Menu;->setQwertyMode(Z)V
 
-    .line 481
+    .line 484
     invoke-interface {v0, p1, p2, v1}, Landroid/view/Menu;->performShortcut(ILandroid/view/KeyEvent;I)Z
 
-    move-result v1
+    move-result p1
 
-    return v1
+    return p1
 
-    .line 483
-    .end local v2    # "kmap":Landroid/view/KeyCharacterMap;
     :cond_2
     return v1
 .end method
 
 .method public onMenuKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 2
-    .param p1, "event"    # Landroid/view/KeyEvent;
-
-    .line 468
-    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-ne v0, v1, :cond_0
-
-    .line 469
-    invoke-virtual {p0}, Landroidx/appcompat/app/ToolbarActionBar;->openOptionsMenu()Z
+    .locals 1
 
     .line 471
+    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
+
+    move-result p1
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_0
+
+    .line 472
+    invoke-virtual {p0}, Landroidx/appcompat/app/ToolbarActionBar;->openOptionsMenu()Z
+
     :cond_0
-    return v1
+    return v0
 .end method
 
 .method public openOptionsMenu()Z
     .locals 1
 
-    .line 423
+    .line 426
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->showOverflowMenu()Z
@@ -705,13 +658,12 @@
 .method populateOptionsMenu()V
     .locals 5
 
-    .line 448
+    .line 451
     invoke-direct {p0}, Landroidx/appcompat/app/ToolbarActionBar;->getMenu()Landroid/view/Menu;
 
     move-result-object v0
 
-    .line 449
-    .local v0, "menu":Landroid/view/Menu;
+    .line 452
     instance-of v1, v0, Landroidx/appcompat/view/menu/MenuBuilder;
 
     const/4 v2, 0x0
@@ -727,20 +679,18 @@
     :cond_0
     move-object v1, v2
 
-    .line 450
-    .local v1, "mb":Landroidx/appcompat/view/menu/MenuBuilder;
     :goto_0
     if-eqz v1, :cond_1
 
-    .line 451
+    .line 454
     invoke-virtual {v1}, Landroidx/appcompat/view/menu/MenuBuilder;->stopDispatchingItemsChanged()V
 
-    .line 454
+    .line 457
     :cond_1
     :try_start_0
     invoke-interface {v0}, Landroid/view/Menu;->clear()V
 
-    .line 455
+    .line 458
     iget-object v3, p0, Landroidx/appcompat/app/ToolbarActionBar;->mWindowCallback:Landroid/view/Window$Callback;
 
     const/4 v4, 0x0
@@ -753,47 +703,44 @@
 
     iget-object v3, p0, Landroidx/appcompat/app/ToolbarActionBar;->mWindowCallback:Landroid/view/Window$Callback;
 
-    .line 456
+    .line 459
     invoke-interface {v3, v4, v2, v0}, Landroid/view/Window$Callback;->onPreparePanel(ILandroid/view/View;Landroid/view/Menu;)Z
 
     move-result v2
 
     if-nez v2, :cond_3
 
-    .line 457
+    .line 460
     :cond_2
     invoke-interface {v0}, Landroid/view/Menu;->clear()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 460
     :cond_3
     if-eqz v1, :cond_4
 
-    .line 461
+    .line 464
     invoke-virtual {v1}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
 
-    .line 464
     :cond_4
     return-void
 
-    .line 460
     :catchall_0
-    move-exception v2
+    move-exception v0
 
     if-eqz v1, :cond_5
 
-    .line 461
     invoke-virtual {v1}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
 
+    .line 466
     :cond_5
-    throw v2
+    throw v0
 .end method
 
 .method public removeAllTabs()V
     .locals 2
 
-    .line 370
+    .line 373
     new-instance v0, Ljava/lang/UnsupportedOperationException;
 
     const-string v1, "Tabs are not supported in toolbar action bars"
@@ -805,112 +752,101 @@
 
 .method public removeOnMenuVisibilityListener(Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;)V
     .locals 1
-    .param p1, "listener"    # Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;
 
-    .line 499
+    .line 502
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    .line 500
     return-void
 .end method
 
 .method public removeTab(Landroidx/appcompat/app/ActionBar$Tab;)V
-    .locals 2
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
+    .locals 1
 
-    .line 358
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 361
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string v0, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public removeTabAt(I)V
-    .locals 2
-    .param p1, "position"    # I
+    .locals 1
 
-    .line 364
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 367
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string v0, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public requestFocus()Z
     .locals 2
 
-    .line 233
+    .line 236
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
 
     move-result-object v0
 
-    .line 234
-    .local v0, "viewGroup":Landroid/view/ViewGroup;
     if-eqz v0, :cond_0
 
+    .line 237
     invoke-virtual {v0}, Landroid/view/ViewGroup;->hasFocus()Z
 
     move-result v1
 
     if-nez v1, :cond_0
 
-    .line 235
+    .line 238
     invoke-virtual {v0}, Landroid/view/ViewGroup;->requestFocus()Z
 
-    .line 236
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    return v1
+    return v0
 
-    .line 238
     :cond_0
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    return v1
+    return v0
 .end method
 
 .method public selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
-    .locals 2
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
+    .locals 1
 
-    .line 376
-    new-instance v0, Ljava/lang/UnsupportedOperationException;
+    .line 379
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
 
-    const-string v1, "Tabs are not supported in toolbar action bars"
+    const-string v0, "Tabs are not supported in toolbar action bars"
 
-    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "d"    # Landroid/graphics/drawable/Drawable;
 
-    .line 290
+    .line 293
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 291
     return-void
 .end method
 
 .method public setCustomView(I)V
     .locals 3
-    .param p1, "resId"    # I
 
-    .line 95
+    .line 98
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getContext()Landroid/content/Context;
@@ -921,8 +857,7 @@
 
     move-result-object v0
 
-    .line 96
-    .local v0, "inflater":Landroid/view/LayoutInflater;
+    .line 99
     iget-object v1, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v1}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
@@ -933,19 +868,17 @@
 
     invoke-virtual {v0, p1, v1, v2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-virtual {p0, v1}, Landroidx/appcompat/app/ToolbarActionBar;->setCustomView(Landroid/view/View;)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/ToolbarActionBar;->setCustomView(Landroid/view/View;)V
 
-    .line 97
     return-void
 .end method
 
 .method public setCustomView(Landroid/view/View;)V
     .locals 2
-    .param p1, "view"    # Landroid/view/View;
 
-    .line 82
+    .line 85
     new-instance v0, Landroidx/appcompat/app/ActionBar$LayoutParams;
 
     const/4 v1, -0x2
@@ -954,192 +887,168 @@
 
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setCustomView(Landroid/view/View;Landroidx/appcompat/app/ActionBar$LayoutParams;)V
 
-    .line 83
     return-void
 .end method
 
 .method public setCustomView(Landroid/view/View;Landroidx/appcompat/app/ActionBar$LayoutParams;)V
-    .locals 1
-    .param p1, "view"    # Landroid/view/View;
-    .param p2, "layoutParams"    # Landroidx/appcompat/app/ActionBar$LayoutParams;
+    .locals 0
 
-    .line 87
     if-eqz p1, :cond_0
 
-    .line 88
+    .line 91
     invoke-virtual {p1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 90
+    .line 93
     :cond_0
-    iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    iget-object p2, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setCustomView(Landroid/view/View;)V
+    invoke-interface {p2, p1}, Landroidx/appcompat/widget/DecorToolbar;->setCustomView(Landroid/view/View;)V
 
-    .line 91
     return-void
 .end method
 
 .method public setDefaultDisplayHomeAsUpEnabled(Z)V
     .locals 0
-    .param p1, "enabled"    # Z
 
-    .line 172
     return-void
 .end method
 
 .method public setDisplayHomeAsUpEnabled(Z)V
-    .locals 2
-    .param p1, "showHomeAsUp"    # Z
+    .locals 1
 
-    .line 275
     const/4 v0, 0x4
 
     if-eqz p1, :cond_0
 
-    const/4 v1, 0x4
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 278
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
 
-    .line 276
     return-void
 .end method
 
 .method public setDisplayOptions(I)V
     .locals 1
-    .param p1, "options"    # I
 
-    .line 254
     const/4 v0, -0x1
 
+    .line 257
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
 
-    .line 255
     return-void
 .end method
 
 .method public setDisplayOptions(II)V
-    .locals 4
-    .param p1, "options"    # I
-    .param p2, "mask"    # I
+    .locals 2
 
-    .line 259
+    .line 262
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getDisplayOptions()I
 
     move-result v0
 
-    .line 260
-    .local v0, "currentOptions":I
+    .line 263
     iget-object v1, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    and-int v2, p1, p2
+    and-int/2addr p1, p2
 
-    xor-int/lit8 v3, p2, -0x1
+    not-int p2, p2
 
-    and-int/2addr v3, v0
+    and-int/2addr p2, v0
 
-    or-int/2addr v2, v3
+    or-int/2addr p1, p2
 
-    invoke-interface {v1, v2}, Landroidx/appcompat/widget/DecorToolbar;->setDisplayOptions(I)V
+    invoke-interface {v1, p1}, Landroidx/appcompat/widget/DecorToolbar;->setDisplayOptions(I)V
 
-    .line 261
     return-void
 .end method
 
 .method public setDisplayShowCustomEnabled(Z)V
-    .locals 2
-    .param p1, "showCustom"    # Z
+    .locals 1
 
-    .line 285
     const/16 v0, 0x10
 
     if-eqz p1, :cond_0
 
-    const/16 v1, 0x10
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 288
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
 
-    .line 286
     return-void
 .end method
 
 .method public setDisplayShowHomeEnabled(Z)V
-    .locals 2
-    .param p1, "showHome"    # Z
+    .locals 1
 
-    .line 270
     const/4 v0, 0x2
 
     if-eqz p1, :cond_0
 
-    const/4 v1, 0x2
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 273
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
 
-    .line 271
     return-void
 .end method
 
 .method public setDisplayShowTitleEnabled(Z)V
-    .locals 2
-    .param p1, "showTitle"    # Z
+    .locals 1
 
-    .line 280
     const/16 v0, 0x8
 
     if-eqz p1, :cond_0
 
-    const/16 v1, 0x8
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 283
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
 
-    .line 281
     return-void
 .end method
 
 .method public setDisplayUseLogoEnabled(Z)V
     .locals 1
-    .param p1, "useLogo"    # Z
 
-    .line 265
     const/4 v0, 0x1
 
+    .line 268
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/ToolbarActionBar;->setDisplayOptions(II)V
 
-    .line 266
     return-void
 .end method
 
 .method public setElevation(F)V
     .locals 1
-    .param p1, "elevation"    # F
 
-    .line 136
+    .line 139
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
@@ -1148,102 +1057,85 @@
 
     invoke-static {v0, p1}, Landroidx/core/view/ViewCompat;->setElevation(Landroid/view/View;F)V
 
-    .line 137
     return-void
 .end method
 
 .method public setHomeActionContentDescription(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 176
+    .line 179
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationContentDescription(I)V
 
-    .line 177
     return-void
 .end method
 
 .method public setHomeActionContentDescription(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "description"    # Ljava/lang/CharSequence;
 
-    .line 166
+    .line 169
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 167
     return-void
 .end method
 
 .method public setHomeAsUpIndicator(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 161
+    .line 164
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationIcon(I)V
 
-    .line 162
     return-void
 .end method
 
 .method public setHomeAsUpIndicator(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "indicator"    # Landroid/graphics/drawable/Drawable;
 
-    .line 156
+    .line 159
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 157
     return-void
 .end method
 
 .method public setHomeButtonEnabled(Z)V
     .locals 0
-    .param p1, "enabled"    # Z
 
-    .line 132
     return-void
 .end method
 
 .method public setIcon(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 101
+    .line 104
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setIcon(I)V
 
-    .line 102
     return-void
 .end method
 
 .method public setIcon(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "icon"    # Landroid/graphics/drawable/Drawable;
 
-    .line 106
+    .line 109
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 107
     return-void
 .end method
 
 .method public setListNavigationCallbacks(Landroid/widget/SpinnerAdapter;Landroidx/appcompat/app/ActionBar$OnNavigationListener;)V
     .locals 2
-    .param p1, "adapter"    # Landroid/widget/SpinnerAdapter;
-    .param p2, "callback"    # Landroidx/appcompat/app/ActionBar$OnNavigationListener;
 
-    .line 191
+    .line 194
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     new-instance v1, Landroidx/appcompat/app/NavItemSelectedListener;
@@ -1252,69 +1144,60 @@
 
     invoke-interface {v0, p1, v1}, Landroidx/appcompat/widget/DecorToolbar;->setDropdownParams(Landroid/widget/SpinnerAdapter;Landroid/widget/AdapterView$OnItemSelectedListener;)V
 
-    .line 192
     return-void
 .end method
 
 .method public setLogo(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 111
+    .line 114
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setLogo(I)V
 
-    .line 112
     return-void
 .end method
 
 .method public setLogo(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "logo"    # Landroid/graphics/drawable/Drawable;
 
-    .line 116
+    .line 119
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setLogo(Landroid/graphics/drawable/Drawable;)V
 
-    .line 117
     return-void
 .end method
 
 .method public setNavigationMode(I)V
-    .locals 2
-    .param p1, "mode"    # I
+    .locals 1
 
-    .line 315
     const/4 v0, 0x2
 
     if-eq p1, v0, :cond_0
 
-    .line 318
+    .line 321
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationMode(I)V
 
-    .line 319
     return-void
 
-    .line 316
+    .line 319
     :cond_0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "Tabs not supported in this configuration"
+    const-string v0, "Tabs not supported in this configuration"
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public setSelectedNavigationItem(I)V
     .locals 2
-    .param p1, "position"    # I
 
-    .line 196
+    .line 199
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getNavigationMode()I
@@ -1325,57 +1208,46 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 198
+    .line 201
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setDropdownSelectedPosition(I)V
 
-    .line 199
-    nop
-
-    .line 204
     return-void
 
-    .line 201
+    .line 204
     :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v1, "setSelectedNavigationIndex not valid for current navigation mode"
+    const-string v0, "setSelectedNavigationIndex not valid for current navigation mode"
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public setShowHideAnimationEnabled(Z)V
     .locals 0
-    .param p1, "enabled"    # Z
 
-    .line 182
     return-void
 .end method
 
 .method public setSplitBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 0
-    .param p1, "d"    # Landroid/graphics/drawable/Drawable;
 
-    .line 127
     return-void
 .end method
 
 .method public setStackedBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 0
-    .param p1, "d"    # Landroid/graphics/drawable/Drawable;
 
-    .line 122
     return-void
 .end method
 
 .method public setSubtitle(I)V
     .locals 2
-    .param p1, "resId"    # I
 
-    .line 248
+    .line 251
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     if-eqz p1, :cond_0
@@ -1386,38 +1258,34 @@
 
     invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;
 
-    move-result-object v1
+    move-result-object p1
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
     :goto_0
-    invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setSubtitle(Ljava/lang/CharSequence;)V
+    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setSubtitle(Ljava/lang/CharSequence;)V
 
-    .line 249
     return-void
 .end method
 
 .method public setSubtitle(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "subtitle"    # Ljava/lang/CharSequence;
 
-    .line 243
+    .line 246
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setSubtitle(Ljava/lang/CharSequence;)V
 
-    .line 244
     return-void
 .end method
 
 .method public setTitle(I)V
     .locals 2
-    .param p1, "resId"    # I
 
-    .line 223
+    .line 226
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     if-eqz p1, :cond_0
@@ -1428,56 +1296,50 @@
 
     invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;
 
-    move-result-object v1
+    move-result-object p1
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
     :goto_0
-    invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setTitle(Ljava/lang/CharSequence;)V
+    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 224
     return-void
 .end method
 
 .method public setTitle(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "title"    # Ljava/lang/CharSequence;
 
-    .line 218
+    .line 221
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 219
     return-void
 .end method
 
 .method public setWindowTitle(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "title"    # Ljava/lang/CharSequence;
 
-    .line 228
+    .line 231
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setWindowTitle(Ljava/lang/CharSequence;)V
 
-    .line 229
     return-void
 .end method
 
 .method public show()V
     .locals 2
 
-    .line 406
+    .line 409
     iget-object v0, p0, Landroidx/appcompat/app/ToolbarActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     const/4 v1, 0x0
 
     invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setVisibility(I)V
 
-    .line 407
     return-void
 .end method

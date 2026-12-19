@@ -18,7 +18,9 @@
 
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
+        Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;,
+        Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;,
+        Landroidx/core/app/NotificationCompat$CarExtender$Api29Impl;
     }
 .end annotation
 
@@ -63,333 +65,289 @@
 .method public constructor <init>()V
     .locals 1
 
-    .line 4643
+    .line 7645
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 4638
     const/4 v0, 0x0
 
+    .line 7640
     iput v0, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mColor:I
 
-    .line 4644
     return-void
 .end method
 
 .method public constructor <init>(Landroid/app/Notification;)V
-    .locals 3
-    .param p1, "notification"    # Landroid/app/Notification;
+    .locals 2
 
-    .line 4651
+    .line 7654
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 4638
     const/4 v0, 0x0
 
+    .line 7640
     iput v0, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mColor:I
 
-    .line 4652
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v2, 0x15
-
-    if-ge v1, v2, :cond_0
-
-    .line 4653
-    return-void
-
-    .line 4656
-    :cond_0
+    .line 7659
     invoke-static {p1}, Landroidx/core/app/NotificationCompat;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
 
     move-result-object v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_0
 
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
     goto :goto_0
 
-    .line 4657
-    :cond_1
+    .line 7660
+    :cond_0
     invoke-static {p1}, Landroidx/core/app/NotificationCompat;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
 
-    move-result-object v1
+    move-result-object p1
 
-    const-string v2, "android.car.EXTENSIONS"
+    const-string v1, "android.car.EXTENSIONS"
 
-    invoke-virtual {v1, v2}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
 
-    move-result-object v1
+    move-result-object p1
 
     :goto_0
-    nop
+    if-eqz p1, :cond_1
 
-    .line 4658
-    .local v1, "carBundle":Landroid/os/Bundle;
-    if-eqz v1, :cond_2
+    .line 7662
+    const-string v1, "large_icon"
 
-    .line 4659
-    const-string v2, "large_icon"
+    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
-    invoke-virtual {v1, v2}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+    move-result-object v1
 
-    move-result-object v2
+    check-cast v1, Landroid/graphics/Bitmap;
 
-    check-cast v2, Landroid/graphics/Bitmap;
+    iput-object v1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mLargeIcon:Landroid/graphics/Bitmap;
 
-    iput-object v2, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mLargeIcon:Landroid/graphics/Bitmap;
+    .line 7663
+    const-string v1, "app_color"
 
-    .line 4660
-    const-string v2, "app_color"
-
-    invoke-virtual {v1, v2, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
+    invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
     iput v0, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mColor:I
 
-    .line 4662
+    .line 7665
     const-string v0, "car_conversation"
 
-    invoke-virtual {v1, v0}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 4663
-    .local v0, "b":Landroid/os/Bundle;
-    invoke-static {v0}, Landroidx/core/app/NotificationCompat$CarExtender;->getUnreadConversationFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
+    .line 7666
+    invoke-static {p1}, Landroidx/core/app/NotificationCompat$CarExtender;->getUnreadConversationFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
 
-    move-result-object v2
+    move-result-object p1
 
-    iput-object v2, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mUnreadConversation:Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
+    iput-object p1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mUnreadConversation:Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
 
-    .line 4665
-    .end local v0    # "b":Landroid/os/Bundle;
-    :cond_2
+    :cond_1
     return-void
 .end method
 
 .method private static getBundleForUnreadConversation(Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;)Landroid/os/Bundle;
-    .locals 7
-    .param p0, "uc"    # Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
+    .locals 8
 
-    .line 4720
+    .line 7727
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    .line 4721
-    .local v0, "b":Landroid/os/Bundle;
-    const/4 v1, 0x0
-
-    .line 4722
-    .local v1, "author":Ljava/lang/String;
+    .line 7729
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getParticipants()[Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    if-eqz v2, :cond_0
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
 
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getParticipants()[Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    array-length v2, v2
+    array-length v1, v1
 
     const/4 v3, 0x1
 
-    if-le v2, v3, :cond_0
+    if-le v1, v3, :cond_0
 
-    .line 4723
+    .line 7730
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getParticipants()[Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    const/4 v3, 0x0
-
-    aget-object v1, v2, v3
-
-    .line 4725
-    :cond_0
-    invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getMessages()[Ljava/lang/String;
-
-    move-result-object v2
-
-    array-length v2, v2
-
-    new-array v2, v2, [Landroid/os/Parcelable;
-
-    .line 4726
-    .local v2, "messages":[Landroid/os/Parcelable;
-    const/4 v3, 0x0
-
-    .local v3, "i":I
-    :goto_0
-    array-length v4, v2
-
-    if-ge v3, v4, :cond_1
-
-    .line 4727
-    new-instance v4, Landroid/os/Bundle;
-
-    invoke-direct {v4}, Landroid/os/Bundle;-><init>()V
-
-    .line 4728
-    .local v4, "m":Landroid/os/Bundle;
-    invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getMessages()[Ljava/lang/String;
-
-    move-result-object v5
-
-    aget-object v5, v5, v3
-
-    const-string v6, "text"
-
-    invoke-virtual {v4, v6, v5}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 4729
-    const-string v5, "author"
-
-    invoke-virtual {v4, v5, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 4730
-    aput-object v4, v2, v3
-
-    .line 4726
-    .end local v4    # "m":Landroid/os/Bundle;
-    add-int/lit8 v3, v3, 0x1
+    aget-object v1, v1, v2
 
     goto :goto_0
 
-    .line 4732
-    .end local v3    # "i":I
-    :cond_1
-    const-string v3, "messages"
+    :cond_0
+    const/4 v1, 0x0
 
-    invoke-virtual {v0, v3, v2}, Landroid/os/Bundle;->putParcelableArray(Ljava/lang/String;[Landroid/os/Parcelable;)V
-
-    .line 4733
-    invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getRemoteInput()Landroidx/core/app/RemoteInput;
+    .line 7732
+    :goto_0
+    invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getMessages()[Ljava/lang/String;
 
     move-result-object v3
 
-    .line 4734
-    .local v3, "remoteInputCompat":Landroidx/core/app/RemoteInput;
-    if-eqz v3, :cond_2
+    array-length v3, v3
 
-    .line 4735
-    new-instance v4, Landroid/app/RemoteInput$Builder;
+    new-array v4, v3, [Landroid/os/Parcelable;
 
-    .line 4736
-    invoke-virtual {v3}, Landroidx/core/app/RemoteInput;->getResultKey()Ljava/lang/String;
+    :goto_1
+    if-ge v2, v3, :cond_1
 
-    move-result-object v5
+    .line 7734
+    new-instance v5, Landroid/os/Bundle;
 
-    invoke-direct {v4, v5}, Landroid/app/RemoteInput$Builder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v5}, Landroid/os/Bundle;-><init>()V
 
-    .line 4737
-    invoke-virtual {v3}, Landroidx/core/app/RemoteInput;->getLabel()Ljava/lang/CharSequence;
+    .line 7735
+    invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getMessages()[Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-virtual {v4, v5}, Landroid/app/RemoteInput$Builder;->setLabel(Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;
+    aget-object v6, v6, v2
 
-    move-result-object v4
+    const-string v7, "text"
 
-    .line 4738
-    invoke-virtual {v3}, Landroidx/core/app/RemoteInput;->getChoices()[Ljava/lang/CharSequence;
+    invoke-virtual {v5, v7, v6}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    move-result-object v5
+    .line 7736
+    const-string v6, "author"
 
-    invoke-virtual {v4, v5}, Landroid/app/RemoteInput$Builder;->setChoices([Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;
+    invoke-virtual {v5, v6, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    move-result-object v4
+    .line 7737
+    aput-object v5, v4, v2
 
-    .line 4739
-    invoke-virtual {v3}, Landroidx/core/app/RemoteInput;->getAllowFreeFormInput()Z
+    add-int/lit8 v2, v2, 0x1
 
-    move-result v5
+    goto :goto_1
 
-    invoke-virtual {v4, v5}, Landroid/app/RemoteInput$Builder;->setAllowFreeFormInput(Z)Landroid/app/RemoteInput$Builder;
+    .line 7739
+    :cond_1
+    const-string v1, "messages"
 
-    move-result-object v4
+    invoke-virtual {v0, v1, v4}, Landroid/os/Bundle;->putParcelableArray(Ljava/lang/String;[Landroid/os/Parcelable;)V
 
-    .line 4740
-    invoke-virtual {v3}, Landroidx/core/app/RemoteInput;->getExtras()Landroid/os/Bundle;
+    .line 7740
+    invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getRemoteInput()Landroidx/core/app/RemoteInput;
 
-    move-result-object v5
+    move-result-object v1
 
-    invoke-virtual {v4, v5}, Landroid/app/RemoteInput$Builder;->addExtras(Landroid/os/Bundle;)Landroid/app/RemoteInput$Builder;
+    if-eqz v1, :cond_2
 
-    move-result-object v4
+    .line 7743
+    invoke-virtual {v1}, Landroidx/core/app/RemoteInput;->getResultKey()Ljava/lang/String;
 
-    .line 4741
-    invoke-virtual {v4}, Landroid/app/RemoteInput$Builder;->build()Landroid/app/RemoteInput;
+    move-result-object v2
 
-    move-result-object v4
+    .line 7742
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->createBuilder(Ljava/lang/String;)Landroid/app/RemoteInput$Builder;
 
-    .line 4742
-    .local v4, "remoteInput":Landroid/app/RemoteInput;
-    const-string v5, "remote_input"
+    move-result-object v2
 
-    invoke-virtual {v0, v5, v4}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+    .line 7744
+    invoke-virtual {v1}, Landroidx/core/app/RemoteInput;->getLabel()Ljava/lang/CharSequence;
 
-    .line 4744
-    .end local v4    # "remoteInput":Landroid/app/RemoteInput;
+    move-result-object v3
+
+    invoke-static {v2, v3}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->setLabel(Landroid/app/RemoteInput$Builder;Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;
+
+    .line 7745
+    invoke-virtual {v1}, Landroidx/core/app/RemoteInput;->getChoices()[Ljava/lang/CharSequence;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->setChoices(Landroid/app/RemoteInput$Builder;[Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;
+
+    .line 7746
+    invoke-virtual {v1}, Landroidx/core/app/RemoteInput;->getAllowFreeFormInput()Z
+
+    move-result v3
+
+    invoke-static {v2, v3}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->setAllowFreeFormInput(Landroid/app/RemoteInput$Builder;Z)Landroid/app/RemoteInput$Builder;
+
+    .line 7747
+    invoke-virtual {v1}, Landroidx/core/app/RemoteInput;->getExtras()Landroid/os/Bundle;
+
+    move-result-object v1
+
+    invoke-static {v2, v1}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->addExtras(Landroid/app/RemoteInput$Builder;Landroid/os/Bundle;)Landroid/app/RemoteInput$Builder;
+
+    .line 7749
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->build(Landroid/app/RemoteInput$Builder;)Landroid/app/RemoteInput;
+
+    move-result-object v1
+
+    .line 7750
+    const-string v2, "remote_input"
+
+    invoke-static {v1}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->castToParcelable(Landroid/app/RemoteInput;)Landroid/os/Parcelable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+
+    .line 7752
     :cond_2
+    const-string v1, "on_reply"
+
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getReplyPendingIntent()Landroid/app/PendingIntent;
 
-    move-result-object v4
+    move-result-object v2
 
-    const-string v5, "on_reply"
+    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
-    invoke-virtual {v0, v5, v4}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+    .line 7753
+    const-string v1, "on_read"
 
-    .line 4745
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getReadPendingIntent()Landroid/app/PendingIntent;
 
-    move-result-object v4
+    move-result-object v2
 
-    const-string v5, "on_read"
+    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
-    invoke-virtual {v0, v5, v4}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
+    .line 7754
+    const-string v1, "participants"
 
-    .line 4746
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getParticipants()[Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v2
 
-    const-string v5, "participants"
+    invoke-virtual {v0, v1, v2}, Landroid/os/Bundle;->putStringArray(Ljava/lang/String;[Ljava/lang/String;)V
 
-    invoke-virtual {v0, v5, v4}, Landroid/os/Bundle;->putStringArray(Ljava/lang/String;[Ljava/lang/String;)V
+    .line 7755
+    const-string v1, "timestamp"
 
-    .line 4747
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;->getLatestTimestamp()J
 
-    move-result-wide v4
+    move-result-wide v2
 
-    const-string v6, "timestamp"
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
 
-    invoke-virtual {v0, v6, v4, v5}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
-
-    .line 4748
     return-object v0
 .end method
 
 .method private static getUnreadConversationFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
-    .locals 23
-    .param p0, "b"    # Landroid/os/Bundle;
+    .locals 21
 
-    .line 4669
     move-object/from16 v0, p0
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_0
 
-    .line 4670
     return-object v1
 
-    .line 4672
+    .line 7676
     :cond_0
     const-string v2, "messages"
 
@@ -397,50 +355,31 @@
 
     move-result-object v2
 
-    .line 4673
-    .local v2, "parcelableMessages":[Landroid/os/Parcelable;
     const/4 v3, 0x0
 
-    .line 4674
-    .local v3, "messages":[Ljava/lang/String;
-    if-eqz v2, :cond_5
+    if-eqz v2, :cond_4
 
-    .line 4675
+    .line 7679
     array-length v4, v2
 
-    new-array v4, v4, [Ljava/lang/String;
+    new-array v5, v4, [Ljava/lang/String;
 
-    .line 4676
-    .local v4, "tmp":[Ljava/lang/String;
-    const/4 v5, 0x1
+    move v6, v3
 
-    .line 4677
-    .local v5, "success":Z
-    const/4 v6, 0x0
-
-    .local v6, "i":I
     :goto_0
-    array-length v7, v4
+    if-ge v6, v4, :cond_3
 
-    if-ge v6, v7, :cond_3
-
-    .line 4678
+    .line 7682
     aget-object v7, v2, v6
 
-    instance-of v7, v7, Landroid/os/Bundle;
+    instance-of v8, v7, Landroid/os/Bundle;
 
-    if-nez v7, :cond_1
+    if-nez v8, :cond_1
 
-    .line 4679
-    const/4 v5, 0x0
-
-    .line 4680
     goto :goto_1
 
-    .line 4682
+    .line 7686
     :cond_1
-    aget-object v7, v2, v6
-
     check-cast v7, Landroid/os/Bundle;
 
     const-string v8, "text"
@@ -449,167 +388,147 @@
 
     move-result-object v7
 
-    aput-object v7, v4, v6
-
-    .line 4683
-    aget-object v7, v4, v6
+    aput-object v7, v5, v6
 
     if-nez v7, :cond_2
 
-    .line 4684
-    const/4 v5, 0x0
+    :goto_1
+    return-object v1
 
-    .line 4685
-    goto :goto_1
-
-    .line 4677
     :cond_2
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_0
 
-    .line 4688
-    .end local v6    # "i":I
     :cond_3
-    :goto_1
-    if-eqz v5, :cond_4
-
-    .line 4689
-    move-object v3, v4
+    move-object v8, v5
 
     goto :goto_2
 
-    .line 4691
     :cond_4
-    return-object v1
+    move-object v8, v1
 
-    .line 4695
-    .end local v4    # "tmp":[Ljava/lang/String;
-    .end local v5    # "success":Z
-    :cond_5
+    .line 7699
     :goto_2
-    const-string v4, "on_read"
+    const-string v2, "on_read"
 
-    invoke-virtual {v0, v4}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
-    move-result-object v4
+    move-result-object v2
 
-    check-cast v4, Landroid/app/PendingIntent;
+    move-object v11, v2
 
-    .line 4696
-    .local v4, "onRead":Landroid/app/PendingIntent;
-    const-string v5, "on_reply"
+    check-cast v11, Landroid/app/PendingIntent;
 
-    invoke-virtual {v0, v5}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+    .line 7700
+    const-string v2, "on_reply"
 
-    move-result-object v5
+    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
-    check-cast v5, Landroid/app/PendingIntent;
+    move-result-object v2
 
-    .line 4698
-    .local v5, "onReply":Landroid/app/PendingIntent;
-    const-string v6, "remote_input"
+    move-object v10, v2
 
-    invoke-virtual {v0, v6}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+    check-cast v10, Landroid/app/PendingIntent;
 
-    move-result-object v6
+    .line 7702
+    const-string v2, "remote_input"
 
-    move-object v14, v6
+    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
 
-    check-cast v14, Landroid/app/RemoteInput;
+    move-result-object v2
 
-    .line 4700
-    .local v14, "remoteInput":Landroid/app/RemoteInput;
-    const-string v6, "participants"
+    check-cast v2, Landroid/app/RemoteInput;
 
-    invoke-virtual {v0, v6}, Landroid/os/Bundle;->getStringArray(Ljava/lang/String;)[Ljava/lang/String;
+    .line 7704
+    const-string v4, "participants"
 
-    move-result-object v15
+    invoke-virtual {v0, v4}, Landroid/os/Bundle;->getStringArray(Ljava/lang/String;)[Ljava/lang/String;
 
-    .line 4701
-    .local v15, "participants":[Ljava/lang/String;
-    if-eqz v15, :cond_8
+    move-result-object v12
 
-    array-length v6, v15
+    if-eqz v12, :cond_8
 
-    const/4 v7, 0x1
+    .line 7705
+    array-length v4, v12
 
-    if-eq v6, v7, :cond_6
+    const/4 v5, 0x1
+
+    if-eq v4, v5, :cond_5
 
     goto :goto_4
 
-    .line 4705
+    :cond_5
+    if-eqz v2, :cond_7
+
+    .line 7710
+    new-instance v13, Landroidx/core/app/RemoteInput;
+
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->getResultKey(Landroid/app/RemoteInput;)Ljava/lang/String;
+
+    move-result-object v14
+
+    .line 7711
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->getLabel(Landroid/app/RemoteInput;)Ljava/lang/CharSequence;
+
+    move-result-object v15
+
+    .line 7712
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->getChoices(Landroid/app/RemoteInput;)[Ljava/lang/CharSequence;
+
+    move-result-object v16
+
+    .line 7713
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->getAllowFreeFormInput(Landroid/app/RemoteInput;)Z
+
+    move-result v17
+
+    .line 7714
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v4, 0x1d
+
+    if-lt v1, v4, :cond_6
+
+    .line 7715
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api29Impl;->getEditChoicesBeforeSending(Landroid/app/RemoteInput;)I
+
+    move-result v3
+
     :cond_6
-    if-eqz v14, :cond_7
+    move/from16 v18, v3
 
-    new-instance v1, Landroidx/core/app/RemoteInput;
-
-    .line 4706
-    invoke-virtual {v14}, Landroid/app/RemoteInput;->getResultKey()Ljava/lang/String;
-
-    move-result-object v17
-
-    .line 4707
-    invoke-virtual {v14}, Landroid/app/RemoteInput;->getLabel()Ljava/lang/CharSequence;
-
-    move-result-object v18
-
-    .line 4708
-    invoke-virtual {v14}, Landroid/app/RemoteInput;->getChoices()[Ljava/lang/CharSequence;
+    .line 7717
+    invoke-static {v2}, Landroidx/core/app/NotificationCompat$CarExtender$Api20Impl;->getExtras(Landroid/app/RemoteInput;)Landroid/os/Bundle;
 
     move-result-object v19
 
-    .line 4709
-    invoke-virtual {v14}, Landroid/app/RemoteInput;->getAllowFreeFormInput()Z
+    const/16 v20, 0x0
 
-    move-result v20
+    invoke-direct/range {v13 .. v20}, Landroidx/core/app/RemoteInput;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZILandroid/os/Bundle;Ljava/util/Set;)V
 
-    .line 4710
-    invoke-virtual {v14}, Landroid/app/RemoteInput;->getExtras()Landroid/os/Bundle;
-
-    move-result-object v21
-
-    const/16 v22, 0x0
-
-    move-object/from16 v16, v1
-
-    invoke-direct/range {v16 .. v22}, Landroidx/core/app/RemoteInput;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZLandroid/os/Bundle;Ljava/util/Set;)V
+    move-object v9, v13
 
     goto :goto_3
 
     :cond_7
-    nop
+    move-object v9, v1
 
+    .line 7721
     :goto_3
-    move-object v8, v1
+    new-instance v7, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
 
-    .line 4714
-    .local v8, "remoteInputCompat":Landroidx/core/app/RemoteInput;
-    new-instance v1, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
+    const-string v1, "timestamp"
 
-    .line 4715
-    const-string v6, "timestamp"
+    .line 7722
+    invoke-virtual {v0, v1}, Landroid/os/Bundle;->getLong(Ljava/lang/String;)J
 
-    invoke-virtual {v0, v6}, Landroid/os/Bundle;->getLong(Ljava/lang/String;)J
+    move-result-wide v13
 
-    move-result-wide v12
+    invoke-direct/range {v7 .. v14}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;-><init>([Ljava/lang/String;Landroidx/core/app/RemoteInput;Landroid/app/PendingIntent;Landroid/app/PendingIntent;[Ljava/lang/String;J)V
 
-    move-object v6, v1
+    return-object v7
 
-    move-object v7, v3
-
-    move-object v9, v5
-
-    move-object v10, v4
-
-    move-object v11, v15
-
-    invoke-direct/range {v6 .. v13}, Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;-><init>([Ljava/lang/String;Landroidx/core/app/RemoteInput;Landroid/app/PendingIntent;Landroid/app/PendingIntent;[Ljava/lang/String;J)V
-
-    return-object v1
-
-    .line 4702
-    .end local v8    # "remoteInputCompat":Landroidx/core/app/RemoteInput;
     :cond_8
     :goto_4
     return-object v1
@@ -619,66 +538,51 @@
 # virtual methods
 .method public extend(Landroidx/core/app/NotificationCompat$Builder;)Landroidx/core/app/NotificationCompat$Builder;
     .locals 3
-    .param p1, "builder"    # Landroidx/core/app/NotificationCompat$Builder;
 
-    .line 4758
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x15
-
-    if-ge v0, v1, :cond_0
-
-    .line 4759
-    return-object p1
-
-    .line 4762
-    :cond_0
+    .line 7771
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    .line 4764
-    .local v0, "carExtensions":Landroid/os/Bundle;
+    .line 7773
     iget-object v1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mLargeIcon:Landroid/graphics/Bitmap;
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_0
 
-    .line 4765
+    .line 7774
     const-string v2, "large_icon"
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
-    .line 4767
-    :cond_1
+    .line 7776
+    :cond_0
     iget v1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mColor:I
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_1
 
-    .line 4768
+    .line 7777
     const-string v2, "app_color"
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 4771
-    :cond_2
+    .line 7780
+    :cond_1
     iget-object v1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mUnreadConversation:Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
 
-    if-eqz v1, :cond_3
+    if-eqz v1, :cond_2
 
-    .line 4772
+    .line 7781
     invoke-static {v1}, Landroidx/core/app/NotificationCompat$CarExtender;->getBundleForUnreadConversation(Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;)Landroid/os/Bundle;
 
     move-result-object v1
 
-    .line 4773
-    .local v1, "b":Landroid/os/Bundle;
+    .line 7782
     const-string v2, "car_conversation"
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 
-    .line 4776
-    .end local v1    # "b":Landroid/os/Bundle;
-    :cond_3
+    .line 7785
+    :cond_2
     invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$Builder;->getExtras()Landroid/os/Bundle;
 
     move-result-object v1
@@ -687,14 +591,13 @@
 
     invoke-virtual {v1, v2, v0}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 
-    .line 4777
     return-object p1
 .end method
 
 .method public getColor()I
     .locals 1
 
-    .line 4800
+    .line 7809
     iget v0, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mColor:I
 
     return v0
@@ -703,7 +606,7 @@
 .method public getLargeIcon()Landroid/graphics/Bitmap;
     .locals 1
 
-    .line 4824
+    .line 7833
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mLargeIcon:Landroid/graphics/Bitmap;
 
     return-object v0
@@ -711,8 +614,10 @@
 
 .method public getUnreadConversation()Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
     .locals 1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 4843
+    .line 7861
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mUnreadConversation:Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
 
     return-object v0
@@ -720,33 +625,29 @@
 
 .method public setColor(I)Landroidx/core/app/NotificationCompat$CarExtender;
     .locals 0
-    .param p1, "color"    # I
 
-    .line 4789
+    .line 7798
     iput p1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mColor:I
 
-    .line 4790
     return-object p0
 .end method
 
 .method public setLargeIcon(Landroid/graphics/Bitmap;)Landroidx/core/app/NotificationCompat$CarExtender;
     .locals 0
-    .param p1, "largeIcon"    # Landroid/graphics/Bitmap;
 
-    .line 4813
+    .line 7822
     iput-object p1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mLargeIcon:Landroid/graphics/Bitmap;
 
-    .line 4814
     return-object p0
 .end method
 
 .method public setUnreadConversation(Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;)Landroidx/core/app/NotificationCompat$CarExtender;
     .locals 0
-    .param p1, "unreadConversation"    # Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 4834
+    .line 7848
     iput-object p1, p0, Landroidx/core/app/NotificationCompat$CarExtender;->mUnreadConversation:Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;
 
-    .line 4835
     return-object p0
 .end method

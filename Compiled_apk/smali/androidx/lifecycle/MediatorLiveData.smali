@@ -39,8 +39,7 @@
 .method public constructor <init>()V
     .locals 1
 
-    .line 69
-    .local p0, "this":Landroidx/lifecycle/MediatorLiveData;, "Landroidx/lifecycle/MediatorLiveData<TT;>;"
+    .line 76
     invoke-direct {p0}, Landroidx/lifecycle/MutableLiveData;-><init>()V
 
     .line 70
@@ -50,14 +49,34 @@
 
     iput-object v0, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
 
-    .line 130
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Object;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .line 85
+    invoke-direct {p0, p1}, Landroidx/lifecycle/MutableLiveData;-><init>(Ljava/lang/Object;)V
+
+    .line 70
+    new-instance p1, Landroidx/arch/core/internal/SafeIterableMap;
+
+    invoke-direct {p1}, Landroidx/arch/core/internal/SafeIterableMap;-><init>()V
+
+    iput-object p1, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
+
     return-void
 .end method
 
 
 # virtual methods
 .method public addSource(Landroidx/lifecycle/LiveData;Landroidx/lifecycle/Observer;)V
-    .locals 4
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<S:",
@@ -70,116 +89,115 @@
         }
     .end annotation
 
-    .line 86
-    .local p0, "this":Landroidx/lifecycle/MediatorLiveData;, "Landroidx/lifecycle/MediatorLiveData<TT;>;"
-    .local p1, "source":Landroidx/lifecycle/LiveData;, "Landroidx/lifecycle/LiveData<TS;>;"
-    .local p2, "onChanged":Landroidx/lifecycle/Observer;, "Landroidx/lifecycle/Observer<-TS;>;"
+    if-eqz p1, :cond_4
+
+    .line 105
     new-instance v0, Landroidx/lifecycle/MediatorLiveData$Source;
 
     invoke-direct {v0, p1, p2}, Landroidx/lifecycle/MediatorLiveData$Source;-><init>(Landroidx/lifecycle/LiveData;Landroidx/lifecycle/Observer;)V
 
-    .line 87
-    .local v0, "e":Landroidx/lifecycle/MediatorLiveData$Source;, "Landroidx/lifecycle/MediatorLiveData$Source<TS;>;"
+    .line 106
     iget-object v1, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
 
     invoke-virtual {v1, p1, v0}, Landroidx/arch/core/internal/SafeIterableMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroidx/lifecycle/MediatorLiveData$Source;
+
+    if-eqz p1, :cond_1
+
+    .line 107
+    iget-object v1, p1, Landroidx/lifecycle/MediatorLiveData$Source;->mObserver:Landroidx/lifecycle/Observer;
+
+    if-ne v1, p2, :cond_0
+
+    goto :goto_0
+
+    .line 108
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    const-string p2, "This source was already added with the different observer"
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_1
+    :goto_0
+    if-eqz p1, :cond_2
+
+    goto :goto_1
+
+    .line 114
+    :cond_2
+    invoke-virtual {p0}, Landroidx/lifecycle/MediatorLiveData;->hasActiveObservers()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    .line 115
+    invoke-virtual {v0}, Landroidx/lifecycle/MediatorLiveData$Source;->plug()V
+
+    :cond_3
+    :goto_1
+    return-void
+
+    .line 103
+    :cond_4
+    new-instance p1, Ljava/lang/NullPointerException;
+
+    const-string p2, "source cannot be null"
+
+    invoke-direct {p1, p2}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method protected onActive()V
+    .locals 2
+
+    .line 136
+    iget-object v0, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
+
+    invoke-virtual {v0}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    .line 137
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Landroidx/lifecycle/MediatorLiveData$Source;
 
-    .line 88
-    .local v1, "existing":Landroidx/lifecycle/MediatorLiveData$Source;, "Landroidx/lifecycle/MediatorLiveData$Source<*>;"
-    if-eqz v1, :cond_1
-
-    iget-object v2, v1, Landroidx/lifecycle/MediatorLiveData$Source;->mObserver:Landroidx/lifecycle/Observer;
-
-    if-ne v2, p2, :cond_0
+    invoke-virtual {v1}, Landroidx/lifecycle/MediatorLiveData$Source;->plug()V
 
     goto :goto_0
 
-    .line 89
-    :cond_0
-    new-instance v2, Ljava/lang/IllegalArgumentException;
-
-    const-string v3, "This source was already added with the different observer"
-
-    invoke-direct {v2, v3}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 92
-    :cond_1
-    :goto_0
-    if-eqz v1, :cond_2
-
-    .line 93
-    return-void
-
-    .line 95
-    :cond_2
-    invoke-virtual {p0}, Landroidx/lifecycle/MediatorLiveData;->hasActiveObservers()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_3
-
-    .line 96
-    invoke-virtual {v0}, Landroidx/lifecycle/MediatorLiveData$Source;->plug()V
-
-    .line 98
-    :cond_3
-    return-void
-.end method
-
-.method protected onActive()V
-    .locals 3
-
-    .line 117
-    .local p0, "this":Landroidx/lifecycle/MediatorLiveData;, "Landroidx/lifecycle/MediatorLiveData<TT;>;"
-    iget-object v0, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
-
-    invoke-virtual {v0}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :goto_0
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/util/Map$Entry;
-
-    .line 118
-    .local v1, "source":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LiveData<*>;Landroidx/lifecycle/MediatorLiveData$Source<*>;>;"
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Landroidx/lifecycle/MediatorLiveData$Source;
-
-    invoke-virtual {v2}, Landroidx/lifecycle/MediatorLiveData$Source;->plug()V
-
-    .line 119
-    .end local v1    # "source":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LiveData<*>;Landroidx/lifecycle/MediatorLiveData$Source<*>;>;"
-    goto :goto_0
-
-    .line 120
     :cond_0
     return-void
 .end method
 
 .method protected onInactive()V
-    .locals 3
+    .locals 2
 
-    .line 125
-    .local p0, "this":Landroidx/lifecycle/MediatorLiveData;, "Landroidx/lifecycle/MediatorLiveData<TT;>;"
+    .line 144
     iget-object v0, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
 
     invoke-virtual {v0}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
@@ -199,21 +217,17 @@
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 126
-    .local v1, "source":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LiveData<*>;Landroidx/lifecycle/MediatorLiveData$Source<*>;>;"
+    .line 145
     invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v1
 
-    check-cast v2, Landroidx/lifecycle/MediatorLiveData$Source;
+    check-cast v1, Landroidx/lifecycle/MediatorLiveData$Source;
 
-    invoke-virtual {v2}, Landroidx/lifecycle/MediatorLiveData$Source;->unplug()V
+    invoke-virtual {v1}, Landroidx/lifecycle/MediatorLiveData$Source;->unplug()V
 
-    .line 127
-    .end local v1    # "source":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LiveData<*>;Landroidx/lifecycle/MediatorLiveData$Source<*>;>;"
     goto :goto_0
 
-    .line 128
     :cond_0
     return-void
 .end method
@@ -230,25 +244,20 @@
         }
     .end annotation
 
-    .line 108
-    .local p0, "this":Landroidx/lifecycle/MediatorLiveData;, "Landroidx/lifecycle/MediatorLiveData<TT;>;"
-    .local p1, "toRemote":Landroidx/lifecycle/LiveData;, "Landroidx/lifecycle/LiveData<TS;>;"
+    .line 127
     iget-object v0, p0, Landroidx/lifecycle/MediatorLiveData;->mSources:Landroidx/arch/core/internal/SafeIterableMap;
 
     invoke-virtual {v0, p1}, Landroidx/arch/core/internal/SafeIterableMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
 
-    check-cast v0, Landroidx/lifecycle/MediatorLiveData$Source;
+    check-cast p1, Landroidx/lifecycle/MediatorLiveData$Source;
 
-    .line 109
-    .local v0, "source":Landroidx/lifecycle/MediatorLiveData$Source;, "Landroidx/lifecycle/MediatorLiveData$Source<*>;"
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 110
-    invoke-virtual {v0}, Landroidx/lifecycle/MediatorLiveData$Source;->unplug()V
+    .line 129
+    invoke-virtual {p1}, Landroidx/lifecycle/MediatorLiveData$Source;->unplug()V
 
-    .line 112
     :cond_0
     return-void
 .end method

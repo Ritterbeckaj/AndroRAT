@@ -3,12 +3,25 @@
 .source "AppCompatTextHelper.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/appcompat/widget/AppCompatTextHelper$Api26Impl;,
+        Landroidx/appcompat/widget/AppCompatTextHelper$Api24Impl;,
+        Landroidx/appcompat/widget/AppCompatTextHelper$Api21Impl;,
+        Landroidx/appcompat/widget/AppCompatTextHelper$Api28Impl;
+    }
+.end annotation
+
+
 # static fields
 .field private static final MONOSPACE:I = 0x3
 
 .field private static final SANS:I = 0x1
 
 .field private static final SERIF:I = 0x2
+
+.field private static final TEXT_FONT_WEIGHT_UNSPECIFIED:I = -0x1
 
 
 # instance fields
@@ -26,9 +39,13 @@
 
 .field private mDrawableStartTint:Landroidx/appcompat/widget/TintInfo;
 
+.field private mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
 .field private mDrawableTopTint:Landroidx/appcompat/widget/TintInfo;
 
 .field private mFontTypeface:Landroid/graphics/Typeface;
+
+.field private mFontWeight:I
 
 .field private mStyle:I
 
@@ -37,44 +54,42 @@
 
 # direct methods
 .method constructor <init>(Landroid/widget/TextView;)V
-    .locals 2
-    .param p1, "view"    # Landroid/widget/TextView;
+    .locals 1
 
-    .line 64
+    .line 81
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 60
     const/4 v0, 0x0
 
+    .line 76
     iput v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
 
-    .line 65
+    const/4 v0, -0x1
+
+    .line 77
+    iput v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    .line 82
     iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
-    .line 66
+    .line 83
     new-instance v0, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
-    iget-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-direct {v0, v1}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;-><init>(Landroid/widget/TextView;)V
+    invoke-direct {v0, p1}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;-><init>(Landroid/widget/TextView;)V
 
     iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
-    .line 67
     return-void
 .end method
 
 .method private applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
     .locals 1
-    .param p1, "drawable"    # Landroid/graphics/drawable/Drawable;
-    .param p2, "info"    # Landroidx/appcompat/widget/TintInfo;
 
-    .line 370
     if-eqz p1, :cond_0
 
     if-eqz p2, :cond_0
 
-    .line 371
+    .line 557
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getDrawableState()[I
@@ -83,71 +98,268 @@
 
     invoke-static {p1, p2, v0}, Landroidx/appcompat/widget/AppCompatDrawableManager;->tintDrawable(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;[I)V
 
-    .line 373
     :cond_0
     return-void
 .end method
 
 .method private static createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-    .locals 3
-    .param p0, "context"    # Landroid/content/Context;
-    .param p1, "drawableManager"    # Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .param p2, "drawableId"    # I
+    .locals 0
 
-    .line 377
+    .line 563
     invoke-virtual {p1, p0, p2}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getTintList(Landroid/content/Context;I)Landroid/content/res/ColorStateList;
 
-    move-result-object v0
+    move-result-object p0
 
-    .line 378
-    .local v0, "tintList":Landroid/content/res/ColorStateList;
-    if-eqz v0, :cond_0
+    if-eqz p0, :cond_0
 
-    .line 379
-    new-instance v1, Landroidx/appcompat/widget/TintInfo;
+    .line 565
+    new-instance p1, Landroidx/appcompat/widget/TintInfo;
 
-    invoke-direct {v1}, Landroidx/appcompat/widget/TintInfo;-><init>()V
+    invoke-direct {p1}, Landroidx/appcompat/widget/TintInfo;-><init>()V
 
-    .line 380
-    .local v1, "tintInfo":Landroidx/appcompat/widget/TintInfo;
-    const/4 v2, 0x1
+    const/4 p2, 0x1
 
-    iput-boolean v2, v1, Landroidx/appcompat/widget/TintInfo;->mHasTintList:Z
+    .line 566
+    iput-boolean p2, p1, Landroidx/appcompat/widget/TintInfo;->mHasTintList:Z
 
-    .line 381
-    iput-object v0, v1, Landroidx/appcompat/widget/TintInfo;->mTintList:Landroid/content/res/ColorStateList;
+    .line 567
+    iput-object p0, p1, Landroidx/appcompat/widget/TintInfo;->mTintList:Landroid/content/res/ColorStateList;
 
-    .line 382
-    return-object v1
+    return-object p1
 
-    .line 384
-    .end local v1    # "tintInfo":Landroidx/appcompat/widget/TintInfo;
     :cond_0
-    const/4 v1, 0x0
+    const/4 p0, 0x0
 
-    return-object v1
+    return-object p0
+.end method
+
+.method private setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    .locals 5
+
+    const/4 v0, 0x3
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x2
+
+    if-nez p5, :cond_b
+
+    if-eqz p6, :cond_0
+
+    goto :goto_8
+
+    :cond_0
+    if-nez p1, :cond_2
+
+    if-nez p2, :cond_2
+
+    if-nez p3, :cond_2
+
+    if-eqz p4, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    return-void
+
+    .line 693
+    :cond_2
+    :goto_0
+    iget-object p5, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-virtual {p5}, Landroid/widget/TextView;->getCompoundDrawablesRelative()[Landroid/graphics/drawable/Drawable;
+
+    move-result-object p5
+
+    .line 694
+    aget-object p6, p5, v2
+
+    if-nez p6, :cond_8
+
+    aget-object v4, p5, v3
+
+    if-eqz v4, :cond_3
+
+    goto :goto_5
+
+    .line 702
+    :cond_3
+    iget-object p5, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-virtual {p5}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
+
+    move-result-object p5
+
+    .line 703
+    iget-object p6, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    if-eqz p1, :cond_4
+
+    goto :goto_1
+
+    .line 704
+    :cond_4
+    aget-object p1, p5, v2
+
+    :goto_1
+    if-eqz p2, :cond_5
+
+    goto :goto_2
+
+    .line 705
+    :cond_5
+    aget-object p2, p5, v1
+
+    :goto_2
+    if-eqz p3, :cond_6
+
+    goto :goto_3
+
+    .line 706
+    :cond_6
+    aget-object p3, p5, v3
+
+    :goto_3
+    if-eqz p4, :cond_7
+
+    goto :goto_4
+
+    .line 707
+    :cond_7
+    aget-object p4, p5, v0
+
+    .line 703
+    :goto_4
+    invoke-virtual {p6, p1, p2, p3, p4}, Landroid/widget/TextView;->setCompoundDrawablesWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+
+    :cond_8
+    :goto_5
+    if-eqz p2, :cond_9
+
+    goto :goto_6
+
+    .line 695
+    :cond_9
+    aget-object p2, p5, v1
+
+    :goto_6
+    if-eqz p4, :cond_a
+
+    goto :goto_7
+
+    .line 696
+    :cond_a
+    aget-object p4, p5, v0
+
+    .line 697
+    :goto_7
+    iget-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    aget-object p3, p5, v3
+
+    invoke-virtual {p1, p6, p2, p3, p4}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+
+    .line 684
+    :cond_b
+    :goto_8
+    iget-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-virtual {p1}, Landroid/widget/TextView;->getCompoundDrawablesRelative()[Landroid/graphics/drawable/Drawable;
+
+    move-result-object p1
+
+    if-eqz p5, :cond_c
+
+    goto :goto_9
+
+    .line 685
+    :cond_c
+    aget-object p5, p1, v2
+
+    :goto_9
+    if-eqz p2, :cond_d
+
+    goto :goto_a
+
+    .line 686
+    :cond_d
+    aget-object p2, p1, v1
+
+    :goto_a
+    if-eqz p6, :cond_e
+
+    goto :goto_b
+
+    .line 687
+    :cond_e
+    aget-object p6, p1, v3
+
+    .line 688
+    :goto_b
+    iget-object p3, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    if-eqz p4, :cond_f
+
+    goto :goto_c
+
+    .line 689
+    :cond_f
+    aget-object p4, p1, v0
+
+    .line 688
+    :goto_c
+    invoke-virtual {p3, p5, p2, p6, p4}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+.end method
+
+.method private setCompoundTints()V
+    .locals 1
+
+    .line 671
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableLeftTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 672
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTopTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 673
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableRightTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 674
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableBottomTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 675
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableStartTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 676
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableEndTint:Landroidx/appcompat/widget/TintInfo;
+
+    return-void
 .end method
 
 .method private setTextSizeInternal(IF)V
     .locals 1
-    .param p1, "unit"    # I
-    .param p2, "size"    # F
 
-    .line 418
+    .line 600
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0, p1, p2}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->setTextSizeInternal(IF)V
 
-    .line 419
     return-void
 .end method
 
 .method private updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
-    .locals 6
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "a"    # Landroidx/appcompat/widget/TintTypedArray;
+    .locals 9
 
-    .line 242
+    .line 359
     sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_textStyle:I
 
     iget v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
@@ -158,101 +370,122 @@
 
     iput v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
 
-    .line 244
+    .line 361
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/4 v1, 0x2
+
+    const/4 v2, -0x1
+
+    const/16 v3, 0x1c
+
+    if-lt v0, v3, :cond_0
+
+    .line 362
+    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_textFontWeight:I
+
+    invoke-virtual {p2, v0, v2}, Landroidx/appcompat/widget/TintTypedArray;->getInt(II)I
+
+    move-result v0
+
+    iput v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    if-eq v0, v2, :cond_0
+
+    .line 365
+    iget v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    and-int/2addr v0, v1
+
+    iput v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    .line 369
+    :cond_0
     sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_fontFamily:I
 
     invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
     move-result v0
 
-    const/4 v1, 0x0
+    const/4 v4, 0x1
 
-    const/4 v2, 0x1
+    const/4 v5, 0x0
 
     if-nez v0, :cond_5
 
     sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_fontFamily:I
 
-    .line 245
+    .line 370
     invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
-
-    goto :goto_1
-
-    .line 282
-    :cond_0
-    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_typeface:I
-
-    invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_4
-
-    .line 284
-    iput-boolean v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAsyncFontPending:Z
-
-    .line 285
-    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_typeface:I
-
-    invoke-virtual {p2, v0, v2}, Landroidx/appcompat/widget/TintTypedArray;->getInt(II)I
-
-    move-result v0
-
-    .line 286
-    .local v0, "typefaceIndex":I
-    if-eq v0, v2, :cond_3
-
-    const/4 v1, 0x2
-
-    if-eq v0, v1, :cond_2
-
-    const/4 v1, 0x3
-
-    if-eq v0, v1, :cond_1
+    if-eqz v0, :cond_1
 
     goto :goto_0
 
-    .line 296
+    .line 432
     :cond_1
-    sget-object v1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
+    sget p1, Landroidx/appcompat/R$styleable;->TextAppearance_android_typeface:I
 
-    iput-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+    invoke-virtual {p2, p1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
-    goto :goto_0
+    move-result p1
 
-    .line 292
+    if-eqz p1, :cond_e
+
+    .line 434
+    iput-boolean v5, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAsyncFontPending:Z
+
+    .line 435
+    sget p1, Landroidx/appcompat/R$styleable;->TextAppearance_android_typeface:I
+
+    invoke-virtual {p2, p1, v4}, Landroidx/appcompat/widget/TintTypedArray;->getInt(II)I
+
+    move-result p1
+
+    if-eq p1, v4, :cond_4
+
+    if-eq p1, v1, :cond_3
+
+    const/4 p2, 0x3
+
+    if-eq p1, p2, :cond_2
+
+    goto/16 :goto_6
+
+    .line 446
     :cond_2
-    sget-object v1, Landroid/graphics/Typeface;->SERIF:Landroid/graphics/Typeface;
+    sget-object p1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
-    iput-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
 
-    .line 293
-    goto :goto_0
-
-    .line 288
-    :cond_3
-    sget-object v1, Landroid/graphics/Typeface;->SANS_SERIF:Landroid/graphics/Typeface;
-
-    iput-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
-
-    .line 300
-    .end local v0    # "typefaceIndex":I
-    :cond_4
-    :goto_0
     return-void
 
-    .line 246
+    .line 442
+    :cond_3
+    sget-object p1, Landroid/graphics/Typeface;->SERIF:Landroid/graphics/Typeface;
+
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    return-void
+
+    .line 438
+    :cond_4
+    sget-object p1, Landroid/graphics/Typeface;->SANS_SERIF:Landroid/graphics/Typeface;
+
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    return-void
+
     :cond_5
-    :goto_1
+    :goto_0
     const/4 v0, 0x0
 
+    .line 371
     iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
 
-    .line 247
+    .line 372
     sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_fontFamily:I
 
     invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
@@ -261,101 +494,177 @@
 
     if-eqz v0, :cond_6
 
+    .line 373
     sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_fontFamily:I
 
-    goto :goto_2
+    goto :goto_1
 
+    .line 374
     :cond_6
     sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_fontFamily:I
 
-    .line 250
-    .local v0, "fontFamilyId":I
-    :goto_2
+    .line 375
+    :goto_1
+    iget v6, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    .line 376
+    iget v7, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    .line 377
     invoke-virtual {p1}, Landroid/content/Context;->isRestricted()Z
 
-    move-result v3
+    move-result p1
 
-    if-nez v3, :cond_8
+    if-nez p1, :cond_b
 
-    .line 251
-    new-instance v3, Ljava/lang/ref/WeakReference;
+    .line 378
+    new-instance p1, Ljava/lang/ref/WeakReference;
 
-    iget-object v4, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+    iget-object v8, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
-    invoke-direct {v3, v4}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {p1, v8}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    .line 252
-    .local v3, "textViewWeak":Ljava/lang/ref/WeakReference;, "Ljava/lang/ref/WeakReference<Landroid/widget/TextView;>;"
-    new-instance v4, Landroidx/appcompat/widget/AppCompatTextHelper$1;
+    .line 379
+    new-instance v8, Landroidx/appcompat/widget/AppCompatTextHelper$1;
 
-    invoke-direct {v4, p0, v3}, Landroidx/appcompat/widget/AppCompatTextHelper$1;-><init>(Landroidx/appcompat/widget/AppCompatTextHelper;Ljava/lang/ref/WeakReference;)V
+    invoke-direct {v8, p0, v6, v7, p1}, Landroidx/appcompat/widget/AppCompatTextHelper$1;-><init>(Landroidx/appcompat/widget/AppCompatTextHelper;IILjava/lang/ref/WeakReference;)V
 
-    .line 265
-    .local v4, "replyCallback":Landroidx/core/content/res/ResourcesCompat$FontCallback;
+    .line 398
     :try_start_0
-    iget v5, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+    iget p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
 
-    invoke-virtual {p2, v0, v5, v4}, Landroidx/appcompat/widget/TintTypedArray;->getFont(IILandroidx/core/content/res/ResourcesCompat$FontCallback;)Landroid/graphics/Typeface;
+    invoke-virtual {p2, v0, p1, v8}, Landroidx/appcompat/widget/TintTypedArray;->getFont(IILandroidx/core/content/res/ResourcesCompat$FontCallback;)Landroid/graphics/Typeface;
 
-    move-result-object v5
+    move-result-object p1
 
-    iput-object v5, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+    if-eqz p1, :cond_9
 
-    .line 267
-    iget-object v5, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+    .line 400
+    sget v6, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    if-nez v5, :cond_7
+    if-lt v6, v3, :cond_8
 
-    const/4 v1, 0x1
+    iget v6, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    if-eq v6, v2, :cond_8
+
+    .line 403
+    invoke-static {p1, v5}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    iget v6, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    iget v7, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    and-int/2addr v7, v1
+
+    if-eqz v7, :cond_7
+
+    move v7, v4
+
+    goto :goto_2
 
     :cond_7
-    iput-boolean v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAsyncFontPending:Z
+    move v7, v5
+
+    .line 402
+    :goto_2
+    invoke-static {p1, v6, v7}, Landroidx/appcompat/widget/AppCompatTextHelper$Api28Impl;->create(Landroid/graphics/Typeface;IZ)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    goto :goto_3
+
+    .line 406
+    :cond_8
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    .line 410
+    :cond_9
+    :goto_3
+    iget-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    if-nez p1, :cond_a
+
+    move p1, v4
+
+    goto :goto_4
+
+    :cond_a
+    move p1, v5
+
+    :goto_4
+    iput-boolean p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAsyncFontPending:Z
     :try_end_0
-    .catch Ljava/lang/UnsupportedOperationException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/lang/UnsupportedOperationException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Landroid/content/res/Resources$NotFoundException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 270
-    goto :goto_3
-
-    .line 268
+    .line 415
     :catch_0
-    move-exception v1
+    :cond_b
+    iget-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
 
-    goto :goto_3
+    if-nez p1, :cond_e
 
-    :catch_1
-    move-exception v1
-
-    .line 272
-    .end local v3    # "textViewWeak":Ljava/lang/ref/WeakReference;, "Ljava/lang/ref/WeakReference<Landroid/widget/TextView;>;"
-    .end local v4    # "replyCallback":Landroidx/core/content/res/ResourcesCompat$FontCallback;
-    :cond_8
-    :goto_3
-    iget-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
-
-    if-nez v1, :cond_9
-
-    .line 274
+    .line 417
     invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->getString(I)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 275
-    .local v1, "fontFamilyName":Ljava/lang/String;
-    if-eqz v1, :cond_9
+    if-eqz p1, :cond_e
 
-    .line 276
-    iget v2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+    .line 419
+    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    if-lt p2, v3, :cond_d
 
-    move-result-object v2
+    iget p2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
 
-    iput-object v2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+    if-eq p2, v2, :cond_d
 
-    .line 279
-    .end local v1    # "fontFamilyName":Ljava/lang/String;
-    :cond_9
+    .line 422
+    invoke-static {p1, v5}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    iget p2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    iget v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    and-int/2addr v0, v1
+
+    if-eqz v0, :cond_c
+
+    goto :goto_5
+
+    :cond_c
+    move v4, v5
+
+    .line 421
+    :goto_5
+    invoke-static {p1, p2, v4}, Landroidx/appcompat/widget/AppCompatTextHelper$Api28Impl;->create(Landroid/graphics/Typeface;IZ)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    goto :goto_6
+
+    .line 425
+    :cond_d
+    iget p2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    invoke-static {p1, p2}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    :cond_e
+    :goto_6
     return-void
 .end method
 
@@ -364,7 +673,7 @@
 .method applyCompoundDrawablesTints()V
     .locals 5
 
-    .line 352
+    .line 540
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableLeftTint:Landroidx/appcompat/widget/TintInfo;
 
     const/4 v1, 0x2
@@ -385,7 +694,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 354
+    .line 542
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
@@ -393,102 +702,94 @@
 
     move-result-object v0
 
-    .line 355
-    .local v0, "compoundDrawables":[Landroid/graphics/drawable/Drawable;
+    .line 543
     aget-object v3, v0, v2
 
     iget-object v4, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableLeftTint:Landroidx/appcompat/widget/TintInfo;
 
     invoke-direct {p0, v3, v4}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
 
-    .line 356
     const/4 v3, 0x1
 
+    .line 544
     aget-object v3, v0, v3
 
     iget-object v4, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTopTint:Landroidx/appcompat/widget/TintInfo;
 
     invoke-direct {p0, v3, v4}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
 
-    .line 357
+    .line 545
     aget-object v3, v0, v1
 
     iget-object v4, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableRightTint:Landroidx/appcompat/widget/TintInfo;
 
     invoke-direct {p0, v3, v4}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
 
-    .line 358
     const/4 v3, 0x3
 
-    aget-object v3, v0, v3
+    .line 546
+    aget-object v0, v0, v3
 
-    iget-object v4, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableBottomTint:Landroidx/appcompat/widget/TintInfo;
+    iget-object v3, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableBottomTint:Landroidx/appcompat/widget/TintInfo;
 
-    invoke-direct {p0, v3, v4}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
+    invoke-direct {p0, v0, v3}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
 
-    .line 360
-    .end local v0    # "compoundDrawables":[Landroid/graphics/drawable/Drawable;
+    .line 548
     :cond_1
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x11
-
-    if-lt v0, v3, :cond_3
-
-    .line 361
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableStartTint:Landroidx/appcompat/widget/TintInfo;
 
-    if-nez v0, :cond_2
+    if-nez v0, :cond_3
 
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableEndTint:Landroidx/appcompat/widget/TintInfo;
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_2
 
-    .line 362
+    goto :goto_0
+
     :cond_2
+    return-void
+
+    .line 549
+    :cond_3
+    :goto_0
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getCompoundDrawablesRelative()[Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
-    .line 363
-    .restart local v0    # "compoundDrawables":[Landroid/graphics/drawable/Drawable;
+    .line 550
     aget-object v2, v0, v2
 
     iget-object v3, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableStartTint:Landroidx/appcompat/widget/TintInfo;
 
     invoke-direct {p0, v2, v3}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
 
-    .line 364
-    aget-object v1, v0, v1
+    .line 551
+    aget-object v0, v0, v1
 
-    iget-object v2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableEndTint:Landroidx/appcompat/widget/TintInfo;
+    iget-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableEndTint:Landroidx/appcompat/widget/TintInfo;
 
-    invoke-direct {p0, v1, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
+    invoke-direct {p0, v0, v1}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawableTint(Landroid/graphics/drawable/Drawable;Landroidx/appcompat/widget/TintInfo;)V
 
-    .line 367
-    .end local v0    # "compoundDrawables":[Landroid/graphics/drawable/Drawable;
-    :cond_3
     return-void
 .end method
 
 .method autoSizeText()V
     .locals 1
 
-    .line 408
+    .line 591
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->autoSizeText()V
 
-    .line 409
     return-void
 .end method
 
 .method getAutoSizeMaxTextSize()I
     .locals 1
 
-    .line 453
+    .line 635
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeMaxTextSize()I
@@ -501,7 +802,7 @@
 .method getAutoSizeMinTextSize()I
     .locals 1
 
-    .line 449
+    .line 631
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeMinTextSize()I
@@ -514,7 +815,7 @@
 .method getAutoSizeStepGranularity()I
     .locals 1
 
-    .line 445
+    .line 627
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeStepGranularity()I
@@ -527,7 +828,7 @@
 .method getAutoSizeTextAvailableSizes()[I
     .locals 1
 
-    .line 457
+    .line 639
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeTextAvailableSizes()[I
@@ -540,7 +841,7 @@
 .method getAutoSizeTextType()I
     .locals 1
 
-    .line 441
+    .line 623
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeTextType()I
@@ -550,10 +851,46 @@
     return v0
 .end method
 
+.method getCompoundDrawableTintList()Landroid/content/res/ColorStateList;
+    .locals 1
+
+    .line 644
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, v0, Landroidx/appcompat/widget/TintInfo;->mTintList:Landroid/content/res/ColorStateList;
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method getCompoundDrawableTintMode()Landroid/graphics/PorterDuff$Mode;
+    .locals 1
+
+    .line 658
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, v0, Landroidx/appcompat/widget/TintInfo;->mTintMode:Landroid/graphics/PorterDuff$Mode;
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
 .method isAutoSizeEnabled()Z
     .locals 1
 
-    .line 414
+    .line 596
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->isAutoSizeEnabled()Z
@@ -564,750 +901,914 @@
 .end method
 
 .method loadFromAttributes(Landroid/util/AttributeSet;I)V
-    .locals 18
-    .param p1, "attrs"    # Landroid/util/AttributeSet;
-    .param p2, "defStyleAttr"    # I
+    .locals 16
 
-    .line 71
     move-object/from16 v0, p0
 
-    move-object/from16 v1, p1
+    move-object/from16 v4, p1
 
-    move/from16 v2, p2
-
-    iget-object v3, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v3}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
-
-    move-result-object v3
-
-    .line 72
-    .local v3, "context":Landroid/content/Context;
-    invoke-static {}, Landroidx/appcompat/widget/AppCompatDrawableManager;->get()Landroidx/appcompat/widget/AppCompatDrawableManager;
-
-    move-result-object v4
-
-    .line 75
-    .local v4, "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    sget-object v5, Landroidx/appcompat/R$styleable;->AppCompatTextHelper:[I
-
-    const/4 v6, 0x0
-
-    invoke-static {v3, v1, v5, v2, v6}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[III)Landroidx/appcompat/widget/TintTypedArray;
-
-    move-result-object v5
-
-    .line 77
-    .local v5, "a":Landroidx/appcompat/widget/TintTypedArray;
-    sget v7, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_textAppearance:I
-
-    const/4 v8, -0x1
-
-    invoke-virtual {v5, v7, v8}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v7
-
-    .line 79
-    .local v7, "ap":I
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableLeft:I
-
-    invoke-virtual {v5, v9}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_0
-
-    .line 80
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableLeft:I
-
-    .line 81
-    invoke-virtual {v5, v9, v6}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v9
-
-    .line 80
-    invoke-static {v3, v4, v9}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-
-    move-result-object v9
-
-    iput-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableLeftTint:Landroidx/appcompat/widget/TintInfo;
-
-    .line 83
-    :cond_0
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableTop:I
-
-    invoke-virtual {v5, v9}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_1
-
-    .line 84
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableTop:I
-
-    .line 85
-    invoke-virtual {v5, v9, v6}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v9
-
-    .line 84
-    invoke-static {v3, v4, v9}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-
-    move-result-object v9
-
-    iput-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTopTint:Landroidx/appcompat/widget/TintInfo;
-
-    .line 87
-    :cond_1
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableRight:I
-
-    invoke-virtual {v5, v9}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_2
+    move/from16 v6, p2
 
     .line 88
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableRight:I
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
-    .line 89
-    invoke-virtual {v5, v9, v6}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v9
-
-    .line 88
-    invoke-static {v3, v4, v9}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-
-    move-result-object v9
-
-    iput-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableRightTint:Landroidx/appcompat/widget/TintInfo;
-
-    .line 91
-    :cond_2
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableBottom:I
-
-    invoke-virtual {v5, v9}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_3
-
-    .line 92
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableBottom:I
-
-    .line 93
-    invoke-virtual {v5, v9, v6}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v9
-
-    .line 92
-    invoke-static {v3, v4, v9}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-
-    move-result-object v9
-
-    iput-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableBottomTint:Landroidx/appcompat/widget/TintInfo;
-
-    .line 96
-    :cond_3
-    sget v9, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v10, 0x11
-
-    if-lt v9, v10, :cond_5
-
-    .line 97
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableStart:I
-
-    invoke-virtual {v5, v9}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_4
-
-    .line 98
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableStart:I
-
-    .line 99
-    invoke-virtual {v5, v9, v6}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v9
-
-    .line 98
-    invoke-static {v3, v4, v9}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-
-    move-result-object v9
-
-    iput-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableStartTint:Landroidx/appcompat/widget/TintInfo;
-
-    .line 101
-    :cond_4
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableEnd:I
-
-    invoke-virtual {v5, v9}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v9
-
-    if-eqz v9, :cond_5
-
-    .line 102
-    sget v9, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableEnd:I
-
-    .line 103
-    invoke-virtual {v5, v9, v6}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
-
-    move-result v9
-
-    .line 102
-    invoke-static {v3, v4, v9}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
-
-    move-result-object v9
-
-    iput-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableEndTint:Landroidx/appcompat/widget/TintInfo;
-
-    .line 107
-    :cond_5
-    invoke-virtual {v5}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
-
-    .line 112
-    iget-object v9, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    .line 113
-    invoke-virtual {v9}, Landroid/widget/TextView;->getTransformationMethod()Landroid/text/method/TransformationMethod;
-
-    move-result-object v9
-
-    instance-of v9, v9, Landroid/text/method/PasswordTransformationMethod;
-
-    .line 114
-    .local v9, "hasPwdTm":Z
-    const/4 v10, 0x0
-
-    .line 115
-    .local v10, "allCaps":Z
-    const/4 v11, 0x0
-
-    .line 116
-    .local v11, "allCapsSet":Z
-    const/4 v12, 0x0
-
-    .line 117
-    .local v12, "textColor":Landroid/content/res/ColorStateList;
-    const/4 v13, 0x0
-
-    .line 118
-    .local v13, "textColorHint":Landroid/content/res/ColorStateList;
-    const/4 v14, 0x0
-
-    .line 121
-    .local v14, "textColorLink":Landroid/content/res/ColorStateList;
-    const/16 v15, 0x17
-
-    if-eq v7, v8, :cond_a
-
-    .line 122
-    sget-object v8, Landroidx/appcompat/R$styleable;->TextAppearance:[I
-
-    invoke-static {v3, v7, v8}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;I[I)Landroidx/appcompat/widget/TintTypedArray;
-
-    move-result-object v5
-
-    .line 123
-    if-nez v9, :cond_6
-
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_6
-
-    .line 124
-    const/4 v8, 0x1
-
-    .line 125
-    .end local v11    # "allCapsSet":Z
-    .local v8, "allCapsSet":Z
-    sget v11, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
-
-    invoke-virtual {v5, v11, v6}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
-
-    move-result v10
-
-    move v11, v8
-
-    .line 128
-    .end local v8    # "allCapsSet":Z
-    .restart local v11    # "allCapsSet":Z
-    :cond_6
-    invoke-direct {v0, v3, v5}, Landroidx/appcompat/widget/AppCompatTextHelper;->updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
-
-    .line 129
-    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-ge v8, v15, :cond_9
-
-    .line 132
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColor:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_7
-
-    .line 133
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColor:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v12
-
-    .line 135
-    :cond_7
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorHint:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_8
-
-    .line 136
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorHint:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v13
-
-    .line 139
-    :cond_8
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorLink:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_9
-
-    .line 140
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorLink:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
+    invoke-virtual {v1}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
     move-result-object v8
 
-    move-object v14, v8
+    .line 89
+    invoke-static {}, Landroidx/appcompat/widget/AppCompatDrawableManager;->get()Landroidx/appcompat/widget/AppCompatDrawableManager;
 
-    .line 144
-    :cond_9
-    invoke-virtual {v5}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+    move-result-object v9
 
-    .line 148
-    :cond_a
-    sget-object v8, Landroidx/appcompat/R$styleable;->TextAppearance:[I
+    .line 92
+    sget-object v1, Landroidx/appcompat/R$styleable;->AppCompatTextHelper:[I
 
-    invoke-static {v3, v1, v8, v2, v6}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[III)Landroidx/appcompat/widget/TintTypedArray;
+    const/4 v10, 0x0
 
-    move-result-object v5
+    invoke-static {v8, v4, v1, v6, v10}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[III)Landroidx/appcompat/widget/TintTypedArray;
 
-    .line 150
-    if-nez v9, :cond_b
+    move-result-object v11
 
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+    .line 94
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_b
-
-    .line 151
-    const/4 v11, 0x1
-
-    .line 152
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
-
-    invoke-virtual {v5, v8, v6}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
-
-    move-result v10
-
-    .line 154
-    :cond_b
-    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-ge v8, v15, :cond_e
-
-    .line 157
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColor:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_c
-
-    .line 158
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColor:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v12
-
-    .line 160
-    :cond_c
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorHint:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_d
-
-    .line 161
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorHint:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v13
-
-    .line 164
-    :cond_d
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorLink:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_e
-
-    .line 165
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColorLink:I
-
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v14
-
-    .line 170
-    :cond_e
-    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v15, 0x1c
-
-    if-lt v8, v15, :cond_f
-
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
-
-    .line 171
-    invoke-virtual {v5, v8}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_f
-
-    .line 172
-    sget v8, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
-
-    const/4 v15, -0x1
-
-    invoke-virtual {v5, v8, v15}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
-
-    move-result v8
-
-    if-nez v8, :cond_f
-
-    .line 173
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    const/4 v15, 0x0
-
-    invoke-virtual {v8, v6, v15}, Landroid/widget/TextView;->setTextSize(IF)V
-
-    .line 177
-    :cond_f
-    invoke-direct {v0, v3, v5}, Landroidx/appcompat/widget/AppCompatTextHelper;->updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
-
-    .line 178
-    invoke-virtual {v5}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
-
-    .line 180
-    if-eqz v12, :cond_10
-
-    .line 181
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v12}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
-
-    .line 183
-    :cond_10
-    if-eqz v13, :cond_11
-
-    .line 184
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v13}, Landroid/widget/TextView;->setHintTextColor(Landroid/content/res/ColorStateList;)V
-
-    .line 186
-    :cond_11
-    if-eqz v14, :cond_12
-
-    .line 187
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v8, v14}, Landroid/widget/TextView;->setLinkTextColor(Landroid/content/res/ColorStateList;)V
-
-    .line 189
-    :cond_12
-    if-nez v9, :cond_13
-
-    if-eqz v11, :cond_13
-
-    .line 190
-    invoke-virtual {v0, v10}, Landroidx/appcompat/widget/AppCompatTextHelper;->setAllCaps(Z)V
-
-    .line 192
-    :cond_13
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
-
-    if-eqz v8, :cond_14
-
-    .line 193
-    iget-object v15, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    iget v6, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
-
-    invoke-virtual {v15, v8, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
-
-    .line 196
-    :cond_14
-    iget-object v6, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
-
-    invoke-virtual {v6, v1, v2}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->loadFromAttributes(Landroid/util/AttributeSet;I)V
-
-    .line 198
-    sget-boolean v6, Landroidx/core/widget/AutoSizeableTextView;->PLATFORM_SUPPORTS_AUTOSIZE:Z
-
-    if-eqz v6, :cond_18
-
-    .line 200
-    iget-object v6, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
-
-    invoke-virtual {v6}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeTextType()I
-
-    move-result v6
-
-    if-eqz v6, :cond_17
-
-    .line 202
-    iget-object v6, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
-
-    .line 203
-    invoke-virtual {v6}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeTextAvailableSizes()[I
-
-    move-result-object v6
-
-    .line 204
-    .local v6, "autoSizeTextSizesInPx":[I
-    array-length v8, v6
-
-    if-lez v8, :cond_16
-
-    .line 205
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v8}, Landroid/widget/TextView;->getAutoSizeStepGranularity()I
-
-    move-result v8
-
-    int-to-float v8, v8
-
-    const/high16 v15, -0x40800000    # -1.0f
-
-    cmpl-float v8, v8, v15
-
-    if-eqz v8, :cond_15
-
-    .line 208
-    iget-object v8, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    iget-object v15, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
-
-    .line 209
-    invoke-virtual {v15}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeMinTextSize()I
-
-    move-result v15
-
-    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
-
-    .line 210
-    invoke-virtual {v2}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeMaxTextSize()I
-
-    move-result v2
-
-    move-object/from16 v16, v4
-
-    .end local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .local v16, "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    iget-object v4, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
-
-    .line 211
-    invoke-virtual {v4}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeStepGranularity()I
-
-    move-result v4
-
-    .line 208
-    move-object/from16 v17, v5
-
-    const/4 v5, 0x0
-
-    .end local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .local v17, "a":Landroidx/appcompat/widget/TintTypedArray;
-    invoke-virtual {v8, v15, v2, v4, v5}, Landroid/widget/TextView;->setAutoSizeTextTypeUniformWithConfiguration(IIII)V
-
-    goto :goto_0
-
-    .line 214
-    .end local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    :cond_15
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    const/4 v5, 0x0
-
-    .end local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v6, v5}, Landroid/widget/TextView;->setAutoSizeTextTypeUniformWithPresetSizes([II)V
-
-    goto :goto_0
-
-    .line 204
-    .end local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    :cond_16
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    .end local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    goto :goto_0
-
-    .line 200
-    .end local v6    # "autoSizeTextSizesInPx":[I
-    .end local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    :cond_17
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    .end local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    goto :goto_0
-
-    .line 198
-    .end local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    :cond_18
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    .line 222
-    .end local v4    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .end local v5    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .restart local v16    # "drawableManager":Landroidx/appcompat/widget/AppCompatDrawableManager;
-    .restart local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    :goto_0
-    sget-object v2, Landroidx/appcompat/R$styleable;->AppCompatTextView:[I
-
-    invoke-static {v3, v1, v2}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[I)Landroidx/appcompat/widget/TintTypedArray;
+    invoke-virtual {v1}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
     move-result-object v2
 
-    .line 223
-    .end local v17    # "a":Landroidx/appcompat/widget/TintTypedArray;
-    .local v2, "a":Landroidx/appcompat/widget/TintTypedArray;
-    sget v4, Landroidx/appcompat/R$styleable;->AppCompatTextView_firstBaselineToTopHeight:I
+    sget-object v3, Landroidx/appcompat/R$styleable;->AppCompatTextHelper:[I
 
-    const/4 v5, -0x1
+    .line 95
+    invoke-virtual {v11}, Landroidx/appcompat/widget/TintTypedArray;->getWrappedTypeArray()Landroid/content/res/TypedArray;
 
-    invoke-virtual {v2, v4, v5}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+    move-result-object v5
+
+    const/4 v7, 0x0
+
+    .line 94
+    invoke-static/range {v1 .. v7}, Landroidx/core/view/ViewCompat;->saveAttributeDataForStyleable(Landroid/view/View;Landroid/content/Context;[ILandroid/util/AttributeSet;Landroid/content/res/TypedArray;II)V
+
+    .line 98
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_textAppearance:I
+
+    const/4 v7, -0x1
+
+    invoke-virtual {v11, v1, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v1
+
+    .line 100
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableLeft:I
+
+    invoke-virtual {v11, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    .line 101
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableLeft:I
+
+    .line 102
+    invoke-virtual {v11, v2, v10}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    .line 101
+    invoke-static {v8, v9, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableLeftTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 104
+    :cond_0
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableTop:I
+
+    invoke-virtual {v11, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    .line 105
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableTop:I
+
+    .line 106
+    invoke-virtual {v11, v2, v10}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    .line 105
+    invoke-static {v8, v9, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTopTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 108
+    :cond_1
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableRight:I
+
+    invoke-virtual {v11, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    .line 109
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableRight:I
+
+    .line 110
+    invoke-virtual {v11, v2, v10}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    .line 109
+    invoke-static {v8, v9, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableRightTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 112
+    :cond_2
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableBottom:I
+
+    invoke-virtual {v11, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    .line 113
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableBottom:I
+
+    .line 114
+    invoke-virtual {v11, v2, v10}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    .line 113
+    invoke-static {v8, v9, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableBottomTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 116
+    :cond_3
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableStart:I
+
+    invoke-virtual {v11, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4
+
+    .line 117
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableStart:I
+
+    .line 118
+    invoke-virtual {v11, v2, v10}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    .line 117
+    invoke-static {v8, v9, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableStartTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 120
+    :cond_4
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableEnd:I
+
+    invoke-virtual {v11, v2}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    .line 121
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextHelper_android_drawableEnd:I
+
+    .line 122
+    invoke-virtual {v11, v2, v10}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    .line 121
+    invoke-static {v8, v9, v2}, Landroidx/appcompat/widget/AppCompatTextHelper;->createTintInfo(Landroid/content/Context;Landroidx/appcompat/widget/AppCompatDrawableManager;I)Landroidx/appcompat/widget/TintInfo;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableEndTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 125
+    :cond_5
+    invoke-virtual {v11}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+
+    .line 130
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    .line 131
+    invoke-virtual {v2}, Landroid/widget/TextView;->getTransformationMethod()Landroid/text/method/TransformationMethod;
+
+    move-result-object v2
+
+    instance-of v2, v2, Landroid/text/method/PasswordTransformationMethod;
+
+    const/16 v3, 0x1a
+
+    const/4 v11, 0x0
+
+    if-eq v1, v7, :cond_9
+
+    .line 142
+    sget-object v12, Landroidx/appcompat/R$styleable;->TextAppearance:[I
+
+    invoke-static {v8, v1, v12}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;I[I)Landroidx/appcompat/widget/TintTypedArray;
+
+    move-result-object v1
+
+    if-nez v2, :cond_6
+
+    .line 143
+    sget v12, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+
+    invoke-virtual {v1, v12}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v12
+
+    if-eqz v12, :cond_6
+
+    .line 145
+    sget v12, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+
+    invoke-virtual {v1, v12, v10}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
+
+    move-result v12
+
+    const/4 v13, 0x1
+
+    goto :goto_0
+
+    :cond_6
+    move v12, v10
+
+    move v13, v12
+
+    .line 148
+    :goto_0
+    invoke-direct {v0, v8, v1}, Landroidx/appcompat/widget/AppCompatTextHelper;->updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
+
+    .line 164
+    sget v14, Landroidx/appcompat/R$styleable;->TextAppearance_textLocale:I
+
+    invoke-virtual {v1, v14}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_7
+
+    .line 165
+    sget v14, Landroidx/appcompat/R$styleable;->TextAppearance_textLocale:I
+
+    invoke-virtual {v1, v14}, Landroidx/appcompat/widget/TintTypedArray;->getString(I)Ljava/lang/String;
+
+    move-result-object v14
+
+    goto :goto_1
+
+    :cond_7
+    move-object v14, v11
+
+    .line 167
+    :goto_1
+    sget v15, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt v15, v3, :cond_8
+
+    sget v15, Landroidx/appcompat/R$styleable;->TextAppearance_fontVariationSettings:I
+
+    .line 168
+    invoke-virtual {v1, v15}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v15
+
+    if-eqz v15, :cond_8
+
+    .line 169
+    sget v15, Landroidx/appcompat/R$styleable;->TextAppearance_fontVariationSettings:I
+
+    invoke-virtual {v1, v15}, Landroidx/appcompat/widget/TintTypedArray;->getString(I)Ljava/lang/String;
+
+    move-result-object v15
+
+    goto :goto_2
+
+    :cond_8
+    move-object v15, v11
+
+    .line 171
+    :goto_2
+    invoke-virtual {v1}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+
+    goto :goto_3
+
+    :cond_9
+    move v12, v10
+
+    move v13, v12
+
+    move-object v14, v11
+
+    move-object v15, v14
+
+    .line 175
+    :goto_3
+    sget-object v1, Landroidx/appcompat/R$styleable;->TextAppearance:[I
+
+    invoke-static {v8, v4, v1, v6, v10}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[III)Landroidx/appcompat/widget/TintTypedArray;
+
+    move-result-object v1
+
+    if-nez v2, :cond_a
+
+    .line 177
+    sget v5, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+
+    invoke-virtual {v1, v5}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_a
+
+    .line 179
+    sget v5, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+
+    invoke-virtual {v1, v5, v10}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
+
+    move-result v12
+
+    const/4 v5, 0x1
+
+    goto :goto_4
+
+    :cond_a
+    move v5, v13
+
+    .line 196
+    :goto_4
+    sget v13, Landroidx/appcompat/R$styleable;->TextAppearance_textLocale:I
+
+    invoke-virtual {v1, v13}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_b
+
+    .line 197
+    sget v13, Landroidx/appcompat/R$styleable;->TextAppearance_textLocale:I
+
+    invoke-virtual {v1, v13}, Landroidx/appcompat/widget/TintTypedArray;->getString(I)Ljava/lang/String;
+
+    move-result-object v14
+
+    .line 200
+    :cond_b
+    sget v13, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt v13, v3, :cond_c
+
+    sget v3, Landroidx/appcompat/R$styleable;->TextAppearance_fontVariationSettings:I
+
+    .line 201
+    invoke-virtual {v1, v3}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_c
+
+    .line 202
+    sget v3, Landroidx/appcompat/R$styleable;->TextAppearance_fontVariationSettings:I
+
+    invoke-virtual {v1, v3}, Landroidx/appcompat/widget/TintTypedArray;->getString(I)Ljava/lang/String;
+
+    move-result-object v15
+
+    .line 205
+    :cond_c
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v13, 0x1c
+
+    if-lt v3, v13, :cond_d
+
+    sget v3, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
+
+    .line 206
+    invoke-virtual {v1, v3}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_d
+
+    .line 207
+    sget v3, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
+
+    invoke-virtual {v1, v3, v7}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+
+    move-result v3
+
+    if-nez v3, :cond_d
+
+    .line 208
+    iget-object v3, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    const/4 v13, 0x0
+
+    invoke-virtual {v3, v10, v13}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 212
+    :cond_d
+    invoke-direct {v0, v8, v1}, Landroidx/appcompat/widget/AppCompatTextHelper;->updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
+
+    .line 213
+    invoke-virtual {v1}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+
+    if-nez v2, :cond_e
+
+    if-eqz v5, :cond_e
+
+    .line 225
+    invoke-virtual {v0, v12}, Landroidx/appcompat/widget/AppCompatTextHelper;->setAllCaps(Z)V
+
+    .line 227
+    :cond_e
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+
+    if-eqz v1, :cond_10
+
+    .line 228
+    iget v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontWeight:I
+
+    if-ne v2, v7, :cond_f
+
+    .line 229
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    iget v3, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    invoke-virtual {v2, v1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    goto :goto_5
+
+    .line 231
+    :cond_f
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    :cond_10
+    :goto_5
+    if-eqz v15, :cond_11
+
+    .line 235
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v1, v15}, Landroidx/appcompat/widget/AppCompatTextHelper$Api26Impl;->setFontVariationSettings(Landroid/widget/TextView;Ljava/lang/String;)Z
+
+    :cond_11
+    if-eqz v14, :cond_13
+
+    .line 238
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x18
+
+    if-lt v1, v2, :cond_12
+
+    .line 239
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v14}, Landroidx/appcompat/widget/AppCompatTextHelper$Api24Impl;->forLanguageTags(Ljava/lang/String;)Landroid/os/LocaleList;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Landroidx/appcompat/widget/AppCompatTextHelper$Api24Impl;->setTextLocales(Landroid/widget/TextView;Landroid/os/LocaleList;)V
+
+    goto :goto_6
+
+    .line 242
+    :cond_12
+    const-string v1, ","
+
+    invoke-virtual {v14, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
+
+    aget-object v1, v1, v10
+
+    .line 243
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v1}, Landroidx/appcompat/widget/AppCompatTextHelper$Api21Impl;->forLanguageTag(Ljava/lang/String;)Ljava/util/Locale;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setTextLocale(Ljava/util/Locale;)V
+
+    .line 247
+    :cond_13
+    :goto_6
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
+
+    invoke-virtual {v1, v4, v6}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->loadFromAttributes(Landroid/util/AttributeSet;I)V
+
+    .line 249
+    sget-boolean v1, Landroidx/appcompat/widget/ViewUtils;->SDK_LEVEL_SUPPORTS_AUTOSIZE:Z
+
+    const/high16 v12, -0x40800000    # -1.0f
+
+    if-eqz v1, :cond_15
+
+    .line 251
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
+
+    invoke-virtual {v1}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeTextType()I
+
+    move-result v1
+
+    if-eqz v1, :cond_15
+
+    .line 253
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
+
+    .line 254
+    invoke-virtual {v1}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeTextAvailableSizes()[I
+
+    move-result-object v1
+
+    .line 255
+    array-length v2, v1
+
+    if-lez v2, :cond_15
+
+    .line 256
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v2}, Landroidx/appcompat/widget/AppCompatTextHelper$Api26Impl;->getAutoSizeStepGranularity(Landroid/widget/TextView;)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    cmpl-float v2, v2, v12
+
+    if-eqz v2, :cond_14
+
+    .line 260
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
+
+    .line 261
+    invoke-virtual {v2}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeMinTextSize()I
+
+    move-result v2
+
+    iget-object v3, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
+
+    .line 262
+    invoke-virtual {v3}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeMaxTextSize()I
+
+    move-result v3
+
+    iget-object v5, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
+
+    .line 263
+    invoke-virtual {v5}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->getAutoSizeStepGranularity()I
+
+    move-result v5
+
+    .line 260
+    invoke-static {v1, v2, v3, v5, v10}, Landroidx/appcompat/widget/AppCompatTextHelper$Api26Impl;->setAutoSizeTextTypeUniformWithConfiguration(Landroid/widget/TextView;IIII)V
+
+    goto :goto_7
+
+    .line 266
+    :cond_14
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v2, v1, v10}, Landroidx/appcompat/widget/AppCompatTextHelper$Api26Impl;->setAutoSizeTextTypeUniformWithPresetSizes(Landroid/widget/TextView;[II)V
+
+    .line 274
+    :cond_15
+    :goto_7
+    sget-object v1, Landroidx/appcompat/R$styleable;->AppCompatTextView:[I
+
+    invoke-static {v8, v4, v1}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;Landroid/util/AttributeSet;[I)Landroidx/appcompat/widget/TintTypedArray;
+
+    move-result-object v10
+
+    .line 279
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableLeftCompat:I
+
+    invoke-virtual {v10, v1, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v1
+
+    if-eq v1, v7, :cond_16
+
+    .line 282
+    invoke-virtual {v9, v8, v1}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    goto :goto_8
+
+    :cond_16
+    move-object v1, v11
+
+    .line 284
+    :goto_8
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableTopCompat:I
+
+    invoke-virtual {v10, v2, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v2
+
+    if-eq v2, v7, :cond_17
+
+    .line 287
+    invoke-virtual {v9, v8, v2}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    goto :goto_9
+
+    :cond_17
+    move-object v2, v11
+
+    .line 289
+    :goto_9
+    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableRightCompat:I
+
+    invoke-virtual {v10, v3, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v3
+
+    if-eq v3, v7, :cond_18
+
+    .line 292
+    invoke-virtual {v9, v8, v3}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v3
+
+    goto :goto_a
+
+    :cond_18
+    move-object v3, v11
+
+    .line 294
+    :goto_a
+    sget v4, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableBottomCompat:I
+
+    invoke-virtual {v10, v4, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
 
     move-result v4
 
-    .line 225
-    .local v4, "firstBaselineToTopHeight":I
-    sget v6, Landroidx/appcompat/R$styleable;->AppCompatTextView_lastBaselineToBottomHeight:I
+    if-eq v4, v7, :cond_19
 
-    invoke-virtual {v2, v6, v5}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+    .line 297
+    invoke-virtual {v9, v8, v4}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    goto :goto_b
+
+    :cond_19
+    move-object v4, v11
+
+    .line 299
+    :goto_b
+    sget v5, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableStartCompat:I
+
+    invoke-virtual {v10, v5, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
+
+    move-result v5
+
+    if-eq v5, v7, :cond_1a
+
+    .line 302
+    invoke-virtual {v9, v8, v5}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v5
+
+    goto :goto_c
+
+    :cond_1a
+    move-object v5, v11
+
+    .line 304
+    :goto_c
+    sget v6, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableEndCompat:I
+
+    invoke-virtual {v10, v6, v7}, Landroidx/appcompat/widget/TintTypedArray;->getResourceId(II)I
 
     move-result v6
 
-    .line 227
-    .local v6, "lastBaselineToBottomHeight":I
-    sget v8, Landroidx/appcompat/R$styleable;->AppCompatTextView_lineHeight:I
+    if-eq v6, v7, :cond_1b
 
-    invoke-virtual {v2, v8, v5}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+    .line 307
+    invoke-virtual {v9, v8, v6}, Landroidx/appcompat/widget/AppCompatDrawableManager;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
 
-    move-result v8
+    move-result-object v6
 
-    .line 229
-    .local v8, "lineHeight":I
-    invoke-virtual {v2}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+    goto :goto_d
 
-    .line 230
-    if-eq v4, v5, :cond_19
+    :cond_1b
+    move-object v6, v11
 
-    .line 231
-    iget-object v15, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+    .line 309
+    :goto_d
+    invoke-direct/range {v0 .. v6}, Landroidx/appcompat/widget/AppCompatTextHelper;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
 
-    invoke-static {v15, v4}, Landroidx/core/widget/TextViewCompat;->setFirstBaselineToTopHeight(Landroid/widget/TextView;I)V
+    .line 312
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableTint:I
 
-    .line 233
-    :cond_19
-    if-eq v6, v5, :cond_1a
+    invoke-virtual {v10, v1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
-    .line 234
-    iget-object v15, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+    move-result v1
 
-    invoke-static {v15, v6}, Landroidx/core/widget/TextViewCompat;->setLastBaselineToBottomHeight(Landroid/widget/TextView;I)V
+    if-eqz v1, :cond_1c
 
-    .line 236
-    :cond_1a
-    if-eq v8, v5, :cond_1b
+    .line 313
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableTint:I
 
-    .line 237
+    invoke-virtual {v10, v1}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v1
+
+    .line 315
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v2, v1}, Landroidx/core/widget/TextViewCompat;->setCompoundDrawableTintList(Landroid/widget/TextView;Landroid/content/res/ColorStateList;)V
+
+    .line 317
+    :cond_1c
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableTintMode:I
+
+    invoke-virtual {v10, v1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1d
+
+    .line 318
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextView_drawableTintMode:I
+
+    .line 319
+    invoke-virtual {v10, v1, v7}, Landroidx/appcompat/widget/TintTypedArray;->getInt(II)I
+
+    move-result v1
+
+    .line 318
+    invoke-static {v1, v11}, Landroidx/appcompat/widget/DrawableUtils;->parseTintMode(ILandroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuff$Mode;
+
+    move-result-object v1
+
+    .line 320
+    iget-object v2, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v2, v1}, Landroidx/core/widget/TextViewCompat;->setCompoundDrawableTintMode(Landroid/widget/TextView;Landroid/graphics/PorterDuff$Mode;)V
+
+    .line 323
+    :cond_1d
+    sget v1, Landroidx/appcompat/R$styleable;->AppCompatTextView_firstBaselineToTopHeight:I
+
+    invoke-virtual {v10, v1, v7}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+
+    move-result v1
+
+    .line 325
+    sget v2, Landroidx/appcompat/R$styleable;->AppCompatTextView_lastBaselineToBottomHeight:I
+
+    invoke-virtual {v10, v2, v7}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+
+    move-result v2
+
+    .line 329
+    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTextView_lineHeight:I
+
+    invoke-virtual {v10, v3}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1f
+
+    .line 330
+    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTextView_lineHeight:I
+
+    invoke-virtual {v10, v3}, Landroidx/appcompat/widget/TintTypedArray;->peekValue(I)Landroid/util/TypedValue;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_1e
+
+    .line 331
+    iget v4, v3, Landroid/util/TypedValue;->type:I
+
+    const/4 v5, 0x5
+
+    if-ne v4, v5, :cond_1e
+
+    .line 332
+    iget v4, v3, Landroid/util/TypedValue;->data:I
+
+    invoke-static {v4}, Landroidx/core/util/TypedValueCompat;->getUnitFromComplexDimension(I)I
+
+    move-result v4
+
+    .line 333
+    iget v3, v3, Landroid/util/TypedValue;->data:I
+
+    invoke-static {v3}, Landroid/util/TypedValue;->complexToFloat(I)F
+
+    move-result v3
+
+    goto :goto_e
+
+    .line 335
+    :cond_1e
+    sget v3, Landroidx/appcompat/R$styleable;->AppCompatTextView_lineHeight:I
+
+    invoke-virtual {v10, v3, v7}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    move v4, v7
+
+    goto :goto_e
+
+    :cond_1f
+    move v4, v7
+
+    move v3, v12
+
+    .line 342
+    :goto_e
+    invoke-virtual {v10}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+
+    if-eq v1, v7, :cond_20
+
+    .line 344
     iget-object v5, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
-    invoke-static {v5, v8}, Landroidx/core/widget/TextViewCompat;->setLineHeight(Landroid/widget/TextView;I)V
+    invoke-static {v5, v1}, Landroidx/core/widget/TextViewCompat;->setFirstBaselineToTopHeight(Landroid/widget/TextView;I)V
 
-    .line 239
-    :cond_1b
+    :cond_20
+    if-eq v2, v7, :cond_21
+
+    .line 347
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v1, v2}, Landroidx/core/widget/TextViewCompat;->setLastBaselineToBottomHeight(Landroid/widget/TextView;I)V
+
+    :cond_21
+    cmpl-float v1, v3, v12
+
+    if-eqz v1, :cond_23
+
+    if-ne v4, v7, :cond_22
+
+    .line 351
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    float-to-int v2, v3
+
+    invoke-static {v1, v2}, Landroidx/core/widget/TextViewCompat;->setLineHeight(Landroid/widget/TextView;I)V
+
+    return-void
+
+    .line 353
+    :cond_22
+    iget-object v1, v0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v1, v4, v3}, Landroidx/core/widget/TextViewCompat;->setLineHeight(Landroid/widget/TextView;IF)V
+
+    :cond_23
     return-void
 .end method
 
 .method onAsyncTypefaceReceived(Ljava/lang/ref/WeakReference;Landroid/graphics/Typeface;)V
     .locals 2
-    .param p2, "typeface"    # Landroid/graphics/Typeface;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1319,265 +1820,367 @@
         }
     .end annotation
 
-    .line 304
-    .local p1, "textViewWeak":Ljava/lang/ref/WeakReference;, "Ljava/lang/ref/WeakReference<Landroid/widget/TextView;>;"
+    .line 454
     iget-boolean v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAsyncFontPending:Z
 
-    if-eqz v0, :cond_0
+    if-eqz v0, :cond_1
 
-    .line 305
+    .line 455
     iput-object p2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
 
-    .line 306
+    .line 456
     invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
 
-    check-cast v0, Landroid/widget/TextView;
+    check-cast p1, Landroid/widget/TextView;
 
-    .line 307
-    .local v0, "textView":Landroid/widget/TextView;
+    if-eqz p1, :cond_1
+
+    .line 458
+    invoke-virtual {p1}, Landroid/widget/TextView;->isAttachedToWindow()Z
+
+    move-result v0
+
     if-eqz v0, :cond_0
 
-    .line 308
-    iget v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+    .line 459
+    iget v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
 
-    invoke-virtual {v0, p2, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+    .line 460
+    new-instance v1, Landroidx/appcompat/widget/AppCompatTextHelper$2;
 
-    .line 311
-    .end local v0    # "textView":Landroid/widget/TextView;
+    invoke-direct {v1, p0, p1, p2, v0}, Landroidx/appcompat/widget/AppCompatTextHelper$2;-><init>(Landroidx/appcompat/widget/AppCompatTextHelper;Landroid/widget/TextView;Landroid/graphics/Typeface;I)V
+
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+
+    .line 467
     :cond_0
+    iget v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+
+    invoke-virtual {p1, p2, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+
+    :cond_1
     return-void
 .end method
 
 .method onLayout(ZIIII)V
-    .locals 1
-    .param p1, "changed"    # Z
-    .param p2, "left"    # I
-    .param p3, "top"    # I
-    .param p4, "right"    # I
-    .param p5, "bottom"    # I
+    .locals 0
 
-    .line 390
-    sget-boolean v0, Landroidx/core/widget/AutoSizeableTextView;->PLATFORM_SUPPORTS_AUTOSIZE:Z
+    .line 575
+    sget-boolean p1, Landroidx/appcompat/widget/ViewUtils;->SDK_LEVEL_SUPPORTS_AUTOSIZE:Z
 
-    if-nez v0, :cond_0
+    if-nez p1, :cond_0
 
-    .line 391
+    .line 576
     invoke-virtual {p0}, Landroidx/appcompat/widget/AppCompatTextHelper;->autoSizeText()V
 
-    .line 393
     :cond_0
     return-void
 .end method
 
-.method onSetTextAppearance(Landroid/content/Context;I)V
-    .locals 4
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "resId"    # I
+.method onSetCompoundDrawables()V
+    .locals 0
 
-    .line 314
+    .line 536
+    invoke-virtual {p0}, Landroidx/appcompat/widget/AppCompatTextHelper;->applyCompoundDrawablesTints()V
+
+    return-void
+.end method
+
+.method onSetTextAppearance(Landroid/content/Context;I)V
+    .locals 3
+
+    .line 474
     sget-object v0, Landroidx/appcompat/R$styleable;->TextAppearance:[I
 
     invoke-static {p1, p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->obtainStyledAttributes(Landroid/content/Context;I[I)Landroidx/appcompat/widget/TintTypedArray;
 
-    move-result-object v0
+    move-result-object p2
 
-    .line 316
-    .local v0, "a":Landroidx/appcompat/widget/TintTypedArray;
-    sget v1, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+    .line 476
+    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
 
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+    invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
-    move-result v1
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    .line 481
+    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
+
+    invoke-virtual {p2, v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Landroidx/appcompat/widget/AppCompatTextHelper;->setAllCaps(Z)V
+
+    .line 509
+    :cond_0
+    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
+
+    invoke-virtual {p2, v0}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    .line 510
+    sget v0, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
+
+    const/4 v2, -0x1
+
+    invoke-virtual {p2, v0, v2}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 511
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_0
+    invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 321
-    sget v1, Landroidx/appcompat/R$styleable;->TextAppearance_textAllCaps:I
-
-    invoke-virtual {v0, v1, v2}, Landroidx/appcompat/widget/TintTypedArray;->getBoolean(IZ)Z
-
-    move-result v1
-
-    invoke-virtual {p0, v1}, Landroidx/appcompat/widget/AppCompatTextHelper;->setAllCaps(Z)V
-
-    .line 323
-    :cond_0
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x17
-
-    if-ge v1, v3, :cond_1
-
-    sget v1, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColor:I
-
-    .line 324
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    .line 327
-    sget v1, Landroidx/appcompat/R$styleable;->TextAppearance_android_textColor:I
-
-    .line 328
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->getColorStateList(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v1
-
-    .line 329
-    .local v1, "textColor":Landroid/content/res/ColorStateList;
-    if-eqz v1, :cond_1
-
-    .line 330
-    iget-object v3, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
-
-    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
-
-    .line 334
-    .end local v1    # "textColor":Landroid/content/res/ColorStateList;
+    .line 515
     :cond_1
-    sget v1, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
+    invoke-direct {p0, p1, p2}, Landroidx/appcompat/widget/AppCompatTextHelper;->updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
 
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
+    .line 517
+    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    move-result v1
+    const/16 v0, 0x1a
 
-    if-eqz v1, :cond_2
+    if-lt p1, v0, :cond_2
 
-    .line 335
-    sget v1, Landroidx/appcompat/R$styleable;->TextAppearance_android_textSize:I
+    sget p1, Landroidx/appcompat/R$styleable;->TextAppearance_fontVariationSettings:I
 
-    const/4 v3, -0x1
+    .line 518
+    invoke-virtual {p2, p1}, Landroidx/appcompat/widget/TintTypedArray;->hasValue(I)Z
 
-    invoke-virtual {v0, v1, v3}, Landroidx/appcompat/widget/TintTypedArray;->getDimensionPixelSize(II)I
+    move-result p1
 
-    move-result v1
+    if-eqz p1, :cond_2
 
-    if-nez v1, :cond_2
+    .line 519
+    sget p1, Landroidx/appcompat/R$styleable;->TextAppearance_fontVariationSettings:I
 
-    .line 336
-    iget-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+    invoke-virtual {p2, p1}, Landroidx/appcompat/widget/TintTypedArray;->getString(I)Ljava/lang/String;
 
-    const/4 v3, 0x0
+    move-result-object p1
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setTextSize(IF)V
+    if-eqz p1, :cond_2
 
-    .line 340
+    .line 522
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+
+    invoke-static {v0, p1}, Landroidx/appcompat/widget/AppCompatTextHelper$Api26Impl;->setFontVariationSettings(Landroid/widget/TextView;Ljava/lang/String;)Z
+
+    .line 525
     :cond_2
-    invoke-direct {p0, p1, v0}, Landroidx/appcompat/widget/AppCompatTextHelper;->updateTypefaceAndStyle(Landroid/content/Context;Landroidx/appcompat/widget/TintTypedArray;)V
+    invoke-virtual {p2}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
 
-    .line 341
-    invoke-virtual {v0}, Landroidx/appcompat/widget/TintTypedArray;->recycle()V
+    .line 526
+    iget-object p1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
 
-    .line 342
-    iget-object v1, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mFontTypeface:Landroid/graphics/Typeface;
+    if-eqz p1, :cond_3
 
-    if-eqz v1, :cond_3
+    .line 527
+    iget-object p2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
-    .line 343
-    iget-object v2, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
+    iget v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
 
-    iget v3, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mStyle:I
+    invoke-virtual {p2, p1, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    invoke-virtual {v2, v1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
-
-    .line 345
     :cond_3
+    return-void
+.end method
+
+.method populateSurroundingTextIfNeeded(Landroid/widget/TextView;Landroid/view/inputmethod/InputConnection;Landroid/view/inputmethod/EditorInfo;)V
+    .locals 2
+
+    .line 728
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-ge v0, v1, :cond_0
+
+    if-eqz p2, :cond_0
+
+    .line 729
+    invoke-virtual {p1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    invoke-static {p3, p1}, Landroidx/core/view/inputmethod/EditorInfoCompat;->setInitialSurroundingText(Landroid/view/inputmethod/EditorInfo;Ljava/lang/CharSequence;)V
+
+    :cond_0
     return-void
 .end method
 
 .method setAllCaps(Z)V
     .locals 1
-    .param p1, "allCaps"    # Z
 
-    .line 348
+    .line 532
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mView:Landroid/widget/TextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setAllCaps(Z)V
 
-    .line 349
     return-void
 .end method
 
 .method setAutoSizeTextTypeUniformWithConfiguration(IIII)V
     .locals 1
-    .param p1, "autoSizeMinTextSize"    # I
-    .param p2, "autoSizeMaxTextSize"    # I
-    .param p3, "autoSizeStepGranularity"    # I
-    .param p4, "unit"    # I
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/IllegalArgumentException;
         }
     .end annotation
 
-    .line 430
+    .line 612
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0, p1, p2, p3, p4}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->setAutoSizeTextTypeUniformWithConfiguration(IIII)V
 
-    .line 432
     return-void
 .end method
 
 .method setAutoSizeTextTypeUniformWithPresetSizes([II)V
     .locals 1
-    .param p1, "presetSizes"    # [I
-    .param p2, "unit"    # I
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/IllegalArgumentException;
         }
     .end annotation
 
-    .line 436
+    .line 618
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0, p1, p2}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->setAutoSizeTextTypeUniformWithPresetSizes([II)V
 
-    .line 437
     return-void
 .end method
 
 .method setAutoSizeTextTypeWithDefaults(I)V
     .locals 1
-    .param p1, "autoSizeTextType"    # I
 
-    .line 422
+    .line 604
     iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mAutoSizeTextHelper:Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/widget/AppCompatTextViewAutoSizeHelper;->setAutoSizeTextTypeWithDefaults(I)V
 
-    .line 423
+    return-void
+.end method
+
+.method setCompoundDrawableTintList(Landroid/content/res/ColorStateList;)V
+    .locals 1
+
+    .line 648
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    if-nez v0, :cond_0
+
+    .line 649
+    new-instance v0, Landroidx/appcompat/widget/TintInfo;
+
+    invoke-direct {v0}, Landroidx/appcompat/widget/TintInfo;-><init>()V
+
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 651
+    :cond_0
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/TintInfo;->mTintList:Landroid/content/res/ColorStateList;
+
+    .line 652
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    if-eqz p1, :cond_1
+
+    const/4 p1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, 0x0
+
+    :goto_0
+    iput-boolean p1, v0, Landroidx/appcompat/widget/TintInfo;->mHasTintList:Z
+
+    .line 653
+    invoke-direct {p0}, Landroidx/appcompat/widget/AppCompatTextHelper;->setCompoundTints()V
+
+    return-void
+.end method
+
+.method setCompoundDrawableTintMode(Landroid/graphics/PorterDuff$Mode;)V
+    .locals 1
+
+    .line 662
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    if-nez v0, :cond_0
+
+    .line 663
+    new-instance v0, Landroidx/appcompat/widget/TintInfo;
+
+    invoke-direct {v0}, Landroidx/appcompat/widget/TintInfo;-><init>()V
+
+    iput-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    .line 665
+    :cond_0
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    iput-object p1, v0, Landroidx/appcompat/widget/TintInfo;->mTintMode:Landroid/graphics/PorterDuff$Mode;
+
+    .line 666
+    iget-object v0, p0, Landroidx/appcompat/widget/AppCompatTextHelper;->mDrawableTint:Landroidx/appcompat/widget/TintInfo;
+
+    if-eqz p1, :cond_1
+
+    const/4 p1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, 0x0
+
+    :goto_0
+    iput-boolean p1, v0, Landroidx/appcompat/widget/TintInfo;->mHasTintMode:Z
+
+    .line 667
+    invoke-direct {p0}, Landroidx/appcompat/widget/AppCompatTextHelper;->setCompoundTints()V
+
     return-void
 .end method
 
 .method setTextSize(IF)V
     .locals 1
-    .param p1, "unit"    # I
-    .param p2, "size"    # F
 
-    .line 398
-    sget-boolean v0, Landroidx/core/widget/AutoSizeableTextView;->PLATFORM_SUPPORTS_AUTOSIZE:Z
+    .line 582
+    sget-boolean v0, Landroidx/appcompat/widget/ViewUtils;->SDK_LEVEL_SUPPORTS_AUTOSIZE:Z
 
     if-nez v0, :cond_0
 
-    .line 399
+    .line 583
     invoke-virtual {p0}, Landroidx/appcompat/widget/AppCompatTextHelper;->isAutoSizeEnabled()Z
 
     move-result v0
 
     if-nez v0, :cond_0
 
-    .line 400
+    .line 584
     invoke-direct {p0, p1, p2}, Landroidx/appcompat/widget/AppCompatTextHelper;->setTextSizeInternal(IF)V
 
-    .line 403
     :cond_0
     return-void
 .end method

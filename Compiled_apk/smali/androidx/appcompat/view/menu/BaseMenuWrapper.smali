@@ -1,27 +1,15 @@
 .class abstract Landroidx/appcompat/view/menu/BaseMenuWrapper;
-.super Landroidx/appcompat/view/menu/BaseWrapper;
+.super Ljava/lang/Object;
 .source "BaseMenuWrapper.java"
-
-
-# annotations
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "<T:",
-        "Ljava/lang/Object;",
-        ">",
-        "Landroidx/appcompat/view/menu/BaseWrapper<",
-        "TT;>;"
-    }
-.end annotation
 
 
 # instance fields
 .field final mContext:Landroid/content/Context;
 
-.field private mMenuItems:Ljava/util/Map;
+.field private mMenuItems:Landroidx/collection/SimpleArrayMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
-            "Ljava/util/Map<",
+            "Landroidx/collection/SimpleArrayMap<",
             "Landroidx/core/internal/view/SupportMenuItem;",
             "Landroid/view/MenuItem;",
             ">;"
@@ -29,10 +17,10 @@
     .end annotation
 .end field
 
-.field private mSubMenus:Ljava/util/Map;
+.field private mSubMenus:Landroidx/collection/SimpleArrayMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
-            "Ljava/util/Map<",
+            "Landroidx/collection/SimpleArrayMap<",
             "Landroidx/core/internal/view/SupportSubMenu;",
             "Landroid/view/SubMenu;",
             ">;"
@@ -42,157 +30,124 @@
 
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Ljava/lang/Object;)V
+.method constructor <init>(Landroid/content/Context;)V
     .locals 0
-    .param p1, "context"    # Landroid/content/Context;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/content/Context;",
-            "TT;)V"
-        }
-    .end annotation
 
-    .line 38
-    .local p0, "this":Landroidx/appcompat/view/menu/BaseMenuWrapper;, "Landroidx/appcompat/view/menu/BaseMenuWrapper<TT;>;"
-    .local p2, "object":Ljava/lang/Object;, "TT;"
-    invoke-direct {p0, p2}, Landroidx/appcompat/view/menu/BaseWrapper;-><init>(Ljava/lang/Object;)V
+    .line 34
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 39
+    .line 35
     iput-object p1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mContext:Landroid/content/Context;
 
-    .line 40
     return-void
 .end method
 
 
 # virtual methods
 .method final getMenuItemWrapper(Landroid/view/MenuItem;)Landroid/view/MenuItem;
-    .locals 3
-    .param p1, "menuItem"    # Landroid/view/MenuItem;
+    .locals 2
 
-    .line 43
-    .local p0, "this":Landroidx/appcompat/view/menu/BaseMenuWrapper;, "Landroidx/appcompat/view/menu/BaseMenuWrapper<TT;>;"
+    .line 39
     instance-of v0, p1, Landroidx/core/internal/view/SupportMenuItem;
 
     if-eqz v0, :cond_2
 
+    .line 40
+    check-cast p1, Landroidx/core/internal/view/SupportMenuItem;
+
+    .line 43
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
+
+    if-nez v0, :cond_0
+
     .line 44
-    move-object v0, p1
+    new-instance v0, Landroidx/collection/SimpleArrayMap;
 
-    check-cast v0, Landroidx/core/internal/view/SupportMenuItem;
+    invoke-direct {v0}, Landroidx/collection/SimpleArrayMap;-><init>()V
 
-    .line 47
-    .local v0, "supportMenuItem":Landroidx/core/internal/view/SupportMenuItem;
-    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
-
-    if-nez v1, :cond_0
+    iput-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
     .line 48
-    new-instance v1, Landroidx/collection/ArrayMap;
+    :cond_0
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
-    invoke-direct {v1}, Landroidx/collection/ArrayMap;-><init>()V
+    invoke-virtual {v0, p1}, Landroidx/collection/SimpleArrayMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    iput-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
+    move-result-object v0
+
+    check-cast v0, Landroid/view/MenuItem;
+
+    if-nez v0, :cond_1
 
     .line 52
-    :cond_0
-    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
+    new-instance v0, Landroidx/appcompat/view/menu/MenuItemWrapperICS;
 
-    invoke-interface {v1, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mContext:Landroid/content/Context;
 
-    move-result-object v1
+    invoke-direct {v0, v1, p1}, Landroidx/appcompat/view/menu/MenuItemWrapperICS;-><init>(Landroid/content/Context;Landroidx/core/internal/view/SupportMenuItem;)V
 
-    check-cast v1, Landroid/view/MenuItem;
+    .line 53
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
-    .line 54
-    .local v1, "wrappedItem":Landroid/view/MenuItem;
-    if-nez v1, :cond_1
+    invoke-virtual {v1, p1, v0}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 56
-    iget-object v2, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mContext:Landroid/content/Context;
-
-    invoke-static {v2, v0}, Landroidx/appcompat/view/menu/MenuWrapperFactory;->wrapSupportMenuItem(Landroid/content/Context;Landroidx/core/internal/view/SupportMenuItem;)Landroid/view/MenuItem;
-
-    move-result-object v1
-
-    .line 57
-    iget-object v2, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
-
-    invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 60
     :cond_1
-    return-object v1
+    return-object v0
 
-    .line 62
-    .end local v0    # "supportMenuItem":Landroidx/core/internal/view/SupportMenuItem;
-    .end local v1    # "wrappedItem":Landroid/view/MenuItem;
     :cond_2
     return-object p1
 .end method
 
 .method final getSubMenuWrapper(Landroid/view/SubMenu;)Landroid/view/SubMenu;
-    .locals 3
-    .param p1, "subMenu"    # Landroid/view/SubMenu;
+    .locals 2
 
-    .line 66
-    .local p0, "this":Landroidx/appcompat/view/menu/BaseMenuWrapper;, "Landroidx/appcompat/view/menu/BaseMenuWrapper<TT;>;"
+    .line 62
     instance-of v0, p1, Landroidx/core/internal/view/SupportSubMenu;
 
     if-eqz v0, :cond_2
 
-    .line 67
-    move-object v0, p1
+    .line 63
+    check-cast p1, Landroidx/core/internal/view/SupportSubMenu;
 
-    check-cast v0, Landroidx/core/internal/view/SupportSubMenu;
+    .line 66
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Landroidx/collection/SimpleArrayMap;
+
+    if-nez v0, :cond_0
+
+    .line 67
+    new-instance v0, Landroidx/collection/SimpleArrayMap;
+
+    invoke-direct {v0}, Landroidx/collection/SimpleArrayMap;-><init>()V
+
+    iput-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Landroidx/collection/SimpleArrayMap;
 
     .line 70
-    .local v0, "supportSubMenu":Landroidx/core/internal/view/SupportSubMenu;
-    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Ljava/util/Map;
+    :cond_0
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Landroidx/collection/SimpleArrayMap;
 
-    if-nez v1, :cond_0
+    invoke-virtual {v0, p1}, Landroidx/collection/SimpleArrayMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 71
-    new-instance v1, Landroidx/collection/ArrayMap;
+    move-result-object v0
 
-    invoke-direct {v1}, Landroidx/collection/ArrayMap;-><init>()V
+    check-cast v0, Landroid/view/SubMenu;
 
-    iput-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Ljava/util/Map;
+    if-nez v0, :cond_1
+
+    .line 73
+    new-instance v0, Landroidx/appcompat/view/menu/SubMenuWrapperICS;
+
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mContext:Landroid/content/Context;
+
+    invoke-direct {v0, v1, p1}, Landroidx/appcompat/view/menu/SubMenuWrapperICS;-><init>(Landroid/content/Context;Landroidx/core/internal/view/SupportSubMenu;)V
 
     .line 74
-    :cond_0
-    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Ljava/util/Map;
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Landroidx/collection/SimpleArrayMap;
 
-    invoke-interface {v1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, p1, v0}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v1
-
-    check-cast v1, Landroid/view/SubMenu;
-
-    .line 76
-    .local v1, "wrappedMenu":Landroid/view/SubMenu;
-    if-nez v1, :cond_1
-
-    .line 77
-    iget-object v2, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mContext:Landroid/content/Context;
-
-    invoke-static {v2, v0}, Landroidx/appcompat/view/menu/MenuWrapperFactory;->wrapSupportSubMenu(Landroid/content/Context;Landroidx/core/internal/view/SupportSubMenu;)Landroid/view/SubMenu;
-
-    move-result-object v1
-
-    .line 78
-    iget-object v2, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Ljava/util/Map;
-
-    invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 80
     :cond_1
-    return-object v1
+    return-object v0
 
-    .line 82
-    .end local v0    # "supportSubMenu":Landroidx/core/internal/view/SupportSubMenu;
-    .end local v1    # "wrappedMenu":Landroid/view/SubMenu;
     :cond_2
     return-object p1
 .end method
@@ -200,140 +155,133 @@
 .method final internalClear()V
     .locals 1
 
-    .line 87
-    .local p0, "this":Landroidx/appcompat/view/menu/BaseMenuWrapper;, "Landroidx/appcompat/view/menu/BaseMenuWrapper<TT;>;"
-    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
+    .line 83
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
     if-eqz v0, :cond_0
 
-    .line 88
-    invoke-interface {v0}, Ljava/util/Map;->clear()V
+    .line 84
+    invoke-virtual {v0}, Landroidx/collection/SimpleArrayMap;->clear()V
 
-    .line 90
+    .line 86
     :cond_0
-    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Ljava/util/Map;
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mSubMenus:Landroidx/collection/SimpleArrayMap;
 
     if-eqz v0, :cond_1
 
-    .line 91
-    invoke-interface {v0}, Ljava/util/Map;->clear()V
+    .line 87
+    invoke-virtual {v0}, Landroidx/collection/SimpleArrayMap;->clear()V
 
-    .line 93
     :cond_1
     return-void
 .end method
 
 .method final internalRemoveGroup(I)V
-    .locals 3
-    .param p1, "groupId"    # I
+    .locals 2
 
-    .line 96
-    .local p0, "this":Landroidx/appcompat/view/menu/BaseMenuWrapper;, "Landroidx/appcompat/view/menu/BaseMenuWrapper<TT;>;"
-    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
+    .line 92
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
     if-nez v0, :cond_0
 
-    .line 97
-    return-void
+    goto :goto_1
 
-    .line 100
     :cond_0
-    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
+    const/4 v0, 0x0
 
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    .line 103
-    .local v0, "iterator":Ljava/util/Iterator;, "Ljava/util/Iterator<Landroidx/core/internal/view/SupportMenuItem;>;"
-    :cond_1
+    .line 95
     :goto_0
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
+
+    invoke-virtual {v1}, Landroidx/collection/SimpleArrayMap;->size()I
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-ge v0, v1, :cond_2
 
-    .line 104
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 96
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
+
+    invoke-virtual {v1, v0}, Landroidx/collection/SimpleArrayMap;->keyAt(I)Ljava/lang/Object;
 
     move-result-object v1
 
-    check-cast v1, Landroid/view/MenuItem;
+    check-cast v1, Landroidx/core/internal/view/SupportMenuItem;
 
-    .line 105
-    .local v1, "menuItem":Landroid/view/MenuItem;
-    invoke-interface {v1}, Landroid/view/MenuItem;->getGroupId()I
+    invoke-interface {v1}, Landroidx/core/internal/view/SupportMenuItem;->getGroupId()I
 
-    move-result v2
+    move-result v1
 
-    if-ne p1, v2, :cond_1
+    if-ne v1, p1, :cond_1
 
-    .line 106
-    invoke-interface {v0}, Ljava/util/Iterator;->remove()V
+    .line 97
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
+
+    invoke-virtual {v1, v0}, Landroidx/collection/SimpleArrayMap;->removeAt(I)Ljava/lang/Object;
+
+    add-int/lit8 v0, v0, -0x1
+
+    :cond_1
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 109
-    .end local v1    # "menuItem":Landroid/view/MenuItem;
     :cond_2
+    :goto_1
     return-void
 .end method
 
 .method final internalRemoveItem(I)V
-    .locals 3
-    .param p1, "id"    # I
+    .locals 2
 
-    .line 112
-    .local p0, "this":Landroidx/appcompat/view/menu/BaseMenuWrapper;, "Landroidx/appcompat/view/menu/BaseMenuWrapper<TT;>;"
-    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Ljava/util/Map;
+    .line 104
+    iget-object v0, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
     if-nez v0, :cond_0
 
-    .line 113
-    return-void
+    goto :goto_1
 
-    .line 116
     :cond_0
-    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
+    const/4 v0, 0x0
 
-    move-result-object v0
+    .line 107
+    :goto_0
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
-    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    .line 119
-    .local v0, "iterator":Ljava/util/Iterator;, "Ljava/util/Iterator<Landroidx/core/internal/view/SupportMenuItem;>;"
-    :cond_1
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {v1}, Landroidx/collection/SimpleArrayMap;->size()I
 
     move-result v1
 
-    if-eqz v1, :cond_2
+    if-ge v0, v1, :cond_2
 
-    .line 120
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    .line 108
+    iget-object v1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
+
+    invoke-virtual {v1, v0}, Landroidx/collection/SimpleArrayMap;->keyAt(I)Ljava/lang/Object;
 
     move-result-object v1
 
-    check-cast v1, Landroid/view/MenuItem;
+    check-cast v1, Landroidx/core/internal/view/SupportMenuItem;
 
-    .line 121
-    .local v1, "menuItem":Landroid/view/MenuItem;
-    invoke-interface {v1}, Landroid/view/MenuItem;->getItemId()I
+    invoke-interface {v1}, Landroidx/core/internal/view/SupportMenuItem;->getItemId()I
 
-    move-result v2
+    move-result v1
 
-    if-ne p1, v2, :cond_1
+    if-ne v1, p1, :cond_1
 
-    .line 122
-    invoke-interface {v0}, Ljava/util/Iterator;->remove()V
+    .line 109
+    iget-object p1, p0, Landroidx/appcompat/view/menu/BaseMenuWrapper;->mMenuItems:Landroidx/collection/SimpleArrayMap;
 
-    .line 126
-    .end local v1    # "menuItem":Landroid/view/MenuItem;
+    invoke-virtual {p1, v0}, Landroidx/collection/SimpleArrayMap;->removeAt(I)Ljava/lang/Object;
+
+    return-void
+
+    :cond_1
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
     :cond_2
+    :goto_1
     return-void
 .end method

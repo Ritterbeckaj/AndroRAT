@@ -13,11 +13,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\u000c\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0008\u0006\u0008\u0087\u0001\u0018\u00002\u0008\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\u0008\u0002\u00a2\u0006\u0002\u0010\u0002j\u0002\u0008\u0003j\u0002\u0008\u0004j\u0002\u0008\u0005j\u0002\u0008\u0006\u00a8\u0006\u0007"
     }
@@ -34,9 +29,10 @@
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -53,60 +49,90 @@
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 4
+.method private static final synthetic $values()[Lkotlin/reflect/KVisibility;
+    .locals 3
 
     const/4 v0, 0x4
 
     new-array v0, v0, [Lkotlin/reflect/KVisibility;
 
-    new-instance v1, Lkotlin/reflect/KVisibility;
+    sget-object v1, Lkotlin/reflect/KVisibility;->PUBLIC:Lkotlin/reflect/KVisibility;
 
     const/4 v2, 0x0
 
-    const-string v3, "PUBLIC"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/reflect/KVisibility;->PUBLIC:Lkotlin/reflect/KVisibility;
-
     aput-object v1, v0, v2
 
-    new-instance v1, Lkotlin/reflect/KVisibility;
+    sget-object v1, Lkotlin/reflect/KVisibility;->PROTECTED:Lkotlin/reflect/KVisibility;
 
     const/4 v2, 0x1
 
-    const-string v3, "PROTECTED"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/reflect/KVisibility;->PROTECTED:Lkotlin/reflect/KVisibility;
-
     aput-object v1, v0, v2
 
-    new-instance v1, Lkotlin/reflect/KVisibility;
+    sget-object v1, Lkotlin/reflect/KVisibility;->INTERNAL:Lkotlin/reflect/KVisibility;
 
     const/4 v2, 0x2
 
-    const-string v3, "INTERNAL"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/reflect/KVisibility;->INTERNAL:Lkotlin/reflect/KVisibility;
-
     aput-object v1, v0, v2
 
-    new-instance v1, Lkotlin/reflect/KVisibility;
+    sget-object v1, Lkotlin/reflect/KVisibility;->PRIVATE:Lkotlin/reflect/KVisibility;
 
     const/4 v2, 0x3
 
-    const-string v3, "PRIVATE"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/reflect/KVisibility;->PRIVATE:Lkotlin/reflect/KVisibility;
-
     aput-object v1, v0, v2
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .locals 3
+
+    .line 34
+    new-instance v0, Lkotlin/reflect/KVisibility;
+
+    const-string v1, "PUBLIC"
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/reflect/KVisibility;->PUBLIC:Lkotlin/reflect/KVisibility;
+
+    .line 39
+    new-instance v0, Lkotlin/reflect/KVisibility;
+
+    const-string v1, "PROTECTED"
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, v1, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/reflect/KVisibility;->PROTECTED:Lkotlin/reflect/KVisibility;
+
+    .line 44
+    new-instance v0, Lkotlin/reflect/KVisibility;
+
+    const-string v1, "INTERNAL"
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v1, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/reflect/KVisibility;->INTERNAL:Lkotlin/reflect/KVisibility;
+
+    .line 49
+    new-instance v0, Lkotlin/reflect/KVisibility;
+
+    const-string v1, "PRIVATE"
+
+    const/4 v2, 0x3
+
+    invoke-direct {v0, v1, v2}, Lkotlin/reflect/KVisibility;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/reflect/KVisibility;->PRIVATE:Lkotlin/reflect/KVisibility;
+
+    invoke-static {}, Lkotlin/reflect/KVisibility;->$values()[Lkotlin/reflect/KVisibility;
+
+    move-result-object v0
 
     sput-object v0, Lkotlin/reflect/KVisibility;->$VALUES:[Lkotlin/reflect/KVisibility;
 
@@ -115,15 +141,13 @@
 
 .method private constructor <init>(Ljava/lang/String;I)V
     .locals 0
-    .param p1, "$enum_name_or_ordinal$0"    # Ljava/lang/String;
-    .param p2, "$enum_name_or_ordinal$1"    # I
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 30
+    .line 29
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -148,7 +172,7 @@
 
     sget-object v0, Lkotlin/reflect/KVisibility;->$VALUES:[Lkotlin/reflect/KVisibility;
 
-    invoke-virtual {v0}, [Lkotlin/reflect/KVisibility;->clone()Ljava/lang/Object;
+    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
 
     move-result-object v0
 

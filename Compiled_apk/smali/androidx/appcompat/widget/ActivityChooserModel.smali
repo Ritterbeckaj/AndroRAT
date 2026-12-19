@@ -6,12 +6,12 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/appcompat/widget/ActivityChooserModel$PersistHistoryAsyncTask;,
         Landroidx/appcompat/widget/ActivityChooserModel$DefaultSorter;,
-        Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;,
-        Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;,
-        Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;,
         Landroidx/appcompat/widget/ActivityChooserModel$ActivitySorter;,
+        Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;,
+        Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;,
+        Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;,
+        Landroidx/appcompat/widget/ActivityChooserModel$PersistHistoryAsyncTask;,
         Landroidx/appcompat/widget/ActivityChooserModel$ActivityChooserModelClient;
     }
 .end annotation
@@ -38,7 +38,7 @@
 
 .field private static final INVALID_INDEX:I = -0x1
 
-.field static final LOG_TAG:Ljava/lang/String;
+.field static final LOG_TAG:Ljava/lang/String; = "ActivityChooserModel"
 
 .field static final TAG_HISTORICAL_RECORD:Ljava/lang/String; = "historical-record"
 
@@ -106,23 +106,14 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    .line 157
-    const-class v0, Landroidx/appcompat/widget/ActivityChooserModel;
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
-
-    move-result-object v0
-
-    sput-object v0, Landroidx/appcompat/widget/ActivityChooserModel;->LOG_TAG:Ljava/lang/String;
-
-    .line 218
+    .line 217
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     sput-object v0, Landroidx/appcompat/widget/ActivityChooserModel;->sRegistryLock:Ljava/lang/Object;
 
-    .line 223
+    .line 222
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -134,145 +125,137 @@
 
 .method private constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
     .locals 2
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "historyFileName"    # Ljava/lang/String;
 
-    .line 346
+    .line 345
     invoke-direct {p0}, Landroid/database/DataSetObservable;-><init>()V
 
-    .line 229
+    .line 228
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
-    .line 234
+    .line 233
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
-    .line 239
+    .line 238
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
 
-    .line 259
+    .line 258
     new-instance v0, Landroidx/appcompat/widget/ActivityChooserModel$DefaultSorter;
 
     invoke-direct {v0}, Landroidx/appcompat/widget/ActivityChooserModel$DefaultSorter;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivitySorter:Landroidx/appcompat/widget/ActivityChooserModel$ActivitySorter;
 
-    .line 264
     const/16 v0, 0x32
 
+    .line 263
     iput v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryMaxSize:I
 
-    .line 274
     const/4 v0, 0x1
 
+    .line 273
     iput-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mCanReadHistoricalData:Z
 
-    .line 285
     const/4 v1, 0x0
 
+    .line 284
     iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReadShareHistoryCalled:Z
 
-    .line 293
+    .line 292
     iput-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecordsChanged:Z
 
-    .line 298
+    .line 297
     iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReloadActivities:Z
 
-    .line 347
+    .line 346
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object p1
 
-    iput-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mContext:Landroid/content/Context;
+    iput-object p1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mContext:Landroid/content/Context;
+
+    .line 347
+    invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
 
     .line 348
-    invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    const-string p1, ".xml"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v0
 
     if-nez v0, :cond_0
 
     .line 349
-    const-string v0, ".xml"
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-virtual {p2, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    move-result v1
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-nez v1, :cond_0
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 350
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p1
 
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iput-object p1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    return-void
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    iput-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
-
-    goto :goto_0
-
-    .line 352
+    .line 351
     :cond_0
     iput-object p2, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
 
-    .line 354
-    :goto_0
     return-void
 .end method
 
 .method private addHistoricalRecord(Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;)Z
-    .locals 2
-    .param p1, "historicalRecord"    # Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
+    .locals 1
 
-    .line 727
+    .line 728
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result p1
 
-    .line 728
-    .local v0, "added":Z
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 729
-    const/4 v1, 0x1
-
-    iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecordsChanged:Z
+    const/4 v0, 0x1
 
     .line 730
-    invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->pruneExcessiveHistoricalRecordsIfNeeded()V
+    iput-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecordsChanged:Z
 
     .line 731
-    invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->persistHistoricalDataIfNeeded()V
+    invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->pruneExcessiveHistoricalRecordsIfNeeded()V
 
     .line 732
-    invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->sortActivitiesIfNeeded()Z
+    invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->persistHistoricalDataIfNeeded()V
 
     .line 733
+    invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->sortActivitiesIfNeeded()Z
+
+    .line 734
     invoke-virtual {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->notifyChanged()V
 
-    .line 735
     :cond_0
-    return v0
+    return p1
 .end method
 
 .method private ensureConsistentState()V
@@ -284,7 +267,6 @@
     move-result v0
 
     .line 655
-    .local v0, "stateChanged":Z
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->readHistoricalDataIfNeeded()Z
 
     move-result v1
@@ -294,7 +276,6 @@
     .line 656
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->pruneExcessiveHistoricalRecordsIfNeeded()V
 
-    .line 657
     if-eqz v0, :cond_0
 
     .line 658
@@ -303,69 +284,59 @@
     .line 659
     invoke-virtual {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->notifyChanged()V
 
-    .line 661
     :cond_0
     return-void
 .end method
 
 .method public static get(Landroid/content/Context;Ljava/lang/String;)Landroidx/appcompat/widget/ActivityChooserModel;
     .locals 3
-    .param p0, "context"    # Landroid/content/Context;
-    .param p1, "historyFileName"    # Ljava/lang/String;
 
-    .line 330
+    .line 329
     sget-object v0, Landroidx/appcompat/widget/ActivityChooserModel;->sRegistryLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 331
+    .line 330
     :try_start_0
     sget-object v1, Landroidx/appcompat/widget/ActivityChooserModel;->sDataModelRegistry:Ljava/util/Map;
 
     invoke-interface {v1, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v2
 
-    check-cast v1, Landroidx/appcompat/widget/ActivityChooserModel;
+    check-cast v2, Landroidx/appcompat/widget/ActivityChooserModel;
+
+    if-nez v2, :cond_0
 
     .line 332
-    .local v1, "dataModel":Landroidx/appcompat/widget/ActivityChooserModel;
-    if-nez v1, :cond_0
-
-    .line 333
     new-instance v2, Landroidx/appcompat/widget/ActivityChooserModel;
 
     invoke-direct {v2, p0, p1}, Landroidx/appcompat/widget/ActivityChooserModel;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    move-object v1, v2
+    .line 333
+    invoke-interface {v1, p1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 334
-    sget-object v2, Landroidx/appcompat/widget/ActivityChooserModel;->sDataModelRegistry:Ljava/util/Map;
-
-    invoke-interface {v2, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 336
+    .line 335
     :cond_0
     monitor-exit v0
 
-    return-object v1
+    return-object v2
 
-    .line 337
-    .end local v1    # "dataModel":Landroidx/appcompat/widget/ActivityChooserModel;
     :catchall_0
-    move-exception v1
+    move-exception p0
 
+    .line 336
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p0
 .end method
 
 .method private loadActivitiesIfNeeded()Z
     .locals 6
 
-    .line 687
+    .line 688
     iget-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReloadActivities:Z
 
     const/4 v1, 0x0
@@ -376,15 +347,15 @@
 
     if-eqz v0, :cond_1
 
-    .line 688
+    .line 689
     iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReloadActivities:Z
 
-    .line 689
+    .line 690
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 690
+    .line 691
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
@@ -393,34 +364,27 @@
 
     iget-object v2, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
 
-    .line 691
+    .line 692
     invoke-virtual {v0, v2, v1}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 692
-    .local v0, "resolveInfos":Ljava/util/List;, "Ljava/util/List<Landroid/content/pm/ResolveInfo;>;"
+    .line 693
     invoke-interface {v0}, Ljava/util/List;->size()I
 
-    move-result v1
+    move-result v2
 
-    .line 693
-    .local v1, "resolveInfoCount":I
-    const/4 v2, 0x0
-
-    .local v2, "i":I
     :goto_0
-    if-ge v2, v1, :cond_0
+    if-ge v1, v2, :cond_0
 
-    .line 694
-    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    .line 695
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Landroid/content/pm/ResolveInfo;
 
-    .line 695
-    .local v3, "resolveInfo":Landroid/content/pm/ResolveInfo;
+    .line 696
     iget-object v4, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     new-instance v5, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
@@ -429,22 +393,15 @@
 
     invoke-interface {v4, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 693
-    .end local v3    # "resolveInfo":Landroid/content/pm/ResolveInfo;
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 697
-    .end local v2    # "i":I
     :cond_0
-    const/4 v2, 0x1
+    const/4 v0, 0x1
 
-    return v2
+    return v0
 
-    .line 699
-    .end local v0    # "resolveInfos":Ljava/util/List;, "Ljava/util/List<Landroid/content/pm/ResolveInfo;>;"
-    .end local v1    # "resolveInfoCount":I
     :cond_1
     return v1
 .end method
@@ -452,26 +409,25 @@
 .method private persistHistoricalDataIfNeeded()V
     .locals 6
 
-    .line 566
+    .line 565
     iget-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReadShareHistoryCalled:Z
 
     if-eqz v0, :cond_2
 
-    .line 569
+    .line 568
     iget-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecordsChanged:Z
 
     if-nez v0, :cond_0
 
-    .line 570
-    return-void
+    goto :goto_0
 
-    .line 572
     :cond_0
     const/4 v0, 0x0
 
+    .line 571
     iput-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecordsChanged:Z
 
-    .line 573
+    .line 572
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
 
     invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -480,38 +436,38 @@
 
     if-nez v1, :cond_1
 
-    .line 574
+    .line 573
     new-instance v1, Landroidx/appcompat/widget/ActivityChooserModel$PersistHistoryAsyncTask;
 
     invoke-direct {v1, p0}, Landroidx/appcompat/widget/ActivityChooserModel$PersistHistoryAsyncTask;-><init>(Landroidx/appcompat/widget/ActivityChooserModel;)V
 
     sget-object v2, Landroid/os/AsyncTask;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/Executor;
 
-    const/4 v3, 0x2
+    new-instance v3, Ljava/util/ArrayList;
 
-    new-array v3, v3, [Ljava/lang/Object;
+    iget-object v4, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
 
-    new-instance v4, Ljava/util/ArrayList;
-
-    iget-object v5, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
-
-    invoke-direct {v4, v5}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-
-    aput-object v4, v3, v0
-
-    const/4 v0, 0x1
+    invoke-direct {v3, v4}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
     iget-object v4, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
 
-    aput-object v4, v3, v0
+    const/4 v5, 0x2
 
-    invoke-virtual {v1, v2, v3}, Landroidx/appcompat/widget/ActivityChooserModel$PersistHistoryAsyncTask;->executeOnExecutor(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)Landroid/os/AsyncTask;
+    new-array v5, v5, [Ljava/lang/Object;
 
-    .line 577
+    aput-object v3, v5, v0
+
+    const/4 v0, 0x1
+
+    aput-object v4, v5, v0
+
+    invoke-virtual {v1, v2, v5}, Landroidx/appcompat/widget/ActivityChooserModel$PersistHistoryAsyncTask;->executeOnExecutor(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)Landroid/os/AsyncTask;
+
     :cond_1
+    :goto_0
     return-void
 
-    .line 567
+    .line 566
     :cond_2
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -525,7 +481,7 @@
 .method private pruneExcessiveHistoricalRecordsIfNeeded()V
     .locals 4
 
-    .line 742
+    .line 743
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -536,52 +492,45 @@
 
     sub-int/2addr v0, v1
 
-    .line 743
-    .local v0, "pruneCount":I
     if-gtz v0, :cond_0
 
-    .line 744
-    return-void
+    goto :goto_1
 
-    .line 746
     :cond_0
     const/4 v1, 0x1
 
+    .line 747
     iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecordsChanged:Z
 
-    .line 747
     const/4 v1, 0x0
 
-    .local v1, "i":I
+    move v2, v1
+
     :goto_0
-    if-ge v1, v0, :cond_1
+    if-ge v2, v0, :cond_1
 
-    .line 748
-    iget-object v2, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
+    .line 749
+    iget-object v3, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
 
-    const/4 v3, 0x0
+    invoke-interface {v3, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    invoke-interface {v2, v3}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    move-result-object v3
 
-    move-result-object v2
+    check-cast v3, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
 
-    check-cast v2, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
-
-    .line 747
-    add-int/lit8 v1, v1, 0x1
+    add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 753
-    .end local v1    # "i":I
     :cond_1
+    :goto_1
     return-void
 .end method
 
 .method private readHistoricalDataIfNeeded()Z
     .locals 2
 
-    .line 710
+    .line 711
     iget-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mCanReadHistoricalData:Z
 
     const/4 v1, 0x0
@@ -594,75 +543,61 @@
 
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
 
-    .line 711
+    .line 712
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-nez v0, :cond_0
 
-    .line 712
+    .line 713
     iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mCanReadHistoricalData:Z
 
-    .line 713
     const/4 v0, 0x1
 
+    .line 714
     iput-boolean v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReadShareHistoryCalled:Z
 
-    .line 714
+    .line 715
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->readHistoricalDataImpl()V
 
-    .line 715
     return v0
 
-    .line 717
     :cond_0
     return v1
 .end method
 
 .method private readHistoricalDataImpl()V
-    .locals 12
+    .locals 10
 
-    .line 964
+    .line 965
     const-string v0, "Error reading historical recrod file: "
 
-    const/4 v1, 0x0
-
-    .line 966
-    .local v1, "fis":Ljava/io/FileInputStream;
+    .line 967
     :try_start_0
-    iget-object v2, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mContext:Landroid/content/Context;
+    iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mContext:Landroid/content/Context;
 
-    iget-object v3, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
+    iget-object v2, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoryFileName:Ljava/lang/String;
 
-    invoke-virtual {v2, v3}, Landroid/content/Context;->openFileInput(Ljava/lang/String;)Ljava/io/FileInputStream;
+    invoke-virtual {v1, v2}, Landroid/content/Context;->openFileInput(Ljava/lang/String;)Ljava/io/FileInputStream;
 
-    move-result-object v2
+    move-result-object v1
     :try_end_0
-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_4
+    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_3
 
-    move-object v1, v2
-
-    .line 972
-    nop
-
-    .line 974
+    .line 975
     :try_start_1
     invoke-static {}, Landroid/util/Xml;->newPullParser()Lorg/xmlpull/v1/XmlPullParser;
 
     move-result-object v2
 
-    .line 975
-    .local v2, "parser":Lorg/xmlpull/v1/XmlPullParser;
+    .line 976
     const-string v3, "UTF-8"
 
     invoke-interface {v2, v1, v3}, Lorg/xmlpull/v1/XmlPullParser;->setInput(Ljava/io/InputStream;Ljava/lang/String;)V
 
-    .line 977
     const/4 v3, 0x0
 
-    .line 978
-    .local v3, "type":I
     :goto_0
     const/4 v4, 0x1
 
@@ -672,202 +607,159 @@
 
     if-eq v3, v5, :cond_0
 
-    .line 979
+    .line 980
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
-    move-result v4
-
-    move v3, v4
+    move-result v3
 
     goto :goto_0
 
-    .line 982
+    .line 983
     :cond_0
-    const-string v5, "historical-records"
+    const-string v3, "historical-records"
 
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v5
+    move-result v3
 
-    if-eqz v5, :cond_5
-
-    .line 987
-    iget-object v5, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
+    if-eqz v3, :cond_5
 
     .line 988
-    .local v5, "historicalRecords":Ljava/util/List;, "Ljava/util/List<Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;>;"
-    invoke-interface {v5}, Ljava/util/List;->clear()V
+    iget-object v3, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mHistoricalRecords:Ljava/util/List;
 
-    .line 991
+    .line 989
+    invoke-interface {v3}, Ljava/util/List;->clear()V
+
+    .line 992
     :cond_1
     :goto_1
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
-    move-result v6
+    move-result v5
     :try_end_1
     .catch Lorg/xmlpull/v1/XmlPullParserException; {:try_start_1 .. :try_end_1} :catch_1
     .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    move v3, v6
+    if-ne v5, v4, :cond_2
 
-    .line 992
-    if-ne v3, v4, :cond_2
+    if-eqz v1, :cond_7
 
-    .line 993
-    nop
-
-    .line 1024
-    .end local v2    # "parser":Lorg/xmlpull/v1/XmlPullParser;
-    .end local v3    # "type":I
-    .end local v5    # "historicalRecords":Ljava/util/List;, "Ljava/util/List<Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;>;"
-    if-eqz v1, :cond_6
-
-    .line 1026
+    .line 1027
     :try_start_2
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_3
 
-    goto/16 :goto_2
+    return-void
 
-    .line 995
-    .restart local v2    # "parser":Lorg/xmlpull/v1/XmlPullParser;
-    .restart local v3    # "type":I
-    .restart local v5    # "historicalRecords":Ljava/util/List;, "Ljava/util/List<Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;>;"
     :cond_2
     const/4 v6, 0x3
 
-    if-eq v3, v6, :cond_1
+    if-eq v5, v6, :cond_1
 
     const/4 v6, 0x4
 
-    if-ne v3, v6, :cond_3
+    if-ne v5, v6, :cond_3
 
-    .line 996
     goto :goto_1
 
-    .line 998
+    .line 999
     :cond_3
     :try_start_3
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v5
 
-    .line 999
-    .local v6, "nodeName":Ljava/lang/String;
-    const-string v7, "historical-record"
+    .line 1000
+    const-string v6, "historical-record"
 
-    invoke-virtual {v7, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v7
+    move-result v5
 
-    if-eqz v7, :cond_4
+    if-eqz v5, :cond_4
 
-    .line 1003
-    const-string v7, "activity"
+    .line 1004
+    const-string v5, "activity"
 
-    const/4 v8, 0x0
+    const/4 v6, 0x0
 
-    invoke-interface {v2, v8, v7}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-interface {v2, v6, v5}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 1005
+    const-string v7, "time"
+
+    .line 1006
+    invoke-interface {v2, v6, v7}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 
-    .line 1004
-    .local v7, "activity":Ljava/lang/String;
-    const-string v9, "time"
+    invoke-static {v7}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
 
-    .line 1005
-    invoke-interface {v2, v8, v9}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-static {v9}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
-
-    move-result-wide v9
-
-    .line 1006
-    .local v9, "time":J
-    const-string v11, "weight"
+    move-result-wide v7
 
     .line 1007
-    invoke-interface {v2, v8, v11}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v8
-
-    invoke-static {v8}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
-
-    move-result v8
+    const-string v9, "weight"
 
     .line 1008
-    .local v8, "weight":F
-    new-instance v11, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
+    invoke-interface {v2, v6, v9}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-direct {v11, v7, v9, v10, v8}, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;-><init>(Ljava/lang/String;JF)V
+    move-result-object v6
+
+    invoke-static {v6}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
+
+    move-result v6
 
     .line 1009
-    .local v11, "readRecord":Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
-    invoke-interface {v5, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    new-instance v9, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
 
-    .line 1014
-    nop
+    invoke-direct {v9, v5, v7, v8, v6}, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;-><init>(Ljava/lang/String;JF)V
 
-    .end local v6    # "nodeName":Ljava/lang/String;
-    .end local v7    # "activity":Ljava/lang/String;
-    .end local v8    # "weight":F
-    .end local v9    # "time":J
-    .end local v11    # "readRecord":Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
+    .line 1010
+    invoke-interface {v3, v9}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
     goto :goto_1
 
-    .line 1000
-    .restart local v6    # "nodeName":Ljava/lang/String;
+    .line 1001
     :cond_4
-    new-instance v4, Lorg/xmlpull/v1/XmlPullParserException;
+    new-instance v2, Lorg/xmlpull/v1/XmlPullParserException;
 
-    const-string v7, "Share records file not well-formed."
+    const-string v3, "Share records file not well-formed."
 
-    invoke-direct {v4, v7}, Lorg/xmlpull/v1/XmlPullParserException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v2, v3}, Lorg/xmlpull/v1/XmlPullParserException;-><init>(Ljava/lang/String;)V
 
-    .end local v1    # "fis":Ljava/io/FileInputStream;
-    throw v4
+    throw v2
 
-    .line 983
-    .end local v5    # "historicalRecords":Ljava/util/List;, "Ljava/util/List<Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;>;"
-    .end local v6    # "nodeName":Ljava/lang/String;
-    .restart local v1    # "fis":Ljava/io/FileInputStream;
+    .line 984
     :cond_5
-    new-instance v4, Lorg/xmlpull/v1/XmlPullParserException;
+    new-instance v2, Lorg/xmlpull/v1/XmlPullParserException;
 
-    const-string v5, "Share records file does not start with historical-records tag."
+    const-string v3, "Share records file does not start with historical-records tag."
 
-    invoke-direct {v4, v5}, Lorg/xmlpull/v1/XmlPullParserException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v2, v3}, Lorg/xmlpull/v1/XmlPullParserException;-><init>(Ljava/lang/String;)V
 
-    .end local v1    # "fis":Ljava/io/FileInputStream;
-    throw v4
+    throw v2
     :try_end_3
     .catch Lorg/xmlpull/v1/XmlPullParserException; {:try_start_3 .. :try_end_3} :catch_1
     .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_0
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 1024
-    .end local v2    # "parser":Lorg/xmlpull/v1/XmlPullParser;
-    .end local v3    # "type":I
-    .restart local v1    # "fis":Ljava/io/FileInputStream;
     :catchall_0
     move-exception v0
 
-    goto :goto_4
+    goto :goto_3
 
-    .line 1021
     :catch_0
     move-exception v2
 
-    .line 1022
-    .local v2, "ioe":Ljava/io/IOException;
+    .line 1023
     :try_start_4
     sget-object v3, Landroidx/appcompat/widget/ActivityChooserModel;->LOG_TAG:Ljava/lang/String;
 
@@ -889,26 +781,21 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
-    .line 1024
-    nop
+    if-eqz v1, :cond_7
 
-    .end local v2    # "ioe":Ljava/io/IOException;
-    if-eqz v1, :cond_6
-
-    .line 1026
+    .line 1027
+    :goto_2
     :try_start_5
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_5
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_2
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_3
 
-    goto :goto_2
+    goto :goto_4
 
-    .line 1019
     :catch_1
     move-exception v2
 
-    .line 1020
-    .local v2, "xppe":Lorg/xmlpull/v1/XmlPullParserException;
+    .line 1021
     :try_start_6
     sget-object v3, Landroidx/appcompat/widget/ActivityChooserModel;->LOG_TAG:Ljava/lang/String;
 
@@ -930,61 +817,27 @@
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_0
 
-    .line 1024
-    nop
+    if-eqz v1, :cond_7
 
-    .end local v2    # "xppe":Lorg/xmlpull/v1/XmlPullParserException;
+    goto :goto_2
+
+    :goto_3
     if-eqz v1, :cond_6
 
-    .line 1026
+    .line 1027
     :try_start_7
     invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
     :try_end_7
     .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_2
 
-    .line 1029
-    :goto_2
-    goto :goto_3
-
-    .line 1027
-    :catch_2
-    move-exception v0
-
-    goto :goto_2
-
     .line 1032
+    :catch_2
     :cond_6
-    :goto_3
-    return-void
-
-    .line 1024
-    :goto_4
-    if-eqz v1, :cond_7
-
-    .line 1026
-    :try_start_8
-    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_3
-
-    .line 1029
-    goto :goto_5
-
-    .line 1027
-    :catch_3
-    move-exception v2
-
-    .line 1029
-    :cond_7
-    :goto_5
     throw v0
 
-    .line 967
-    :catch_4
-    move-exception v0
-
-    .line 971
-    .local v0, "fnfe":Ljava/io/FileNotFoundException;
+    :catch_3
+    :cond_7
+    :goto_4
     return-void
 .end method
 
@@ -1034,12 +887,10 @@
     .line 673
     invoke-interface {v0, v1, v2, v3}, Landroidx/appcompat/widget/ActivityChooserModel$ActivitySorter;->sort(Landroid/content/Intent;Ljava/util/List;Ljava/util/List;)V
 
-    .line 675
     const/4 v0, 0x1
 
     return v0
 
-    .line 677
     :cond_0
     const/4 v0, 0x0
 
@@ -1049,15 +900,14 @@
 
 # virtual methods
 .method public chooseActivity(I)Landroid/content/Intent;
-    .locals 8
-    .param p1, "index"    # I
+    .locals 6
 
-    .line 457
+    .line 456
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 458
+    .line 457
     :try_start_0
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
 
@@ -1065,172 +915,158 @@
 
     if-nez v1, :cond_0
 
-    .line 459
+    .line 458
     monitor-exit v0
 
     return-object v2
 
-    .line 462
+    .line 461
     :cond_0
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
 
-    .line 464
+    .line 463
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     invoke-interface {v1, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object p1
 
-    check-cast v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
+    check-cast p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
 
-    .line 466
-    .local v1, "chosenActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    new-instance v3, Landroid/content/ComponentName;
+    .line 465
+    new-instance v1, Landroid/content/ComponentName;
 
-    iget-object v4, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
+    iget-object v3, p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
 
-    iget-object v4, v4, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    iget-object v3, v3, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    iget-object v4, v4, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+    iget-object v3, v3, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
-    iget-object v5, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
+    iget-object p1, p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
 
-    iget-object v5, v5, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    iget-object p1, p1, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    iget-object v5, v5, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
+    iget-object p1, p1, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
 
-    invoke-direct {v3, v4, v5}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v1, v3, p1}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 469
+    new-instance p1, Landroid/content/Intent;
+
+    iget-object v3, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
+
+    invoke-direct {p1, v3}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
 
     .line 470
-    .local v3, "chosenName":Landroid/content/ComponentName;
-    new-instance v4, Landroid/content/Intent;
+    invoke-virtual {p1, v1}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
 
-    iget-object v5, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
+    .line 472
+    iget-object v3, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivityChoserModelPolicy:Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;
 
-    invoke-direct {v4, v5}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
+    if-eqz v3, :cond_1
 
-    .line 471
-    .local v4, "choiceIntent":Landroid/content/Intent;
-    invoke-virtual {v4, v3}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
+    .line 474
+    new-instance v3, Landroid/content/Intent;
 
-    .line 473
-    iget-object v5, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivityChoserModelPolicy:Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;
-
-    if-eqz v5, :cond_1
+    invoke-direct {v3, p1}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
 
     .line 475
-    new-instance v5, Landroid/content/Intent;
+    iget-object v4, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivityChoserModelPolicy:Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;
 
-    invoke-direct {v5, v4}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
+    invoke-interface {v4, p0, v3}, Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;->onChooseActivity(Landroidx/appcompat/widget/ActivityChooserModel;Landroid/content/Intent;)Z
 
-    .line 476
-    .local v5, "choiceIntentCopy":Landroid/content/Intent;
-    iget-object v6, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivityChoserModelPolicy:Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;
+    move-result v3
 
-    invoke-interface {v6, p0, v5}, Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;->onChooseActivity(Landroidx/appcompat/widget/ActivityChooserModel;Landroid/content/Intent;)Z
-
-    move-result v6
+    if-eqz v3, :cond_1
 
     .line 478
-    .local v6, "handled":Z
-    if-eqz v6, :cond_1
-
-    .line 479
     monitor-exit v0
 
     return-object v2
 
-    .line 483
-    .end local v5    # "choiceIntentCopy":Landroid/content/Intent;
-    .end local v6    # "handled":Z
+    .line 482
     :cond_1
     new-instance v2, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
 
-    .line 484
+    .line 483
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v5
+    move-result-wide v3
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    invoke-direct {v2, v3, v5, v6, v7}, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;-><init>(Landroid/content/ComponentName;JF)V
+    invoke-direct {v2, v1, v3, v4, v5}, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;-><init>(Landroid/content/ComponentName;JF)V
 
-    .line 485
-    .local v2, "historicalRecord":Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
+    .line 484
     invoke-direct {p0, v2}, Landroidx/appcompat/widget/ActivityChooserModel;->addHistoricalRecord(Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;)Z
 
-    .line 487
+    .line 486
     monitor-exit v0
 
-    return-object v4
+    return-object p1
 
-    .line 488
-    .end local v1    # "chosenActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    .end local v2    # "historicalRecord":Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
-    .end local v3    # "chosenName":Landroid/content/ComponentName;
-    .end local v4    # "choiceIntent":Landroid/content/Intent;
     :catchall_0
-    move-exception v1
+    move-exception p1
 
+    .line 487
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 .method public getActivity(I)Landroid/content/pm/ResolveInfo;
     .locals 2
-    .param p1, "index"    # I
 
-    .line 410
+    .line 409
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 411
+    .line 410
     :try_start_0
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
 
-    .line 412
+    .line 411
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     invoke-interface {v1, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object p1
 
-    check-cast v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
+    check-cast p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
 
-    iget-object v1, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
+    iget-object p1, p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
 
     monitor-exit v0
 
-    return-object v1
+    return-object p1
 
-    .line 413
     :catchall_0
-    move-exception v1
+    move-exception p1
 
+    .line 412
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 .method public getActivityCount()I
     .locals 2
 
-    .line 395
+    .line 394
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 396
+    .line 395
     :try_start_0
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
 
-    .line 397
+    .line 396
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->size()I
@@ -1241,10 +1077,10 @@
 
     return v1
 
-    .line 398
     :catchall_0
     move-exception v1
 
+    .line 397
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1253,101 +1089,84 @@
 .end method
 
 .method public getActivityIndex(Landroid/content/pm/ResolveInfo;)I
-    .locals 6
-    .param p1, "activity"    # Landroid/content/pm/ResolveInfo;
+    .locals 5
 
-    .line 424
+    .line 423
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 425
+    .line 424
     :try_start_0
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
 
-    .line 426
+    .line 425
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
-    .line 427
-    .local v1, "activities":Ljava/util/List;, "Ljava/util/List<Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;>;"
+    .line 426
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v2
 
-    .line 428
-    .local v2, "activityCount":I
     const/4 v3, 0x0
 
-    .local v3, "i":I
     :goto_0
     if-ge v3, v2, :cond_1
 
-    .line 429
+    .line 428
     invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
 
+    .line 429
+    iget-object v4, v4, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
+
+    if-ne v4, p1, :cond_0
+
     .line 430
-    .local v4, "currentActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    iget-object v5, v4, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
-
-    if-ne v5, p1, :cond_0
-
-    .line 431
     monitor-exit v0
 
     return v3
 
-    .line 428
-    .end local v4    # "currentActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
     :cond_0
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 434
-    .end local v3    # "i":I
     :cond_1
-    const/4 v3, -0x1
+    const/4 p1, -0x1
 
+    .line 433
     monitor-exit v0
 
-    return v3
+    return p1
 
-    .line 435
-    .end local v1    # "activities":Ljava/util/List;, "Ljava/util/List<Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;>;"
-    .end local v2    # "activityCount":I
     :catchall_0
-    move-exception v1
+    move-exception p1
 
+    .line 434
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_2
-
-    :goto_1
-    throw v1
-
-    :goto_2
-    goto :goto_1
+    throw p1
 .end method
 
 .method public getDefaultActivity()Landroid/content/pm/ResolveInfo;
     .locals 3
 
-    .line 512
+    .line 511
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 513
+    .line 512
     :try_start_0
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
 
-    .line 514
+    .line 513
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
@@ -1356,7 +1175,7 @@
 
     if-nez v1, :cond_0
 
-    .line 515
+    .line 514
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
     const/4 v2, 0x0
@@ -1373,16 +1192,14 @@
 
     return-object v1
 
-    .line 517
+    .line 516
     :cond_0
     monitor-exit v0
 
-    .line 518
     const/4 v0, 0x0
 
     return-object v0
 
-    .line 517
     :catchall_0
     move-exception v1
 
@@ -1409,10 +1226,10 @@
 
     return v1
 
-    .line 632
     :catchall_0
     move-exception v1
 
+    .line 632
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1443,10 +1260,10 @@
 
     return v1
 
-    .line 644
     :catchall_0
     move-exception v1
 
+    .line 644
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1457,12 +1274,12 @@
 .method public getIntent()Landroid/content/Intent;
     .locals 2
 
-    .line 382
+    .line 381
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 383
+    .line 382
     :try_start_0
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
 
@@ -1470,10 +1287,10 @@
 
     return-object v1
 
-    .line 384
     :catchall_0
     move-exception v1
 
+    .line 383
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -1483,7 +1300,6 @@
 
 .method public setActivitySorter(Landroidx/appcompat/widget/ActivityChooserModel$ActivitySorter;)V
     .locals 2
-    .param p1, "activitySorter"    # Landroidx/appcompat/widget/ActivityChooserModel$ActivitySorter;
 
     .line 587
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
@@ -1508,9 +1324,9 @@
     .line 592
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->sortActivitiesIfNeeded()Z
 
-    move-result v1
+    move-result p1
 
-    if-eqz v1, :cond_1
+    if-eqz p1, :cond_1
 
     .line 593
     invoke-virtual {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->notifyChanged()V
@@ -1519,138 +1335,116 @@
     :cond_1
     monitor-exit v0
 
-    .line 596
     return-void
 
-    .line 595
     :catchall_0
-    move-exception v1
+    move-exception p1
 
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 .method public setDefaultActivity(I)V
-    .locals 8
-    .param p1, "index"    # I
+    .locals 5
 
-    .line 532
+    .line 531
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 533
+    .line 532
     :try_start_0
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
+
+    .line 534
+    iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
+
+    invoke-interface {v1, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
 
     .line 535
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
 
-    invoke-interface {v1, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    const/4 v2, 0x0
+
+    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
 
-    .line 536
-    .local v1, "newDefaultActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    iget-object v2, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivities:Ljava/util/List;
+    if-eqz v1, :cond_0
 
-    const/4 v3, 0x0
+    .line 540
+    iget v1, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->weight:F
 
-    invoke-interface {v2, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    iget v2, p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->weight:F
 
-    move-result-object v2
+    sub-float/2addr v1, v2
 
-    check-cast v2, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    .line 539
-    .local v2, "oldDefaultActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    if-eqz v2, :cond_0
+    add-float/2addr v1, v2
 
-    .line 541
-    iget v3, v2, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->weight:F
-
-    iget v4, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->weight:F
-
-    sub-float/2addr v3, v4
-
-    const/high16 v4, 0x40a00000    # 5.0f
-
-    add-float/2addr v3, v4
-
-    .local v3, "weight":F
     goto :goto_0
 
-    .line 544
-    .end local v3    # "weight":F
     :cond_0
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 547
-    .restart local v3    # "weight":F
+    .line 546
     :goto_0
-    new-instance v4, Landroid/content/ComponentName;
+    new-instance v2, Landroid/content/ComponentName;
 
-    iget-object v5, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
+    iget-object v3, p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
 
-    iget-object v5, v5, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    iget-object v3, v3, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    iget-object v5, v5, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+    iget-object v3, v3, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
-    iget-object v6, v1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
+    iget-object p1, p1, Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;->resolveInfo:Landroid/content/pm/ResolveInfo;
 
-    iget-object v6, v6, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    iget-object p1, p1, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    iget-object v6, v6, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
+    iget-object p1, p1, Landroid/content/pm/ActivityInfo;->name:Ljava/lang/String;
 
-    invoke-direct {v4, v5, v6}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v2, v3, p1}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 549
+    new-instance p1, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
 
     .line 550
-    .local v4, "defaultName":Landroid/content/ComponentName;
-    new-instance v5, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
-
-    .line 551
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v6
+    move-result-wide v3
 
-    invoke-direct {v5, v4, v6, v7, v3}, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;-><init>(Landroid/content/ComponentName;JF)V
+    invoke-direct {p1, v2, v3, v4, v1}, Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;-><init>(Landroid/content/ComponentName;JF)V
+
+    .line 551
+    invoke-direct {p0, p1}, Landroidx/appcompat/widget/ActivityChooserModel;->addHistoricalRecord(Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;)Z
 
     .line 552
-    .local v5, "historicalRecord":Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
-    invoke-direct {p0, v5}, Landroidx/appcompat/widget/ActivityChooserModel;->addHistoricalRecord(Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;)Z
-
-    .line 553
-    nop
-
-    .end local v1    # "newDefaultActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    .end local v2    # "oldDefaultActivity":Landroidx/appcompat/widget/ActivityChooserModel$ActivityResolveInfo;
-    .end local v3    # "weight":F
-    .end local v4    # "defaultName":Landroid/content/ComponentName;
-    .end local v5    # "historicalRecord":Landroidx/appcompat/widget/ActivityChooserModel$HistoricalRecord;
     monitor-exit v0
 
-    .line 554
     return-void
 
-    .line 553
     :catchall_0
-    move-exception v1
+    move-exception p1
 
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 .method public setHistoryMaxSize(I)V
     .locals 2
-    .param p1, "historyMaxSize"    # I
 
     .line 612
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
@@ -1678,9 +1472,9 @@
     .line 618
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->sortActivitiesIfNeeded()Z
 
-    move-result v1
+    move-result p1
 
-    if-eqz v1, :cond_1
+    if-eqz p1, :cond_1
 
     .line 619
     invoke-virtual {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->notifyChanged()V
@@ -1689,95 +1483,87 @@
     :cond_1
     monitor-exit v0
 
-    .line 622
     return-void
 
-    .line 621
     :catchall_0
-    move-exception v1
+    move-exception p1
 
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 .method public setIntent(Landroid/content/Intent;)V
     .locals 2
-    .param p1, "intent"    # Landroid/content/Intent;
 
-    .line 366
+    .line 365
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 367
+    .line 366
     :try_start_0
     iget-object v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
 
     if-ne v1, p1, :cond_0
 
-    .line 368
+    .line 367
     monitor-exit v0
 
     return-void
 
-    .line 370
+    .line 369
     :cond_0
     iput-object p1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mIntent:Landroid/content/Intent;
 
+    const/4 p1, 0x1
+
+    .line 370
+    iput-boolean p1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReloadActivities:Z
+
     .line 371
-    const/4 v1, 0x1
-
-    iput-boolean v1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mReloadActivities:Z
-
-    .line 372
     invoke-direct {p0}, Landroidx/appcompat/widget/ActivityChooserModel;->ensureConsistentState()V
 
-    .line 373
+    .line 372
     monitor-exit v0
 
-    .line 374
     return-void
 
-    .line 373
     :catchall_0
-    move-exception v1
+    move-exception p1
 
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method
 
 .method public setOnChooseActivityListener(Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;)V
-    .locals 2
-    .param p1, "listener"    # Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;
+    .locals 1
 
-    .line 497
+    .line 496
     iget-object v0, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mInstanceLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 498
+    .line 497
     :try_start_0
     iput-object p1, p0, Landroidx/appcompat/widget/ActivityChooserModel;->mActivityChoserModelPolicy:Landroidx/appcompat/widget/ActivityChooserModel$OnChooseActivityListener;
 
-    .line 499
+    .line 498
     monitor-exit v0
 
-    .line 500
     return-void
 
-    .line 499
     :catchall_0
-    move-exception v1
+    move-exception p1
 
     monitor-exit v0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    throw v1
+    throw p1
 .end method

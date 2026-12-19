@@ -4,7 +4,6 @@
 from utils import *
 import argparse
 import sys
-import platform
 try:
     from pyngrok import ngrok,conf
 except ImportError as e:
@@ -35,9 +34,13 @@ args = parser.parse_args()
 
 
 
-if float(platform.python_version()[:3]) < 3.6 and float(platform.python_version()[:3]) > 3.8 :
-    print(stdOutput("error")+"\033[1mPython version should be between 3.6 to 3.8")
+if sys.version_info < (3, 6):
+    print(stdOutput("error")+"\033[1mPython 3.6 or newer is required")
     sys.exit()
+
+if not args.build and not args.shell:
+    parser.print_help()
+    sys.exit(0)
 
 if args.build:
     port_ = args.port

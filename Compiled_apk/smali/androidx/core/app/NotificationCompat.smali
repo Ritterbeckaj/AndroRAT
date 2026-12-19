@@ -6,17 +6,28 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Landroidx/core/app/NotificationCompat$Action;,
+        Landroidx/core/app/NotificationCompat$Api29Impl;,
+        Landroidx/core/app/NotificationCompat$BubbleMetadata;,
+        Landroidx/core/app/NotificationCompat$Api20Impl;,
+        Landroidx/core/app/NotificationCompat$Api24Impl;,
+        Landroidx/core/app/NotificationCompat$Api28Impl;,
+        Landroidx/core/app/NotificationCompat$Api31Impl;,
+        Landroidx/core/app/NotificationCompat$Api23Impl;,
         Landroidx/core/app/NotificationCompat$CarExtender;,
+        Landroidx/core/app/NotificationCompat$Api26Impl;,
+        Landroidx/core/app/NotificationCompat$TvExtender;,
         Landroidx/core/app/NotificationCompat$WearableExtender;,
         Landroidx/core/app/NotificationCompat$Extender;,
-        Landroidx/core/app/NotificationCompat$Action;,
         Landroidx/core/app/NotificationCompat$DecoratedCustomViewStyle;,
         Landroidx/core/app/NotificationCompat$InboxStyle;,
+        Landroidx/core/app/NotificationCompat$CallStyle;,
         Landroidx/core/app/NotificationCompat$MessagingStyle;,
         Landroidx/core/app/NotificationCompat$BigTextStyle;,
         Landroidx/core/app/NotificationCompat$BigPictureStyle;,
         Landroidx/core/app/NotificationCompat$Style;,
         Landroidx/core/app/NotificationCompat$Builder;,
+        Landroidx/core/app/NotificationCompat$ServiceNotificationBehavior;,
         Landroidx/core/app/NotificationCompat$GroupAlertBehavior;,
         Landroidx/core/app/NotificationCompat$BadgeIconType;,
         Landroidx/core/app/NotificationCompat$NotificationVisibility;,
@@ -42,7 +53,13 @@
 
 .field public static final CATEGORY_EVENT:Ljava/lang/String; = "event"
 
+.field public static final CATEGORY_LOCATION_SHARING:Ljava/lang/String; = "location_sharing"
+
 .field public static final CATEGORY_MESSAGE:Ljava/lang/String; = "msg"
+
+.field public static final CATEGORY_MISSED_CALL:Ljava/lang/String; = "missed_call"
+
+.field public static final CATEGORY_NAVIGATION:Ljava/lang/String; = "navigation"
 
 .field public static final CATEGORY_PROGRESS:Ljava/lang/String; = "progress"
 
@@ -58,9 +75,13 @@
 
 .field public static final CATEGORY_STATUS:Ljava/lang/String; = "status"
 
+.field public static final CATEGORY_STOPWATCH:Ljava/lang/String; = "stopwatch"
+
 .field public static final CATEGORY_SYSTEM:Ljava/lang/String; = "sys"
 
 .field public static final CATEGORY_TRANSPORT:Ljava/lang/String; = "transport"
+
+.field public static final CATEGORY_WORKOUT:Ljava/lang/String; = "workout"
 
 .field public static final COLOR_DEFAULT:I = 0x0
 
@@ -72,17 +93,47 @@
 
 .field public static final DEFAULT_VIBRATE:I = 0x2
 
+.field public static final EXTRA_ANSWER_COLOR:Ljava/lang/String; = "android.answerColor"
+
+.field public static final EXTRA_ANSWER_INTENT:Ljava/lang/String; = "android.answerIntent"
+
 .field public static final EXTRA_AUDIO_CONTENTS_URI:Ljava/lang/String; = "android.audioContents"
 
 .field public static final EXTRA_BACKGROUND_IMAGE_URI:Ljava/lang/String; = "android.backgroundImageUri"
 
 .field public static final EXTRA_BIG_TEXT:Ljava/lang/String; = "android.bigText"
 
+.field public static final EXTRA_CALL_IS_VIDEO:Ljava/lang/String; = "android.callIsVideo"
+
+.field public static final EXTRA_CALL_PERSON:Ljava/lang/String; = "android.callPerson"
+
+.field public static final EXTRA_CALL_PERSON_COMPAT:Ljava/lang/String; = "android.callPersonCompat"
+
+.field public static final EXTRA_CALL_TYPE:Ljava/lang/String; = "android.callType"
+
+.field public static final EXTRA_CHANNEL_GROUP_ID:Ljava/lang/String; = "android.intent.extra.CHANNEL_GROUP_ID"
+
+.field public static final EXTRA_CHANNEL_ID:Ljava/lang/String; = "android.intent.extra.CHANNEL_ID"
+
+.field public static final EXTRA_CHRONOMETER_COUNT_DOWN:Ljava/lang/String; = "android.chronometerCountDown"
+
+.field public static final EXTRA_COLORIZED:Ljava/lang/String; = "android.colorized"
+
 .field public static final EXTRA_COMPACT_ACTIONS:Ljava/lang/String; = "android.compactActions"
+
+.field public static final EXTRA_COMPAT_TEMPLATE:Ljava/lang/String; = "androidx.core.app.extra.COMPAT_TEMPLATE"
 
 .field public static final EXTRA_CONVERSATION_TITLE:Ljava/lang/String; = "android.conversationTitle"
 
+.field public static final EXTRA_DECLINE_COLOR:Ljava/lang/String; = "android.declineColor"
+
+.field public static final EXTRA_DECLINE_INTENT:Ljava/lang/String; = "android.declineIntent"
+
+.field public static final EXTRA_HANG_UP_INTENT:Ljava/lang/String; = "android.hangUpIntent"
+
 .field public static final EXTRA_HIDDEN_CONVERSATION_TITLE:Ljava/lang/String; = "android.hiddenConversationTitle"
+
+.field public static final EXTRA_HISTORIC_MESSAGES:Ljava/lang/String; = "android.messages.historic"
 
 .field public static final EXTRA_INFO_TEXT:Ljava/lang/String; = "android.infoText"
 
@@ -98,9 +149,22 @@
 
 .field public static final EXTRA_MESSAGING_STYLE_USER:Ljava/lang/String; = "android.messagingStyleUser"
 
+.field public static final EXTRA_NOTIFICATION_ID:Ljava/lang/String; = "android.intent.extra.NOTIFICATION_ID"
+
+.field public static final EXTRA_NOTIFICATION_TAG:Ljava/lang/String; = "android.intent.extra.NOTIFICATION_TAG"
+
 .field public static final EXTRA_PEOPLE:Ljava/lang/String; = "android.people"
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
+
+.field public static final EXTRA_PEOPLE_LIST:Ljava/lang/String; = "android.people.list"
 
 .field public static final EXTRA_PICTURE:Ljava/lang/String; = "android.picture"
+
+.field public static final EXTRA_PICTURE_CONTENT_DESCRIPTION:Ljava/lang/String; = "android.pictureContentDescription"
+
+.field public static final EXTRA_PICTURE_ICON:Ljava/lang/String; = "android.pictureIcon"
 
 .field public static final EXTRA_PROGRESS:Ljava/lang/String; = "android.progress"
 
@@ -111,6 +175,8 @@
 .field public static final EXTRA_REMOTE_INPUT_HISTORY:Ljava/lang/String; = "android.remoteInputHistory"
 
 .field public static final EXTRA_SELF_DISPLAY_NAME:Ljava/lang/String; = "android.selfDisplayName"
+
+.field public static final EXTRA_SHOW_BIG_PICTURE_WHEN_COLLAPSED:Ljava/lang/String; = "android.showBigPictureWhenCollapsed"
 
 .field public static final EXTRA_SHOW_CHRONOMETER:Ljava/lang/String; = "android.showChronometer"
 
@@ -132,7 +198,15 @@
 
 .field public static final EXTRA_TITLE_BIG:Ljava/lang/String; = "android.title.big"
 
+.field public static final EXTRA_VERIFICATION_ICON:Ljava/lang/String; = "android.verificationIcon"
+
+.field public static final EXTRA_VERIFICATION_ICON_COMPAT:Ljava/lang/String; = "android.verificationIconCompat"
+
+.field public static final EXTRA_VERIFICATION_TEXT:Ljava/lang/String; = "android.verificationText"
+
 .field public static final FLAG_AUTO_CANCEL:I = 0x10
+
+.field public static final FLAG_BUBBLE:I = 0x1000
 
 .field public static final FLAG_FOREGROUND_SERVICE:I = 0x40
 
@@ -155,11 +229,23 @@
 
 .field public static final FLAG_SHOW_LIGHTS:I = 0x1
 
+.field public static final FOREGROUND_SERVICE_DEFAULT:I = 0x0
+
+.field public static final FOREGROUND_SERVICE_DEFERRED:I = 0x2
+
+.field public static final FOREGROUND_SERVICE_IMMEDIATE:I = 0x1
+
 .field public static final GROUP_ALERT_ALL:I = 0x0
 
 .field public static final GROUP_ALERT_CHILDREN:I = 0x2
 
 .field public static final GROUP_ALERT_SUMMARY:I = 0x1
+
+.field public static final GROUP_KEY_SILENT:Ljava/lang/String; = "silent"
+
+.field public static final INTENT_CATEGORY_NOTIFICATION_PREFERENCES:Ljava/lang/String; = "android.intent.category.NOTIFICATION_PREFERENCES"
+
+.field public static final MAX_ACTION_BUTTONS:I = 0x3
 
 .field public static final PRIORITY_DEFAULT:I = 0x0
 
@@ -172,6 +258,8 @@
 .field public static final PRIORITY_MIN:I = -0x2
 
 .field public static final STREAM_DEFAULT:I = -0x1
+
+.field private static final TAG:Ljava/lang/String; = "NotifCompat"
 
 .field public static final VISIBILITY_PRIVATE:I = 0x0
 
@@ -186,600 +274,586 @@
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 5315
+    .line 9417
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 5316
     return-void
 .end method
 
 .method public static getAction(Landroid/app/Notification;I)Landroidx/core/app/NotificationCompat$Action;
-    .locals 6
-    .param p0, "notification"    # Landroid/app/Notification;
-    .param p1, "actionIndex"    # I
+    .locals 0
 
-    .line 5071
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 8979
+    iget-object p0, p0, Landroid/app/Notification;->actions:[Landroid/app/Notification$Action;
 
-    const/16 v1, 0x14
+    aget-object p0, p0, p1
 
-    if-lt v0, v1, :cond_0
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat;->getActionCompatFromAction(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;
 
-    .line 5072
-    iget-object v0, p0, Landroid/app/Notification;->actions:[Landroid/app/Notification$Action;
+    move-result-object p0
 
-    aget-object v0, v0, p1
-
-    invoke-static {v0}, Landroidx/core/app/NotificationCompat;->getActionCompatFromAction(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5073
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_2
-
-    .line 5074
-    iget-object v0, p0, Landroid/app/Notification;->actions:[Landroid/app/Notification$Action;
-
-    aget-object v0, v0, p1
-
-    .line 5075
-    .local v0, "action":Landroid/app/Notification$Action;
-    const/4 v1, 0x0
-
-    .line 5076
-    .local v1, "actionExtras":Landroid/os/Bundle;
-    iget-object v2, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
-
-    const-string v3, "android.support.actionExtras"
-
-    invoke-virtual {v2, v3}, Landroid/os/Bundle;->getSparseParcelableArray(Ljava/lang/String;)Landroid/util/SparseArray;
-
-    move-result-object v2
-
-    .line 5078
-    .local v2, "actionExtrasMap":Landroid/util/SparseArray;, "Landroid/util/SparseArray<Landroid/os/Bundle;>;"
-    if-eqz v2, :cond_1
-
-    .line 5079
-    invoke-virtual {v2, p1}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
-
-    move-result-object v3
-
-    move-object v1, v3
-
-    check-cast v1, Landroid/os/Bundle;
-
-    .line 5081
-    :cond_1
-    iget v3, v0, Landroid/app/Notification$Action;->icon:I
-
-    iget-object v4, v0, Landroid/app/Notification$Action;->title:Ljava/lang/CharSequence;
-
-    iget-object v5, v0, Landroid/app/Notification$Action;->actionIntent:Landroid/app/PendingIntent;
-
-    invoke-static {v3, v4, v5, v1}, Landroidx/core/app/NotificationCompatJellybean;->readAction(ILjava/lang/CharSequence;Landroid/app/PendingIntent;Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;
-
-    move-result-object v3
-
-    return-object v3
-
-    .line 5083
-    .end local v0    # "action":Landroid/app/Notification$Action;
-    .end local v1    # "actionExtras":Landroid/os/Bundle;
-    .end local v2    # "actionExtrasMap":Landroid/util/SparseArray;, "Landroid/util/SparseArray<Landroid/os/Bundle;>;"
-    :cond_2
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_3
-
-    .line 5084
-    invoke-static {p0, p1}, Landroidx/core/app/NotificationCompatJellybean;->getAction(Landroid/app/Notification;I)Landroidx/core/app/NotificationCompat$Action;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5086
-    :cond_3
-    const/4 v0, 0x0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method static getActionCompatFromAction(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;
-    .locals 17
-    .param p0, "action"    # Landroid/app/Notification$Action;
+    .locals 19
 
-    .line 5093
     move-object/from16 v0, p0
 
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getRemoteInputs()[Landroid/app/RemoteInput;
+    .line 9013
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getRemoteInputs(Landroid/app/Notification$Action;)[Landroid/app/RemoteInput;
 
     move-result-object v1
 
-    .line 5094
-    .local v1, "srcArray":[Landroid/app/RemoteInput;
-    if-nez v1, :cond_0
+    const/16 v2, 0x1d
 
-    .line 5095
-    const/4 v2, 0x0
-
-    .local v2, "remoteInputs":[Landroidx/core/app/RemoteInput;
-    goto :goto_1
-
-    .line 5097
-    .end local v2    # "remoteInputs":[Landroidx/core/app/RemoteInput;
-    :cond_0
-    array-length v2, v1
-
-    new-array v2, v2, [Landroidx/core/app/RemoteInput;
-
-    .line 5098
-    .restart local v2    # "remoteInputs":[Landroidx/core/app/RemoteInput;
     const/4 v3, 0x0
 
-    .local v3, "i":I
+    const/4 v4, 0x0
+
+    if-nez v1, :cond_0
+
+    move-object v12, v3
+
+    goto :goto_2
+
+    .line 9017
+    :cond_0
+    array-length v5, v1
+
+    new-array v5, v5, [Landroidx/core/app/RemoteInput;
+
+    move v6, v4
+
+    .line 9018
     :goto_0
-    array-length v4, v1
+    array-length v7, v1
 
-    if-ge v3, v4, :cond_1
+    if-ge v6, v7, :cond_2
 
-    .line 5099
-    aget-object v4, v1, v3
+    .line 9019
+    aget-object v7, v1, v6
 
-    .line 5100
-    .local v4, "src":Landroid/app/RemoteInput;
-    new-instance v12, Landroidx/core/app/RemoteInput;
+    .line 9020
+    new-instance v8, Landroidx/core/app/RemoteInput;
 
-    invoke-virtual {v4}, Landroid/app/RemoteInput;->getResultKey()Ljava/lang/String;
+    .line 9021
+    invoke-static {v7}, Landroidx/core/app/NotificationCompat$Api20Impl;->getResultKey(Landroid/app/RemoteInput;)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v9
 
-    invoke-virtual {v4}, Landroid/app/RemoteInput;->getLabel()Ljava/lang/CharSequence;
-
-    move-result-object v7
-
-    .line 5101
-    invoke-virtual {v4}, Landroid/app/RemoteInput;->getChoices()[Ljava/lang/CharSequence;
-
-    move-result-object v8
-
-    invoke-virtual {v4}, Landroid/app/RemoteInput;->getAllowFreeFormInput()Z
-
-    move-result v9
-
-    invoke-virtual {v4}, Landroid/app/RemoteInput;->getExtras()Landroid/os/Bundle;
+    .line 9022
+    invoke-static {v7}, Landroidx/core/app/NotificationCompat$Api20Impl;->getLabel(Landroid/app/RemoteInput;)Ljava/lang/CharSequence;
 
     move-result-object v10
 
-    const/4 v11, 0x0
+    .line 9023
+    invoke-static {v7}, Landroidx/core/app/NotificationCompat$Api20Impl;->getChoices(Landroid/app/RemoteInput;)[Ljava/lang/CharSequence;
 
-    move-object v5, v12
+    move-result-object v11
 
-    invoke-direct/range {v5 .. v11}, Landroidx/core/app/RemoteInput;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZLandroid/os/Bundle;Ljava/util/Set;)V
+    .line 9024
+    invoke-static {v7}, Landroidx/core/app/NotificationCompat$Api20Impl;->getAllowFreeFormInput(Landroid/app/RemoteInput;)Z
 
-    aput-object v12, v2, v3
+    move-result v12
 
-    .line 5098
-    .end local v4    # "src":Landroid/app/RemoteInput;
-    add-int/lit8 v3, v3, 0x1
+    .line 9025
+    sget v13, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt v13, v2, :cond_1
+
+    .line 9026
+    invoke-static {v7}, Landroidx/core/app/NotificationCompat$Api29Impl;->getEditChoicesBeforeSending(Landroid/app/RemoteInput;)I
+
+    move-result v13
+
+    goto :goto_1
+
+    :cond_1
+    move v13, v4
+
+    .line 9028
+    :goto_1
+    invoke-static {v7}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/RemoteInput;)Landroid/os/Bundle;
+
+    move-result-object v14
+
+    const/4 v15, 0x0
+
+    invoke-direct/range {v8 .. v15}, Landroidx/core/app/RemoteInput;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZILandroid/os/Bundle;Ljava/util/Set;)V
+
+    aput-object v8, v5, v6
+
+    add-int/lit8 v6, v6, 0x1
 
     goto :goto_0
 
-    .line 5106
-    .end local v3    # "i":I
-    :cond_1
-    :goto_1
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+    :cond_2
+    move-object v12, v5
 
-    const/16 v4, 0x18
+    .line 9034
+    :goto_2
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/4 v5, 0x0
+    const/16 v5, 0x18
 
     const-string v6, "android.support.allowGeneratedReplies"
 
     const/4 v7, 0x1
 
-    if-lt v3, v4, :cond_4
+    if-lt v1, v5, :cond_5
 
-    .line 5107
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getExtras()Landroid/os/Bundle;
+    .line 9035
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/Notification$Action;)Landroid/os/Bundle;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v3, v6}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+    invoke-virtual {v1, v6}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 
-    move-result v3
+    move-result v1
 
-    if-nez v3, :cond_3
+    if-nez v1, :cond_4
 
-    .line 5109
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getAllowGeneratedReplies()Z
+    .line 9037
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api24Impl;->getAllowGeneratedReplies(Landroid/app/Notification$Action;)Z
 
-    move-result v3
+    move-result v1
 
-    if-eqz v3, :cond_2
-
-    goto :goto_2
-
-    :cond_2
-    const/4 v3, 0x0
+    if-eqz v1, :cond_3
 
     goto :goto_3
 
     :cond_3
-    :goto_2
-    const/4 v3, 0x1
+    move v1, v4
 
-    .local v3, "allowGeneratedReplies":Z
-    :goto_3
     goto :goto_4
 
-    .line 5111
-    .end local v3    # "allowGeneratedReplies":Z
     :cond_4
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getExtras()Landroid/os/Bundle;
+    :goto_3
+    move v1, v7
+
+    goto :goto_4
+
+    .line 9039
+    :cond_5
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/Notification$Action;)Landroid/os/Bundle;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v6}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+
+    move-result v1
+
+    :goto_4
+    move v14, v1
+
+    .line 9044
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/Notification$Action;)Landroid/os/Bundle;
+
+    move-result-object v1
+
+    const-string v5, "android.support.action.showsUserInterface"
+
+    invoke-virtual {v1, v5, v7}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v16
+
+    .line 9047
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v5, 0x1c
+
+    if-lt v1, v5, :cond_6
+
+    .line 9048
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api28Impl;->getSemanticAction(Landroid/app/Notification$Action;)I
+
+    move-result v1
+
+    goto :goto_5
+
+    .line 9050
+    :cond_6
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/Notification$Action;)Landroid/os/Bundle;
+
+    move-result-object v1
+
+    const-string v5, "android.support.action.semanticAction"
+
+    invoke-virtual {v1, v5, v4}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
+
+    move-result v1
+
+    :goto_5
+    move v15, v1
+
+    .line 9054
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt v1, v2, :cond_7
+
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api29Impl;->isContextual(Landroid/app/Notification$Action;)Z
+
+    move-result v1
+
+    move/from16 v17, v1
+
+    goto :goto_6
+
+    :cond_7
+    move/from16 v17, v4
+
+    .line 9058
+    :goto_6
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1f
+
+    if-lt v1, v2, :cond_8
+
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api31Impl;->isAuthenticationRequired(Landroid/app/Notification$Action;)Z
+
+    move-result v4
+
+    :cond_8
+    move/from16 v18, v4
+
+    .line 9061
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api23Impl;->getIcon(Landroid/app/Notification$Action;)Landroid/graphics/drawable/Icon;
+
+    move-result-object v1
+
+    if-nez v1, :cond_9
+
+    iget v1, v0, Landroid/app/Notification$Action;->icon:I
+
+    if-eqz v1, :cond_9
+
+    .line 9062
+    new-instance v7, Landroidx/core/app/NotificationCompat$Action;
+
+    iget v8, v0, Landroid/app/Notification$Action;->icon:I
+
+    iget-object v9, v0, Landroid/app/Notification$Action;->title:Ljava/lang/CharSequence;
+
+    iget-object v10, v0, Landroid/app/Notification$Action;->actionIntent:Landroid/app/PendingIntent;
+
+    .line 9063
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/Notification$Action;)Landroid/os/Bundle;
+
+    move-result-object v11
+
+    const/4 v13, 0x0
+
+    invoke-direct/range {v7 .. v18}, Landroidx/core/app/NotificationCompat$Action;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;Landroid/os/Bundle;[Landroidx/core/app/RemoteInput;[Landroidx/core/app/RemoteInput;ZIZZZ)V
+
+    return-object v7
+
+    .line 9067
+    :cond_9
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api23Impl;->getIcon(Landroid/app/Notification$Action;)Landroid/graphics/drawable/Icon;
+
+    move-result-object v1
+
+    if-nez v1, :cond_a
+
+    goto :goto_7
+
+    .line 9068
+    :cond_a
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api23Impl;->getIcon(Landroid/app/Notification$Action;)Landroid/graphics/drawable/Icon;
+
+    move-result-object v1
+
+    invoke-static {v1}, Landroidx/core/graphics/drawable/IconCompat;->createFromIconOrNullIfZeroResId(Landroid/graphics/drawable/Icon;)Landroidx/core/graphics/drawable/IconCompat;
 
     move-result-object v3
 
-    invoke-virtual {v3, v6}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+    :goto_7
+    move-object v8, v3
 
-    move-result v3
+    .line 9069
+    new-instance v7, Landroidx/core/app/NotificationCompat$Action;
 
-    .line 5115
-    .restart local v3    # "allowGeneratedReplies":Z
-    :goto_4
-    nop
+    iget-object v9, v0, Landroid/app/Notification$Action;->title:Ljava/lang/CharSequence;
 
-    .line 5116
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getExtras()Landroid/os/Bundle;
+    iget-object v10, v0, Landroid/app/Notification$Action;->actionIntent:Landroid/app/PendingIntent;
 
-    move-result-object v4
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getExtras(Landroid/app/Notification$Action;)Landroid/os/Bundle;
 
-    const-string v6, "android.support.action.showsUserInterface"
+    move-result-object v11
 
-    invoke-virtual {v4, v6, v7}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
+    const/4 v13, 0x0
 
-    move-result v14
+    invoke-direct/range {v7 .. v18}, Landroidx/core/app/NotificationCompat$Action;-><init>(Landroidx/core/graphics/drawable/IconCompat;Ljava/lang/CharSequence;Landroid/app/PendingIntent;Landroid/os/Bundle;[Landroidx/core/app/RemoteInput;[Landroidx/core/app/RemoteInput;ZIZZZ)V
 
-    .line 5119
-    .local v14, "showsUserInterface":Z
-    sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v6, 0x1c
-
-    if-lt v4, v6, :cond_5
-
-    .line 5120
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getSemanticAction()I
-
-    move-result v4
-
-    move v15, v4
-
-    .local v4, "semanticAction":I
-    goto :goto_5
-
-    .line 5122
-    .end local v4    # "semanticAction":I
-    :cond_5
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getExtras()Landroid/os/Bundle;
-
-    move-result-object v4
-
-    const-string v6, "android.support.action.semanticAction"
-
-    invoke-virtual {v4, v6, v5}, Landroid/os/Bundle;->getInt(Ljava/lang/String;I)I
-
-    move-result v4
-
-    move v15, v4
-
-    .line 5126
-    .local v15, "semanticAction":I
-    :goto_5
-    new-instance v16, Landroidx/core/app/NotificationCompat$Action;
-
-    iget v5, v0, Landroid/app/Notification$Action;->icon:I
-
-    iget-object v6, v0, Landroid/app/Notification$Action;->title:Ljava/lang/CharSequence;
-
-    iget-object v7, v0, Landroid/app/Notification$Action;->actionIntent:Landroid/app/PendingIntent;
-
-    .line 5127
-    invoke-virtual/range {p0 .. p0}, Landroid/app/Notification$Action;->getExtras()Landroid/os/Bundle;
-
-    move-result-object v8
-
-    const/4 v10, 0x0
-
-    move-object/from16 v4, v16
-
-    move-object v9, v2
-
-    move v11, v3
-
-    move v12, v15
-
-    move v13, v14
-
-    invoke-direct/range {v4 .. v13}, Landroidx/core/app/NotificationCompat$Action;-><init>(ILjava/lang/CharSequence;Landroid/app/PendingIntent;Landroid/os/Bundle;[Landroidx/core/app/RemoteInput;[Landroidx/core/app/RemoteInput;ZIZ)V
-
-    return-object v16
+    return-object v7
 .end method
 
 .method public static getActionCount(Landroid/app/Notification;)I
-    .locals 3
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 1
 
-    .line 5055
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/4 v1, 0x0
-
-    const/16 v2, 0x13
-
-    if-lt v0, v2, :cond_1
-
-    .line 5056
+    .line 8967
     iget-object v0, p0, Landroid/app/Notification;->actions:[Landroid/app/Notification$Action;
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Landroid/app/Notification;->actions:[Landroid/app/Notification$Action;
+    iget-object p0, p0, Landroid/app/Notification;->actions:[Landroid/app/Notification$Action;
 
-    array-length v1, v0
+    array-length p0, p0
+
+    return p0
 
     :cond_0
-    return v1
+    const/4 p0, 0x0
 
-    .line 5057
-    :cond_1
+    return p0
+.end method
+
+.method public static getAllowSystemGeneratedContextualActions(Landroid/app/Notification;)Z
+    .locals 2
+
+    .line 9377
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v2, 0x10
+    const/16 v1, 0x1d
 
-    if-lt v0, v2, :cond_2
+    if-lt v0, v1, :cond_0
 
-    .line 5058
-    invoke-static {p0}, Landroidx/core/app/NotificationCompatJellybean;->getActionCount(Landroid/app/Notification;)I
+    .line 9378
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api29Impl;->getAllowSystemGeneratedContextualActions(Landroid/app/Notification;)Z
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 5060
-    :cond_2
-    return v1
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static getAutoCancel(Landroid/app/Notification;)Z
+    .locals 0
+
+    .line 9207
+    iget p0, p0, Landroid/app/Notification;->flags:I
+
+    and-int/lit8 p0, p0, 0x10
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
 .end method
 
 .method public static getBadgeIconType(Landroid/app/Notification;)I
     .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
 
-    .line 5279
+    .line 9310
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 5280
-    invoke-virtual {p0}, Landroid/app/Notification;->getBadgeIconType()I
+    .line 9311
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api26Impl;->getBadgeIconType(Landroid/app/Notification;)I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 5282
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
-.method public static getCategory(Landroid/app/Notification;)Ljava/lang/String;
+.method public static getBubbleMetadata(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$BubbleMetadata;
     .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
 
-    .line 5163
+    .line 9002
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v1, 0x15
+    const/16 v1, 0x1d
 
     if-lt v0, v1, :cond_0
 
-    .line 5164
-    iget-object v0, p0, Landroid/app/Notification;->category:Ljava/lang/String;
+    .line 9003
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api29Impl;->getBubbleMetadata(Landroid/app/Notification;)Landroid/app/Notification$BubbleMetadata;
 
-    return-object v0
+    move-result-object p0
 
-    .line 5166
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$BubbleMetadata;->fromPlatform(Landroid/app/Notification$BubbleMetadata;)Landroidx/core/app/NotificationCompat$BubbleMetadata;
+
+    move-result-object p0
+
+    return-object p0
+
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return-object v0
+    return-object p0
+.end method
+
+.method public static getCategory(Landroid/app/Notification;)Ljava/lang/String;
+    .locals 0
+
+    .line 9154
+    iget-object p0, p0, Landroid/app/Notification;->category:Ljava/lang/String;
+
+    return-object p0
 .end method
 
 .method public static getChannelId(Landroid/app/Notification;)Ljava/lang/String;
     .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
 
-    .line 5254
+    .line 9285
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 5255
-    invoke-virtual {p0}, Landroid/app/Notification;->getChannelId()Ljava/lang/String;
+    .line 9286
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api26Impl;->getChannelId(Landroid/app/Notification;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
-    .line 5257
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return-object v0
+    return-object p0
+.end method
+
+.method public static getColor(Landroid/app/Notification;)I
+    .locals 0
+
+    .line 9218
+    iget p0, p0, Landroid/app/Notification;->color:I
+
+    return p0
+.end method
+
+.method public static getContentInfo(Landroid/app/Notification;)Ljava/lang/CharSequence;
+    .locals 1
+
+    .line 9139
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+
+    const-string v0, "android.infoText"
+
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static getContentText(Landroid/app/Notification;)Ljava/lang/CharSequence;
+    .locals 1
+
+    .line 9134
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+
+    const-string v0, "android.text"
+
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method public static getContentTitle(Landroid/app/Notification;)Ljava/lang/CharSequence;
-    .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 1
 
-    .line 5154
-    iget-object v0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+    .line 9129
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
 
-    const-string v1, "android.title"
+    const-string v0, "android.title"
 
-    invoke-virtual {v0, v1}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
-    .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 0
 
-    .line 5041
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 8959
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
 
-    const/16 v1, 0x13
-
-    if-lt v0, v1, :cond_0
-
-    .line 5042
-    iget-object v0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
-
-    return-object v0
-
-    .line 5043
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_1
-
-    .line 5044
-    invoke-static {p0}, Landroidx/core/app/NotificationCompatJellybean;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5046
-    :cond_1
-    const/4 v0, 0x0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getGroup(Landroid/app/Notification;)Ljava/lang/String;
-    .locals 3
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 0
 
-    .line 5194
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 9180
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getGroup(Landroid/app/Notification;)Ljava/lang/String;
 
-    const/16 v1, 0x14
+    move-result-object p0
 
-    if-lt v0, v1, :cond_0
-
-    .line 5195
-    invoke-virtual {p0}, Landroid/app/Notification;->getGroup()Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5196
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x13
-
-    const-string v2, "android.support.groupKey"
-
-    if-lt v0, v1, :cond_1
-
-    .line 5197
-    iget-object v0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
-
-    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5198
-    :cond_1
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_2
-
-    .line 5199
-    invoke-static {p0}, Landroidx/core/app/NotificationCompatJellybean;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5202
-    :cond_2
-    const/4 v0, 0x0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getGroupAlertBehavior(Landroid/app/Notification;)I
     .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
 
-    .line 5305
+    .line 9364
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 5306
-    invoke-virtual {p0}, Landroid/app/Notification;->getGroupAlertBehavior()I
+    .line 9365
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api26Impl;->getGroupAlertBehavior(Landroid/app/Notification;)I
 
-    move-result v0
+    move-result p0
 
-    return v0
+    return p0
 
-    .line 5308
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
+.end method
+
+.method static getHighPriority(Landroid/app/Notification;)Z
+    .locals 0
+
+    .line 9244
+    iget p0, p0, Landroid/app/Notification;->flags:I
+
+    and-int/lit16 p0, p0, 0x80
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
 .end method
 
 .method public static getInvisibleActions(Landroid/app/Notification;)Ljava/util/List;
-    .locals 5
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -791,161 +865,132 @@
         }
     .end annotation
 
-    .line 5134
+    .line 9083
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 5136
-    .local v0, "result":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/core/app/NotificationCompat$Action;>;"
-    iget-object v1, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+    .line 9084
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
 
-    const-string v2, "android.car.EXTENSIONS"
+    const-string v1, "android.car.EXTENSIONS"
 
-    invoke-virtual {v1, v2}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+    .line 9085
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
 
-    move-result-object v1
+    move-result-object p0
 
-    .line 5137
-    .local v1, "carExtenderBundle":Landroid/os/Bundle;
-    if-nez v1, :cond_0
+    if-nez p0, :cond_0
 
-    .line 5138
-    return-object v0
+    goto :goto_1
 
-    .line 5141
+    .line 9090
     :cond_0
-    const-string v2, "invisible_actions"
+    const-string v1, "invisible_actions"
 
-    invoke-virtual {v1, v2}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    const/4 v1, 0x0
+
+    .line 9092
+    :goto_0
+    invoke-virtual {p0}, Landroid/os/Bundle;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_1
+
+    .line 9094
+    invoke-static {v1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 5142
-    .local v2, "listBundle":Landroid/os/Bundle;
-    if-eqz v2, :cond_1
+    invoke-virtual {p0, v2}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
 
-    .line 5143
-    const/4 v3, 0x0
+    move-result-object v2
 
-    .local v3, "i":I
-    :goto_0
-    invoke-virtual {v2}, Landroid/os/Bundle;->size()I
+    .line 9093
+    invoke-static {v2}, Landroidx/core/app/NotificationCompatJellybean;->getActionFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;
 
-    move-result v4
+    move-result-object v2
 
-    if-ge v3, v4, :cond_1
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 5144
-    nop
-
-    .line 5145
-    invoke-static {v3}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v2, v4}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
-
-    move-result-object v4
-
-    .line 5144
-    invoke-static {v4}, Landroidx/core/app/NotificationCompatJellybean;->getActionFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 5143
-    add-int/lit8 v3, v3, 0x1
+    add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 5148
-    .end local v3    # "i":I
     :cond_1
+    :goto_1
     return-object v0
 .end method
 
 .method public static getLocalOnly(Landroid/app/Notification;)Z
-    .locals 4
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 0
 
-    .line 5177
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 9168
+    iget p0, p0, Landroid/app/Notification;->flags:I
 
-    const/4 v1, 0x0
+    and-int/lit16 p0, p0, 0x100
 
-    const/16 v2, 0x14
+    if-eqz p0, :cond_0
 
-    if-lt v0, v2, :cond_1
+    const/4 p0, 0x1
 
-    .line 5178
-    iget v0, p0, Landroid/app/Notification;->flags:I
-
-    and-int/lit16 v0, v0, 0x100
-
-    if-eqz v0, :cond_0
-
-    const/4 v1, 0x1
+    return p0
 
     :cond_0
-    return v1
+    const/4 p0, 0x0
 
-    .line 5179
+    return p0
+.end method
+
+.method public static getLocusId(Landroid/app/Notification;)Landroidx/core/content/LocusIdCompat;
+    .locals 3
+
+    .line 9349
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1d
+
+    const/4 v2, 0x0
+
+    if-lt v0, v1, :cond_1
+
+    .line 9350
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api29Impl;->getLocusId(Landroid/app/Notification;)Landroid/content/LocusId;
+
+    move-result-object p0
+
+    if-nez p0, :cond_0
+
+    return-object v2
+
+    .line 9351
+    :cond_0
+    invoke-static {p0}, Landroidx/core/content/LocusIdCompat;->toLocusIdCompat(Landroid/content/LocusId;)Landroidx/core/content/LocusIdCompat;
+
+    move-result-object p0
+
+    return-object p0
+
     :cond_1
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v2, 0x13
-
-    const-string v3, "android.support.localOnly"
-
-    if-lt v0, v2, :cond_2
-
-    .line 5180
-    iget-object v0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
-
-    invoke-virtual {v0, v3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
-
-    move-result v0
-
-    return v0
-
-    .line 5181
-    :cond_2
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v2, 0x10
-
-    if-lt v0, v2, :cond_3
-
-    .line 5182
-    invoke-static {p0}, Landroidx/core/app/NotificationCompatJellybean;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
-
-    move-result v0
-
-    return v0
-
-    .line 5185
-    :cond_3
-    return v1
+    return-object v2
 .end method
 
 .method static getNotificationArrayFromBundle(Landroid/os/Bundle;Ljava/lang/String;)[Landroid/app/Notification;
     .locals 4
-    .param p0, "bundle"    # Landroid/os/Bundle;
-    .param p1, "key"    # Ljava/lang/String;
 
-    .line 5022
+    .line 8940
     invoke-virtual {p0, p1}, Landroid/os/Bundle;->getParcelableArray(Ljava/lang/String;)[Landroid/os/Parcelable;
 
     move-result-object v0
 
-    .line 5023
-    .local v0, "array":[Landroid/os/Parcelable;
+    .line 8941
     instance-of v1, v0, [Landroid/app/Notification;
 
     if-nez v1, :cond_2
@@ -954,232 +999,498 @@
 
     goto :goto_1
 
-    .line 5026
+    .line 8944
     :cond_0
     array-length v1, v0
 
     new-array v1, v1, [Landroid/app/Notification;
 
-    .line 5027
-    .local v1, "typedArray":[Landroid/app/Notification;
     const/4 v2, 0x0
 
-    .local v2, "i":I
+    .line 8945
     :goto_0
     array-length v3, v0
 
     if-ge v2, v3, :cond_1
 
-    .line 5028
+    .line 8946
     aget-object v3, v0, v2
 
     check-cast v3, Landroid/app/Notification;
 
     aput-object v3, v1, v2
 
-    .line 5027
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 5030
-    .end local v2    # "i":I
+    .line 8948
     :cond_1
     invoke-virtual {p0, p1, v1}, Landroid/os/Bundle;->putParcelableArray(Ljava/lang/String;[Landroid/os/Parcelable;)V
 
-    .line 5031
     return-object v1
 
-    .line 5024
-    .end local v1    # "typedArray":[Landroid/app/Notification;
+    .line 8942
     :cond_2
     :goto_1
-    move-object v1, v0
+    check-cast v0, [Landroid/app/Notification;
 
-    check-cast v1, [Landroid/app/Notification;
+    return-object v0
+.end method
 
-    check-cast v1, [Landroid/app/Notification;
+.method public static getOngoing(Landroid/app/Notification;)Z
+    .locals 0
 
-    return-object v1
+    .line 9212
+    iget p0, p0, Landroid/app/Notification;->flags:I
+
+    and-int/lit8 p0, p0, 0x2
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static getOnlyAlertOnce(Landroid/app/Notification;)Z
+    .locals 0
+
+    .line 9202
+    iget p0, p0, Landroid/app/Notification;->flags:I
+
+    and-int/lit8 p0, p0, 0x8
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static getPeople(Landroid/app/Notification;)Ljava/util/List;
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/app/Notification;",
+            ")",
+            "Ljava/util/List<",
+            "Landroidx/core/app/Person;",
+            ">;"
+        }
+    .end annotation
+
+    .line 9107
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 9108
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1c
+
+    if-lt v1, v2, :cond_0
+
+    .line 9109
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+
+    const-string v1, "android.people.list"
+
+    .line 9110
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    .line 9111
+    invoke-virtual {p0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    .line 9112
+    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v1}, Landroidx/activity/ComponentDialog$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/app/Person;
+
+    move-result-object v1
+
+    .line 9113
+    invoke-static {v1}, Landroidx/core/app/Person;->fromAndroidPerson(Landroid/app/Person;)Landroidx/core/app/Person;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    .line 9117
+    :cond_0
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+
+    const-string v1, "android.people"
+
+    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getStringArray(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    .line 9118
+    array-length v1, p0
+
+    if-eqz v1, :cond_1
+
+    .line 9119
+    array-length v1, p0
+
+    const/4 v2, 0x0
+
+    :goto_1
+    if-ge v2, v1, :cond_1
+
+    aget-object v3, p0, v2
+
+    .line 9120
+    new-instance v4, Landroidx/core/app/Person$Builder;
+
+    invoke-direct {v4}, Landroidx/core/app/Person$Builder;-><init>()V
+
+    invoke-virtual {v4, v3}, Landroidx/core/app/Person$Builder;->setUri(Ljava/lang/String;)Landroidx/core/app/Person$Builder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroidx/core/app/Person$Builder;->build()Landroidx/core/app/Person;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    return-object v0
+.end method
+
+.method public static getPublicVersion(Landroid/app/Notification;)Landroid/app/Notification;
+    .locals 0
+
+    .line 9236
+    iget-object p0, p0, Landroid/app/Notification;->publicVersion:Landroid/app/Notification;
+
+    return-object p0
+.end method
+
+.method public static getSettingsText(Landroid/app/Notification;)Ljava/lang/CharSequence;
+    .locals 2
+
+    .line 9333
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_0
+
+    .line 9334
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api26Impl;->getSettingsText(Landroid/app/Notification;)Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
 .end method
 
 .method public static getShortcutId(Landroid/app/Notification;)Ljava/lang/String;
     .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
 
-    .line 5291
+    .line 9322
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 5292
-    invoke-virtual {p0}, Landroid/app/Notification;->getShortcutId()Ljava/lang/String;
+    .line 9323
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api26Impl;->getShortcutId(Landroid/app/Notification;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    return-object p0
 
-    .line 5294
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return-object v0
+    return-object p0
+.end method
+
+.method public static getShowWhen(Landroid/app/Notification;)Z
+    .locals 1
+
+    .line 9190
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+
+    const-string v0, "android.showWhen"
+
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
 .end method
 
 .method public static getSortKey(Landroid/app/Notification;)Ljava/lang/String;
-    .locals 3
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 0
 
-    .line 5238
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 9275
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api20Impl;->getSortKey(Landroid/app/Notification;)Ljava/lang/String;
 
-    const/16 v1, 0x14
+    move-result-object p0
 
-    if-lt v0, v1, :cond_0
+    return-object p0
+.end method
 
-    .line 5239
-    invoke-virtual {p0}, Landroid/app/Notification;->getSortKey()Ljava/lang/String;
+.method public static getSubText(Landroid/app/Notification;)Ljava/lang/CharSequence;
+    .locals 1
 
-    move-result-object v0
+    .line 9144
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
 
-    return-object v0
+    const-string v0, "android.subText"
 
-    .line 5240
-    :cond_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
 
-    const/16 v1, 0x13
+    move-result-object p0
 
-    const-string v2, "android.support.sortKey"
-
-    if-lt v0, v1, :cond_1
-
-    .line 5241
-    iget-object v0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
-
-    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5242
-    :cond_1
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_2
-
-    .line 5243
-    invoke-static {p0}, Landroidx/core/app/NotificationCompatJellybean;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 5246
-    :cond_2
-    const/4 v0, 0x0
-
-    return-object v0
+    return-object p0
 .end method
 
 .method public static getTimeoutAfter(Landroid/app/Notification;)J
     .locals 2
-    .param p0, "notification"    # Landroid/app/Notification;
 
-    .line 5266
+    .line 9297
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1a
 
     if-lt v0, v1, :cond_0
 
-    .line 5267
-    invoke-virtual {p0}, Landroid/app/Notification;->getTimeoutAfter()J
+    .line 9298
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Api26Impl;->getTimeoutAfter(Landroid/app/Notification;)J
 
     move-result-wide v0
 
     return-wide v0
 
-    .line 5269
     :cond_0
     const-wide/16 v0, 0x0
 
     return-wide v0
 .end method
 
+.method public static getUsesChronometer(Landroid/app/Notification;)Z
+    .locals 1
+
+    .line 9197
+    iget-object p0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+
+    const-string v0, "android.showChronometer"
+
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static getVisibility(Landroid/app/Notification;)I
+    .locals 0
+
+    .line 9227
+    iget p0, p0, Landroid/app/Notification;->visibility:I
+
+    return p0
+.end method
+
 .method public static isGroupSummary(Landroid/app/Notification;)Z
-    .locals 4
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 0
 
-    .line 5213
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 9255
+    iget p0, p0, Landroid/app/Notification;->flags:I
 
-    const/4 v1, 0x0
+    and-int/lit16 p0, p0, 0x200
 
-    const/16 v2, 0x14
+    if-eqz p0, :cond_0
 
-    if-lt v0, v2, :cond_1
+    const/4 p0, 0x1
 
-    .line 5214
-    iget v0, p0, Landroid/app/Notification;->flags:I
-
-    and-int/lit16 v0, v0, 0x200
-
-    if-eqz v0, :cond_0
-
-    const/4 v1, 0x1
+    return p0
 
     :cond_0
-    return v1
+    const/4 p0, 0x0
 
-    .line 5215
+    return p0
+.end method
+
+.method public static reduceLargeIconSize(Landroid/content/Context;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+    .locals 8
+
+    if-eqz p1, :cond_2
+
+    .line 9391
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1b
+
+    if-lt v0, v1, :cond_0
+
+    goto :goto_0
+
+    .line 9395
+    :cond_0
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    .line 9396
+    sget v0, Landroidx/core/R$dimen;->compat_notification_large_icon_max_width:I
+
+    .line 9397
+    invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v0
+
+    .line 9398
+    sget v1, Landroidx/core/R$dimen;->compat_notification_large_icon_max_height:I
+
+    .line 9399
+    invoke-virtual {p0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result p0
+
+    .line 9400
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v1
+
+    if-gt v1, v0, :cond_1
+
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v1
+
+    if-gt v1, p0, :cond_1
+
+    goto :goto_0
+
     :cond_1
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    int-to-double v0, v0
 
-    const/16 v2, 0x13
+    .line 9405
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
 
-    const-string v3, "android.support.isGroupSummary"
+    move-result v2
 
-    if-lt v0, v2, :cond_2
+    const/4 v3, 0x1
 
-    .line 5216
-    iget-object v0, p0, Landroid/app/Notification;->extras:Landroid/os/Bundle;
+    invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
 
-    invoke-virtual {v0, v3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+    move-result v2
 
-    move-result v0
+    int-to-double v4, v2
 
-    return v0
+    div-double/2addr v0, v4
 
-    .line 5217
+    int-to-double v4, p0
+
+    .line 9406
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result p0
+
+    invoke-static {v3, p0}, Ljava/lang/Math;->max(II)I
+
+    move-result p0
+
+    int-to-double v6, p0
+
+    div-double/2addr v4, v6
+
+    .line 9404
+    invoke-static {v0, v1, v4, v5}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v0
+
+    .line 9409
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result p0
+
+    int-to-double v4, p0
+
+    mul-double/2addr v4, v0
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v4
+
+    double-to-int p0, v4
+
+    .line 9410
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v2
+
+    int-to-double v4, v2
+
+    mul-double/2addr v4, v0
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v0
+
+    double-to-int v0, v0
+
+    .line 9407
+    invoke-static {p1, p0, v0, v3}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+
+    return-object p0
+
     :cond_2
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v2, 0x10
-
-    if-lt v0, v2, :cond_3
-
-    .line 5218
-    invoke-static {p0}, Landroidx/core/app/NotificationCompatJellybean;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v3}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
-
-    move-result v0
-
-    return v0
-
-    .line 5221
-    :cond_3
-    return v1
+    :goto_0
+    return-object p1
 .end method

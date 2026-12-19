@@ -3,16 +3,32 @@
 .source "FragmentStatePagerAdapter.java"
 
 
+# annotations
+.annotation runtime Ljava/lang/Deprecated;
+.end annotation
+
+
 # static fields
+.field public static final BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT:I = 0x1
+
+.field public static final BEHAVIOR_SET_USER_VISIBLE_HINT:I = 0x0
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+.end field
+
 .field private static final DEBUG:Z = false
 
 .field private static final TAG:Ljava/lang/String; = "FragmentStatePagerAdapt"
 
 
 # instance fields
+.field private final mBehavior:I
+
 .field private mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
 .field private mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+
+.field private mExecutingFinishUpdate:Z
 
 .field private final mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
@@ -39,148 +55,196 @@
 
 # direct methods
 .method public constructor <init>(Landroidx/fragment/app/FragmentManager;)V
-    .locals 2
-    .param p1, "fm"    # Landroidx/fragment/app/FragmentManager;
+    .locals 1
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
 
-    .line 77
-    invoke-direct {p0}, Landroidx/viewpager/widget/PagerAdapter;-><init>()V
-
-    .line 71
     const/4 v0, 0x0
 
+    .line 129
+    invoke-direct {p0, p1, v0}, Landroidx/fragment/app/FragmentStatePagerAdapter;-><init>(Landroidx/fragment/app/FragmentManager;I)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroidx/fragment/app/FragmentManager;I)V
+    .locals 2
+
+    .line 145
+    invoke-direct {p0}, Landroidx/viewpager/widget/PagerAdapter;-><init>()V
+
+    const/4 v0, 0x0
+
+    .line 107
     iput-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    .line 73
+    .line 109
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    .line 74
+    .line 110
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
-    .line 75
+    .line 111
     iput-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
 
-    .line 78
+    .line 146
     iput-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 79
+    .line 147
+    iput p2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mBehavior:I
+
     return-void
 .end method
 
 
 # virtual methods
 .method public destroyItem(Landroid/view/ViewGroup;ILjava/lang/Object;)V
-    .locals 4
-    .param p1, "container"    # Landroid/view/ViewGroup;
-    .param p2, "position"    # I
-    .param p3, "object"    # Ljava/lang/Object;
+    .locals 2
 
-    .line 133
-    move-object v0, p3
+    .line 213
+    check-cast p3, Landroidx/fragment/app/Fragment;
 
-    check-cast v0, Landroidx/fragment/app/Fragment;
+    .line 215
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    .line 135
-    .local v0, "fragment":Landroidx/fragment/app/Fragment;
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+    if-nez p1, :cond_0
 
-    if-nez v1, :cond_0
+    .line 216
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 136
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
 
-    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
+    move-result-object p1
 
-    move-result-object v1
+    iput-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    iput-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
-
-    .line 140
+    .line 220
     :cond_0
     :goto_0
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
 
-    move-result v1
+    move-result p1
 
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    if-gt v1, p2, :cond_1
+    if-gt p1, p2, :cond_1
 
-    .line 141
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
+    .line 221
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_0
 
-    .line 143
+    .line 223
     :cond_1
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->isAdded()Z
+    invoke-virtual {p3}, Landroidx/fragment/app/Fragment;->isAdded()Z
 
-    move-result v3
+    move-result v1
 
-    if-eqz v3, :cond_2
+    if-eqz v1, :cond_2
 
-    iget-object v3, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+    .line 224
+    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 144
-    invoke-virtual {v3, v0}, Landroidx/fragment/app/FragmentManager;->saveFragmentInstanceState(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/Fragment$SavedState;
+    invoke-virtual {v1, p3}, Landroidx/fragment/app/FragmentManager;->saveFragmentInstanceState(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/Fragment$SavedState;
 
-    move-result-object v3
+    move-result-object v1
 
     goto :goto_1
 
     :cond_2
-    move-object v3, v2
+    move-object v1, v0
 
-    .line 143
+    .line 223
     :goto_1
-    invoke-virtual {v1, p2, v3}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p1, p2, v1}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 145
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
+    .line 225
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
-    invoke-virtual {v1, p2, v2}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p1, p2, v0}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 147
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+    .line 227
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    invoke-virtual {v1, v0}, Landroidx/fragment/app/FragmentTransaction;->remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+    invoke-virtual {p1, p3}, Landroidx/fragment/app/FragmentTransaction;->remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
 
-    .line 148
+    .line 228
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+
+    invoke-virtual {p3, p1}, Landroidx/fragment/app/Fragment;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    .line 229
+    iput-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+
+    :cond_3
     return-void
 .end method
 
 .method public finishUpdate(Landroid/view/ViewGroup;)V
-    .locals 1
-    .param p1, "container"    # Landroid/view/ViewGroup;
+    .locals 2
 
-    .line 167
-    iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+    .line 265
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_1
 
-    .line 168
-    invoke-virtual {v0}, Landroidx/fragment/app/FragmentTransaction;->commitNowAllowingStateLoss()V
+    .line 271
+    iget-boolean v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mExecutingFinishUpdate:Z
 
-    .line 169
-    const/4 v0, 0x0
+    if-nez v0, :cond_0
 
-    iput-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+    const/4 v0, 0x1
 
-    .line 171
+    const/4 v1, 0x0
+
+    .line 273
+    :try_start_0
+    iput-boolean v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mExecutingFinishUpdate:Z
+
+    .line 274
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentTransaction;->commitNowAllowingStateLoss()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 276
+    iput-boolean v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mExecutingFinishUpdate:Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    iput-boolean v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mExecutingFinishUpdate:Z
+
+    .line 277
+    throw p1
+
     :cond_0
+    :goto_0
+    const/4 p1, 0x0
+
+    .line 279
+    iput-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    :cond_1
     return-void
 .end method
 
@@ -189,10 +253,8 @@
 
 .method public instantiateItem(Landroid/view/ViewGroup;I)Ljava/lang/Object;
     .locals 3
-    .param p1, "container"    # Landroid/view/ViewGroup;
-    .param p2, "position"    # I
 
-    .line 101
+    .line 172
     iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -201,7 +263,7 @@
 
     if-le v0, p2, :cond_0
 
-    .line 102
+    .line 173
     iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -210,21 +272,17 @@
 
     check-cast v0, Landroidx/fragment/app/Fragment;
 
-    .line 103
-    .local v0, "f":Landroidx/fragment/app/Fragment;
     if-eqz v0, :cond_0
 
-    .line 104
     return-object v0
 
-    .line 108
-    .end local v0    # "f":Landroidx/fragment/app/Fragment;
+    .line 179
     :cond_0
     iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
     if-nez v0, :cond_1
 
-    .line 109
+    .line 180
     iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
     invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
@@ -233,14 +291,13 @@
 
     iput-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    .line 112
+    .line 183
     :cond_1
     invoke-virtual {p0, p2}, Landroidx/fragment/app/FragmentStatePagerAdapter;->getItem(I)Landroidx/fragment/app/Fragment;
 
     move-result-object v0
 
-    .line 114
-    .local v0, "fragment":Landroidx/fragment/app/Fragment;
+    .line 185
     iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
@@ -249,7 +306,7 @@
 
     if-le v1, p2, :cond_2
 
-    .line 115
+    .line 186
     iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -258,15 +315,12 @@
 
     check-cast v1, Landroidx/fragment/app/Fragment$SavedState;
 
-    .line 116
-    .local v1, "fss":Landroidx/fragment/app/Fragment$SavedState;
     if-eqz v1, :cond_2
 
-    .line 117
+    .line 188
     invoke-virtual {v0, v1}, Landroidx/fragment/app/Fragment;->setInitialSavedState(Landroidx/fragment/app/Fragment$SavedState;)V
 
-    .line 120
-    .end local v1    # "fss":Landroidx/fragment/app/Fragment$SavedState;
+    .line 191
     :cond_2
     :goto_0
     iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
@@ -277,7 +331,7 @@
 
     if-gt v1, p2, :cond_3
 
-    .line 121
+    .line 192
     iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
     const/4 v2, 0x0
@@ -286,244 +340,232 @@
 
     goto :goto_0
 
-    .line 123
     :cond_3
     const/4 v1, 0x0
 
+    .line 194
     invoke-virtual {v0, v1}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
 
-    .line 124
+    .line 195
+    iget v2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mBehavior:I
+
+    if-nez v2, :cond_4
+
+    .line 196
     invoke-virtual {v0, v1}, Landroidx/fragment/app/Fragment;->setUserVisibleHint(Z)V
 
-    .line 125
+    .line 199
+    :cond_4
     iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p2, v0}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 126
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+    .line 200
+    iget-object p2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getId()I
 
-    move-result v2
+    move-result p1
 
-    invoke-virtual {v1, v2, v0}, Landroidx/fragment/app/FragmentTransaction;->add(ILandroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+    invoke-virtual {p2, p1, v0}, Landroidx/fragment/app/FragmentTransaction;->add(ILandroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
 
-    .line 128
+    .line 202
+    iget p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mBehavior:I
+
+    const/4 p2, 0x1
+
+    if-ne p1, p2, :cond_5
+
+    .line 203
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    sget-object p2, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
+
+    invoke-virtual {p1, v0, p2}, Landroidx/fragment/app/FragmentTransaction;->setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)Landroidx/fragment/app/FragmentTransaction;
+
+    :cond_5
     return-object v0
 .end method
 
 .method public isViewFromObject(Landroid/view/View;Ljava/lang/Object;)Z
-    .locals 1
-    .param p1, "view"    # Landroid/view/View;
-    .param p2, "object"    # Ljava/lang/Object;
+    .locals 0
 
-    .line 175
-    move-object v0, p2
+    .line 285
+    check-cast p2, Landroidx/fragment/app/Fragment;
 
-    check-cast v0, Landroidx/fragment/app/Fragment;
+    invoke-virtual {p2}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
 
-    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
+    move-result-object p2
 
-    move-result-object v0
+    if-ne p2, p1, :cond_0
 
-    if-ne v0, p1, :cond_0
+    const/4 p1, 0x1
 
-    const/4 v0, 0x1
-
-    goto :goto_0
+    return p1
 
     :cond_0
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    :goto_0
-    return v0
+    return p1
 .end method
 
 .method public restoreState(Landroid/os/Parcelable;Ljava/lang/ClassLoader;)V
-    .locals 9
-    .param p1, "state"    # Landroid/os/Parcelable;
-    .param p2, "loader"    # Ljava/lang/ClassLoader;
+    .locals 5
 
-    .line 202
     if-eqz p1, :cond_4
 
-    .line 203
-    move-object v0, p1
+    .line 315
+    check-cast p1, Landroid/os/Bundle;
 
-    check-cast v0, Landroid/os/Bundle;
+    .line 316
+    invoke-virtual {p1, p2}, Landroid/os/Bundle;->setClassLoader(Ljava/lang/ClassLoader;)V
 
-    .line 204
-    .local v0, "bundle":Landroid/os/Bundle;
-    invoke-virtual {v0, p2}, Landroid/os/Bundle;->setClassLoader(Ljava/lang/ClassLoader;)V
+    .line 317
+    const-string p2, "states"
 
-    .line 205
-    const-string v1, "states"
+    invoke-virtual {p1, p2}, Landroid/os/Bundle;->getParcelableArray(Ljava/lang/String;)[Landroid/os/Parcelable;
 
-    invoke-virtual {v0, v1}, Landroid/os/Bundle;->getParcelableArray(Ljava/lang/String;)[Landroid/os/Parcelable;
+    move-result-object p2
 
-    move-result-object v1
+    .line 318
+    iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    .line 206
-    .local v1, "fss":[Landroid/os/Parcelable;
+    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
+
+    .line 319
+    iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
+
+    const/4 v0, 0x0
+
+    if-eqz p2, :cond_0
+
+    move v1, v0
+
+    .line 321
+    :goto_0
+    array-length v2, p2
+
+    if-ge v1, v2, :cond_0
+
+    .line 322
     iget-object v2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
+    aget-object v3, p2, v1
 
-    .line 207
-    iget-object v2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
+    check-cast v3, Landroidx/fragment/app/Fragment$SavedState;
 
-    invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 208
-    if-eqz v1, :cond_0
-
-    .line 209
-    const/4 v2, 0x0
-
-    .local v2, "i":I
-    :goto_0
-    array-length v3, v1
-
-    if-ge v2, v3, :cond_0
-
-    .line 210
-    iget-object v3, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
-
-    aget-object v4, v1, v2
-
-    check-cast v4, Landroidx/fragment/app/Fragment$SavedState;
-
-    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 209
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 213
-    .end local v2    # "i":I
+    .line 325
     :cond_0
-    invoke-virtual {v0}, Landroid/os/Bundle;->keySet()Ljava/util/Set;
+    invoke-virtual {p1}, Landroid/os/Bundle;->keySet()Ljava/util/Set;
+
+    move-result-object p2
+
+    .line 326
+    invoke-interface {p2}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p2
+
+    :cond_1
+    :goto_1
+    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    .line 327
+    const-string v2, "f"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    const/4 v2, 0x1
+
+    .line 328
+    invoke-virtual {v1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 214
-    .local v2, "keys":Ljava/lang/Iterable;, "Ljava/lang/Iterable<Ljava/lang/String;>;"
-    invoke-interface {v2}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v2
+
+    .line 329
+    iget-object v3, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, p1, v1}, Landroidx/fragment/app/FragmentManager;->getFragment(Landroid/os/Bundle;Ljava/lang/String;)Landroidx/fragment/app/Fragment;
 
     move-result-object v3
 
-    :goto_1
-    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+    if-eqz v3, :cond_3
 
-    move-result v4
-
-    if-eqz v4, :cond_4
-
-    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/String;
-
-    .line 215
-    .local v4, "key":Ljava/lang/String;
-    const-string v5, "f"
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_3
-
-    .line 216
-    const/4 v5, 0x1
-
-    invoke-virtual {v4, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-static {v5}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v5
-
-    .line 217
-    .local v5, "index":I
-    iget-object v6, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
-
-    invoke-virtual {v6, v0, v4}, Landroidx/fragment/app/FragmentManager;->getFragment(Landroid/os/Bundle;Ljava/lang/String;)Landroidx/fragment/app/Fragment;
-
-    move-result-object v6
-
-    .line 218
-    .local v6, "f":Landroidx/fragment/app/Fragment;
-    if-eqz v6, :cond_2
-
-    .line 219
+    .line 331
     :goto_2
-    iget-object v7, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
+    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
-    invoke-virtual {v7}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    move-result v7
+    move-result v1
 
-    if-gt v7, v5, :cond_1
+    if-gt v1, v2, :cond_2
 
-    .line 220
-    iget-object v7, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
+    .line 332
+    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
-    const/4 v8, 0x0
+    const/4 v4, 0x0
 
-    invoke-virtual {v7, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v1, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_2
 
-    .line 222
-    :cond_1
-    const/4 v7, 0x0
-
-    invoke-virtual {v6, v7}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
-
-    .line 223
-    iget-object v7, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
-
-    invoke-virtual {v7, v5, v6}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_3
-
-    .line 225
+    .line 334
     :cond_2
-    new-instance v7, Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v0}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
 
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+    .line 335
+    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
-    const-string v8, "Bad fragment at key "
+    invoke-virtual {v1, v2, v3}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v7
-
-    const-string v8, "FragmentStatePagerAdapt"
-
-    invoke-static {v8, v7}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 228
-    .end local v4    # "key":Ljava/lang/String;
-    .end local v5    # "index":I
-    .end local v6    # "f":Landroidx/fragment/app/Fragment;
-    :cond_3
-    :goto_3
     goto :goto_1
 
-    .line 230
-    .end local v0    # "bundle":Landroid/os/Bundle;
-    .end local v1    # "fss":[Landroid/os/Parcelable;
-    .end local v2    # "keys":Ljava/lang/Iterable;, "Ljava/lang/Iterable<Ljava/lang/String;>;"
+    .line 337
+    :cond_3
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "Bad fragment at key "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "FragmentStatePagerAdapt"
+
+    invoke-static {v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_1
+
     :cond_4
     return-void
 .end method
@@ -531,27 +573,21 @@
 .method public saveState()Landroid/os/Parcelable;
     .locals 5
 
-    .line 180
-    const/4 v0, 0x0
+    .line 292
+    iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
-    .line 181
-    .local v0, "state":Landroid/os/Bundle;
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    move-result v0
 
-    move-result v1
+    if-lez v0, :cond_0
 
-    if-lez v1, :cond_0
+    .line 293
+    new-instance v0, Landroid/os/Bundle;
 
-    .line 182
-    new-instance v1, Landroid/os/Bundle;
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
-
-    move-object v0, v1
-
-    .line 183
+    .line 294
     iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
@@ -560,24 +596,26 @@
 
     new-array v1, v1, [Landroidx/fragment/app/Fragment$SavedState;
 
-    .line 184
-    .local v1, "fss":[Landroidx/fragment/app/Fragment$SavedState;
+    .line 295
     iget-object v2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mSavedState:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 
-    .line 185
+    .line 296
     const-string v2, "states"
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Bundle;->putParcelableArray(Ljava/lang/String;[Landroid/os/Parcelable;)V
 
-    .line 187
-    .end local v1    # "fss":[Landroidx/fragment/app/Fragment$SavedState;
+    goto :goto_0
+
     :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
     const/4 v1, 0x0
 
-    .local v1, "i":I
-    :goto_0
+    .line 298
+    :goto_1
     iget-object v2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
@@ -586,7 +624,7 @@
 
     if-ge v1, v2, :cond_3
 
-    .line 188
+    .line 299
     iget-object v2, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragments:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -595,35 +633,29 @@
 
     check-cast v2, Landroidx/fragment/app/Fragment;
 
-    .line 189
-    .local v2, "f":Landroidx/fragment/app/Fragment;
     if-eqz v2, :cond_2
 
+    .line 300
     invoke-virtual {v2}, Landroidx/fragment/app/Fragment;->isAdded()Z
 
     move-result v3
 
     if-eqz v3, :cond_2
 
-    .line 190
     if-nez v0, :cond_1
 
-    .line 191
-    new-instance v3, Landroid/os/Bundle;
+    .line 302
+    new-instance v0, Landroid/os/Bundle;
 
-    invoke-direct {v3}, Landroid/os/Bundle;-><init>()V
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    move-object v0, v3
-
-    .line 193
+    .line 304
     :cond_1
     new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v4, "f"
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -631,112 +663,158 @@
 
     move-result-object v3
 
-    .line 194
-    .local v3, "key":Ljava/lang/String;
+    .line 305
     iget-object v4, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
     invoke-virtual {v4, v0, v3, v2}, Landroidx/fragment/app/FragmentManager;->putFragment(Landroid/os/Bundle;Ljava/lang/String;Landroidx/fragment/app/Fragment;)V
 
-    .line 187
-    .end local v2    # "f":Landroidx/fragment/app/Fragment;
-    .end local v3    # "key":Ljava/lang/String;
     :cond_2
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_0
+    goto :goto_1
 
-    .line 197
-    .end local v1    # "i":I
     :cond_3
     return-object v0
 .end method
 
 .method public setPrimaryItem(Landroid/view/ViewGroup;ILjava/lang/Object;)V
-    .locals 3
-    .param p1, "container"    # Landroid/view/ViewGroup;
-    .param p2, "position"    # I
-    .param p3, "object"    # Ljava/lang/Object;
+    .locals 2
 
-    .line 153
-    move-object v0, p3
+    .line 236
+    check-cast p3, Landroidx/fragment/app/Fragment;
 
-    check-cast v0, Landroidx/fragment/app/Fragment;
+    .line 237
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
 
-    .line 154
-    .local v0, "fragment":Landroidx/fragment/app/Fragment;
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+    if-eq p3, p1, :cond_5
 
-    if-eq v0, v1, :cond_1
+    const/4 p2, 0x1
 
-    .line 155
-    if-eqz v1, :cond_0
+    if-eqz p1, :cond_2
 
-    .line 156
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {v1, v2}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
+    .line 239
+    invoke-virtual {p1, v0}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
 
-    .line 157
-    iget-object v1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+    .line 240
+    iget p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mBehavior:I
 
-    invoke-virtual {v1, v2}, Landroidx/fragment/app/Fragment;->setUserVisibleHint(Z)V
+    if-ne p1, p2, :cond_1
 
-    .line 159
+    .line 241
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    if-nez p1, :cond_0
+
+    .line 242
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    .line 244
     :cond_0
-    const/4 v1, 0x1
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
 
-    invoke-virtual {v0, v1}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
+    iget-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
 
-    .line 160
-    invoke-virtual {v0, v1}, Landroidx/fragment/app/Fragment;->setUserVisibleHint(Z)V
+    sget-object v1, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 161
-    iput-object v0, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+    invoke-virtual {p1, v0, v1}, Landroidx/fragment/app/FragmentTransaction;->setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)Landroidx/fragment/app/FragmentTransaction;
 
-    .line 163
+    goto :goto_0
+
+    .line 246
     :cond_1
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+
+    invoke-virtual {p1, v0}, Landroidx/fragment/app/Fragment;->setUserVisibleHint(Z)V
+
+    .line 249
+    :cond_2
+    :goto_0
+    invoke-virtual {p3, p2}, Landroidx/fragment/app/Fragment;->setMenuVisibility(Z)V
+
+    .line 250
+    iget p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mBehavior:I
+
+    if-ne p1, p2, :cond_4
+
+    .line 251
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    if-nez p1, :cond_3
+
+    .line 252
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    .line 254
+    :cond_3
+    iget-object p1, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurTransaction:Landroidx/fragment/app/FragmentTransaction;
+
+    sget-object p2, Landroidx/lifecycle/Lifecycle$State;->RESUMED:Landroidx/lifecycle/Lifecycle$State;
+
+    invoke-virtual {p1, p3, p2}, Landroidx/fragment/app/FragmentTransaction;->setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)Landroidx/fragment/app/FragmentTransaction;
+
+    goto :goto_1
+
+    .line 256
+    :cond_4
+    invoke-virtual {p3, p2}, Landroidx/fragment/app/Fragment;->setUserVisibleHint(Z)V
+
+    .line 259
+    :goto_1
+    iput-object p3, p0, Landroidx/fragment/app/FragmentStatePagerAdapter;->mCurrentPrimaryItem:Landroidx/fragment/app/Fragment;
+
+    :cond_5
     return-void
 .end method
 
 .method public startUpdate(Landroid/view/ViewGroup;)V
-    .locals 3
-    .param p1, "container"    # Landroid/view/ViewGroup;
+    .locals 2
 
-    .line 88
+    .line 158
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getId()I
 
-    move-result v0
+    move-result p1
 
-    const/4 v1, -0x1
+    const/4 v0, -0x1
 
-    if-eq v0, v1, :cond_0
+    if-eq p1, v0, :cond_0
 
-    .line 92
     return-void
 
-    .line 89
+    .line 159
     :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "ViewPager with adapter "
 
-    const-string v2, "ViewPager with adapter "
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    const-string v1, " requires a view id"
 
-    const-string v2, " requires a view id"
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
 
-    move-result-object v1
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v0
+    throw p1
 .end method

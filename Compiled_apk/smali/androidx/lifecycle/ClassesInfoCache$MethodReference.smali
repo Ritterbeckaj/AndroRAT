@@ -1,4 +1,4 @@
-.class Landroidx/lifecycle/ClassesInfoCache$MethodReference;
+.class final Landroidx/lifecycle/ClassesInfoCache$MethodReference;
 .super Ljava/lang/Object;
 .source "ClassesInfoCache.java"
 
@@ -9,8 +9,11 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x8
+    accessFlags = 0x18
     name = "MethodReference"
+.end annotation
+
+.annotation runtime Ljava/lang/Deprecated;
 .end annotation
 
 
@@ -22,113 +25,85 @@
 
 # direct methods
 .method constructor <init>(ILjava/lang/reflect/Method;)V
-    .locals 2
-    .param p1, "callType"    # I
-    .param p2, "method"    # Ljava/lang/reflect/Method;
+    .locals 0
 
-    .line 204
+    .line 211
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 205
+    .line 212
     iput p1, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
 
-    .line 206
+    .line 213
     iput-object p2, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
 
-    .line 207
-    iget-object v0, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
+    const/4 p1, 0x1
 
-    const/4 v1, 0x1
+    .line 214
+    invoke-virtual {p2, p1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    invoke-virtual {v0, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
-
-    .line 208
     return-void
 .end method
 
 
 # virtual methods
 .method public equals(Ljava/lang/Object;)Z
-    .locals 5
-    .param p1, "o"    # Ljava/lang/Object;
+    .locals 4
 
-    .line 233
     const/4 v0, 0x1
 
     if-ne p0, p1, :cond_0
 
-    .line 234
     return v0
 
-    .line 236
+    .line 243
     :cond_0
-    const/4 v1, 0x0
+    instance-of v1, p1, Landroidx/lifecycle/ClassesInfoCache$MethodReference;
 
-    if-eqz p1, :cond_3
+    const/4 v2, 0x0
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    if-nez v1, :cond_1
 
-    move-result-object v2
+    return v2
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v3
-
-    if-eq v2, v3, :cond_1
-
-    goto :goto_1
-
-    .line 240
+    .line 247
     :cond_1
-    move-object v2, p1
+    check-cast p1, Landroidx/lifecycle/ClassesInfoCache$MethodReference;
 
-    check-cast v2, Landroidx/lifecycle/ClassesInfoCache$MethodReference;
+    .line 248
+    iget v1, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
 
-    .line 241
-    .local v2, "that":Landroidx/lifecycle/ClassesInfoCache$MethodReference;
-    iget v3, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
+    iget v3, p1, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
 
-    iget v4, v2, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
+    if-ne v1, v3, :cond_2
 
-    if-ne v3, v4, :cond_2
+    iget-object v1, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
 
-    iget-object v3, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
+    invoke-virtual {v1}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
-    invoke-virtual {v3}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v3
+    iget-object p1, p1, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
 
-    iget-object v4, v2, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
+    invoke-virtual {p1}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
-    invoke-virtual {v4}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
+    move-result-object p1
 
-    move-result-object v4
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result p1
 
-    move-result v3
+    if-eqz p1, :cond_2
 
-    if-eqz v3, :cond_2
-
-    goto :goto_0
+    return v0
 
     :cond_2
-    const/4 v0, 0x0
-
-    :goto_0
-    return v0
-
-    .line 237
-    .end local v2    # "that":Landroidx/lifecycle/ClassesInfoCache$MethodReference;
-    :cond_3
-    :goto_1
-    return v1
+    return v2
 .end method
 
 .method public hashCode()I
     .locals 2
 
-    .line 246
+    .line 253
     iget v0, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
 
     mul-int/lit8 v0, v0, 0x1f
@@ -150,11 +125,8 @@
 
 .method invokeCallback(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;Ljava/lang/Object;)V
     .locals 4
-    .param p1, "source"    # Landroidx/lifecycle/LifecycleOwner;
-    .param p2, "event"    # Landroidx/lifecycle/Lifecycle$Event;
-    .param p3, "target"    # Ljava/lang/Object;
 
-    .line 213
+    .line 220
     :try_start_0
     iget v0, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mCallType:I
 
@@ -170,9 +142,9 @@
 
     if-eq v0, v3, :cond_0
 
-    goto :goto_0
+    return-void
 
-    .line 221
+    .line 228
     :cond_0
     iget-object v0, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
 
@@ -184,70 +156,56 @@
 
     invoke-virtual {v0, p3, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_0
+    return-void
 
-    .line 218
+    .line 225
     :cond_1
-    iget-object v0, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
+    iget-object p2, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
 
-    new-array v2, v2, [Ljava/lang/Object;
+    new-array v0, v2, [Ljava/lang/Object;
 
-    aput-object p1, v2, v1
+    aput-object p1, v0, v1
 
-    invoke-virtual {v0, p3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p2, p3, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 219
-    goto :goto_0
+    return-void
 
-    .line 215
+    .line 222
     :cond_2
-    iget-object v0, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
+    iget-object p1, p0, Landroidx/lifecycle/ClassesInfoCache$MethodReference;->mMethod:Ljava/lang/reflect/Method;
 
-    new-array v1, v1, [Ljava/lang/Object;
+    new-array p2, v1, [Ljava/lang/Object;
 
-    invoke-virtual {v0, p3, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p1, p3, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 216
-    nop
-
-    .line 228
-    :goto_0
-    nop
-
-    .line 229
     return-void
 
-    .line 226
     :catch_0
-    move-exception v0
+    move-exception p1
 
-    .line 227
-    .local v0, "e":Ljava/lang/IllegalAccessException;
-    new-instance v1, Ljava/lang/RuntimeException;
+    .line 234
+    new-instance p2, Ljava/lang/RuntimeException;
 
-    invoke-direct {v1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
+    invoke-direct {p2, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
 
-    throw v1
+    throw p2
 
-    .line 224
-    .end local v0    # "e":Ljava/lang/IllegalAccessException;
     :catch_1
-    move-exception v0
+    move-exception p1
 
-    .line 225
-    .local v0, "e":Ljava/lang/reflect/InvocationTargetException;
-    new-instance v1, Ljava/lang/RuntimeException;
+    .line 232
+    new-instance p2, Ljava/lang/RuntimeException;
 
-    invoke-virtual {v0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
+    const-string p3, "Failed to call observer method"
 
-    move-result-object v2
+    invoke-virtual {p1}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
 
-    const-string v3, "Failed to call observer method"
+    move-result-object p1
 
-    invoke-direct {v1, v3, v2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-direct {p2, p3, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    throw v1
+    throw p2
 .end method

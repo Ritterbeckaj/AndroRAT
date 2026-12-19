@@ -20,7 +20,6 @@
 
 .method public executeOnMainThread(Ljava/lang/Runnable;)V
     .locals 1
-    .param p1, "runnable"    # Ljava/lang/Runnable;
 
     .line 54
     invoke-virtual {p0}, Landroidx/arch/core/executor/TaskExecutor;->isMainThread()Z
@@ -32,14 +31,12 @@
     .line 55
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    goto :goto_0
+    return-void
 
     .line 57
     :cond_0
     invoke-virtual {p0, p1}, Landroidx/arch/core/executor/TaskExecutor;->postToMainThread(Ljava/lang/Runnable;)V
 
-    .line 59
-    :goto_0
     return-void
 .end method
 

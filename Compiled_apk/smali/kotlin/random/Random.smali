@@ -6,23 +6,17 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lkotlin/random/Random$Companion;,
         Lkotlin/random/Random$Default;
     }
 .end annotation
 
 .annotation system Ldalvik/annotation/SourceDebugExtension;
-    value = "SMAP\nRandom.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Random.kt\nkotlin/random/Random\n*L\n1#1,353:1\n*E\n"
+    value = "SMAP\nRandom.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Random.kt\nkotlin/random/Random\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,383:1\n1#2:384\n*E\n"
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
-        "\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0002\n\u0002\u0010\u0008\n\u0002\u0008\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0012\n\u0002\u0008\u0005\n\u0002\u0010\u0006\n\u0002\u0008\u0003\n\u0002\u0010\u0007\n\u0002\u0008\u0002\n\u0002\u0010\t\n\u0002\u0008\u0003\u0008\'\u0018\u0000 \u00182\u00020\u0001:\u0002\u0017\u0018B\u0005\u00a2\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0004H&J\u0008\u0010\u0006\u001a\u00020\u0007H\u0016J\u0010\u0010\u0008\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\tH\u0016J$\u0010\u0008\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00042\u0008\u0008\u0002\u0010\u000c\u001a\u00020\u0004H\u0016J\u0010\u0010\u0008\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\u0004H\u0016J\u0008\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000fH\u0016J\u0018\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000fH\u0016J\u0008\u0010\u0012\u001a\u00020\u0013H\u0016J\u0008\u0010\u0014\u001a\u00020\u0004H\u0016J\u0010\u0010\u0014\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u0004H\u0016J\u0018\u0010\u0014\u001a\u00020\u00042\u0006\u0010\u0011\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u0004H\u0016J\u0008\u0010\u0015\u001a\u00020\u0016H\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0010\u001a\u00020\u0016H\u0016J\u0018\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u00162\u0006\u0010\u0010\u001a\u00020\u0016H\u0016\u00a8\u0006\u0019"
+        "\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0002\n\u0002\u0010\u0008\n\u0002\u0008\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0012\n\u0002\u0008\u0005\n\u0002\u0010\u0006\n\u0002\u0008\u0003\n\u0002\u0010\u0007\n\u0002\u0008\u0002\n\u0002\u0010\t\n\u0002\u0008\u0002\u0008\'\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\u0005\u00a2\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0004H&J\u0008\u0010\u0006\u001a\u00020\u0007H\u0016J\u0010\u0010\u0008\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\tH\u0016J$\u0010\u0008\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00042\u0008\u0008\u0002\u0010\u000c\u001a\u00020\u0004H\u0016J\u0010\u0010\u0008\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\u0004H\u0016J\u0008\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000fH\u0016J\u0018\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000fH\u0016J\u0008\u0010\u0012\u001a\u00020\u0013H\u0016J\u0008\u0010\u0014\u001a\u00020\u0004H\u0016J\u0010\u0010\u0014\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u0004H\u0016J\u0018\u0010\u0014\u001a\u00020\u00042\u0006\u0010\u0011\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u0004H\u0016J\u0008\u0010\u0015\u001a\u00020\u0016H\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0010\u001a\u00020\u0016H\u0016J\u0018\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u00162\u0006\u0010\u0010\u001a\u00020\u0016H\u0016\u00a8\u0006\u0018"
     }
     d2 = {
         "Lkotlin/random/Random;",
@@ -48,22 +42,20 @@
         "nextInt",
         "nextLong",
         "",
-        "Companion",
         "Default",
         "kotlin-stdlib"
     }
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
 # static fields
-.field public static final Companion:Lkotlin/random/Random$Companion;
-
 .field public static final Default:Lkotlin/random/Random$Default;
 
 .field private static final defaultRandom:Lkotlin/random/Random;
@@ -81,7 +73,7 @@
 
     sput-object v0, Lkotlin/random/Random;->Default:Lkotlin/random/Random$Default;
 
-    .line 242
+    .line 271
     sget-object v0, Lkotlin/internal/PlatformImplementationsKt;->IMPLEMENTATIONS:Lkotlin/internal/PlatformImplementations;
 
     invoke-virtual {v0}, Lkotlin/internal/PlatformImplementations;->defaultPlatformRandom()Lkotlin/random/Random;
@@ -90,18 +82,13 @@
 
     sput-object v0, Lkotlin/random/Random;->defaultRandom:Lkotlin/random/Random;
 
-    .line 268
-    sget-object v0, Lkotlin/random/Random$Companion;->INSTANCE:Lkotlin/random/Random$Companion;
-
-    sput-object v0, Lkotlin/random/Random;->Companion:Lkotlin/random/Random$Companion;
-
     return-void
 .end method
 
 .method public constructor <init>()V
     .locals 0
 
-    .line 20
+    .line 19
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -110,7 +97,7 @@
 .method public static final synthetic access$getDefaultRandom$cp()Lkotlin/random/Random;
     .locals 1
 
-    .line 20
+    .line 19
     sget-object v0, Lkotlin/random/Random;->defaultRandom:Lkotlin/random/Random;
 
     return-object v0
@@ -125,7 +112,6 @@
 
     if-eqz p5, :cond_0
 
-    .line 195
     const/4 p2, 0x0
 
     :cond_0
@@ -133,6 +119,7 @@
 
     if-eqz p4, :cond_1
 
+    .line 221
     array-length p3, p1
 
     :cond_1
@@ -142,7 +129,6 @@
 
     return-object p0
 
-    .line 0
     :cond_2
     new-instance p0, Ljava/lang/UnsupportedOperationException;
 
@@ -161,343 +147,256 @@
 .method public nextBoolean()Z
     .locals 2
 
-    .line 147
     const/4 v0, 0x1
 
+    .line 163
     invoke-virtual {p0, v0}, Lkotlin/random/Random;->nextBits(I)I
 
     move-result v1
 
     if-eqz v1, :cond_0
 
-    goto :goto_0
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
 .method public nextBytes(I)[B
-    .locals 1
-    .param p1, "size"    # I
+    .locals 0
 
-    .line 230
-    new-array v0, p1, [B
+    .line 260
+    new-array p1, p1, [B
 
-    invoke-virtual {p0, v0}, Lkotlin/random/Random;->nextBytes([B)[B
+    invoke-virtual {p0, p1}, Lkotlin/random/Random;->nextBytes([B)[B
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public nextBytes([B)[B
     .locals 2
-    .param p1, "array"    # [B
 
     const-string v0, "array"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 225
-    array-length v0, p1
+    const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    .line 253
+    array-length v1, p1
 
-    invoke-virtual {p0, p1, v1, v0}, Lkotlin/random/Random;->nextBytes([BII)[B
+    invoke-virtual {p0, p1, v0, v1}, Lkotlin/random/Random;->nextBytes([BII)[B
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public nextBytes([BII)[B
-    .locals 10
-    .param p1, "array"    # [B
-    .param p2, "fromIndex"    # I
-    .param p3, "toIndex"    # I
+    .locals 6
 
     const-string v0, "array"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 196
-    array-length v0, p1
+    .line 222
+    new-instance v0, Lkotlin/ranges/IntRange;
 
-    const/4 v1, 0x0
+    array-length v1, p1
 
-    const/4 v2, 0x1
+    const/4 v2, 0x0
 
-    if-gez p2, :cond_0
+    invoke-direct {v0, v2, v1}, Lkotlin/ranges/IntRange;-><init>(II)V
+
+    invoke-virtual {v0, p2}, Lkotlin/ranges/IntRange;->contains(I)Z
+
+    move-result v0
+
+    const-string v1, "fromIndex ("
+
+    if-eqz v0, :cond_3
+
+    new-instance v0, Lkotlin/ranges/IntRange;
+
+    array-length v3, p1
+
+    invoke-direct {v0, v2, v3}, Lkotlin/ranges/IntRange;-><init>(II)V
+
+    invoke-virtual {v0, p3}, Lkotlin/ranges/IntRange;->contains(I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    if-gt p2, p3, :cond_2
+
+    sub-int v0, p3, p2
+
+    .line 225
+    div-int/lit8 v0, v0, 0x4
+
+    move v1, v2
+
+    :goto_0
+    if-ge v1, v0, :cond_0
+
+    .line 229
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
+
+    move-result v3
+
+    int-to-byte v4, v3
+
+    .line 230
+    aput-byte v4, p1, p2
+
+    add-int/lit8 v4, p2, 0x1
+
+    ushr-int/lit8 v5, v3, 0x8
+
+    int-to-byte v5, v5
+
+    .line 231
+    aput-byte v5, p1, v4
+
+    add-int/lit8 v4, p2, 0x2
+
+    ushr-int/lit8 v5, v3, 0x10
+
+    int-to-byte v5, v5
+
+    .line 232
+    aput-byte v5, p1, v4
+
+    add-int/lit8 v4, p2, 0x3
+
+    ushr-int/lit8 v3, v3, 0x18
+
+    int-to-byte v3, v3
+
+    .line 233
+    aput-byte v3, p1, v4
+
+    add-int/lit8 p2, p2, 0x4
+
+    add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
     :cond_0
-    if-lt v0, p2, :cond_2
+    sub-int/2addr p3, p2
 
-    array-length v0, p1
+    mul-int/lit8 v0, p3, 0x8
 
-    if-gez p3, :cond_1
+    .line 238
+    invoke-virtual {p0, v0}, Lkotlin/random/Random;->nextBits(I)I
 
-    goto :goto_0
+    move-result v0
 
-    :cond_1
-    if-lt v0, p3, :cond_2
+    :goto_1
+    if-ge v2, p3, :cond_1
 
-    const/4 v0, 0x1
+    add-int v1, p2, v2
+
+    mul-int/lit8 v3, v2, 0x8
+
+    ushr-int v3, v0, v3
+
+    int-to-byte v3, v3
+
+    .line 240
+    aput-byte v3, p1, v1
+
+    add-int/lit8 v2, v2, 0x1
 
     goto :goto_1
 
-    :cond_2
-    :goto_0
-    const/4 v0, 0x0
-
-    :goto_1
-    const-string v3, "fromIndex ("
-
-    if-eqz v0, :cond_7
-
-    .line 197
-    if-gt p2, p3, :cond_3
-
-    const/4 v0, 0x1
-
-    goto :goto_2
-
-    :cond_3
-    const/4 v0, 0x0
-
-    :goto_2
-    if-eqz v0, :cond_6
-
-    .line 199
-    sub-int v0, p3, p2
-
-    div-int/lit8 v0, v0, 0x4
-
-    .line 201
-    .local v0, "steps":I
-    move v3, p2
-
-    .line 202
-    .local v3, "position":I
-    move v4, v3
-
-    const/4 v3, 0x0
-
-    .end local v3    # "position":I
-    .local v4, "position":I
-    :goto_3
-    if-ge v3, v0, :cond_4
-
-    move v5, v3
-
-    .local v5, "it":I
-    const/4 v6, 0x0
-
-    .line 203
-    .local v6, "$i$a$-repeat-Random$nextBytes$3":I
-    invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
-
-    move-result v7
-
-    .line 204
-    .local v7, "v":I
-    int-to-byte v8, v7
-
-    aput-byte v8, p1, v4
-
-    .line 205
-    add-int/lit8 v8, v4, 0x1
-
-    ushr-int/lit8 v9, v7, 0x8
-
-    int-to-byte v9, v9
-
-    aput-byte v9, p1, v8
-
-    .line 206
-    add-int/lit8 v8, v4, 0x2
-
-    ushr-int/lit8 v9, v7, 0x10
-
-    int-to-byte v9, v9
-
-    aput-byte v9, p1, v8
-
-    .line 207
-    add-int/lit8 v8, v4, 0x3
-
-    ushr-int/lit8 v9, v7, 0x18
-
-    int-to-byte v9, v9
-
-    aput-byte v9, p1, v8
-
-    .line 208
-    add-int/lit8 v4, v4, 0x4
-
-    .line 209
-    .end local v7    # "v":I
-    nop
-
-    .line 202
-    .end local v5    # "it":I
-    .end local v6    # "$i$a$-repeat-Random$nextBytes$3":I
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_3
-
-    .line 211
-    :cond_4
-    sub-int v3, p3, v4
-
-    .line 212
-    .local v3, "remainder":I
-    mul-int/lit8 v5, v3, 0x8
-
-    invoke-virtual {p0, v5}, Lkotlin/random/Random;->nextBits(I)I
-
-    move-result v5
-
-    .line 213
-    .local v5, "vr":I
-    nop
-
-    :goto_4
-    if-ge v1, v3, :cond_5
-
-    .line 214
-    .local v1, "i":I
-    add-int v6, v4, v1
-
-    mul-int/lit8 v7, v1, 0x8
-
-    ushr-int v7, v5, v7
-
-    int-to-byte v7, v7
-
-    aput-byte v7, p1, v6
-
-    .line 213
-    nop
-
-    .end local v1    # "i":I
-    add-int/2addr v1, v2
-
-    goto :goto_4
-
-    .line 217
-    :cond_5
+    :cond_1
     return-object p1
 
-    .line 197
-    .end local v0    # "steps":I
-    .end local v3    # "remainder":I
-    .end local v4    # "position":I
-    .end local v5    # "vr":I
-    :cond_6
-    const/4 v0, 0x0
+    .line 223
+    :cond_2
+    new-instance p1, Ljava/lang/StringBuilder;
 
-    .local v0, "$i$a$-require-Random$nextBytes$2":I
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {p1, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p2, ") must be not greater than toIndex ("
 
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, ") must be not greater than toIndex ("
+    invoke-virtual {p1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p2, ")."
 
-    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, ")."
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object p1
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    new-instance p2, Ljava/lang/IllegalArgumentException;
 
-    move-result-object v0
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    .end local v0    # "$i$a$-require-Random$nextBytes$2":I
-    new-instance v1, Ljava/lang/IllegalArgumentException;
+    move-result-object p1
 
-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    invoke-direct {p2, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    move-result-object v0
+    throw p2
 
-    invoke-direct {v1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    .line 222
+    :cond_3
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    check-cast v1, Ljava/lang/Throwable;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    throw v1
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 196
-    :cond_7
-    const/4 v0, 0x0
+    const-string p2, ") or toIndex ("
 
-    .local v0, "$i$a$-require-Random$nextBytes$1":I
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p2, ") are out of range: 0.."
 
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, ") or toIndex ("
+    array-length p1, p1
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const/16 p1, 0x2e
 
-    const-string v2, ") are out of range: 0.."
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    array-length v2, p1
+    move-result-object p1
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    new-instance p2, Ljava/lang/IllegalArgumentException;
 
-    const/16 v2, 0x2e
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    move-result-object p1
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-direct {p2, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    move-result-object v0
-
-    .end local v0    # "$i$a$-require-Random$nextBytes$1":I
-    new-instance v1, Ljava/lang/IllegalArgumentException;
-
-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-direct {v1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    check-cast v1, Ljava/lang/Throwable;
-
-    goto :goto_6
-
-    :goto_5
-    throw v1
-
-    :goto_6
-    goto :goto_5
+    throw p2
 .end method
 
 .method public nextDouble()D
     .locals 2
 
-    .line 152
     const/16 v0, 0x1a
 
+    .line 170
     invoke-virtual {p0, v0}, Lkotlin/random/Random;->nextBits(I)I
 
     move-result v0
@@ -517,44 +416,35 @@
 
 .method public nextDouble(D)D
     .locals 2
-    .param p1, "until"    # D
 
-    .line 161
     const-wide/16 v0, 0x0
 
+    .line 181
     invoke-virtual {p0, v0, v1, p1, p2}, Lkotlin/random/Random;->nextDouble(DD)D
 
-    move-result-wide v0
+    move-result-wide p1
 
-    return-wide v0
+    return-wide p1
 .end method
 
 .method public nextDouble(DD)D
-    .locals 8
-    .param p1, "from"    # D
-    .param p3, "until"    # D
+    .locals 6
 
-    .line 173
+    .line 195
     invoke-static {p1, p2, p3, p4}, Lkotlin/random/RandomKt;->checkRangeBounds(DD)V
 
-    .line 174
     sub-double v0, p3, p1
 
-    .line 175
-    .local v0, "size":D
+    .line 197
     invoke-static {v0, v1}, Ljava/lang/Double;->isInfinite(D)Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_0
 
     invoke-static {p1, p2}, Ljava/lang/Double;->isInfinite(D)Z
 
     move-result v2
-
-    const/4 v3, 0x1
-
-    const/4 v4, 0x0
 
     if-nez v2, :cond_0
 
@@ -564,120 +454,80 @@
 
     if-nez v2, :cond_0
 
-    const/4 v2, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v2, 0x0
-
-    :goto_0
-    if-eqz v2, :cond_2
-
     invoke-static {p3, p4}, Ljava/lang/Double;->isInfinite(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_0
 
     invoke-static {p3, p4}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-nez v2, :cond_0
 
-    goto :goto_1
+    .line 198
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextDouble()D
+
+    move-result-wide v0
+
+    const/4 v2, 0x2
+
+    int-to-double v2, v2
+
+    div-double v4, p3, v2
+
+    div-double v2, p1, v2
+
+    sub-double/2addr v4, v2
+
+    mul-double/2addr v0, v4
+
+    add-double/2addr p1, v0
+
+    add-double/2addr p1, v0
+
+    goto :goto_0
+
+    .line 201
+    :cond_0
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextDouble()D
+
+    move-result-wide v2
+
+    mul-double/2addr v2, v0
+
+    add-double/2addr p1, v2
+
+    :goto_0
+    cmpl-double v0, p1, p3
+
+    if-ltz v0, :cond_1
+
+    const-wide/high16 p1, -0x10000000000000L    # Double.NEGATIVE_INFINITY
+
+    .line 203
+    invoke-static {p3, p4, p1, p2}, Ljava/lang/Math;->nextAfter(DD)D
+
+    move-result-wide p1
 
     :cond_1
-    const/4 v3, 0x0
-
-    :goto_1
-    if-eqz v3, :cond_2
-
-    .line 176
-    invoke-virtual {p0}, Lkotlin/random/Random;->nextDouble()D
-
-    move-result-wide v2
-
-    const/4 v4, 0x2
-
-    int-to-double v4, v4
-
-    invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
-
-    div-double v6, p3, v4
-
-    invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
-
-    div-double v4, p1, v4
-
-    sub-double/2addr v6, v4
-
-    mul-double v2, v2, v6
-
-    .line 177
-    .local v2, "r1":D
-    add-double v4, p1, v2
-
-    add-double/2addr v4, v2
-
-    .end local v2    # "r1":D
-    goto :goto_2
-
-    .line 179
-    :cond_2
-    invoke-virtual {p0}, Lkotlin/random/Random;->nextDouble()D
-
-    move-result-wide v2
-
-    mul-double v2, v2, v0
-
-    add-double v4, p1, v2
-
-    .line 175
-    :goto_2
-    move-wide v2, v4
-
-    .line 181
-    .local v2, "r":D
-    cmpl-double v4, v2, p3
-
-    if-ltz v4, :cond_3
-
-    sget-object v4, Lkotlin/jvm/internal/DoubleCompanionObject;->INSTANCE:Lkotlin/jvm/internal/DoubleCompanionObject;
-
-    invoke-virtual {v4}, Lkotlin/jvm/internal/DoubleCompanionObject;->getNEGATIVE_INFINITY()D
-
-    move-result-wide v4
-
-    invoke-static {p3, p4, v4, v5}, Ljava/lang/Math;->nextAfter(DD)D
-
-    move-result-wide v4
-
-    goto :goto_3
-
-    :cond_3
-    move-wide v4, v2
-
-    :goto_3
-    return-wide v4
+    return-wide p1
 .end method
 
 .method public nextFloat()F
     .locals 2
 
-    .line 187
     const/16 v0, 0x18
 
+    .line 211
     invoke-virtual {p0, v0}, Lkotlin/random/Random;->nextBits(I)I
 
     move-result v0
 
     int-to-float v0, v0
 
-    const/high16 v1, 0x1000000
-
-    int-to-float v1, v1
+    const/high16 v1, 0x4b800000    # 1.6777216E7f
 
     div-float/2addr v0, v1
 
@@ -687,9 +537,9 @@
 .method public nextInt()I
     .locals 1
 
-    .line 36
     const/16 v0, 0x20
 
+    .line 40
     invoke-virtual {p0, v0}, Lkotlin/random/Random;->nextBits(I)I
 
     move-result v0
@@ -699,138 +549,96 @@
 
 .method public nextInt(I)I
     .locals 1
-    .param p1, "until"    # I
 
-    .line 47
     const/4 v0, 0x0
 
+    .line 53
     invoke-virtual {p0, v0, p1}, Lkotlin/random/Random;->nextInt(II)I
 
-    move-result v0
+    move-result p1
 
-    return v0
+    return p1
 .end method
 
 .method public nextInt(II)I
-    .locals 5
-    .param p1, "from"    # I
-    .param p2, "until"    # I
+    .locals 3
 
-    .line 57
+    .line 65
     invoke-static {p1, p2}, Lkotlin/random/RandomKt;->checkRangeBounds(II)V
 
-    .line 58
     sub-int v0, p2, p1
 
-    .line 59
-    .local v0, "n":I
-    if-gtz v0, :cond_3
+    if-gtz v0, :cond_1
 
     const/high16 v1, -0x80000000
 
     if-ne v0, v1, :cond_0
 
-    goto :goto_2
+    goto :goto_0
 
-    .line 73
+    .line 82
     :cond_0
-    :goto_0
-    nop
-
-    .line 74
     invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
 
-    move-result v1
+    move-result v0
 
-    .line 75
-    .local v1, "rnd":I
-    if-le p1, v1, :cond_1
+    if-gt p1, v0, :cond_0
+
+    if-ge v0, p2, :cond_0
+
+    return v0
+
+    :cond_1
+    :goto_0
+    neg-int p2, v0
+
+    and-int/2addr p2, v0
+
+    if-ne p2, v0, :cond_2
+
+    .line 69
+    invoke-static {v0}, Lkotlin/random/RandomKt;->fastLog2(I)I
+
+    move-result p2
+
+    .line 70
+    invoke-virtual {p0, p2}, Lkotlin/random/Random;->nextBits(I)I
+
+    move-result p2
 
     goto :goto_1
 
-    :cond_1
-    if-le p2, v1, :cond_2
-
-    return v1
-
-    .line 73
-    .end local v1    # "rnd":I
+    .line 74
     :cond_2
-    :goto_1
-    goto :goto_0
-
-    .line 60
-    :cond_3
-    :goto_2
-    neg-int v1, v0
-
-    and-int/2addr v1, v0
-
-    if-ne v1, v0, :cond_4
-
-    .line 61
-    invoke-static {v0}, Lkotlin/random/RandomKt;->fastLog2(I)I
-
-    move-result v1
-
-    .line 62
-    .local v1, "bitCount":I
-    invoke-virtual {p0, v1}, Lkotlin/random/Random;->nextBits(I)I
-
-    move-result v1
-
-    .end local v1    # "bitCount":I
-    goto :goto_3
-
-    .line 64
-    :cond_4
-    const/4 v1, 0x0
-
-    .line 65
-    .local v1, "v":I
-    :cond_5
-    nop
-
-    .line 66
     invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
 
-    move-result v2
+    move-result p2
 
-    ushr-int/lit8 v2, v2, 0x1
+    ushr-int/lit8 p2, p2, 0x1
 
-    .line 67
-    .local v2, "bits":I
-    rem-int v1, v2, v0
+    .line 75
+    rem-int v1, p2, v0
 
-    .line 68
-    sub-int v3, v2, v1
+    sub-int/2addr p2, v1
 
-    add-int/lit8 v4, v0, -0x1
+    add-int/lit8 v2, v0, -0x1
 
-    add-int/2addr v3, v4
+    add-int/2addr p2, v2
 
-    if-ltz v3, :cond_5
+    if-ltz p2, :cond_2
 
-    .line 69
-    .end local v2    # "bits":I
-    nop
+    move p2, v1
 
-    .line 60
-    .end local v1    # "v":I
-    :goto_3
-    nop
+    :goto_1
+    add-int/2addr p1, p2
 
-    .line 71
-    .local v1, "rnd":I
-    add-int v2, p1, v1
-
-    return v2
+    return p1
 .end method
 
 .method public nextLong()J
     .locals 4
 
-    .line 85
+    .line 95
     invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
 
     move-result v0
@@ -854,223 +662,150 @@
 
 .method public nextLong(J)J
     .locals 2
-    .param p1, "until"    # J
 
-    .line 96
     const-wide/16 v0, 0x0
 
+    .line 108
     invoke-virtual {p0, v0, v1, p1, p2}, Lkotlin/random/Random;->nextLong(JJ)J
 
-    move-result-wide v0
+    move-result-wide p1
 
-    return-wide v0
+    return-wide p1
 .end method
 
 .method public nextLong(JJ)J
-    .locals 16
-    .param p1, "from"    # J
-    .param p3, "until"    # J
+    .locals 9
 
-    .line 106
-    move-object/from16 v0, p0
+    .line 120
+    invoke-static {p1, p2, p3, p4}, Lkotlin/random/RandomKt;->checkRangeBounds(JJ)V
 
-    invoke-static/range {p1 .. p4}, Lkotlin/random/RandomKt;->checkRangeBounds(JJ)V
+    sub-long v0, p3, p1
 
-    .line 107
-    sub-long v1, p3, p1
+    const-wide/16 v2, 0x0
 
-    .line 108
-    .local v1, "n":J
-    const-wide/16 v3, 0x0
+    cmp-long v4, v0, v2
 
-    cmp-long v5, v1, v3
+    if-lez v4, :cond_3
 
-    if-lez v5, :cond_4
+    neg-long p3, v0
 
-    .line 109
-    const-wide/16 v5, 0x0
+    and-long/2addr p3, v0
 
-    .line 110
-    .local v5, "rnd":J
-    neg-long v7, v1
+    cmp-long p3, p3, v0
 
-    and-long/2addr v7, v1
+    const/4 v4, 0x1
 
-    const/4 v9, 0x1
+    if-nez p3, :cond_2
 
-    cmp-long v10, v7, v1
+    long-to-int p3, v0
 
-    if-nez v10, :cond_2
+    const/16 p4, 0x20
 
-    .line 111
-    long-to-int v3, v1
+    ushr-long/2addr v0, p4
 
-    .line 112
-    .local v3, "nLow":I
-    const/16 v4, 0x20
+    long-to-int v0, v0
 
-    ushr-long v7, v1, v4
+    const-wide v1, 0xffffffffL
 
-    long-to-int v8, v7
-
-    .line 113
-    .local v8, "nHigh":I
-    nop
-
-    .line 114
-    const-wide v10, 0xffffffffL
-
-    if-eqz v3, :cond_0
-
-    .line 115
-    invoke-static {v3}, Lkotlin/random/RandomKt;->fastLog2(I)I
-
-    move-result v4
-
-    .line 117
-    .local v4, "bitCount":I
-    invoke-virtual {v0, v4}, Lkotlin/random/Random;->nextBits(I)I
-
-    move-result v7
-
-    int-to-long v12, v7
-
-    and-long/2addr v10, v12
-
-    .end local v4    # "bitCount":I
-    goto :goto_0
-
-    .line 119
-    :cond_0
-    if-ne v8, v9, :cond_1
-
-    .line 121
-    invoke-virtual/range {p0 .. p0}, Lkotlin/random/Random;->nextInt()I
-
-    move-result v4
-
-    int-to-long v12, v4
-
-    and-long/2addr v10, v12
-
-    goto :goto_0
-
-    .line 123
-    :cond_1
-    invoke-static {v8}, Lkotlin/random/RandomKt;->fastLog2(I)I
-
-    move-result v7
-
-    .line 124
-    .local v7, "bitCount":I
-    invoke-virtual {v0, v7}, Lkotlin/random/Random;->nextBits(I)I
-
-    move-result v9
-
-    int-to-long v9, v9
-
-    shl-long/2addr v9, v4
-
-    invoke-virtual/range {p0 .. p0}, Lkotlin/random/Random;->nextInt()I
-
-    move-result v4
-
-    int-to-long v11, v4
-
-    add-long/2addr v9, v11
-
-    move-wide v10, v9
-
-    .line 113
-    .end local v7    # "bitCount":I
-    :goto_0
-    move-wide v3, v10
-
-    .end local v5    # "rnd":J
-    .end local v8    # "nHigh":I
-    .local v3, "rnd":J
-    goto :goto_1
-
-    .line 128
-    .end local v3    # "rnd":J
-    .restart local v5    # "rnd":J
-    :cond_2
-    const-wide/16 v7, 0x0
+    if-eqz p3, :cond_0
 
     .line 129
-    .local v7, "v":J
-    :cond_3
-    nop
+    invoke-static {p3}, Lkotlin/random/RandomKt;->fastLog2(I)I
 
-    .line 130
-    invoke-virtual/range {p0 .. p0}, Lkotlin/random/Random;->nextLong()J
-
-    move-result-wide v10
-
-    ushr-long/2addr v10, v9
+    move-result p3
 
     .line 131
-    .local v10, "bits":J
-    rem-long v7, v10, v1
+    invoke-virtual {p0, p3}, Lkotlin/random/Random;->nextBits(I)I
 
-    .line 132
-    sub-long v12, v10, v7
+    move-result p3
 
-    const-wide/16 v14, 0x1
+    :goto_0
+    int-to-long p3, p3
 
-    sub-long v14, v1, v14
+    and-long/2addr p3, v1
 
-    add-long/2addr v12, v14
+    goto :goto_1
 
-    cmp-long v14, v12, v3
-
-    if-ltz v14, :cond_3
-
-    .line 133
-    .end local v10    # "bits":J
-    move-wide v3, v7
-
-    .line 134
-    .end local v5    # "rnd":J
-    .end local v7    # "v":J
-    .restart local v3    # "rnd":J
-    :goto_1
-    nop
+    :cond_0
+    if-ne v0, v4, :cond_1
 
     .line 135
-    add-long v5, p1, v3
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
 
-    return-wide v5
+    move-result p3
+
+    goto :goto_0
 
     .line 137
-    .end local v3    # "rnd":J
-    :cond_4
-    :goto_2
-    nop
+    :cond_1
+    invoke-static {v0}, Lkotlin/random/RandomKt;->fastLog2(I)I
+
+    move-result p3
 
     .line 138
-    invoke-virtual/range {p0 .. p0}, Lkotlin/random/Random;->nextLong()J
+    invoke-virtual {p0, p3}, Lkotlin/random/Random;->nextBits(I)I
 
-    move-result-wide v3
+    move-result p3
 
-    .line 139
-    .restart local v3    # "rnd":J
-    cmp-long v5, p1, v3
+    int-to-long v3, p3
 
-    if-lez v5, :cond_5
+    shl-long p3, v3, p4
 
-    goto :goto_3
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextInt()I
 
-    :cond_5
-    cmp-long v5, p3, v3
+    move-result v0
 
-    if-lez v5, :cond_6
+    int-to-long v3, v0
 
-    return-wide v3
+    and-long/2addr v1, v3
 
-    .line 137
-    .end local v3    # "rnd":J
-    :cond_6
-    :goto_3
-    goto :goto_2
+    add-long/2addr p3, v1
+
+    goto :goto_1
+
+    .line 144
+    :cond_2
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextLong()J
+
+    move-result-wide p3
+
+    ushr-long/2addr p3, v4
+
+    .line 145
+    rem-long v5, p3, v0
+
+    sub-long/2addr p3, v5
+
+    const-wide/16 v7, 0x1
+
+    sub-long v7, v0, v7
+
+    add-long/2addr p3, v7
+
+    cmp-long p3, p3, v2
+
+    if-ltz p3, :cond_2
+
+    move-wide p3, v5
+
+    :goto_1
+    add-long/2addr p1, p3
+
+    return-wide p1
+
+    .line 152
+    :cond_3
+    invoke-virtual {p0}, Lkotlin/random/Random;->nextLong()J
+
+    move-result-wide v0
+
+    cmp-long v2, p1, v0
+
+    if-gtz v2, :cond_3
+
+    cmp-long v2, v0, p3
+
+    if-gez v2, :cond_3
+
+    return-wide v0
 .end method

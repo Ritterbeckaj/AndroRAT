@@ -1,6 +1,5 @@
 .class public final Landroidx/drawerlayout/R$layout;
 .super Ljava/lang/Object;
-.source "R.java"
 
 
 # annotations
@@ -15,24 +14,23 @@
 
 
 # static fields
-.field public static final notification_action:I = 0x7f09001e
+.field public static notification_action:I = 0x7f0b0021
 
-.field public static final notification_action_tombstone:I = 0x7f09001f
+.field public static notification_action_tombstone:I = 0x7f0b0022
 
-.field public static final notification_template_custom_big:I = 0x7f090020
+.field public static notification_template_custom_big:I = 0x7f0b0023
 
-.field public static final notification_template_icon_group:I = 0x7f090021
+.field public static notification_template_icon_group:I = 0x7f0b0024
 
-.field public static final notification_template_part_chronometer:I = 0x7f090022
+.field public static notification_template_part_chronometer:I = 0x7f0b0025
 
-.field public static final notification_template_part_time:I = 0x7f090023
+.field public static notification_template_part_time:I = 0x7f0b0026
 
 
 # direct methods
 .method private constructor <init>()V
     .locals 0
 
-    .line 116
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

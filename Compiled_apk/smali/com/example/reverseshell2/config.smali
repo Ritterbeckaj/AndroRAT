@@ -4,31 +4,16 @@
 
 
 # static fields
-.field public static IP:Ljava/lang/String;
+.field public static IP:Ljava/lang/String; = "192.168.0.105"
 
-.field public static icon:Z
+.field public static icon:Z = true
 
-.field public static port:Ljava/lang/String;
+.field public static port:Ljava/lang/String; = "8888"
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
-
-    .line 4
-    const-string v0, "127.0.0.1"
-
-    sput-object v0, Lcom/example/reverseshell2/config;->IP:Ljava/lang/String;
-
-    .line 5
-    const-string v0, "8080"
-
-    sput-object v0, Lcom/example/reverseshell2/config;->port:Ljava/lang/String;
-
-    .line 6
-    const/4 v0, 0x1
-
-    sput-boolean v0, Lcom/example/reverseshell2/config;->icon:Z
+    .locals 0
 
     return-void
 .end method

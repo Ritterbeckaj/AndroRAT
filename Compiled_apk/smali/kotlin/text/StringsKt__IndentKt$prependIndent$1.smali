@@ -27,11 +27,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\u0008\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\u0008\u0003"
     }
@@ -44,9 +39,10 @@
     k = 0x3
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -72,6 +68,7 @@
 .method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 0
 
+    .line 88
     check-cast p1, Ljava/lang/String;
 
     invoke-virtual {p0, p1}, Lkotlin/text/StringsKt__IndentKt$prependIndent$1;->invoke(Ljava/lang/String;)Ljava/lang/String;
@@ -83,16 +80,12 @@
 
 .method public final invoke(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
-    .param p1, "it"    # Ljava/lang/String;
 
     const-string v0, "it"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 87
-    nop
-
-    .line 88
+    .line 90
     move-object v0, p1
 
     check-cast v0, Ljava/lang/CharSequence;
@@ -103,10 +96,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 89
-    nop
-
-    .line 90
+    .line 92
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -119,20 +109,12 @@
 
     if-ge v0, v1, :cond_0
 
-    iget-object v0, p0, Lkotlin/text/StringsKt__IndentKt$prependIndent$1;->$indent:Ljava/lang/String;
+    iget-object p1, p0, Lkotlin/text/StringsKt__IndentKt$prependIndent$1;->$indent:Ljava/lang/String;
 
-    goto :goto_0
-
-    .line 91
     :cond_0
-    nop
+    return-object p1
 
-    .line 89
-    move-object v0, p1
-
-    goto :goto_0
-
-    .line 94
+    .line 96
     :cond_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -146,12 +128,7 @@
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 87
-    :goto_0
-    nop
-
-    .line 95
-    return-object v0
+    return-object p1
 .end method

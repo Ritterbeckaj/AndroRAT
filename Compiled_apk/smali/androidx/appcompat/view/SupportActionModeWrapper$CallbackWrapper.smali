@@ -46,42 +46,38 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/view/ActionMode$Callback;)V
-    .locals 1
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "supportCallback"    # Landroid/view/ActionMode$Callback;
+    .locals 0
 
-    .line 149
+    .line 148
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 150
+    .line 149
     iput-object p1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mContext:Landroid/content/Context;
 
-    .line 151
+    .line 150
     iput-object p2, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mWrappedCallback:Landroid/view/ActionMode$Callback;
 
+    .line 151
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object p1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
+
     .line 152
-    new-instance v0, Ljava/util/ArrayList;
+    new-instance p1, Landroidx/collection/SimpleArrayMap;
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {p1}, Landroidx/collection/SimpleArrayMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
+    iput-object p1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mMenus:Landroidx/collection/SimpleArrayMap;
 
-    .line 153
-    new-instance v0, Landroidx/collection/SimpleArrayMap;
-
-    invoke-direct {v0}, Landroidx/collection/SimpleArrayMap;-><init>()V
-
-    iput-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mMenus:Landroidx/collection/SimpleArrayMap;
-
-    .line 154
     return-void
 .end method
 
 .method private getMenuWrapper(Landroid/view/Menu;)Landroid/view/Menu;
     .locals 3
-    .param p1, "menu"    # Landroid/view/Menu;
 
-    .line 181
+    .line 180
     iget-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mMenus:Landroidx/collection/SimpleArrayMap;
 
     invoke-virtual {v0, p1}, Landroidx/collection/SimpleArrayMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -90,27 +86,24 @@
 
     check-cast v0, Landroid/view/Menu;
 
-    .line 182
-    .local v0, "wrapper":Landroid/view/Menu;
     if-nez v0, :cond_0
 
-    .line 183
+    .line 182
+    new-instance v0, Landroidx/appcompat/view/menu/MenuWrapperICS;
+
     iget-object v1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mContext:Landroid/content/Context;
 
     move-object v2, p1
 
     check-cast v2, Landroidx/core/internal/view/SupportMenu;
 
-    invoke-static {v1, v2}, Landroidx/appcompat/view/menu/MenuWrapperFactory;->wrapSupportMenu(Landroid/content/Context;Landroidx/core/internal/view/SupportMenu;)Landroid/view/Menu;
+    invoke-direct {v0, v1, v2}, Landroidx/appcompat/view/menu/MenuWrapperICS;-><init>(Landroid/content/Context;Landroidx/core/internal/view/SupportMenu;)V
 
-    move-result-object v0
-
-    .line 184
+    .line 183
     iget-object v1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mMenus:Landroidx/collection/SimpleArrayMap;
 
     invoke-virtual {v1, p1, v0}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 186
     :cond_0
     return-object v0
 .end method
@@ -119,52 +112,43 @@
 # virtual methods
 .method public getActionModeWrapper(Landroidx/appcompat/view/ActionMode;)Landroid/view/ActionMode;
     .locals 4
-    .param p1, "mode"    # Landroidx/appcompat/view/ActionMode;
+
+    .line 190
+    iget-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, v0, :cond_1
 
     .line 191
-    const/4 v0, 0x0
-
-    .local v0, "i":I
-    iget-object v1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
-
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result v1
-
-    .local v1, "count":I
-    :goto_0
-    if-ge v0, v1, :cond_1
-
-    .line 192
     iget-object v2, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
 
-    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Landroidx/appcompat/view/SupportActionModeWrapper;
 
-    .line 193
-    .local v2, "wrapper":Landroidx/appcompat/view/SupportActionModeWrapper;
     if-eqz v2, :cond_0
 
+    .line 192
     iget-object v3, v2, Landroidx/appcompat/view/SupportActionModeWrapper;->mWrappedObject:Landroidx/appcompat/view/ActionMode;
 
     if-ne v3, p1, :cond_0
 
-    .line 195
     return-object v2
 
-    .line 191
-    .end local v2    # "wrapper":Landroidx/appcompat/view/SupportActionModeWrapper;
     :cond_0
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 201
-    .end local v0    # "i":I
-    .end local v1    # "count":I
+    .line 200
     :cond_1
     new-instance v0, Landroidx/appcompat/view/SupportActionModeWrapper;
 
@@ -172,110 +156,96 @@
 
     invoke-direct {v0, v1, p1}, Landroidx/appcompat/view/SupportActionModeWrapper;-><init>(Landroid/content/Context;Landroidx/appcompat/view/ActionMode;)V
 
-    .line 202
-    .local v0, "wrapper":Landroidx/appcompat/view/SupportActionModeWrapper;
-    iget-object v1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
+    .line 201
+    iget-object p1, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mActionModes:Ljava/util/ArrayList;
 
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 203
     return-object v0
 .end method
 
 .method public onActionItemClicked(Landroidx/appcompat/view/ActionMode;Landroid/view/MenuItem;)Z
-    .locals 4
-    .param p1, "mode"    # Landroidx/appcompat/view/ActionMode;
-    .param p2, "item"    # Landroid/view/MenuItem;
+    .locals 3
 
-    .line 171
+    .line 170
     iget-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mWrappedCallback:Landroid/view/ActionMode$Callback;
 
     invoke-virtual {p0, p1}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getActionModeWrapper(Landroidx/appcompat/view/ActionMode;)Landroid/view/ActionMode;
 
-    move-result-object v1
+    move-result-object p1
+
+    new-instance v1, Landroidx/appcompat/view/menu/MenuItemWrapperICS;
 
     iget-object v2, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mContext:Landroid/content/Context;
 
-    move-object v3, p2
+    check-cast p2, Landroidx/core/internal/view/SupportMenuItem;
 
-    check-cast v3, Landroidx/core/internal/view/SupportMenuItem;
+    invoke-direct {v1, v2, p2}, Landroidx/appcompat/view/menu/MenuItemWrapperICS;-><init>(Landroid/content/Context;Landroidx/core/internal/view/SupportMenuItem;)V
 
-    .line 172
-    invoke-static {v2, v3}, Landroidx/appcompat/view/menu/MenuWrapperFactory;->wrapSupportMenuItem(Landroid/content/Context;Landroidx/core/internal/view/SupportMenuItem;)Landroid/view/MenuItem;
+    invoke-interface {v0, p1, v1}, Landroid/view/ActionMode$Callback;->onActionItemClicked(Landroid/view/ActionMode;Landroid/view/MenuItem;)Z
 
-    move-result-object v2
+    move-result p1
 
-    .line 171
-    invoke-interface {v0, v1, v2}, Landroid/view/ActionMode$Callback;->onActionItemClicked(Landroid/view/ActionMode;Landroid/view/MenuItem;)Z
-
-    move-result v0
-
-    return v0
+    return p1
 .end method
 
 .method public onCreateActionMode(Landroidx/appcompat/view/ActionMode;Landroid/view/Menu;)Z
-    .locals 3
-    .param p1, "mode"    # Landroidx/appcompat/view/ActionMode;
-    .param p2, "menu"    # Landroid/view/Menu;
+    .locals 1
 
-    .line 158
+    .line 157
     iget-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mWrappedCallback:Landroid/view/ActionMode$Callback;
 
     invoke-virtual {p0, p1}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getActionModeWrapper(Landroidx/appcompat/view/ActionMode;)Landroid/view/ActionMode;
 
-    move-result-object v1
-
-    .line 159
-    invoke-direct {p0, p2}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getMenuWrapper(Landroid/view/Menu;)Landroid/view/Menu;
-
-    move-result-object v2
+    move-result-object p1
 
     .line 158
-    invoke-interface {v0, v1, v2}, Landroid/view/ActionMode$Callback;->onCreateActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z
+    invoke-direct {p0, p2}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getMenuWrapper(Landroid/view/Menu;)Landroid/view/Menu;
 
-    move-result v0
+    move-result-object p2
 
-    return v0
+    .line 157
+    invoke-interface {v0, p1, p2}, Landroid/view/ActionMode$Callback;->onCreateActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z
+
+    move-result p1
+
+    return p1
 .end method
 
 .method public onDestroyActionMode(Landroidx/appcompat/view/ActionMode;)V
-    .locals 2
-    .param p1, "mode"    # Landroidx/appcompat/view/ActionMode;
+    .locals 1
 
-    .line 177
+    .line 176
     iget-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mWrappedCallback:Landroid/view/ActionMode$Callback;
 
     invoke-virtual {p0, p1}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getActionModeWrapper(Landroidx/appcompat/view/ActionMode;)Landroid/view/ActionMode;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-interface {v0, v1}, Landroid/view/ActionMode$Callback;->onDestroyActionMode(Landroid/view/ActionMode;)V
+    invoke-interface {v0, p1}, Landroid/view/ActionMode$Callback;->onDestroyActionMode(Landroid/view/ActionMode;)V
 
-    .line 178
     return-void
 .end method
 
 .method public onPrepareActionMode(Landroidx/appcompat/view/ActionMode;Landroid/view/Menu;)Z
-    .locals 3
-    .param p1, "mode"    # Landroidx/appcompat/view/ActionMode;
-    .param p2, "menu"    # Landroid/view/Menu;
+    .locals 1
 
-    .line 164
+    .line 163
     iget-object v0, p0, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->mWrappedCallback:Landroid/view/ActionMode$Callback;
 
     invoke-virtual {p0, p1}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getActionModeWrapper(Landroidx/appcompat/view/ActionMode;)Landroid/view/ActionMode;
 
-    move-result-object v1
-
-    .line 165
-    invoke-direct {p0, p2}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getMenuWrapper(Landroid/view/Menu;)Landroid/view/Menu;
-
-    move-result-object v2
+    move-result-object p1
 
     .line 164
-    invoke-interface {v0, v1, v2}, Landroid/view/ActionMode$Callback;->onPrepareActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z
+    invoke-direct {p0, p2}, Landroidx/appcompat/view/SupportActionModeWrapper$CallbackWrapper;->getMenuWrapper(Landroid/view/Menu;)Landroid/view/Menu;
 
-    move-result v0
+    move-result-object p2
 
-    return v0
+    .line 163
+    invoke-interface {v0, p1, p2}, Landroid/view/ActionMode$Callback;->onPrepareActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z
+
+    move-result p1
+
+    return p1
 .end method

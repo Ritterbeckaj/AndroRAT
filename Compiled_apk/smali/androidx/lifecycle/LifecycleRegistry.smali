@@ -1,26 +1,99 @@
 .class public Landroidx/lifecycle/LifecycleRegistry;
 .super Landroidx/lifecycle/Lifecycle;
-.source "LifecycleRegistry.java"
+.source "LifecycleRegistry.kt"
 
 
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Landroidx/lifecycle/LifecycleRegistry$Companion;,
         Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
     }
 .end annotation
 
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0010\u000b\n\u0002\u0008\u0002\n\u0002\u0010\u0008\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\t\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0008\u0005\n\u0002\u0010\u000e\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\n\u0008\u0016\u0018\u0000 42\u00020\u0001:\u000245B\u000f\u0008\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0004B\u0017\u0008\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u00a2\u0006\u0002\u0010\u0007J\u0010\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020\u001cH\u0016J\u0010\u0010$\u001a\u00020\"2\u0006\u0010\u0014\u001a\u00020\u0003H\u0002J\u0010\u0010%\u001a\u00020\u000b2\u0006\u0010#\u001a\u00020\u001cH\u0002J\u0010\u0010&\u001a\u00020\"2\u0006\u0010\'\u001a\u00020(H\u0003J\u0010\u0010)\u001a\u00020\"2\u0006\u0010\u0014\u001a\u00020\u0003H\u0002J\u0010\u0010*\u001a\u00020\"2\u0006\u0010+\u001a\u00020,H\u0016J\u0010\u0010-\u001a\u00020\"2\u0006\u0010\n\u001a\u00020\u000bH\u0017J\u0010\u0010.\u001a\u00020\"2\u0006\u0010/\u001a\u00020\u000bH\u0002J\u0008\u00100\u001a\u00020\"H\u0002J\u0010\u00101\u001a\u00020\"2\u0006\u0010\n\u001a\u00020\u000bH\u0002J\u0010\u00102\u001a\u00020\"2\u0006\u0010#\u001a\u00020\u001cH\u0016J\u0008\u00103\u001a\u00020\"H\u0002R\u000e\u0010\u0008\u001a\u00020\tX\u0082\u000e\u00a2\u0006\u0002\n\u0000R$\u0010\u000c\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b8V@VX\u0096\u000e\u00a2\u0006\u000c\u001a\u0004\u0008\r\u0010\u000e\"\u0004\u0008\u000f\u0010\u0010R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0006X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\u00020\u00068BX\u0082\u0004\u00a2\u0006\u0006\u001a\u0004\u0008\u0012\u0010\u0013R\u0014\u0010\u0014\u001a\u0008\u0012\u0004\u0012\u00020\u00030\u0015X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0006X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\u00020\t8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\u0008\u0018\u0010\u0019R\u001a\u0010\u001a\u001a\u000e\u0012\u0004\u0012\u00020\u001c\u0012\u0004\u0012\u00020\u001d0\u001bX\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u001e\u0010\u001e\u001a\u0012\u0012\u0004\u0012\u00020\u000b0\u001fj\u0008\u0012\u0004\u0012\u00020\u000b` X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e\u00a2\u0006\u0002\n\u0000\u00a8\u00066"
+    }
+    d2 = {
+        "Landroidx/lifecycle/LifecycleRegistry;",
+        "Landroidx/lifecycle/Lifecycle;",
+        "provider",
+        "Landroidx/lifecycle/LifecycleOwner;",
+        "(Landroidx/lifecycle/LifecycleOwner;)V",
+        "enforceMainThread",
+        "",
+        "(Landroidx/lifecycle/LifecycleOwner;Z)V",
+        "addingObserverCounter",
+        "",
+        "state",
+        "Landroidx/lifecycle/Lifecycle$State;",
+        "currentState",
+        "getCurrentState",
+        "()Landroidx/lifecycle/Lifecycle$State;",
+        "setCurrentState",
+        "(Landroidx/lifecycle/Lifecycle$State;)V",
+        "handlingEvent",
+        "isSynced",
+        "()Z",
+        "lifecycleOwner",
+        "Ljava/lang/ref/WeakReference;",
+        "newEventOccurred",
+        "observerCount",
+        "getObserverCount",
+        "()I",
+        "observerMap",
+        "Landroidx/arch/core/internal/FastSafeIterableMap;",
+        "Landroidx/lifecycle/LifecycleObserver;",
+        "Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;",
+        "parentStates",
+        "Ljava/util/ArrayList;",
+        "Lkotlin/collections/ArrayList;",
+        "addObserver",
+        "",
+        "observer",
+        "backwardPass",
+        "calculateTargetState",
+        "enforceMainThreadIfNeeded",
+        "methodName",
+        "",
+        "forwardPass",
+        "handleLifecycleEvent",
+        "event",
+        "Landroidx/lifecycle/Lifecycle$Event;",
+        "markState",
+        "moveToState",
+        "next",
+        "popParentState",
+        "pushParentState",
+        "removeObserver",
+        "sync",
+        "Companion",
+        "ObserverWithState",
+        "lifecycle-runtime_release"
+    }
+    k = 0x1
+    mv = {
+        0x1,
+        0x8,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
 
 # static fields
-.field private static final LOG_TAG:Ljava/lang/String; = "LifecycleRegistry"
+.field public static final Companion:Landroidx/lifecycle/LifecycleRegistry$Companion;
 
 
 # instance fields
-.field private mAddingObserverCounter:I
+.field private addingObserverCounter:I
 
-.field private mHandlingEvent:Z
+.field private final enforceMainThread:Z
 
-.field private final mLifecycleOwner:Ljava/lang/ref/WeakReference;
+.field private handlingEvent:Z
+
+.field private final lifecycleOwner:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/lang/ref/WeakReference<",
@@ -30,9 +103,9 @@
     .end annotation
 .end field
 
-.field private mNewEventOccurred:Z
+.field private newEventOccurred:Z
 
-.field private mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+.field private observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Landroidx/arch/core/internal/FastSafeIterableMap<",
@@ -43,7 +116,7 @@
     .end annotation
 .end field
 
-.field private mParentStates:Ljava/util/ArrayList;
+.field private parentStates:Ljava/util/ArrayList;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/ArrayList<",
@@ -53,104 +126,143 @@
     .end annotation
 .end field
 
-.field private mState:Landroidx/lifecycle/Lifecycle$State;
+.field private state:Landroidx/lifecycle/Lifecycle$State;
 
 
 # direct methods
-.method public constructor <init>(Landroidx/lifecycle/LifecycleOwner;)V
-    .locals 1
-    .param p1, "provider"    # Landroidx/lifecycle/LifecycleOwner;
+.method static constructor <clinit>()V
+    .locals 2
 
-    .line 98
-    invoke-direct {p0}, Landroidx/lifecycle/Lifecycle;-><init>()V
+    new-instance v0, Landroidx/lifecycle/LifecycleRegistry$Companion;
 
-    .line 60
-    new-instance v0, Landroidx/arch/core/internal/FastSafeIterableMap;
+    const/4 v1, 0x0
 
-    invoke-direct {v0}, Landroidx/arch/core/internal/FastSafeIterableMap;-><init>()V
+    invoke-direct {v0, v1}, Landroidx/lifecycle/LifecycleRegistry$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 
-    iput-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    sput-object v0, Landroidx/lifecycle/LifecycleRegistry;->Companion:Landroidx/lifecycle/LifecycleRegistry$Companion;
 
-    .line 75
-    const/4 v0, 0x0
-
-    iput v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
-
-    .line 77
-    iput-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mHandlingEvent:Z
-
-    .line 78
-    iput-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
-
-    .line 88
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mParentStates:Ljava/util/ArrayList;
-
-    .line 99
-    new-instance v0, Ljava/lang/ref/WeakReference;
-
-    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    iput-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mLifecycleOwner:Ljava/lang/ref/WeakReference;
-
-    .line 100
-    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
-
-    iput-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    .line 101
     return-void
 .end method
 
-.method private backwardPass(Landroidx/lifecycle/LifecycleOwner;)V
+.method public constructor <init>(Landroidx/lifecycle/LifecycleOwner;)V
+    .locals 1
+
+    const-string v0, "provider"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v0, 0x1
+
+    .line 79
+    invoke-direct {p0, p1, v0}, Landroidx/lifecycle/LifecycleRegistry;-><init>(Landroidx/lifecycle/LifecycleOwner;Z)V
+
+    return-void
+.end method
+
+.method private constructor <init>(Landroidx/lifecycle/LifecycleOwner;Z)V
+    .locals 0
+
+    .line 34
+    invoke-direct {p0}, Landroidx/lifecycle/Lifecycle;-><init>()V
+
+    .line 33
+    iput-boolean p2, p0, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThread:Z
+
+    .line 42
+    new-instance p2, Landroidx/arch/core/internal/FastSafeIterableMap;
+
+    invoke-direct {p2}, Landroidx/arch/core/internal/FastSafeIterableMap;-><init>()V
+
+    iput-object p2, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+
+    .line 47
+    sget-object p2, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
+
+    iput-object p2, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
+
+    .line 69
+    new-instance p2, Ljava/util/ArrayList;
+
+    invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object p2, p0, Landroidx/lifecycle/LifecycleRegistry;->parentStates:Ljava/util/ArrayList;
+
+    .line 82
+    new-instance p2, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {p2, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object p2, p0, Landroidx/lifecycle/LifecycleRegistry;->lifecycleOwner:Ljava/lang/ref/WeakReference;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Landroidx/lifecycle/LifecycleOwner;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+    .locals 0
+
+    invoke-direct {p0, p1, p2}, Landroidx/lifecycle/LifecycleRegistry;-><init>(Landroidx/lifecycle/LifecycleOwner;Z)V
+
+    return-void
+.end method
+
+.method private final backwardPass(Landroidx/lifecycle/LifecycleOwner;)V
     .locals 5
-    .param p1, "lifecycleOwner"    # Landroidx/lifecycle/LifecycleOwner;
 
-    .line 300
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    .line 258
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
-    .line 301
     invoke-virtual {v0}, Landroidx/arch/core/internal/FastSafeIterableMap;->descendingIterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    .line 302
-    .local v0, "descendingIterator":Ljava/util/Iterator;, "Ljava/util/Iterator<Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;>;"
-    :goto_0
+    const-string v1, "observerMap.descendingIterator()"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 259
+    :cond_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2
 
-    iget-boolean v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    iget-boolean v1, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_2
 
-    .line 303
+    .line 260
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 304
-    .local v1, "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    const-string v2, "next()"
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v2
 
-    check-cast v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+    check-cast v2, Landroidx/lifecycle/LifecycleObserver;
 
-    .line 305
-    .local v2, "observer":Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-    :goto_1
-    iget-object v3, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    iget-object v4, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    move-result-object v1
+
+    check-cast v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+
+    .line 261
+    :goto_0
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v3
+
+    iget-object v4, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
+
+    check-cast v4, Ljava/lang/Enum;
 
     invoke-virtual {v3, v4}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
 
@@ -158,265 +270,274 @@
 
     if-lez v3, :cond_0
 
-    iget-boolean v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    iget-boolean v3, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
 
     if-nez v3, :cond_0
 
-    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
-    .line 306
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v2}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-eqz v3, :cond_0
 
-    .line 307
-    iget-object v3, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    .line 263
+    sget-object v3, Landroidx/lifecycle/Lifecycle$Event;->Companion:Landroidx/lifecycle/Lifecycle$Event$Companion;
 
-    invoke-static {v3}, Landroidx/lifecycle/LifecycleRegistry;->downEvent(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroidx/lifecycle/Lifecycle$Event$Companion;->downFrom(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
 
     move-result-object v3
 
-    .line 308
-    .local v3, "event":Landroidx/lifecycle/Lifecycle$Event;
-    invoke-static {v3}, Landroidx/lifecycle/LifecycleRegistry;->getStateAfter(Landroidx/lifecycle/Lifecycle$Event;)Landroidx/lifecycle/Lifecycle$State;
+    if-eqz v3, :cond_1
+
+    .line 265
+    invoke-virtual {v3}, Landroidx/lifecycle/Lifecycle$Event;->getTargetState()Landroidx/lifecycle/Lifecycle$State;
 
     move-result-object v4
 
     invoke-direct {p0, v4}, Landroidx/lifecycle/LifecycleRegistry;->pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
 
-    .line 309
-    invoke-virtual {v2, p1, v3}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->dispatchEvent(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
+    .line 266
+    invoke-virtual {v1, p1, v3}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->dispatchEvent(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
 
-    .line 310
+    .line 267
     invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->popParentState()V
 
-    .line 311
-    .end local v3    # "event":Landroidx/lifecycle/Lifecycle$Event;
-    goto :goto_1
-
-    .line 312
-    .end local v1    # "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    .end local v2    # "observer":Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-    :cond_0
     goto :goto_0
 
-    .line 313
+    .line 264
     :cond_1
-    return-void
-.end method
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-.method private calculateTargetState(Landroidx/lifecycle/LifecycleObserver;)Landroidx/lifecycle/Lifecycle$State;
-    .locals 4
-    .param p1, "observer"    # Landroidx/lifecycle/LifecycleObserver;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    .line 152
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    const-string v2, "no event down from "
 
-    invoke-virtual {v0, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->ceil(Ljava/lang/Object;)Ljava/util/Map$Entry;
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_2
+    return-void
+.end method
+
+.method private final calculateTargetState(Landroidx/lifecycle/LifecycleObserver;)Landroidx/lifecycle/Lifecycle$State;
+    .locals 3
+
     .line 154
-    .local v0, "previous":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    const/4 v1, 0x0
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
-    if-eqz v0, :cond_0
+    invoke-virtual {v0, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->ceil(Ljava/lang/Object;)Ljava/util/Map$Entry;
 
-    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    move-result-object p1
 
-    move-result-object v2
+    const/4 v0, 0x0
 
-    check-cast v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+    if-eqz p1, :cond_0
 
-    iget-object v2, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    .line 155
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object p1
 
     goto :goto_0
 
     :cond_0
-    move-object v2, v1
-
-    .line 155
-    .local v2, "siblingState":Landroidx/lifecycle/Lifecycle$State;
-    :goto_0
-    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mParentStates:Ljava/util/ArrayList;
-
-    invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v3
-
-    if-nez v3, :cond_1
-
-    iget-object v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mParentStates:Ljava/util/ArrayList;
-
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result v3
-
-    add-int/lit8 v3, v3, -0x1
-
-    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroidx/lifecycle/Lifecycle$State;
+    move-object p1, v0
 
     .line 157
-    .local v1, "parentState":Landroidx/lifecycle/Lifecycle$State;
-    :cond_1
-    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    :goto_0
+    iget-object v1, p0, Landroidx/lifecycle/LifecycleRegistry;->parentStates:Ljava/util/ArrayList;
 
-    invoke-static {v3, v2}, Landroidx/lifecycle/LifecycleRegistry;->min(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
+    check-cast v1, Ljava/util/Collection;
 
-    move-result-object v3
-
-    invoke-static {v3, v1}, Landroidx/lifecycle/LifecycleRegistry;->min(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
-
-    move-result-object v3
-
-    return-object v3
-.end method
-
-.method private static downEvent(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
-    .locals 3
-    .param p0, "state"    # Landroidx/lifecycle/Lifecycle$State;
-
-    .line 254
-    sget-object v0, Landroidx/lifecycle/LifecycleRegistry$1;->$SwitchMap$androidx$lifecycle$Lifecycle$State:[I
-
-    invoke-virtual {p0}, Landroidx/lifecycle/Lifecycle$State;->ordinal()I
+    invoke-interface {v1}, Ljava/util/Collection;->isEmpty()Z
 
     move-result v1
 
-    aget v0, v0, v1
+    if-nez v1, :cond_1
 
-    const/4 v1, 0x1
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->parentStates:Ljava/util/ArrayList;
 
-    if-eq v0, v1, :cond_4
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    const/4 v1, 0x2
+    move-result v1
 
-    if-eq v0, v1, :cond_3
+    add-int/lit8 v1, v1, -0x1
 
-    const/4 v1, 0x3
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    if-eq v0, v1, :cond_2
+    move-result-object v0
 
-    const/4 v1, 0x4
+    check-cast v0, Landroidx/lifecycle/Lifecycle$State;
 
-    if-eq v0, v1, :cond_1
-
-    const/4 v1, 0x5
-
-    if-eq v0, v1, :cond_0
-
-    .line 266
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Unexpected state value "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    .line 264
-    :cond_0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    invoke-direct {v0}, Ljava/lang/IllegalArgumentException;-><init>()V
-
-    throw v0
-
-    .line 262
+    .line 158
     :cond_1
-    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_PAUSE:Landroidx/lifecycle/Lifecycle$Event;
+    sget-object v1, Landroidx/lifecycle/LifecycleRegistry;->Companion:Landroidx/lifecycle/LifecycleRegistry$Companion;
 
-    return-object v0
+    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 260
-    :cond_2
-    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_STOP:Landroidx/lifecycle/Lifecycle$Event;
+    invoke-virtual {v1, v2, p1}, Landroidx/lifecycle/LifecycleRegistry$Companion;->min$lifecycle_runtime_release(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
 
-    return-object v0
+    move-result-object p1
 
-    .line 258
-    :cond_3
-    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_DESTROY:Landroidx/lifecycle/Lifecycle$Event;
+    invoke-virtual {v1, p1, v0}, Landroidx/lifecycle/LifecycleRegistry$Companion;->min$lifecycle_runtime_release(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
 
-    return-object v0
+    move-result-object p1
 
-    .line 256
-    :cond_4
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    invoke-direct {v0}, Ljava/lang/IllegalArgumentException;-><init>()V
-
-    throw v0
+    return-object p1
 .end method
 
-.method private forwardPass(Landroidx/lifecycle/LifecycleOwner;)V
+.method public static final createUnsafe(Landroidx/lifecycle/LifecycleOwner;)Landroidx/lifecycle/LifecycleRegistry;
+    .locals 1
+    .annotation runtime Lkotlin/jvm/JvmStatic;
+    .end annotation
+
+    sget-object v0, Landroidx/lifecycle/LifecycleRegistry;->Companion:Landroidx/lifecycle/LifecycleRegistry$Companion;
+
+    invoke-virtual {v0, p0}, Landroidx/lifecycle/LifecycleRegistry$Companion;->createUnsafe(Landroidx/lifecycle/LifecycleOwner;)Landroidx/lifecycle/LifecycleRegistry;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private final enforceMainThreadIfNeeded(Ljava/lang/String;)V
+    .locals 2
+
+    .line 295
+    iget-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThread:Z
+
+    if-eqz v0, :cond_1
+
+    .line 296
+    invoke-static {}, Landroidx/arch/core/executor/ArchTaskExecutor;->getInstance()Landroidx/arch/core/executor/ArchTaskExecutor;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroidx/arch/core/executor/ArchTaskExecutor;->isMainThread()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    .line 297
+    :cond_0
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Method "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, " must be called on the main thread"
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 296
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
+.method private final forwardPass(Landroidx/lifecycle/LifecycleOwner;)V
     .locals 5
-    .param p1, "lifecycleOwner"    # Landroidx/lifecycle/LifecycleOwner;
 
-    .line 285
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    .line 243
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
-    .line 286
     invoke-virtual {v0}, Landroidx/arch/core/internal/FastSafeIterableMap;->iteratorWithAdditions()Landroidx/arch/core/internal/SafeIterableMap$IteratorWithAdditions;
 
     move-result-object v0
 
-    .line 287
-    .local v0, "ascendingIterator":Ljava/util/Iterator;, "Ljava/util/Iterator<Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;>;"
-    :goto_0
+    const-string v1, "observerMap.iteratorWithAdditions()"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Ljava/util/Iterator;
+
+    .line 244
+    :cond_0
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2
 
-    iget-boolean v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    iget-boolean v1, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
 
-    if-nez v1, :cond_1
+    if-nez v1, :cond_2
 
-    .line 288
+    .line 245
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 289
-    .local v1, "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v2
 
-    check-cast v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+    check-cast v2, Landroidx/lifecycle/LifecycleObserver;
 
-    .line 290
-    .local v2, "observer":Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-    :goto_1
-    iget-object v3, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    iget-object v4, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    move-result-object v1
+
+    check-cast v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+
+    .line 246
+    :goto_0
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v3
+
+    iget-object v4, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
+
+    check-cast v4, Ljava/lang/Enum;
 
     invoke-virtual {v3, v4}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
 
@@ -424,129 +545,79 @@
 
     if-gez v3, :cond_0
 
-    iget-boolean v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    iget-boolean v3, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
 
     if-nez v3, :cond_0
 
-    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
-    .line 291
-    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v2}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
 
     move-result v3
 
     if-eqz v3, :cond_0
 
-    .line 292
-    iget-object v3, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    invoke-direct {p0, v3}, Landroidx/lifecycle/LifecycleRegistry;->pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
-
-    .line 293
-    iget-object v3, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    invoke-static {v3}, Landroidx/lifecycle/LifecycleRegistry;->upEvent(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
+    .line 248
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
 
     move-result-object v3
 
-    invoke-virtual {v2, p1, v3}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->dispatchEvent(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
+    invoke-direct {p0, v3}, Landroidx/lifecycle/LifecycleRegistry;->pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
 
-    .line 294
+    .line 249
+    sget-object v3, Landroidx/lifecycle/Lifecycle$Event;->Companion:Landroidx/lifecycle/Lifecycle$Event$Companion;
+
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroidx/lifecycle/Lifecycle$Event$Companion;->upFrom(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_1
+
+    .line 251
+    invoke-virtual {v1, p1, v3}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->dispatchEvent(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
+
+    .line 252
     invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->popParentState()V
 
-    goto :goto_1
-
-    .line 296
-    .end local v1    # "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    .end local v2    # "observer":Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-    :cond_0
     goto :goto_0
 
-    .line 297
-    :cond_1
-    return-void
-.end method
-
-.method static getStateAfter(Landroidx/lifecycle/Lifecycle$Event;)Landroidx/lifecycle/Lifecycle$State;
-    .locals 3
-    .param p0, "event"    # Landroidx/lifecycle/Lifecycle$Event;
-
-    .line 236
-    sget-object v0, Landroidx/lifecycle/LifecycleRegistry$1;->$SwitchMap$androidx$lifecycle$Lifecycle$Event:[I
-
-    invoke-virtual {p0}, Landroidx/lifecycle/Lifecycle$Event;->ordinal()I
-
-    move-result v1
-
-    aget v0, v0, v1
-
-    packed-switch v0, :pswitch_data_0
-
     .line 250
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    :cond_1
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "no event up from "
 
-    const-string v2, "Unexpected event value "
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
 
     move-result-object v1
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    throw v0
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 246
-    :pswitch_0
-    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
+    move-result-object v0
 
-    return-object v0
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    .line 244
-    :pswitch_1
-    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->RESUMED:Landroidx/lifecycle/Lifecycle$State;
+    throw p1
 
-    return-object v0
-
-    .line 242
-    :pswitch_2
-    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
-
-    return-object v0
-
-    .line 239
-    :pswitch_3
-    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->CREATED:Landroidx/lifecycle/Lifecycle$State;
-
-    return-object v0
-
-    :pswitch_data_0
-    .packed-switch 0x1
-        :pswitch_3
-        :pswitch_3
-        :pswitch_2
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    :cond_2
+    return-void
 .end method
 
-.method private isSynced()Z
-    .locals 4
+.method private final isSynced()Z
+    .locals 3
 
-    .line 143
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    .line 145
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v0}, Landroidx/arch/core/internal/FastSafeIterableMap;->size()I
 
@@ -556,16 +627,17 @@
 
     if-nez v0, :cond_0
 
-    .line 144
     return v1
 
-    .line 146
+    .line 148
     :cond_0
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v0}, Landroidx/arch/core/internal/FastSafeIterableMap;->eldest()Ljava/util/Map$Entry;
 
     move-result-object v0
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
@@ -573,15 +645,18 @@
 
     check-cast v0, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
 
-    iget-object v0, v0, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    invoke-virtual {v0}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
 
-    .line 147
-    .local v0, "eldestObserverState":Landroidx/lifecycle/Lifecycle$State;
-    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    move-result-object v0
+
+    .line 149
+    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v2}, Landroidx/arch/core/internal/FastSafeIterableMap;->newest()Ljava/util/Map$Entry;
 
     move-result-object v2
+
+    invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
     invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
@@ -589,108 +664,161 @@
 
     check-cast v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
 
-    iget-object v2, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    invoke-virtual {v2}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
 
-    .line 148
-    .local v2, "newestObserverState":Landroidx/lifecycle/Lifecycle$State;
+    move-result-object v2
+
     if-ne v0, v2, :cond_1
 
-    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    .line 150
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
-    if-ne v3, v2, :cond_1
+    if-ne v0, v2, :cond_1
 
-    goto :goto_0
+    return v1
 
     :cond_1
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    :goto_0
-    return v1
+    return v0
 .end method
 
-.method static min(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
+.method public static final min$lifecycle_runtime_release(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
     .locals 1
-    .param p0, "state1"    # Landroidx/lifecycle/Lifecycle$State;
-    .param p1, "state2"    # Landroidx/lifecycle/Lifecycle$State;
+    .annotation runtime Lkotlin/jvm/JvmStatic;
+    .end annotation
 
-    .line 340
-    if-eqz p1, :cond_0
+    sget-object v0, Landroidx/lifecycle/LifecycleRegistry;->Companion:Landroidx/lifecycle/LifecycleRegistry$Companion;
 
-    invoke-virtual {p1, p0}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
+    invoke-virtual {v0, p0, p1}, Landroidx/lifecycle/LifecycleRegistry$Companion;->min$lifecycle_runtime_release(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$State;
 
-    move-result v0
+    move-result-object p0
 
-    if-gez v0, :cond_0
-
-    move-object v0, p1
-
-    goto :goto_0
-
-    :cond_0
-    move-object v0, p0
-
-    :goto_0
-    return-object v0
+    return-object p0
 .end method
 
-.method private moveToState(Landroidx/lifecycle/Lifecycle$State;)V
+.method private final moveToState(Landroidx/lifecycle/Lifecycle$State;)V
     .locals 2
-    .param p1, "next"    # Landroidx/lifecycle/Lifecycle$State;
 
-    .line 128
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    .line 123
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
     if-ne v0, p1, :cond_0
 
-    .line 129
-    return-void
+    goto :goto_1
 
-    .line 131
+    .line 126
     :cond_0
-    iput-object p1, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    sget-object v1, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 132
-    iget-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mHandlingEvent:Z
+    if-ne v0, v1, :cond_2
 
-    const/4 v1, 0x1
+    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
 
-    if-nez v0, :cond_2
-
-    iget v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
-
-    if-eqz v0, :cond_1
+    if-eq p1, v0, :cond_1
 
     goto :goto_0
 
-    .line 137
+    .line 127
     :cond_1
-    iput-boolean v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mHandlingEvent:Z
+    new-instance p1, Ljava/lang/StringBuilder;
 
-    .line 138
-    invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->sync()V
+    const-string v0, "no event down from "
 
-    .line 139
-    const/4 v0, 0x0
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iput-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mHandlingEvent:Z
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 140
-    return-void
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 133
+    const-string v0, " in component "
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->lifecycleOwner:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 126
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 129
     :cond_2
     :goto_0
-    iput-boolean v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    iput-object p1, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
+
+    .line 130
+    iget-boolean p1, p0, Landroidx/lifecycle/LifecycleRegistry;->handlingEvent:Z
+
+    const/4 v0, 0x1
+
+    if-nez p1, :cond_5
+
+    iget p1, p0, Landroidx/lifecycle/LifecycleRegistry;->addingObserverCounter:I
+
+    if-eqz p1, :cond_3
+
+    goto :goto_2
 
     .line 135
+    :cond_3
+    iput-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->handlingEvent:Z
+
+    .line 136
+    invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->sync()V
+
+    const/4 p1, 0x0
+
+    .line 137
+    iput-boolean p1, p0, Landroidx/lifecycle/LifecycleRegistry;->handlingEvent:Z
+
+    .line 138
+    iget-object p1, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
+
+    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
+
+    if-ne p1, v0, :cond_4
+
+    .line 139
+    new-instance p1, Landroidx/arch/core/internal/FastSafeIterableMap;
+
+    invoke-direct {p1}, Landroidx/arch/core/internal/FastSafeIterableMap;-><init>()V
+
+    iput-object p1, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+
+    :cond_4
+    :goto_1
+    return-void
+
+    .line 131
+    :cond_5
+    :goto_2
+    iput-boolean v0, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
+
     return-void
 .end method
 
-.method private popParentState()V
+.method private final popParentState()V
     .locals 2
 
-    .line 195
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mParentStates:Ljava/util/ArrayList;
+    .line 205
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->parentStates:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
@@ -700,28 +828,25 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 
-    .line 196
     return-void
 .end method
 
-.method private pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
+.method private final pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
     .locals 1
-    .param p1, "state"    # Landroidx/lifecycle/Lifecycle$State;
 
-    .line 199
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mParentStates:Ljava/util/ArrayList;
+    .line 209
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->parentStates:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 200
     return-void
 .end method
 
-.method private sync()V
-    .locals 4
+.method private final sync()V
+    .locals 3
 
-    .line 318
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mLifecycleOwner:Ljava/lang/ref/WeakReference;
+    .line 275
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->lifecycleOwner:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
@@ -729,21 +854,9 @@
 
     check-cast v0, Landroidx/lifecycle/LifecycleOwner;
 
-    .line 319
-    .local v0, "lifecycleOwner":Landroidx/lifecycle/LifecycleOwner;
-    if-nez v0, :cond_0
+    if-eqz v0, :cond_3
 
-    .line 320
-    const-string v1, "LifecycleRegistry"
-
-    const-string v2, "LifecycleOwner is garbage collected, you shouldn\'t try dispatch new events from it."
-
-    invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 322
-    return-void
-
-    .line 324
+    .line 280
     :cond_0
     :goto_0
     invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->isSynced()Z
@@ -752,19 +865,21 @@
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_3
+    if-nez v1, :cond_2
 
-    .line 325
-    iput-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    .line 281
+    iput-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
 
-    .line 327
-    iget-object v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    .line 282
+    iget-object v1, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
-    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v2}, Landroidx/arch/core/internal/FastSafeIterableMap;->eldest()Ljava/util/Map$Entry;
 
     move-result-object v2
+
+    invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
 
     invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
@@ -772,7 +887,11 @@
 
     check-cast v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
 
-    iget-object v2, v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
+    invoke-virtual {v2}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Enum;
 
     invoke-virtual {v1, v2}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
 
@@ -780,151 +899,84 @@
 
     if-gez v1, :cond_1
 
-    .line 328
+    .line 283
     invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->backwardPass(Landroidx/lifecycle/LifecycleOwner;)V
 
-    .line 330
+    .line 285
     :cond_1
-    iget-object v1, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    iget-object v1, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v1}, Landroidx/arch/core/internal/FastSafeIterableMap;->newest()Ljava/util/Map$Entry;
 
     move-result-object v1
 
-    .line 331
-    .local v1, "newest":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    iget-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
+    .line 286
+    iget-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_0
 
-    if-eqz v1, :cond_2
+    if-eqz v1, :cond_0
 
-    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 332
     invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-
-    iget-object v3, v3, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    invoke-virtual {v2, v3}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
-
-    move-result v2
-
-    if-lez v2, :cond_2
-
-    .line 333
-    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->forwardPass(Landroidx/lifecycle/LifecycleOwner;)V
-
-    .line 335
-    .end local v1    # "newest":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;>;"
-    :cond_2
-    goto :goto_0
-
-    .line 336
-    :cond_3
-    iput-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mNewEventOccurred:Z
-
-    .line 337
-    return-void
-.end method
-
-.method private static upEvent(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
-    .locals 3
-    .param p0, "state"    # Landroidx/lifecycle/Lifecycle$State;
-
-    .line 270
-    sget-object v0, Landroidx/lifecycle/LifecycleRegistry$1;->$SwitchMap$androidx$lifecycle$Lifecycle$State:[I
-
-    invoke-virtual {p0}, Landroidx/lifecycle/Lifecycle$State;->ordinal()I
-
-    move-result v1
-
-    aget v0, v0, v1
-
-    const/4 v1, 0x1
-
-    if-eq v0, v1, :cond_4
-
-    const/4 v1, 0x2
-
-    if-eq v0, v1, :cond_3
-
-    const/4 v1, 0x3
-
-    if-eq v0, v1, :cond_2
-
-    const/4 v1, 0x4
-
-    if-eq v0, v1, :cond_1
-
-    const/4 v1, 0x5
-
-    if-ne v0, v1, :cond_0
-
-    goto :goto_0
-
-    .line 281
-    :cond_0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "Unexpected state value "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    check-cast v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
 
-    throw v0
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
 
-    .line 279
-    :cond_1
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    move-result-object v1
 
-    invoke-direct {v0}, Ljava/lang/IllegalArgumentException;-><init>()V
+    check-cast v1, Ljava/lang/Enum;
 
-    throw v0
+    invoke-virtual {v2, v1}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
+
+    move-result v1
+
+    if-lez v1, :cond_0
+
+    .line 287
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->forwardPass(Landroidx/lifecycle/LifecycleOwner;)V
+
+    goto :goto_0
+
+    .line 290
+    :cond_2
+    iput-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->newEventOccurred:Z
+
+    return-void
+
+    .line 276
+    :cond_3
+    new-instance v0, Ljava/lang/IllegalStateException;
 
     .line 277
-    :cond_2
-    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_RESUME:Landroidx/lifecycle/Lifecycle$Event;
+    const-string v1, "LifecycleOwner of this LifecycleRegistry is already garbage collected. It is too late to change lifecycle state."
 
-    return-object v0
+    .line 276
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    .line 275
-    :cond_3
-    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_START:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object v0
-
-    .line 273
-    :cond_4
-    :goto_0
-    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_CREATE:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object v0
+    throw v0
 .end method
 
 
 # virtual methods
 .method public addObserver(Landroidx/lifecycle/LifecycleObserver;)V
-    .locals 8
-    .param p1, "observer"    # Landroidx/lifecycle/LifecycleObserver;
+    .locals 6
 
-    .line 162
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    const-string v0, "observer"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 174
+    const-string v0, "addObserver"
+
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThreadIfNeeded(Ljava/lang/String;)V
+
+    .line 175
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
     sget-object v1, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
 
@@ -937,152 +989,177 @@
     :cond_0
     sget-object v0, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 163
-    .local v0, "initialState":Landroidx/lifecycle/Lifecycle$State;
+    .line 176
     :goto_0
     new-instance v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
 
     invoke-direct {v1, p1, v0}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;-><init>(Landroidx/lifecycle/LifecycleObserver;Landroidx/lifecycle/Lifecycle$State;)V
 
-    .line 164
-    .local v1, "statefulObserver":Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-    iget-object v2, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    .line 177
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
-    invoke-virtual {v2, p1, v1}, Landroidx/arch/core/internal/FastSafeIterableMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p1, v1}, Landroidx/arch/core/internal/FastSafeIterableMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v2
+    move-result-object v0
 
-    check-cast v2, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
+    check-cast v0, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
 
-    .line 166
-    .local v2, "previous":Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;
-    if-eqz v2, :cond_1
-
-    .line 167
-    return-void
-
-    .line 169
-    :cond_1
-    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->mLifecycleOwner:Ljava/lang/ref/WeakReference;
-
-    invoke-virtual {v3}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Landroidx/lifecycle/LifecycleOwner;
-
-    .line 170
-    .local v3, "lifecycleOwner":Landroidx/lifecycle/LifecycleOwner;
-    if-nez v3, :cond_2
-
-    .line 172
-    return-void
-
-    .line 175
-    :cond_2
-    iget v4, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
-
-    const/4 v5, 0x1
-
-    if-nez v4, :cond_4
-
-    iget-boolean v4, p0, Landroidx/lifecycle/LifecycleRegistry;->mHandlingEvent:Z
-
-    if-eqz v4, :cond_3
+    if-eqz v0, :cond_1
 
     goto :goto_1
 
-    :cond_3
-    const/4 v4, 0x0
+    .line 181
+    :cond_1
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->lifecycleOwner:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/lifecycle/LifecycleOwner;
+
+    if-nez v0, :cond_2
+
+    :goto_1
+    return-void
+
+    .line 184
+    :cond_2
+    iget v2, p0, Landroidx/lifecycle/LifecycleRegistry;->addingObserverCounter:I
+
+    const/4 v3, 0x1
+
+    if-nez v2, :cond_4
+
+    iget-boolean v2, p0, Landroidx/lifecycle/LifecycleRegistry;->handlingEvent:Z
+
+    if-eqz v2, :cond_3
 
     goto :goto_2
 
-    :cond_4
-    :goto_1
-    const/4 v4, 0x1
-
-    .line 176
-    .local v4, "isReentrance":Z
-    :goto_2
-    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->calculateTargetState(Landroidx/lifecycle/LifecycleObserver;)Landroidx/lifecycle/Lifecycle$State;
-
-    move-result-object v6
-
-    .line 177
-    .local v6, "targetState":Landroidx/lifecycle/Lifecycle$State;
-    iget v7, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
-
-    add-int/2addr v7, v5
-
-    iput v7, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
-
-    .line 178
-    :goto_3
-    iget-object v7, v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    invoke-virtual {v7, v6}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
-
-    move-result v7
-
-    if-gez v7, :cond_5
-
-    iget-object v7, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
-
-    .line 179
-    invoke-virtual {v7, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_5
-
-    .line 180
-    iget-object v7, v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    invoke-direct {p0, v7}, Landroidx/lifecycle/LifecycleRegistry;->pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
-
-    .line 181
-    iget-object v7, v1, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->mState:Landroidx/lifecycle/Lifecycle$State;
-
-    invoke-static {v7}, Landroidx/lifecycle/LifecycleRegistry;->upEvent(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
-
-    move-result-object v7
-
-    invoke-virtual {v1, v3, v7}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->dispatchEvent(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
-
-    .line 182
-    invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->popParentState()V
-
-    .line 184
-    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->calculateTargetState(Landroidx/lifecycle/LifecycleObserver;)Landroidx/lifecycle/Lifecycle$State;
-
-    move-result-object v6
+    :cond_3
+    const/4 v2, 0x0
 
     goto :goto_3
 
+    :cond_4
+    :goto_2
+    move v2, v3
+
+    .line 185
+    :goto_3
+    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->calculateTargetState(Landroidx/lifecycle/LifecycleObserver;)Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v4
+
+    .line 186
+    iget v5, p0, Landroidx/lifecycle/LifecycleRegistry;->addingObserverCounter:I
+
+    add-int/2addr v5, v3
+
+    iput v5, p0, Landroidx/lifecycle/LifecycleRegistry;->addingObserverCounter:I
+
     .line 187
-    :cond_5
-    if-nez v4, :cond_6
+    :goto_4
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v3
+
+    check-cast v4, Ljava/lang/Enum;
+
+    invoke-virtual {v3, v4}, Landroidx/lifecycle/Lifecycle$State;->compareTo(Ljava/lang/Enum;)I
+
+    move-result v3
+
+    if-gez v3, :cond_6
+
+    iget-object v3, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+
+    invoke-virtual {v3, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
 
     .line 189
-    invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->sync()V
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
 
-    .line 191
-    :cond_6
-    iget v7, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
+    move-result-object v3
 
-    sub-int/2addr v7, v5
+    invoke-direct {p0, v3}, Landroidx/lifecycle/LifecycleRegistry;->pushParentState(Landroidx/lifecycle/Lifecycle$State;)V
 
-    iput v7, p0, Landroidx/lifecycle/LifecycleRegistry;->mAddingObserverCounter:I
+    .line 190
+    sget-object v3, Landroidx/lifecycle/Lifecycle$Event;->Companion:Landroidx/lifecycle/Lifecycle$Event$Companion;
+
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroidx/lifecycle/Lifecycle$Event$Companion;->upFrom(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_5
 
     .line 192
+    invoke-virtual {v1, v0, v3}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->dispatchEvent(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
+
+    .line 193
+    invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->popParentState()V
+
+    .line 195
+    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->calculateTargetState(Landroidx/lifecycle/LifecycleObserver;)Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v4
+
+    goto :goto_4
+
+    .line 191
+    :cond_5
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "no event up from "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Landroidx/lifecycle/LifecycleRegistry$ObserverWithState;->getState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_6
+    if-nez v2, :cond_7
+
+    .line 199
+    invoke-direct {p0}, Landroidx/lifecycle/LifecycleRegistry;->sync()V
+
+    .line 201
+    :cond_7
+    iget p1, p0, Landroidx/lifecycle/LifecycleRegistry;->addingObserverCounter:I
+
+    add-int/lit8 p1, p1, -0x1
+
+    iput p1, p0, Landroidx/lifecycle/LifecycleRegistry;->addingObserverCounter:I
+
     return-void
 .end method
 
 .method public getCurrentState()Landroidx/lifecycle/Lifecycle$State;
     .locals 1
 
-    .line 232
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mState:Landroidx/lifecycle/Lifecycle$State;
+    .line 98
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->state:Landroidx/lifecycle/Lifecycle$State;
 
     return-object v0
 .end method
@@ -1090,8 +1167,13 @@
 .method public getObserverCount()I
     .locals 1
 
-    .line 226
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    .line 236
+    const-string v0, "getObserverCount"
+
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThreadIfNeeded(Ljava/lang/String;)V
+
+    .line 237
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v0}, Landroidx/arch/core/internal/FastSafeIterableMap;->size()I
 
@@ -1102,41 +1184,81 @@
 
 .method public handleLifecycleEvent(Landroidx/lifecycle/Lifecycle$Event;)V
     .locals 1
-    .param p1, "event"    # Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 123
-    invoke-static {p1}, Landroidx/lifecycle/LifecycleRegistry;->getStateAfter(Landroidx/lifecycle/Lifecycle$Event;)Landroidx/lifecycle/Lifecycle$State;
+    const-string v0, "event"
 
-    move-result-object v0
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 124
-    .local v0, "next":Landroidx/lifecycle/Lifecycle$State;
-    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->moveToState(Landroidx/lifecycle/Lifecycle$State;)V
+    .line 118
+    const-string v0, "handleLifecycleEvent"
 
-    .line 125
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThreadIfNeeded(Ljava/lang/String;)V
+
+    .line 119
+    invoke-virtual {p1}, Landroidx/lifecycle/Lifecycle$Event;->getTargetState()Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->moveToState(Landroidx/lifecycle/Lifecycle$State;)V
+
     return-void
 .end method
 
 .method public markState(Landroidx/lifecycle/Lifecycle$State;)V
-    .locals 0
-    .param p1, "state"    # Landroidx/lifecycle/Lifecycle$State;
+    .locals 1
+    .annotation runtime Lkotlin/Deprecated;
+        message = "Override [currentState]."
+    .end annotation
 
-    .line 111
-    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->moveToState(Landroidx/lifecycle/Lifecycle$State;)V
+    const-string v0, "state"
 
-    .line 112
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 93
+    const-string v0, "markState"
+
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThreadIfNeeded(Ljava/lang/String;)V
+
+    .line 94
+    invoke-virtual {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->setCurrentState(Landroidx/lifecycle/Lifecycle$State;)V
+
     return-void
 .end method
 
 .method public removeObserver(Landroidx/lifecycle/LifecycleObserver;)V
     .locals 1
-    .param p1, "observer"    # Landroidx/lifecycle/LifecycleObserver;
 
-    .line 216
-    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->mObserverMap:Landroidx/arch/core/internal/FastSafeIterableMap;
+    const-string v0, "observer"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 213
+    const-string v0, "removeObserver"
+
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThreadIfNeeded(Ljava/lang/String;)V
+
+    .line 226
+    iget-object v0, p0, Landroidx/lifecycle/LifecycleRegistry;->observerMap:Landroidx/arch/core/internal/FastSafeIterableMap;
 
     invoke-virtual {v0, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 217
+    return-void
+.end method
+
+.method public setCurrentState(Landroidx/lifecycle/Lifecycle$State;)V
+    .locals 1
+
+    const-string v0, "state"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 105
+    const-string v0, "setCurrentState"
+
+    invoke-direct {p0, v0}, Landroidx/lifecycle/LifecycleRegistry;->enforceMainThreadIfNeeded(Ljava/lang/String;)V
+
+    .line 106
+    invoke-direct {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->moveToState(Landroidx/lifecycle/Lifecycle$State;)V
+
     return-void
 .end method

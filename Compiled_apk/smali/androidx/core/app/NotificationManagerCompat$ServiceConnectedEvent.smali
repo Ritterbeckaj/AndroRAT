@@ -23,18 +23,15 @@
 # direct methods
 .method constructor <init>(Landroid/content/ComponentName;Landroid/os/IBinder;)V
     .locals 0
-    .param p1, "componentName"    # Landroid/content/ComponentName;
-    .param p2, "iBinder"    # Landroid/os/IBinder;
 
-    .line 580
+    .line 1158
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 581
+    .line 1159
     iput-object p1, p0, Landroidx/core/app/NotificationManagerCompat$ServiceConnectedEvent;->componentName:Landroid/content/ComponentName;
 
-    .line 582
+    .line 1160
     iput-object p2, p0, Landroidx/core/app/NotificationManagerCompat$ServiceConnectedEvent;->iBinder:Landroid/os/IBinder;
 
-    .line 583
     return-void
 .end method

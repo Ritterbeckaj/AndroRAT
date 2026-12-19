@@ -58,9 +58,9 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 82
     const/4 v0, 0x1
 
+    .line 83
     new-array v0, v0, [Ljava/lang/Class;
 
     const-class v1, Landroid/content/Context;
@@ -71,9 +71,7 @@
 
     sput-object v0, Landroidx/appcompat/view/SupportMenuInflater;->ACTION_VIEW_CONSTRUCTOR_SIGNATURE:[Ljava/lang/Class;
 
-    .line 84
-    sget-object v0, Landroidx/appcompat/view/SupportMenuInflater;->ACTION_VIEW_CONSTRUCTOR_SIGNATURE:[Ljava/lang/Class;
-
+    .line 85
     sput-object v0, Landroidx/appcompat/view/SupportMenuInflater;->ACTION_PROVIDER_CONSTRUCTOR_SIGNATURE:[Ljava/lang/Class;
 
     return-void
@@ -81,17 +79,16 @@
 
 .method public constructor <init>(Landroid/content/Context;)V
     .locals 2
-    .param p1, "context"    # Landroid/content/Context;
-
-    .line 100
-    invoke-direct {p0, p1}, Landroid/view/MenuInflater;-><init>(Landroid/content/Context;)V
 
     .line 101
-    iput-object p1, p0, Landroidx/appcompat/view/SupportMenuInflater;->mContext:Landroid/content/Context;
+    invoke-direct {p0, p1}, Landroid/view/MenuInflater;-><init>(Landroid/content/Context;)V
 
     .line 102
+    iput-object p1, p0, Landroidx/appcompat/view/SupportMenuInflater;->mContext:Landroid/content/Context;
+
     const/4 v0, 0x1
 
+    .line 103
     new-array v0, v0, [Ljava/lang/Object;
 
     const/4 v1, 0x0
@@ -100,58 +97,46 @@
 
     iput-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mActionViewConstructorArguments:[Ljava/lang/Object;
 
-    .line 103
-    iget-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mActionViewConstructorArguments:[Ljava/lang/Object;
-
+    .line 104
     iput-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mActionProviderConstructorArguments:[Ljava/lang/Object;
 
-    .line 104
     return-void
 .end method
 
 .method private findRealOwner(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
-    .param p1, "owner"    # Ljava/lang/Object;
 
-    .line 230
+    .line 247
     instance-of v0, p1, Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
-    .line 231
-    return-object p1
+    goto :goto_0
 
-    .line 233
+    .line 250
     :cond_0
     instance-of v0, p1, Landroid/content/ContextWrapper;
 
     if-eqz v0, :cond_1
 
-    .line 234
-    move-object v0, p1
+    .line 251
+    check-cast p1, Landroid/content/ContextWrapper;
 
-    check-cast v0, Landroid/content/ContextWrapper;
+    invoke-virtual {p1}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
 
-    invoke-virtual {v0}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
+    move-result-object p1
 
-    move-result-object v0
+    invoke-direct {p0, p1}, Landroidx/appcompat/view/SupportMenuInflater;->findRealOwner(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-direct {p0, v0}, Landroidx/appcompat/view/SupportMenuInflater;->findRealOwner(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object p1
 
-    move-result-object v0
-
-    return-object v0
-
-    .line 236
     :cond_1
+    :goto_0
     return-object p1
 .end method
 
 .method private parseMenu(Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/view/Menu;)V
     .locals 12
-    .param p1, "parser"    # Lorg/xmlpull/v1/XmlPullParser;
-    .param p2, "attrs"    # Landroid/util/AttributeSet;
-    .param p3, "menu"    # Landroid/view/Menu;
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Lorg/xmlpull/v1/XmlPullParserException;,
@@ -159,295 +144,266 @@
         }
     .end annotation
 
-    .line 144
+    .line 161
     new-instance v0, Landroidx/appcompat/view/SupportMenuInflater$MenuState;
 
     invoke-direct {v0, p0, p3}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;-><init>(Landroidx/appcompat/view/SupportMenuInflater;Landroid/view/Menu;)V
 
-    .line 146
-    .local v0, "menuState":Landroidx/appcompat/view/SupportMenuInflater$MenuState;
+    .line 163
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->getEventType()I
 
-    move-result v1
+    move-result p3
 
-    .line 148
-    .local v1, "eventType":I
-    const/4 v2, 0x0
-
-    .line 149
-    .local v2, "lookingForEndOfUnknownTag":Z
-    const/4 v3, 0x0
-
-    .line 153
-    .local v3, "unknownTagName":Ljava/lang/String;
     :cond_0
-    const/4 v4, 0x1
+    const/4 v1, 0x2
 
-    const/4 v5, 0x2
+    .line 170
+    const-string v2, "menu"
 
-    const-string v6, "menu"
+    const/4 v3, 0x1
 
-    if-ne v1, v5, :cond_2
+    if-ne p3, v1, :cond_2
 
-    .line 154
+    .line 171
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object p3
 
-    .line 155
-    .local v7, "tagName":Ljava/lang/String;
-    invoke-virtual {v7, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 172
+    invoke-virtual {p3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result v4
 
-    if-eqz v8, :cond_1
+    if-eqz v4, :cond_1
 
-    .line 157
+    .line 174
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
-    move-result v1
+    move-result p3
 
-    .line 158
     goto :goto_0
 
-    .line 161
+    .line 178
     :cond_1
-    new-instance v4, Ljava/lang/RuntimeException;
+    new-instance p1, Ljava/lang/RuntimeException;
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v0, "Expecting menu, got "
 
-    const-string v6, "Expecting menu, got "
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object p2
 
-    move-result-object v5
+    invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v4, v5}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    throw p1
 
-    throw v4
-
-    .line 163
-    .end local v7    # "tagName":Ljava/lang/String;
+    .line 180
     :cond_2
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
-    move-result v1
+    move-result p3
 
-    .line 164
-    if-ne v1, v4, :cond_0
+    if-ne p3, v3, :cond_0
 
-    .line 166
     :goto_0
-    const/4 v7, 0x0
+    const/4 v4, 0x0
 
-    .line 167
-    .local v7, "reachedEndOfMenu":Z
+    const/4 v5, 0x0
+
+    move v6, v4
+
+    move v7, v6
+
+    move-object v8, v5
+
     :goto_1
-    if-nez v7, :cond_f
+    if-nez v6, :cond_f
 
-    .line 168
-    if-eq v1, v4, :cond_e
+    if-eq p3, v3, :cond_e
 
-    const-string v8, "item"
+    .line 185
+    const-string v9, "item"
 
-    const-string v9, "group"
+    const-string v10, "group"
 
-    if-eq v1, v5, :cond_8
+    if-eq p3, v1, :cond_8
 
-    const/4 v10, 0x3
+    const/4 v11, 0x3
 
-    if-eq v1, v10, :cond_3
+    if-eq p3, v11, :cond_3
 
     goto/16 :goto_2
 
-    .line 192
+    .line 209
     :cond_3
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
-    move-result-object v10
+    move-result-object p3
 
-    .line 193
-    .local v10, "tagName":Ljava/lang/String;
-    if-eqz v2, :cond_4
+    if-eqz v7, :cond_4
 
-    invoke-virtual {v10, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 210
+    invoke-virtual {p3, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v11
 
     if-eqz v11, :cond_4
 
-    .line 194
-    const/4 v2, 0x0
+    move v7, v4
 
-    .line 195
-    const/4 v3, 0x0
+    move-object v8, v5
 
-    goto :goto_2
+    goto/16 :goto_2
 
-    .line 196
+    .line 213
     :cond_4
-    invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p3, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
 
-    if-eqz v9, :cond_5
+    if-eqz v10, :cond_5
 
-    .line 197
+    .line 214
     invoke-virtual {v0}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->resetGroup()V
 
     goto :goto_2
 
-    .line 198
+    .line 215
     :cond_5
-    invoke-virtual {v10, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result v9
 
-    if-eqz v8, :cond_7
+    if-eqz v9, :cond_7
 
-    .line 201
+    .line 218
     invoke-virtual {v0}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->hasAddedItem()Z
 
-    move-result v8
+    move-result p3
 
-    if-nez v8, :cond_d
+    if-nez p3, :cond_d
 
-    .line 202
-    iget-object v8, v0, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->itemActionProvider:Landroidx/core/view/ActionProvider;
+    .line 219
+    iget-object p3, v0, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->itemActionProvider:Landroidx/core/view/ActionProvider;
 
-    if-eqz v8, :cond_6
+    if-eqz p3, :cond_6
 
-    iget-object v8, v0, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->itemActionProvider:Landroidx/core/view/ActionProvider;
+    iget-object p3, v0, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->itemActionProvider:Landroidx/core/view/ActionProvider;
 
-    .line 203
-    invoke-virtual {v8}, Landroidx/core/view/ActionProvider;->hasSubMenu()Z
+    .line 220
+    invoke-virtual {p3}, Landroidx/core/view/ActionProvider;->hasSubMenu()Z
 
-    move-result v8
+    move-result p3
 
-    if-eqz v8, :cond_6
+    if-eqz p3, :cond_6
 
-    .line 204
+    .line 221
     invoke-virtual {v0}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->addSubMenuItem()Landroid/view/SubMenu;
 
     goto :goto_2
 
-    .line 206
+    .line 223
     :cond_6
     invoke-virtual {v0}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->addItem()V
 
     goto :goto_2
 
-    .line 209
+    .line 226
     :cond_7
-    invoke-virtual {v10, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result p3
 
-    if-eqz v8, :cond_d
+    if-eqz p3, :cond_d
 
-    .line 210
-    const/4 v7, 0x1
+    move v6, v3
 
     goto :goto_2
 
-    .line 170
-    .end local v10    # "tagName":Ljava/lang/String;
     :cond_8
-    if-eqz v2, :cond_9
+    if-eqz v7, :cond_9
 
-    .line 171
     goto :goto_2
 
-    .line 174
+    .line 191
     :cond_9
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
-    move-result-object v10
+    move-result-object p3
 
-    .line 175
-    .restart local v10    # "tagName":Ljava/lang/String;
-    invoke-virtual {v10, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 192
+    invoke-virtual {p3, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v9
+    move-result v10
 
-    if-eqz v9, :cond_a
+    if-eqz v10, :cond_a
 
-    .line 176
+    .line 193
     invoke-virtual {v0, p2}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->readGroup(Landroid/util/AttributeSet;)V
 
     goto :goto_2
 
-    .line 177
+    .line 194
     :cond_a
-    invoke-virtual {v10, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result v9
 
-    if-eqz v8, :cond_b
+    if-eqz v9, :cond_b
 
-    .line 178
+    .line 195
     invoke-virtual {v0, p2}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->readItem(Landroid/util/AttributeSet;)V
 
     goto :goto_2
 
-    .line 179
+    .line 196
     :cond_b
-    invoke-virtual {v10, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v8
+    move-result v9
 
-    if-eqz v8, :cond_c
+    if-eqz v9, :cond_c
 
-    .line 181
+    .line 198
     invoke-virtual {v0}, Landroidx/appcompat/view/SupportMenuInflater$MenuState;->addSubMenuItem()Landroid/view/SubMenu;
 
-    move-result-object v8
+    move-result-object p3
 
-    .line 184
-    .local v8, "subMenu":Landroid/view/SubMenu;
-    invoke-direct {p0, p1, p2, v8}, Landroidx/appcompat/view/SupportMenuInflater;->parseMenu(Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/view/Menu;)V
+    .line 201
+    invoke-direct {p0, p1, p2, p3}, Landroidx/appcompat/view/SupportMenuInflater;->parseMenu(Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/view/Menu;)V
 
-    .line 185
-    .end local v8    # "subMenu":Landroid/view/SubMenu;
     goto :goto_2
 
-    .line 186
     :cond_c
-    const/4 v2, 0x1
+    move-object v8, p3
 
-    .line 187
-    move-object v3, v10
+    move v7, v3
 
-    .line 189
-    nop
-
-    .line 218
-    .end local v10    # "tagName":Ljava/lang/String;
+    .line 235
     :cond_d
     :goto_2
     invoke-interface {p1}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
-    move-result v1
+    move-result p3
 
     goto/16 :goto_1
 
-    .line 215
+    .line 232
     :cond_e
-    new-instance v4, Ljava/lang/RuntimeException;
+    new-instance p1, Ljava/lang/RuntimeException;
 
-    const-string v5, "Unexpected end of document"
+    const-string p2, "Unexpected end of document"
 
-    invoke-direct {v4, v5}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
 
-    throw v4
+    throw p1
 
-    .line 220
     :cond_f
     return-void
 .end method
@@ -457,12 +413,12 @@
 .method getRealOwner()Ljava/lang/Object;
     .locals 1
 
-    .line 223
+    .line 240
     iget-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mRealOwner:Ljava/lang/Object;
 
     if-nez v0, :cond_0
 
-    .line 224
+    .line 241
     iget-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mContext:Landroid/content/Context;
 
     invoke-direct {p0, v0}, Landroidx/appcompat/view/SupportMenuInflater;->findRealOwner(Ljava/lang/Object;)Ljava/lang/Object;
@@ -471,7 +427,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mRealOwner:Ljava/lang/Object;
 
-    .line 226
+    .line 243
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/view/SupportMenuInflater;->mRealOwner:Ljava/lang/Object;
 
@@ -479,118 +435,130 @@
 .end method
 
 .method public inflate(ILandroid/view/Menu;)V
-    .locals 4
-    .param p1, "menuRes"    # I
-    .param p2, "menu"    # Landroid/view/Menu;
+    .locals 5
 
-    .line 118
+    .line 119
     const-string v0, "Error inflating menu XML"
 
     instance-of v1, p2, Landroidx/core/internal/view/SupportMenu;
 
     if-nez v1, :cond_0
 
-    .line 119
+    .line 120
     invoke-super {p0, p1, p2}, Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V
 
-    .line 120
     return-void
 
-    .line 123
     :cond_0
     const/4 v1, 0x0
 
-    .line 125
-    .local v1, "parser":Landroid/content/res/XmlResourceParser;
-    :try_start_0
-    iget-object v2, p0, Landroidx/appcompat/view/SupportMenuInflater;->mContext:Landroid/content/Context;
-
-    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2, p1}, Landroid/content/res/Resources;->getLayout(I)Landroid/content/res/XmlResourceParser;
-
-    move-result-object v2
-
-    move-object v1, v2
-
-    .line 126
-    invoke-static {v1}, Landroid/util/Xml;->asAttributeSet(Lorg/xmlpull/v1/XmlPullParser;)Landroid/util/AttributeSet;
-
-    move-result-object v2
+    const/4 v2, 0x0
 
     .line 128
-    .local v2, "attrs":Landroid/util/AttributeSet;
-    invoke-direct {p0, v1, v2, p2}, Landroidx/appcompat/view/SupportMenuInflater;->parseMenu(Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/view/Menu;)V
+    :try_start_0
+    iget-object v3, p0, Landroidx/appcompat/view/SupportMenuInflater;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p1}, Landroid/content/res/Resources;->getLayout(I)Landroid/content/res/XmlResourceParser;
+
+    move-result-object v1
+
+    .line 129
+    invoke-static {v1}, Landroid/util/Xml;->asAttributeSet(Lorg/xmlpull/v1/XmlPullParser;)Landroid/util/AttributeSet;
+
+    move-result-object p1
+
+    .line 137
+    instance-of v3, p2, Landroidx/appcompat/view/menu/MenuBuilder;
+
+    if-eqz v3, :cond_1
+
+    move-object v3, p2
+
+    check-cast v3, Landroidx/appcompat/view/menu/MenuBuilder;
+
+    .line 138
+    invoke-virtual {v3}, Landroidx/appcompat/view/menu/MenuBuilder;->isDispatchingItemsChanged()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    .line 139
+    invoke-virtual {v3}, Landroidx/appcompat/view/menu/MenuBuilder;->stopDispatchingItemsChanged()V
+
+    const/4 v2, 0x1
+
+    .line 142
+    :cond_1
+    invoke-direct {p0, v1, p1, p2}, Landroidx/appcompat/view/SupportMenuInflater;->parseMenu(Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/view/Menu;)V
     :try_end_0
     .catch Lorg/xmlpull/v1/XmlPullParserException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 134
-    .end local v2    # "attrs":Landroid/util/AttributeSet;
-    if-eqz v1, :cond_1
+    if-eqz v2, :cond_2
 
+    .line 149
+    check-cast p2, Landroidx/appcompat/view/menu/MenuBuilder;
+
+    invoke-virtual {p2}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
+
+    :cond_2
+    if-eqz v1, :cond_3
+
+    .line 151
     invoke-interface {v1}, Landroid/content/res/XmlResourceParser;->close()V
 
-    .line 136
-    :cond_1
+    :cond_3
     return-void
 
-    .line 134
     :catchall_0
-    move-exception v0
+    move-exception p1
 
     goto :goto_0
 
-    .line 131
     :catch_0
-    move-exception v2
+    move-exception p1
 
-    .line 132
-    .local v2, "e":Ljava/io/IOException;
+    .line 146
     :try_start_1
     new-instance v3, Landroid/view/InflateException;
 
-    invoke-direct {v3, v0, v2}, Landroid/view/InflateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-direct {v3, v0, p1}, Landroid/view/InflateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .end local v1    # "parser":Landroid/content/res/XmlResourceParser;
-    .end local p1    # "menuRes":I
-    .end local p2    # "menu":Landroid/view/Menu;
     throw v3
 
-    .line 129
-    .end local v2    # "e":Ljava/io/IOException;
-    .restart local v1    # "parser":Landroid/content/res/XmlResourceParser;
-    .restart local p1    # "menuRes":I
-    .restart local p2    # "menu":Landroid/view/Menu;
     :catch_1
-    move-exception v2
+    move-exception p1
 
-    .line 130
-    .local v2, "e":Lorg/xmlpull/v1/XmlPullParserException;
+    .line 144
     new-instance v3, Landroid/view/InflateException;
 
-    invoke-direct {v3, v0, v2}, Landroid/view/InflateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-direct {v3, v0, p1}, Landroid/view/InflateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .end local v1    # "parser":Landroid/content/res/XmlResourceParser;
-    .end local p1    # "menuRes":I
-    .end local p2    # "menu":Landroid/view/Menu;
     throw v3
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 134
-    .end local v2    # "e":Lorg/xmlpull/v1/XmlPullParserException;
-    .restart local v1    # "parser":Landroid/content/res/XmlResourceParser;
-    .restart local p1    # "menuRes":I
-    .restart local p2    # "menu":Landroid/view/Menu;
     :goto_0
-    if-eqz v1, :cond_2
+    if-eqz v2, :cond_4
 
+    .line 149
+    check-cast p2, Landroidx/appcompat/view/menu/MenuBuilder;
+
+    invoke-virtual {p2}, Landroidx/appcompat/view/menu/MenuBuilder;->startDispatchingItemsChanged()V
+
+    :cond_4
+    if-eqz v1, :cond_5
+
+    .line 151
     invoke-interface {v1}, Landroid/content/res/XmlResourceParser;->close()V
 
-    :cond_2
-    throw v0
+    .line 152
+    :cond_5
+    throw p1
 .end method

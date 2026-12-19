@@ -42,7 +42,6 @@
     .end annotation
 
     .line 41
-    .local p0, "callbacks":Landroidx/core/os/ParcelableCompatCreatorCallbacks;, "Landroidx/core/os/ParcelableCompatCreatorCallbacks<TT;>;"
     new-instance v0, Landroidx/core/os/ParcelableCompat$ParcelableCompatCreatorHoneycombMR2;
 
     invoke-direct {v0, p0}, Landroidx/core/os/ParcelableCompat$ParcelableCompatCreatorHoneycombMR2;-><init>(Landroidx/core/os/ParcelableCompatCreatorCallbacks;)V

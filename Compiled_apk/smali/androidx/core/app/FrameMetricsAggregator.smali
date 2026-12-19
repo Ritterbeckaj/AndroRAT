@@ -22,8 +22,6 @@
 
 .field public static final COMMAND_INDEX:I = 0x5
 
-.field private static final DBG:Z = false
-
 .field public static final DELAY_DURATION:I = 0x80
 
 .field public static final DELAY_INDEX:I = 0x7
@@ -52,63 +50,57 @@
 
 .field public static final SYNC_INDEX:I = 0x4
 
-.field private static final TAG:Ljava/lang/String; = "FrameMetrics"
-
 .field public static final TOTAL_DURATION:I = 0x1
 
 .field public static final TOTAL_INDEX:I
 
 
 # instance fields
-.field private mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
+.field private final mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
 
 # direct methods
 .method public constructor <init>()V
     .locals 1
 
-    .line 202
     const/4 v0, 0x1
 
+    .line 198
     invoke-direct {p0, v0}, Landroidx/core/app/FrameMetricsAggregator;-><init>(I)V
 
-    .line 203
     return-void
 .end method
 
 .method public constructor <init>(I)V
     .locals 2
-    .param p1, "metricTypeFlags"    # I
 
-    .line 215
+    .line 211
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 216
+    .line 212
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x18
 
     if-lt v0, v1, :cond_0
 
-    .line 217
+    .line 213
     new-instance v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
 
     invoke-direct {v0, p1}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;-><init>(I)V
 
     iput-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
-    goto :goto_0
+    return-void
 
-    .line 219
+    .line 215
     :cond_0
-    new-instance v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
+    new-instance p1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
-    invoke-direct {v0}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;-><init>()V
+    invoke-direct {p1}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;-><init>()V
 
-    iput-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
+    iput-object p1, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
-    .line 221
-    :goto_0
     return-void
 .end method
 
@@ -116,21 +108,19 @@
 # virtual methods
 .method public add(Landroid/app/Activity;)V
     .locals 1
-    .param p1, "activity"    # Landroid/app/Activity;
 
-    .line 229
+    .line 225
     iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
     invoke-virtual {v0, p1}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;->add(Landroid/app/Activity;)V
 
-    .line 230
     return-void
 .end method
 
 .method public getMetrics()[Landroid/util/SparseIntArray;
     .locals 1
 
-    .line 304
+    .line 300
     iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
     invoke-virtual {v0}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;->getMetrics()[Landroid/util/SparseIntArray;
@@ -142,22 +132,21 @@
 
 .method public remove(Landroid/app/Activity;)[Landroid/util/SparseIntArray;
     .locals 1
-    .param p1, "activity"    # Landroid/app/Activity;
 
-    .line 246
+    .line 242
     iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
     invoke-virtual {v0, p1}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;->remove(Landroid/app/Activity;)[Landroid/util/SparseIntArray;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public reset()[Landroid/util/SparseIntArray;
     .locals 1
 
-    .line 276
+    .line 272
     iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
     invoke-virtual {v0}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;->reset()[Landroid/util/SparseIntArray;
@@ -170,7 +159,7 @@
 .method public stop()[Landroid/util/SparseIntArray;
     .locals 1
 
-    .line 263
+    .line 259
     iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator;->mInstance:Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
 
     invoke-virtual {v0}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;->stop()[Landroid/util/SparseIntArray;

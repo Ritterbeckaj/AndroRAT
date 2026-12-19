@@ -26,63 +26,27 @@
 
 # direct methods
 .method public constructor <init>(Landroid/text/TextPaint;)V
-    .locals 2
-    .param p1, "paint"    # Landroid/text/TextPaint;
-
-    .line 115
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 116
-    iput-object p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mPaint:Landroid/text/TextPaint;
+    .locals 0
 
     .line 117
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 118
-    const/4 v0, 0x1
+    iput-object p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mPaint:Landroid/text/TextPaint;
 
-    iput v0, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mBreakStrategy:I
+    const/4 p1, 0x1
 
-    .line 119
-    iput v0, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mHyphenationFrequency:I
-
-    goto :goto_0
+    .line 120
+    iput p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mBreakStrategy:I
 
     .line 121
-    :cond_0
-    const/4 v0, 0x0
+    iput p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mHyphenationFrequency:I
 
-    iput v0, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mHyphenationFrequency:I
+    .line 125
+    sget-object p1, Landroid/text/TextDirectionHeuristics;->FIRSTSTRONG_LTR:Landroid/text/TextDirectionHeuristic;
 
-    iput v0, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mBreakStrategy:I
+    iput-object p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mTextDir:Landroid/text/TextDirectionHeuristic;
 
-    .line 123
-    :goto_0
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x12
-
-    if-lt v0, v1, :cond_1
-
-    .line 124
-    sget-object v0, Landroid/text/TextDirectionHeuristics;->FIRSTSTRONG_LTR:Landroid/text/TextDirectionHeuristic;
-
-    iput-object v0, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mTextDir:Landroid/text/TextDirectionHeuristic;
-
-    goto :goto_1
-
-    .line 126
-    :cond_1
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mTextDir:Landroid/text/TextDirectionHeuristic;
-
-    .line 128
-    :goto_1
     return-void
 .end method
 
@@ -91,7 +55,7 @@
 .method public build()Landroidx/core/text/PrecomputedTextCompat$Params;
     .locals 5
 
-    .line 190
+    .line 187
     new-instance v0, Landroidx/core/text/PrecomputedTextCompat$Params;
 
     iget-object v1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mPaint:Landroid/text/TextPaint;
@@ -109,33 +73,27 @@
 
 .method public setBreakStrategy(I)Landroidx/core/text/PrecomputedTextCompat$Params$Builder;
     .locals 0
-    .param p1, "strategy"    # I
 
-    .line 144
+    .line 142
     iput p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mBreakStrategy:I
 
-    .line 145
     return-object p0
 .end method
 
 .method public setHyphenationFrequency(I)Landroidx/core/text/PrecomputedTextCompat$Params$Builder;
     .locals 0
-    .param p1, "frequency"    # I
 
-    .line 162
+    .line 160
     iput p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mHyphenationFrequency:I
 
-    .line 163
     return-object p0
 .end method
 
 .method public setTextDirection(Landroid/text/TextDirectionHeuristic;)Landroidx/core/text/PrecomputedTextCompat$Params$Builder;
     .locals 0
-    .param p1, "textDir"    # Landroid/text/TextDirectionHeuristic;
 
-    .line 180
+    .line 177
     iput-object p1, p0, Landroidx/core/text/PrecomputedTextCompat$Params$Builder;->mTextDir:Landroid/text/TextDirectionHeuristic;
 
-    .line 181
     return-object p0
 .end method

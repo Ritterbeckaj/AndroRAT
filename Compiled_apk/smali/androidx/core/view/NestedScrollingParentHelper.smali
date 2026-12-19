@@ -4,89 +4,94 @@
 
 
 # instance fields
-.field private mNestedScrollAxes:I
+.field private mNestedScrollAxesNonTouch:I
 
-.field private final mViewGroup:Landroid/view/ViewGroup;
+.field private mNestedScrollAxesTouch:I
 
 
 # direct methods
 .method public constructor <init>(Landroid/view/ViewGroup;)V
     .locals 0
-    .param p1, "viewGroup"    # Landroid/view/ViewGroup;
 
     .line 50
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 51
-    iput-object p1, p0, Landroidx/core/view/NestedScrollingParentHelper;->mViewGroup:Landroid/view/ViewGroup;
-
-    .line 52
     return-void
 .end method
 
 
 # virtual methods
 .method public getNestedScrollAxes()I
-    .locals 1
+    .locals 2
 
-    .line 89
-    iget v0, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxes:I
+    .line 92
+    iget v0, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxesTouch:I
+
+    iget v1, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxesNonTouch:I
+
+    or-int/2addr v0, v1
 
     return v0
 .end method
 
 .method public onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;I)V
     .locals 1
-    .param p1, "child"    # Landroid/view/View;
-    .param p2, "target"    # Landroid/view/View;
-    .param p3, "axes"    # I
 
-    .line 64
     const/4 v0, 0x0
 
+    .line 63
     invoke-virtual {p0, p1, p2, p3, v0}, Landroidx/core/view/NestedScrollingParentHelper;->onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;II)V
 
-    .line 65
     return-void
 .end method
 
 .method public onNestedScrollAccepted(Landroid/view/View;Landroid/view/View;II)V
     .locals 0
-    .param p1, "child"    # Landroid/view/View;
-    .param p2, "target"    # Landroid/view/View;
-    .param p3, "axes"    # I
-    .param p4, "type"    # I
+
+    const/4 p1, 0x1
+
+    if-ne p4, p1, :cond_0
 
     .line 77
-    iput p3, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxes:I
+    iput p3, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxesNonTouch:I
 
-    .line 78
+    return-void
+
+    .line 79
+    :cond_0
+    iput p3, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxesTouch:I
+
     return-void
 .end method
 
 .method public onStopNestedScroll(Landroid/view/View;)V
     .locals 1
-    .param p1, "target"    # Landroid/view/View;
 
-    .line 100
     const/4 v0, 0x0
 
+    .line 103
     invoke-virtual {p0, p1, v0}, Landroidx/core/view/NestedScrollingParentHelper;->onStopNestedScroll(Landroid/view/View;I)V
 
-    .line 101
     return-void
 .end method
 
 .method public onStopNestedScroll(Landroid/view/View;I)V
     .locals 1
-    .param p1, "target"    # Landroid/view/View;
-    .param p2, "type"    # I
 
-    .line 111
+    const/4 p1, 0x1
+
     const/4 v0, 0x0
 
-    iput v0, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxes:I
+    if-ne p2, p1, :cond_0
 
-    .line 112
+    .line 115
+    iput v0, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxesNonTouch:I
+
+    return-void
+
+    .line 117
+    :cond_0
+    iput v0, p0, Landroidx/core/view/NestedScrollingParentHelper;->mNestedScrollAxesTouch:I
+
     return-void
 .end method

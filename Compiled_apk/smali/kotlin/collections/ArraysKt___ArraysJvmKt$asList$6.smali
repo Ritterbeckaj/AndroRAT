@@ -26,15 +26,10 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/SourceDebugExtension;
-    value = "SMAP\n_ArraysJvm.kt\nKotlin\n*S Kotlin\n*F\n+ 1 _ArraysJvm.kt\nkotlin/collections/ArraysKt___ArraysJvmKt$asList$6\n*L\n1#1,2131:1\n*E\n"
+    value = "SMAP\n_ArraysJvm.kt\nKotlin\n*S Kotlin\n*F\n+ 1 _ArraysJvm.kt\nkotlin/collections/ArraysKt___ArraysJvmKt$asList$6\n+ 2 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,3420:1\n12804#2,2:3421\n1699#2,6:3423\n1807#2,6:3429\n*S KotlinDebug\n*F\n+ 1 _ArraysJvm.kt\nkotlin/collections/ArraysKt___ArraysJvmKt$asList$6\n*L\n213#1:3421,2\n215#1:3423,6\n216#1:3429,6\n*E\n"
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\'\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\u0003\n\u0002\u0010\u000b\n\u0002\u0008\u0008*\u0001\u0000\u0008\n\u0018\u00002\u0008\u0012\u0004\u0012\u00020\u00020\u00012\u00060\u0003j\u0002`\u0004J\u0011\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\u0002H\u0096\u0002J\u0016\u0010\u000c\u001a\u00020\u00022\u0006\u0010\r\u001a\u00020\u0006H\u0096\u0002\u00a2\u0006\u0002\u0010\u000eJ\u0010\u0010\u000f\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0002H\u0016J\u0008\u0010\u0010\u001a\u00020\nH\u0016J\u0010\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0002H\u0016R\u0014\u0010\u0005\u001a\u00020\u00068VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\u0008\u0007\u0010\u0008\u00a8\u0006\u0012"
     }
@@ -62,9 +57,10 @@
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -75,11 +71,10 @@
 # direct methods
 .method constructor <init>([D)V
     .locals 0
-    .param p1, "$receiver"    # [D
 
-    .line 206
     iput-object p1, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
+    .line 210
     invoke-direct {p0}, Lkotlin/collections/AbstractList;-><init>()V
 
     return-void
@@ -88,27 +83,62 @@
 
 # virtual methods
 .method public contains(D)Z
-    .locals 1
-    .param p1, "element"    # D
+    .locals 8
 
-    .line 209
+    .line 213
     iget-object v0, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
-    invoke-static {v0, p1, p2}, Lkotlin/collections/ArraysKt;->contains([DD)Z
+    .line 3421
+    array-length v1, v0
 
-    move-result v0
+    const/4 v2, 0x0
 
-    return v0
+    move v3, v2
+
+    :goto_0
+    if-ge v3, v1, :cond_1
+
+    aget-wide v4, v0, v3
+
+    .line 213
+    invoke-static {v4, v5}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v4
+
+    invoke-static {p1, p2}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v6
+
+    cmp-long v4, v4, v6
+
+    if-nez v4, :cond_0
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    return v2
 .end method
 
 .method public final bridge contains(Ljava/lang/Object;)Z
     .locals 2
 
-    .line 206
+    .line 210
     instance-of v0, p1, Ljava/lang/Double;
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_0
 
+    const/4 p1, 0x0
+
+    return p1
+
+    :cond_0
     check-cast p1, Ljava/lang/Number;
 
     invoke-virtual {p1}, Ljava/lang/Number;->doubleValue()D
@@ -120,33 +150,27 @@
     move-result p1
 
     return p1
-
-    :cond_0
-    const/4 p1, 0x0
-
-    return p1
 .end method
 
 .method public get(I)Ljava/lang/Double;
     .locals 3
-    .param p1, "index"    # I
 
-    .line 210
+    .line 214
     iget-object v0, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
     aget-wide v1, v0, p1
 
     invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public bridge synthetic get(I)Ljava/lang/Object;
     .locals 0
 
-    .line 206
+    .line 210
     invoke-virtual {p0, p1}, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->get(I)Ljava/lang/Double;
 
     move-result-object p1
@@ -157,7 +181,7 @@
 .method public getSize()I
     .locals 1
 
-    .line 207
+    .line 211
     iget-object v0, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
     array-length v0, v0
@@ -166,27 +190,61 @@
 .end method
 
 .method public indexOf(D)I
-    .locals 1
-    .param p1, "element"    # D
+    .locals 7
 
-    .line 211
+    .line 215
     iget-object v0, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
-    invoke-static {v0, p1, p2}, Lkotlin/collections/ArraysKt;->indexOf([DD)I
+    .line 3423
+    array-length v1, v0
 
-    move-result v0
+    const/4 v2, 0x0
 
-    return v0
+    :goto_0
+    if-ge v2, v1, :cond_1
+
+    .line 3424
+    aget-wide v3, v0, v2
+
+    .line 215
+    invoke-static {v3, v4}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v3
+
+    invoke-static {p1, p2}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v5
+
+    cmp-long v3, v3, v5
+
+    if-nez v3, :cond_0
+
+    return v2
+
+    :cond_0
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p1, -0x1
+
+    return p1
 .end method
 
 .method public final bridge indexOf(Ljava/lang/Object;)I
     .locals 2
 
-    .line 206
+    .line 210
     instance-of v0, p1, Ljava/lang/Double;
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_0
 
+    const/4 p1, -0x1
+
+    return p1
+
+    :cond_0
     check-cast p1, Ljava/lang/Number;
 
     invoke-virtual {p1}, Ljava/lang/Number;->doubleValue()D
@@ -198,17 +256,12 @@
     move-result p1
 
     return p1
-
-    :cond_0
-    const/4 p1, -0x1
-
-    return p1
 .end method
 
 .method public isEmpty()Z
     .locals 1
 
-    .line 208
+    .line 212
     iget-object v0, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
     array-length v0, v0
@@ -217,37 +270,78 @@
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
 .method public lastIndexOf(D)I
-    .locals 1
-    .param p1, "element"    # D
+    .locals 8
 
-    .line 212
+    .line 216
     iget-object v0, p0, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->$this_asList:[D
 
-    invoke-static {v0, p1, p2}, Lkotlin/collections/ArraysKt;->lastIndexOf([DD)I
+    .line 3429
+    array-length v1, v0
 
-    move-result v0
+    const/4 v2, -0x1
 
-    return v0
+    add-int/2addr v1, v2
+
+    if-ltz v1, :cond_2
+
+    :goto_0
+    add-int/lit8 v3, v1, -0x1
+
+    .line 3430
+    aget-wide v4, v0, v1
+
+    .line 216
+    invoke-static {v4, v5}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v4
+
+    invoke-static {p1, p2}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v6
+
+    cmp-long v4, v4, v6
+
+    if-nez v4, :cond_0
+
+    return v1
+
+    :cond_0
+    if-gez v3, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    move v1, v3
+
+    goto :goto_0
+
+    :cond_2
+    :goto_1
+    return v2
 .end method
 
 .method public final bridge lastIndexOf(Ljava/lang/Object;)I
     .locals 2
 
-    .line 206
+    .line 210
     instance-of v0, p1, Ljava/lang/Double;
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_0
 
+    const/4 p1, -0x1
+
+    return p1
+
+    :cond_0
     check-cast p1, Ljava/lang/Number;
 
     invoke-virtual {p1}, Ljava/lang/Number;->doubleValue()D
@@ -257,11 +351,6 @@
     invoke-virtual {p0, v0, v1}, Lkotlin/collections/ArraysKt___ArraysJvmKt$asList$6;->lastIndexOf(D)I
 
     move-result p1
-
-    return p1
-
-    :cond_0
-    const/4 p1, -0x1
 
     return p1
 .end method

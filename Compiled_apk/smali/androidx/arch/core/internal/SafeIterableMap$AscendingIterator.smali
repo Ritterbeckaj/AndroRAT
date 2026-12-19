@@ -39,20 +39,16 @@
         }
     .end annotation
 
-    .line 283
-    .local p0, "this":Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator;, "Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator<TK;TV;>;"
-    .local p1, "start":Landroidx/arch/core/internal/SafeIterableMap$Entry;, "Landroidx/arch/core/internal/SafeIterableMap$Entry<TK;TV;>;"
-    .local p2, "expectedEnd":Landroidx/arch/core/internal/SafeIterableMap$Entry;, "Landroidx/arch/core/internal/SafeIterableMap$Entry<TK;TV;>;"
+    .line 289
     invoke-direct {p0, p1, p2}, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;-><init>(Landroidx/arch/core/internal/SafeIterableMap$Entry;Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
 
-    .line 284
     return-void
 .end method
 
 
 # virtual methods
 .method backward(Landroidx/arch/core/internal/SafeIterableMap$Entry;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
-    .locals 1
+    .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -63,16 +59,14 @@
         }
     .end annotation
 
-    .line 293
-    .local p0, "this":Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator;, "Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator<TK;TV;>;"
-    .local p1, "entry":Landroidx/arch/core/internal/SafeIterableMap$Entry;, "Landroidx/arch/core/internal/SafeIterableMap$Entry<TK;TV;>;"
-    iget-object v0, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mPrevious:Landroidx/arch/core/internal/SafeIterableMap$Entry;
+    .line 299
+    iget-object p1, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mPrevious:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    return-object v0
+    return-object p1
 .end method
 
 .method forward(Landroidx/arch/core/internal/SafeIterableMap$Entry;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
-    .locals 1
+    .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -83,10 +77,8 @@
         }
     .end annotation
 
-    .line 288
-    .local p0, "this":Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator;, "Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator<TK;TV;>;"
-    .local p1, "entry":Landroidx/arch/core/internal/SafeIterableMap$Entry;, "Landroidx/arch/core/internal/SafeIterableMap$Entry<TK;TV;>;"
-    iget-object v0, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
+    .line 294
+    iget-object p1, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    return-object v0
+    return-object p1
 .end method

@@ -1,6 +1,5 @@
 .class public final Lcom/example/reverseshell2/R$mipmap;
 .super Ljava/lang/Object;
-.source "R.java"
 
 
 # annotations
@@ -15,16 +14,15 @@
 
 
 # static fields
-.field public static final ic_launcher:I = 0x7f0a0000
+.field public static ic_launcher:I = 0x7f0c0000
 
-.field public static final ic_launcher_round:I = 0x7f0a0001
+.field public static ic_launcher_round:I = 0x7f0c0001
 
 
 # direct methods
-.method public constructor <init>()V
+.method private constructor <init>()V
     .locals 0
 
-    .line 3601
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

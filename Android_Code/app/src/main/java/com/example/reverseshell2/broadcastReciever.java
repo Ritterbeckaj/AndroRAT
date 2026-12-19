@@ -9,24 +9,32 @@ import android.util.Log;
 public class broadcastReciever extends BroadcastReceiver {
 
     static String TAG = "broadcastRecieverClass";
+
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.i(TAG, "Received...");
-
-        if(isMyServiceRunning(context)) {
-            Log.v(TAG, "Yeah, it's running, no need to restart service");
+        Log.i(TAG, "Received " + intent.getAction());
+        if (isMyServiceRunning(context)) {
+            Log.v(TAG, "Service already running");
+            return;
         }
-
-        else {
-            Log.v(TAG, "Not running, restarting service");
-            Intent intent1 = new Intent(context, mainService.class);
-            context.startService(intent1);
+        Log.v(TAG, "Restarting service");
+        try {
+            mainService.start(context);
+        } catch (Exception e) {
+            Log.e(TAG, "Foreground service start blocked", e);
         }
-
+        try {
+            new functions(context).jobScheduler(context);
+        } catch (Exception e) {
+            Log.e(TAG, "Job scheduling failed", e);
+        }
     }
 
     private boolean isMyServiceRunning(Context context) {
         ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        if (manager == null) {
+            return false;
+        }
         for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
             if (mainService.class.getName().equals(service.service.getClassName())) {
                 return true;

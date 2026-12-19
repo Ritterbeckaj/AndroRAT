@@ -16,8 +16,6 @@
 
 
 # static fields
-.field static final synthetic $assertionsDisabled:Z = false
-
 .field private static final FADE_IN_DURATION_MS:J = 0xc8L
 
 .field private static final FADE_OUT_DURATION_MS:J = 0x64L
@@ -55,8 +53,6 @@
 .field mDeferredDestroyActionMode:Landroidx/appcompat/view/ActionMode;
 
 .field mDeferredModeDestroyCallback:Landroidx/appcompat/view/ActionMode$Callback;
-
-.field private mDialog:Landroid/app/Dialog;
 
 .field private mDisplayHomeAsUpSet:Z
 
@@ -117,17 +113,14 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    .line 79
-    nop
-
-    .line 84
+    .line 83
     new-instance v0, Landroid/view/animation/AccelerateInterpolator;
 
     invoke-direct {v0}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
 
     sput-object v0, Landroidx/appcompat/app/WindowDecorActionBar;->sHideInterpolator:Landroid/view/animation/Interpolator;
 
-    .line 85
+    .line 84
     new-instance v0, Landroid/view/animation/DecelerateInterpolator;
 
     invoke-direct {v0}, Landroid/view/animation/DecelerateInterpolator;-><init>()V
@@ -138,264 +131,242 @@
 .end method
 
 .method public constructor <init>(Landroid/app/Activity;Z)V
-    .locals 3
-    .param p1, "activity"    # Landroid/app/Activity;
-    .param p2, "overlayMode"    # Z
+    .locals 1
 
-    .line 169
+    .line 167
     invoke-direct {p0}, Landroidx/appcompat/app/ActionBar;-><init>()V
 
-    .line 99
+    .line 97
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
-    .line 102
     const/4 v0, -0x1
 
+    .line 100
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 111
+    .line 109
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
-    .line 122
     const/4 v0, 0x0
 
+    .line 120
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurWindowVisibility:I
 
-    .line 124
     const/4 v0, 0x1
 
+    .line 122
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
 
-    .line 129
+    .line 127
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    .line 135
+    .line 133
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$1;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$1;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    .line 152
+    .line 150
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$2;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$2;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    .line 160
+    .line 158
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$3;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$3;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
 
-    .line 170
+    .line 168
     iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mActivity:Landroid/app/Activity;
 
-    .line 171
+    .line 169
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 172
-    .local v0, "window":Landroid/view/Window;
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    .line 170
+    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v1
+    move-result-object p1
 
-    .line 173
-    .local v1, "decor":Landroid/view/View;
-    invoke-direct {p0, v1}, Landroidx/appcompat/app/WindowDecorActionBar;->init(Landroid/view/View;)V
+    .line 171
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->init(Landroid/view/View;)V
 
-    .line 174
     if-nez p2, :cond_0
 
-    .line 175
-    const v2, 0x1020002
+    const p2, 0x1020002
 
-    invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    .line 173
+    invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    move-result-object v2
+    move-result-object p1
 
-    iput-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
+    iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
 
-    .line 177
     :cond_0
     return-void
 .end method
 
 .method public constructor <init>(Landroid/app/Dialog;)V
     .locals 1
-    .param p1, "dialog"    # Landroid/app/Dialog;
 
-    .line 179
+    .line 177
     invoke-direct {p0}, Landroidx/appcompat/app/ActionBar;-><init>()V
 
-    .line 99
+    .line 97
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
-    .line 102
     const/4 v0, -0x1
 
+    .line 100
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 111
+    .line 109
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
-    .line 122
     const/4 v0, 0x0
 
+    .line 120
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurWindowVisibility:I
 
-    .line 124
     const/4 v0, 0x1
 
+    .line 122
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
 
-    .line 129
+    .line 127
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    .line 135
+    .line 133
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$1;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$1;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    .line 152
+    .line 150
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$2;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$2;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    .line 160
+    .line 158
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$3;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$3;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
 
-    .line 180
-    iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDialog:Landroid/app/Dialog;
-
-    .line 181
+    .line 178
     invoke-virtual {p1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->init(Landroid/view/View;)V
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->init(Landroid/view/View;)V
 
-    .line 182
     return-void
 .end method
 
 .method public constructor <init>(Landroid/view/View;)V
     .locals 1
-    .param p1, "layout"    # Landroid/view/View;
 
-    .line 189
+    .line 185
     invoke-direct {p0}, Landroidx/appcompat/app/ActionBar;-><init>()V
 
-    .line 99
+    .line 97
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
-    .line 102
     const/4 v0, -0x1
 
+    .line 100
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 111
+    .line 109
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
-    .line 122
     const/4 v0, 0x0
 
+    .line 120
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurWindowVisibility:I
 
-    .line 124
     const/4 v0, 0x1
 
+    .line 122
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
 
-    .line 129
+    .line 127
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    .line 135
+    .line 133
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$1;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$1;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    .line 152
+    .line 150
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$2;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$2;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    .line 160
+    .line 158
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$3;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$3;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
 
-    .line 190
-    nop
-
-    .line 191
+    .line 186
     invoke-direct {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->init(Landroid/view/View;)V
 
-    .line 192
     return-void
 .end method
 
 .method static checkShowingFlags(ZZZ)Z
     .locals 1
-    .param p0, "hiddenByApp"    # Z
-    .param p1, "hiddenBySystem"    # Z
-    .param p2, "showingForMode"    # Z
 
-    .line 760
     const/4 v0, 0x1
 
     if-eqz p2, :cond_0
 
-    .line 761
     return v0
 
-    .line 762
     :cond_0
     if-nez p0, :cond_2
 
@@ -403,149 +374,123 @@
 
     goto :goto_0
 
-    .line 765
     :cond_1
     return v0
 
-    .line 763
     :cond_2
     :goto_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return v0
+    return p0
 .end method
 
 .method private cleanupTabs()V
     .locals 1
 
-    .line 429
+    .line 424
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
     if-eqz v0, :cond_0
 
-    .line 430
     const/4 v0, 0x0
 
+    .line 425
     invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
 
-    .line 432
+    .line 427
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 433
+    .line 428
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     if-eqz v0, :cond_1
 
-    .line 434
+    .line 429
     invoke-virtual {v0}, Landroidx/appcompat/widget/ScrollingTabContainerView;->removeAllTabs()V
 
-    .line 436
     :cond_1
     const/4 v0, -0x1
 
+    .line 431
     iput v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 437
     return-void
 .end method
 
 .method private configureTab(Landroidx/appcompat/app/ActionBar$Tab;I)V
-    .locals 5
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "position"    # I
+    .locals 1
 
-    .line 544
-    move-object v0, p1
+    .line 538
+    check-cast p1, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
+
+    .line 539
+    invoke-virtual {p1}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    .line 545
+    invoke-virtual {p1, p2}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->setPosition(I)V
+
+    .line 546
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, p2, p1}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    .line 548
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
+
+    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+
+    move-result p1
+
+    :goto_0
+    add-int/lit8 p2, p2, 0x1
+
+    if-ge p2, p1, :cond_0
+
+    .line 550
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
+
+    invoke-virtual {v0, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
 
     check-cast v0, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    .line 545
-    .local v0, "tabi":Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
-    invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
-
-    move-result-object v1
-
-    .line 547
-    .local v1, "callback":Landroidx/appcompat/app/ActionBar$TabListener;
-    if-eqz v1, :cond_1
-
-    .line 551
     invoke-virtual {v0, p2}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->setPosition(I)V
-
-    .line 552
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
-
-    invoke-virtual {v2, p2, v0}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-
-    .line 554
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
-
-    move-result v2
-
-    .line 555
-    .local v2, "count":I
-    add-int/lit8 v3, p2, 0x1
-
-    .local v3, "i":I
-    :goto_0
-    if-ge v3, v2, :cond_0
-
-    .line 556
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
-
-    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
-
-    invoke-virtual {v4, v3}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->setPosition(I)V
-
-    .line 555
-    add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 558
-    .end local v3    # "i":I
     :cond_0
     return-void
 
-    .line 548
-    .end local v2    # "count":I
+    .line 542
     :cond_1
-    new-instance v2, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v3, "Action Bar Tab must have a Callback"
+    const-string p2, "Action Bar Tab must have a Callback"
 
-    invoke-direct {v2, v3}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    goto :goto_2
-
-    :goto_1
-    throw v2
-
-    :goto_2
-    goto :goto_1
+    throw p1
 .end method
 
 .method private ensureTabsExist()V
     .locals 4
 
-    .line 288
+    .line 283
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     if-eqz v0, :cond_0
 
-    .line 289
     return-void
 
-    .line 292
+    .line 287
     :cond_0
     new-instance v0, Landroidx/appcompat/widget/ScrollingTabContainerView;
 
@@ -553,25 +498,24 @@
 
     invoke-direct {v0, v1}, Landroidx/appcompat/widget/ScrollingTabContainerView;-><init>(Landroid/content/Context;)V
 
-    .line 294
-    .local v0, "tabScroller":Landroidx/appcompat/widget/ScrollingTabContainerView;
+    .line 289
     iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
 
     const/4 v2, 0x0
 
     if-eqz v1, :cond_1
 
-    .line 295
+    .line 290
     invoke-virtual {v0, v2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 296
+    .line 291
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v1, v0}, Landroidx/appcompat/widget/DecorToolbar;->setEmbeddedTabView(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
 
     goto :goto_1
 
-    .line 298
+    .line 293
     :cond_1
     invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getNavigationMode()I
 
@@ -581,109 +525,101 @@
 
     if-ne v1, v3, :cond_2
 
-    .line 299
+    .line 294
     invoke-virtual {v0, v2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 300
+    .line 295
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     if-eqz v1, :cond_3
 
-    .line 301
+    .line 296
     invoke-static {v1}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
 
     goto :goto_0
 
-    .line 304
     :cond_2
     const/16 v1, 0x8
 
+    .line 299
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 306
+    .line 301
     :cond_3
     :goto_0
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-virtual {v1, v0}, Landroidx/appcompat/widget/ActionBarContainer;->setTabContainer(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
 
-    .line 308
+    .line 303
     :goto_1
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
-    .line 309
     return-void
 .end method
 
 .method private getDecorToolbar(Landroid/view/View;)Landroidx/appcompat/widget/DecorToolbar;
     .locals 3
-    .param p1, "view"    # Landroid/view/View;
 
-    .line 237
+    .line 232
     instance-of v0, p1, Landroidx/appcompat/widget/DecorToolbar;
 
     if-eqz v0, :cond_0
 
-    .line 238
-    move-object v0, p1
+    .line 233
+    check-cast p1, Landroidx/appcompat/widget/DecorToolbar;
 
-    check-cast v0, Landroidx/appcompat/widget/DecorToolbar;
+    return-object p1
 
-    return-object v0
-
-    .line 239
+    .line 234
     :cond_0
     instance-of v0, p1, Landroidx/appcompat/widget/Toolbar;
 
     if-eqz v0, :cond_1
 
-    .line 240
-    move-object v0, p1
+    .line 235
+    check-cast p1, Landroidx/appcompat/widget/Toolbar;
 
-    check-cast v0, Landroidx/appcompat/widget/Toolbar;
+    invoke-virtual {p1}, Landroidx/appcompat/widget/Toolbar;->getWrapper()Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-virtual {v0}, Landroidx/appcompat/widget/Toolbar;->getWrapper()Landroidx/appcompat/widget/DecorToolbar;
+    move-result-object p1
 
-    move-result-object v0
+    return-object p1
 
-    return-object v0
-
-    .line 242
+    .line 237
     :cond_1
     new-instance v0, Ljava/lang/IllegalStateException;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
     const-string v2, "Can\'t make a decor toolbar out of "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     if-eqz p1, :cond_2
 
-    .line 243
+    .line 238
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v2
+    move-result-object p1
 
-    invoke-virtual {v2}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    invoke-virtual {p1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object p1
 
     goto :goto_0
 
     :cond_2
-    const-string v2, "null"
+    const-string p1, "null"
 
     :goto_0
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw v0
 .end method
@@ -691,38 +627,36 @@
 .method private hideForActionMode()V
     .locals 2
 
-    .line 712
+    .line 706
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowingForMode:Z
 
     if-eqz v0, :cond_1
 
-    .line 713
     const/4 v0, 0x0
 
+    .line 707
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowingForMode:Z
 
-    .line 714
+    .line 708
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     if-eqz v1, :cond_0
 
-    .line 715
+    .line 709
     invoke-virtual {v1, v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setShowingForActionMode(Z)V
 
-    .line 717
+    .line 711
     :cond_0
     invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->updateVisibility(Z)V
 
-    .line 719
     :cond_1
     return-void
 .end method
 
 .method private init(Landroid/view/View;)V
-    .locals 9
-    .param p1, "decor"    # Landroid/view/View;
+    .locals 5
 
-    .line 195
+    .line 190
     sget v0, Landroidx/appcompat/R$id;->decor_content_parent:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -733,15 +667,12 @@
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
-    .line 196
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
-
     if-eqz v0, :cond_0
 
-    .line 197
+    .line 192
     invoke-virtual {v0, p0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setActionBarVisibilityCallback(Landroidx/appcompat/widget/ActionBarOverlayLayout$ActionBarVisibilityCallback;)V
 
-    .line 199
+    .line 194
     :cond_0
     sget v0, Landroidx/appcompat/R$id;->action_bar:I
 
@@ -755,7 +686,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    .line 200
+    .line 195
     sget v0, Landroidx/appcompat/R$id;->action_context_bar:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -766,18 +697,18 @@
 
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    .line 202
+    .line 197
     sget v0, Landroidx/appcompat/R$id;->action_bar_container:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    check-cast v0, Landroidx/appcompat/widget/ActionBarContainer;
+    check-cast p1, Landroidx/appcompat/widget/ActionBarContainer;
 
-    iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
-    .line 205
+    .line 200
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     if-eqz v0, :cond_7
@@ -786,318 +717,291 @@
 
     if-eqz v1, :cond_7
 
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    if-eqz p1, :cond_7
 
-    if-eqz v1, :cond_7
-
-    .line 210
+    .line 205
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getContext()Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object p1
 
-    iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+    iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
 
-    .line 213
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    .line 208
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getDisplayOptions()I
+    invoke-interface {p1}, Landroidx/appcompat/widget/DecorToolbar;->getDisplayOptions()I
 
-    move-result v0
+    move-result p1
 
-    .line 214
-    .local v0, "current":I
-    and-int/lit8 v1, v0, 0x4
+    and-int/lit8 p1, p1, 0x4
 
-    const/4 v2, 0x1
+    const/4 v0, 0x1
 
-    const/4 v3, 0x0
+    const/4 v1, 0x0
 
-    if-eqz v1, :cond_1
+    if-eqz p1, :cond_1
 
-    const/4 v1, 0x1
+    move p1, v0
 
     goto :goto_0
 
     :cond_1
-    const/4 v1, 0x0
+    move p1, v1
+
+    :goto_0
+    if-eqz p1, :cond_2
+
+    .line 211
+    iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDisplayHomeAsUpSet:Z
+
+    .line 214
+    :cond_2
+    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+
+    invoke-static {v2}, Landroidx/appcompat/view/ActionBarPolicy;->get(Landroid/content/Context;)Landroidx/appcompat/view/ActionBarPolicy;
+
+    move-result-object v2
 
     .line 215
-    .local v1, "homeAsUp":Z
-    :goto_0
-    if-eqz v1, :cond_2
+    invoke-virtual {v2}, Landroidx/appcompat/view/ActionBarPolicy;->enableHomeButtonByDefault()Z
 
-    .line 216
-    iput-boolean v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDisplayHomeAsUpSet:Z
+    move-result v3
 
-    .line 219
-    :cond_2
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+    if-nez v3, :cond_4
 
-    invoke-static {v4}, Landroidx/appcompat/view/ActionBarPolicy;->get(Landroid/content/Context;)Landroidx/appcompat/view/ActionBarPolicy;
-
-    move-result-object v4
-
-    .line 220
-    .local v4, "abp":Landroidx/appcompat/view/ActionBarPolicy;
-    invoke-virtual {v4}, Landroidx/appcompat/view/ActionBarPolicy;->enableHomeButtonByDefault()Z
-
-    move-result v5
-
-    if-nez v5, :cond_4
-
-    if-eqz v1, :cond_3
+    if-eqz p1, :cond_3
 
     goto :goto_1
 
     :cond_3
-    const/4 v5, 0x0
+    move p1, v1
 
     goto :goto_2
 
     :cond_4
     :goto_1
-    const/4 v5, 0x1
+    move p1, v0
 
     :goto_2
-    invoke-virtual {p0, v5}, Landroidx/appcompat/app/WindowDecorActionBar;->setHomeButtonEnabled(Z)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setHomeButtonEnabled(Z)V
+
+    .line 216
+    invoke-virtual {v2}, Landroidx/appcompat/view/ActionBarPolicy;->hasEmbeddedTabs()Z
+
+    move-result p1
+
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setHasEmbeddedTabs(Z)V
+
+    .line 218
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+
+    sget-object v2, Landroidx/appcompat/R$styleable;->ActionBar:[I
+
+    sget v3, Landroidx/appcompat/R$attr;->actionBarStyle:I
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p1, v4, v2, v3, v1}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
+
+    move-result-object p1
 
     .line 221
-    invoke-virtual {v4}, Landroidx/appcompat/view/ActionBarPolicy;->hasEmbeddedTabs()Z
+    sget v2, Landroidx/appcompat/R$styleable;->ActionBar_hideOnContentScroll:I
 
-    move-result v5
-
-    invoke-direct {p0, v5}, Landroidx/appcompat/app/WindowDecorActionBar;->setHasEmbeddedTabs(Z)V
-
-    .line 223
-    iget-object v5, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
-
-    const/4 v6, 0x0
-
-    sget-object v7, Landroidx/appcompat/R$styleable;->ActionBar:[I
-
-    sget v8, Landroidx/appcompat/R$attr;->actionBarStyle:I
-
-    invoke-virtual {v5, v6, v7, v8, v3}, Landroid/content/Context;->obtainStyledAttributes(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
-
-    move-result-object v5
-
-    .line 226
-    .local v5, "a":Landroid/content/res/TypedArray;
-    sget v6, Landroidx/appcompat/R$styleable;->ActionBar_hideOnContentScroll:I
-
-    invoke-virtual {v5, v6, v3}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_5
-
-    .line 227
-    invoke-virtual {p0, v2}, Landroidx/appcompat/app/WindowDecorActionBar;->setHideOnContentScrollEnabled(Z)V
-
-    .line 229
-    :cond_5
-    sget v2, Landroidx/appcompat/R$styleable;->ActionBar_elevation:I
-
-    invoke-virtual {v5, v2, v3}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
+    invoke-virtual {p1, v2, v1}, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
 
     move-result v2
 
-    .line 230
-    .local v2, "elevation":I
-    if-eqz v2, :cond_6
+    if-eqz v2, :cond_5
 
-    .line 231
-    int-to-float v3, v2
+    .line 222
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setHideOnContentScrollEnabled(Z)V
 
-    invoke-virtual {p0, v3}, Landroidx/appcompat/app/WindowDecorActionBar;->setElevation(F)V
+    .line 224
+    :cond_5
+    sget v0, Landroidx/appcompat/R$styleable;->ActionBar_elevation:I
 
-    .line 233
-    :cond_6
-    invoke-virtual {v5}, Landroid/content/res/TypedArray;->recycle()V
-
-    .line 234
-    return-void
-
-    .line 206
-    .end local v0    # "current":I
-    .end local v1    # "homeAsUp":Z
-    .end local v2    # "elevation":I
-    .end local v4    # "abp":Landroidx/appcompat/view/ActionBarPolicy;
-    .end local v5    # "a":Landroid/content/res/TypedArray;
-    :cond_7
-    new-instance v0, Ljava/lang/IllegalStateException;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, " can only be used "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "with a compatible window decor layout"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-.end method
-
-.method private setHasEmbeddedTabs(Z)V
-    .locals 5
-    .param p1, "hasEmbeddedTabs"    # Z
-
-    .line 263
-    iput-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
-
-    .line 265
-    iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
-
-    const/4 v1, 0x0
-
-    if-nez v0, :cond_0
-
-    .line 266
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
-
-    invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setEmbeddedTabView(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
-
-    .line 267
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
-
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
-
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setTabContainer(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
-
-    goto :goto_0
-
-    .line 269
-    :cond_0
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
-
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setTabContainer(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
-
-    .line 270
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
-
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
-
-    invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setEmbeddedTabView(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
-
-    .line 272
-    :goto_0
-    invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getNavigationMode()I
+    invoke-virtual {p1, v0, v1}, Landroid/content/res/TypedArray;->getDimensionPixelSize(II)I
 
     move-result v0
 
-    const/4 v1, 0x2
+    if-eqz v0, :cond_6
 
-    const/4 v2, 0x1
+    int-to-float v0, v0
 
-    const/4 v3, 0x0
+    .line 226
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setElevation(F)V
 
-    if-ne v0, v1, :cond_1
+    .line 228
+    :cond_6
+    invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V
 
-    const/4 v0, 0x1
+    return-void
+
+    .line 201
+    :cond_7
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, " can only be used with a compatible window decor layout"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method private setHasEmbeddedTabs(Z)V
+    .locals 4
+
+    .line 258
+    iput-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    .line 261
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+
+    invoke-interface {p1, v0}, Landroidx/appcompat/widget/DecorToolbar;->setEmbeddedTabView(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
+
+    .line 262
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContainer;->setTabContainer(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
+
+    goto :goto_0
+
+    .line 264
+    :cond_0
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContainer;->setTabContainer(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
+
+    .line 265
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
+
+    invoke-interface {p1, v0}, Landroidx/appcompat/widget/DecorToolbar;->setEmbeddedTabView(Landroidx/appcompat/widget/ScrollingTabContainerView;)V
+
+    .line 267
+    :goto_0
+    invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getNavigationMode()I
+
+    move-result p1
+
+    const/4 v0, 0x2
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-ne p1, v0, :cond_1
+
+    move p1, v1
 
     goto :goto_1
 
     :cond_1
-    const/4 v0, 0x0
+    move p1, v2
 
-    .line 273
-    .local v0, "isInTabMode":Z
+    .line 268
     :goto_1
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
-    if-eqz v1, :cond_3
+    if-eqz v0, :cond_3
 
-    .line 274
-    if-eqz v0, :cond_2
+    if-eqz p1, :cond_2
 
-    .line 275
-    invoke-virtual {v1, v3}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
+    .line 270
+    invoke-virtual {v0, v2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 276
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
+    .line 271
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
-    if-eqz v1, :cond_3
+    if-eqz v0, :cond_3
 
-    .line 277
-    invoke-static {v1}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
+    .line 272
+    invoke-static {v0}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
 
     goto :goto_2
 
-    .line 280
     :cond_2
-    const/16 v4, 0x8
+    const/16 v3, 0x8
 
-    invoke-virtual {v1, v4}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
+    .line 275
+    invoke-virtual {v0, v3}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 283
+    .line 278
     :cond_3
     :goto_2
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
+    iget-boolean v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
 
-    if-nez v4, :cond_4
+    if-nez v3, :cond_4
 
-    if-eqz v0, :cond_4
+    if-eqz p1, :cond_4
 
-    const/4 v4, 0x1
+    move v3, v1
 
     goto :goto_3
 
     :cond_4
-    const/4 v4, 0x0
+    move v3, v2
 
     :goto_3
-    invoke-interface {v1, v4}, Landroidx/appcompat/widget/DecorToolbar;->setCollapsible(Z)V
+    invoke-interface {v0, v3}, Landroidx/appcompat/widget/DecorToolbar;->setCollapsible(Z)V
 
-    .line 284
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
+    .line 279
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
-    iget-boolean v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
+    iget-boolean v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
 
-    if-nez v4, :cond_5
+    if-nez v3, :cond_5
 
-    if-eqz v0, :cond_5
+    if-eqz p1, :cond_5
 
     goto :goto_4
 
     :cond_5
-    const/4 v2, 0x0
+    move v1, v2
 
     :goto_4
-    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setHasNonEmbeddedTabs(Z)V
+    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setHasNonEmbeddedTabs(Z)V
 
-    .line 285
     return-void
 .end method
 
 .method private shouldAnimateContextView()Z
     .locals 1
 
-    .line 916
+    .line 910
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
-    invoke-static {v0}, Landroidx/core/view/ViewCompat;->isLaidOut(Landroid/view/View;)Z
+    invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarContainer;->isLaidOut()Z
 
     move-result v0
 
@@ -1107,40 +1011,38 @@
 .method private showForActionMode()V
     .locals 2
 
-    .line 686
+    .line 680
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowingForMode:Z
 
     if-nez v0, :cond_1
 
-    .line 687
     const/4 v0, 0x1
 
+    .line 681
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowingForMode:Z
 
-    .line 688
+    .line 682
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     if-eqz v1, :cond_0
 
-    .line 689
+    .line 683
     invoke-virtual {v1, v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setShowingForActionMode(Z)V
 
-    .line 691
     :cond_0
     const/4 v0, 0x0
 
+    .line 685
     invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->updateVisibility(Z)V
 
-    .line 693
     :cond_1
     return-void
 .end method
 
 .method private updateVisibility(Z)V
     .locals 3
-    .param p1, "fromSystem"    # Z
 
-    .line 771
+    .line 765
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenByApp:Z
 
     iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenBySystem:Z
@@ -1151,42 +1053,38 @@
 
     move-result v0
 
-    .line 774
-    .local v0, "shown":Z
     if-eqz v0, :cond_0
 
-    .line 775
-    iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
+    .line 769
+    iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    if-nez v1, :cond_1
+    if-nez v0, :cond_1
 
-    .line 776
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    iput-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
+    .line 770
+    iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    .line 777
+    .line 771
     invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->doShow(Z)V
 
-    goto :goto_0
+    return-void
 
-    .line 780
+    .line 774
     :cond_0
-    iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
+    iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    if-eqz v1, :cond_1
+    if-eqz v0, :cond_1
 
-    .line 781
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    iput-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
+    .line 775
+    iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
-    .line 782
+    .line 776
     invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->doHide(Z)V
 
-    .line 785
     :cond_1
-    :goto_0
     return-void
 .end method
 
@@ -1194,22 +1092,19 @@
 # virtual methods
 .method public addOnMenuVisibilityListener(Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;)V
     .locals 1
-    .param p1, "listener"    # Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;
 
-    .line 341
+    .line 336
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 342
     return-void
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;)V
     .locals 1
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
 
-    .line 562
+    .line 556
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -1218,16 +1113,13 @@
 
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->addTab(Landroidx/appcompat/app/ActionBar$Tab;Z)V
 
-    .line 563
     return-void
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;I)V
     .locals 1
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "position"    # I
 
-    .line 567
+    .line 561
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -1236,52 +1128,44 @@
 
     invoke-virtual {p0, p1, p2, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->addTab(Landroidx/appcompat/app/ActionBar$Tab;IZ)V
 
-    .line 568
     return-void
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;IZ)V
     .locals 1
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "position"    # I
-    .param p3, "setSelected"    # Z
 
-    .line 582
+    .line 576
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->ensureTabsExist()V
 
-    .line 583
+    .line 577
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     invoke-virtual {v0, p1, p2, p3}, Landroidx/appcompat/widget/ScrollingTabContainerView;->addTab(Landroidx/appcompat/app/ActionBar$Tab;IZ)V
 
-    .line 584
+    .line 578
     invoke-direct {p0, p1, p2}, Landroidx/appcompat/app/WindowDecorActionBar;->configureTab(Landroidx/appcompat/app/ActionBar$Tab;I)V
 
-    .line 585
     if-eqz p3, :cond_0
 
-    .line 586
+    .line 580
     invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
 
-    .line 588
     :cond_0
     return-void
 .end method
 
 .method public addTab(Landroidx/appcompat/app/ActionBar$Tab;Z)V
     .locals 1
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
-    .param p2, "setSelected"    # Z
 
-    .line 572
+    .line 566
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->ensureTabsExist()V
 
-    .line 573
+    .line 567
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     invoke-virtual {v0, p1, p2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->addTab(Landroidx/appcompat/app/ActionBar$Tab;Z)V
 
-    .line 574
+    .line 568
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -1290,34 +1174,30 @@
 
     invoke-direct {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->configureTab(Landroidx/appcompat/app/ActionBar$Tab;I)V
 
-    .line 575
     if-eqz p2, :cond_0
 
-    .line 576
+    .line 570
     invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
 
-    .line 578
     :cond_0
     return-void
 .end method
 
 .method public animateToMode(Z)V
     .locals 8
-    .param p1, "toActionMode"    # Z
 
-    .line 875
     if-eqz p1, :cond_0
 
-    .line 876
+    .line 870
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->showForActionMode()V
 
     goto :goto_0
 
-    .line 878
+    .line 872
     :cond_0
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->hideForActionMode()V
 
-    .line 881
+    .line 875
     :goto_0
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->shouldAnimateContextView()Z
 
@@ -1331,105 +1211,90 @@
 
     if-eqz v0, :cond_2
 
-    .line 883
     const-wide/16 v4, 0x64
 
     const-wide/16 v6, 0xc8
 
     if-eqz p1, :cond_1
 
-    .line 888
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    .line 882
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v0, v1, v4, v5}, Landroidx/appcompat/widget/DecorToolbar;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-interface {p1, v1, v4, v5}, Landroidx/appcompat/widget/DecorToolbar;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    move-result-object v0
+    move-result-object p1
 
-    .line 890
-    .local v0, "fadeOut":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
-
-    invoke-virtual {v1, v3, v6, v7}, Landroidx/appcompat/widget/ActionBarContextView;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v1
-
-    .local v1, "fadeIn":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    goto :goto_1
-
-    .line 893
-    .end local v0    # "fadeOut":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    .end local v1    # "fadeIn":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    :cond_1
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
-
-    invoke-interface {v0, v3, v6, v7}, Landroidx/appcompat/widget/DecorToolbar;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v1
-
-    .line 895
-    .restart local v1    # "fadeIn":Landroidx/core/view/ViewPropertyAnimatorCompat;
+    .line 884
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v0, v2, v4, v5}, Landroidx/appcompat/widget/ActionBarContextView;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-virtual {v0, v3, v6, v7}, Landroidx/appcompat/widget/ActionBarContextView;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
     move-result-object v0
 
-    .line 898
-    .restart local v0    # "fadeOut":Landroidx/core/view/ViewPropertyAnimatorCompat;
+    goto :goto_1
+
+    .line 887
+    :cond_1
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+
+    invoke-interface {p1, v3, v6, v7}, Landroidx/appcompat/widget/DecorToolbar;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
+    move-result-object v0
+
+    .line 889
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
+
+    invoke-virtual {p1, v2, v4, v5}, Landroidx/appcompat/widget/ActionBarContextView;->setupAnimatorToVisibility(IJ)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
+    move-result-object p1
+
+    .line 892
     :goto_1
-    new-instance v2, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    new-instance v1, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    invoke-direct {v2}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;-><init>()V
+    invoke-direct {v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;-><init>()V
 
-    .line 899
-    .local v2, "set":Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-    invoke-virtual {v2, v0, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->playSequentially(Landroidx/core/view/ViewPropertyAnimatorCompat;Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    .line 893
+    invoke-virtual {v1, p1, v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->playSequentially(Landroidx/core/view/ViewPropertyAnimatorCompat;Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    .line 900
-    invoke-virtual {v2}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->start()V
+    .line 894
+    invoke-virtual {v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->start()V
 
-    .line 901
-    .end local v0    # "fadeOut":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    .end local v1    # "fadeIn":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    .end local v2    # "set":Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-    goto :goto_2
+    return-void
 
-    .line 902
     :cond_2
     if-eqz p1, :cond_3
 
-    .line 903
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    .line 897
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v0, v1}, Landroidx/appcompat/widget/DecorToolbar;->setVisibility(I)V
+    invoke-interface {p1, v1}, Landroidx/appcompat/widget/DecorToolbar;->setVisibility(I)V
 
-    .line 904
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 898
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v0, v3}, Landroidx/appcompat/widget/ActionBarContextView;->setVisibility(I)V
+    invoke-virtual {p1, v3}, Landroidx/appcompat/widget/ActionBarContextView;->setVisibility(I)V
 
-    goto :goto_2
+    return-void
 
-    .line 906
+    .line 900
     :cond_3
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v0, v3}, Landroidx/appcompat/widget/DecorToolbar;->setVisibility(I)V
+    invoke-interface {p1, v3}, Landroidx/appcompat/widget/DecorToolbar;->setVisibility(I)V
 
-    .line 907
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 901
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v0, v2}, Landroidx/appcompat/widget/ActionBarContextView;->setVisibility(I)V
+    invoke-virtual {p1, v2}, Landroidx/appcompat/widget/ActionBarContextView;->setVisibility(I)V
 
-    .line 911
-    :goto_2
     return-void
 .end method
 
 .method public collapseActionView()Z
     .locals 1
 
-    .line 975
+    .line 969
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     if-eqz v0, :cond_0
@@ -1440,17 +1305,15 @@
 
     if-eqz v0, :cond_0
 
-    .line 976
+    .line 970
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->collapseActionView()V
 
-    .line 977
     const/4 v0, 0x1
 
     return v0
 
-    .line 979
     :cond_0
     const/4 v0, 0x0
 
@@ -1460,61 +1323,55 @@
 .method completeDeferredDestroyActionMode()V
     .locals 2
 
-    .line 312
+    .line 307
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDeferredModeDestroyCallback:Landroidx/appcompat/view/ActionMode$Callback;
 
     if-eqz v0, :cond_0
 
-    .line 313
+    .line 308
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDeferredDestroyActionMode:Landroidx/appcompat/view/ActionMode;
 
     invoke-interface {v0, v1}, Landroidx/appcompat/view/ActionMode$Callback;->onDestroyActionMode(Landroidx/appcompat/view/ActionMode;)V
 
-    .line 314
     const/4 v0, 0x0
 
+    .line 309
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDeferredDestroyActionMode:Landroidx/appcompat/view/ActionMode;
 
-    .line 315
+    .line 310
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDeferredModeDestroyCallback:Landroidx/appcompat/view/ActionMode$Callback;
 
-    .line 317
     :cond_0
     return-void
 .end method
 
 .method public dispatchMenuVisibilityChanged(Z)V
     .locals 3
-    .param p1, "isVisible"    # Z
 
-    .line 351
+    .line 346
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mLastMenuVisibility:Z
 
     if-ne p1, v0, :cond_0
 
-    .line 352
-    return-void
+    goto :goto_1
 
-    .line 354
+    .line 349
     :cond_0
     iput-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mLastMenuVisibility:Z
 
-    .line 356
+    .line 351
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 357
-    .local v0, "count":I
     const/4 v1, 0x0
 
-    .local v1, "i":I
     :goto_0
     if-ge v1, v0, :cond_1
 
-    .line 358
+    .line 353
     iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1525,30 +1382,27 @@
 
     invoke-interface {v2, p1}, Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;->onMenuVisibilityChanged(Z)V
 
-    .line 357
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 360
-    .end local v1    # "i":I
     :cond_1
+    :goto_1
     return-void
 .end method
 
 .method public doHide(Z)V
-    .locals 5
-    .param p1, "fromSystem"    # Z
+    .locals 4
 
-    .line 837
+    .line 831
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     if-eqz v0, :cond_0
 
-    .line 838
+    .line 832
     invoke-virtual {v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->cancel()V
 
-    .line 841
+    .line 835
     :cond_0
     iget v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurWindowVisibility:I
 
@@ -1560,7 +1414,7 @@
 
     if-eqz p1, :cond_4
 
-    .line 842
+    .line 836
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
@@ -1568,20 +1422,19 @@
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setAlpha(F)V
 
-    .line 843
+    .line 837
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setTransitioning(Z)V
 
-    .line 844
+    .line 838
     new-instance v0, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     invoke-direct {v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;-><init>()V
 
-    .line 845
-    .local v0, "anim":Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    .line 839
     iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-virtual {v2}, Landroidx/appcompat/widget/ActionBarContainer;->getHeight()I
@@ -1592,134 +1445,114 @@
 
     int-to-float v2, v2
 
-    .line 846
-    .local v2, "endingY":F
     if-eqz p1, :cond_2
 
+    const/4 p1, 0x0
+
+    .line 841
+    filled-new-array {p1, p1}, [I
+
+    move-result-object p1
+
+    .line 842
+    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+
+    invoke-virtual {v3, p1}, Landroidx/appcompat/widget/ActionBarContainer;->getLocationInWindow([I)V
+
+    .line 843
+    aget p1, p1, v1
+
+    int-to-float p1, p1
+
+    sub-float/2addr v2, p1
+
+    .line 845
+    :cond_2
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
+    move-result-object p1
+
+    .line 846
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
+
+    invoke-virtual {p1, v1}, Landroidx/core/view/ViewPropertyAnimatorCompat;->setUpdateListener(Landroidx/core/view/ViewPropertyAnimatorUpdateListener;)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
     .line 847
-    const/4 v3, 0x2
-
-    new-array v3, v3, [I
-
-    fill-array-data v3, :array_0
+    invoke-virtual {v0, p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     .line 848
-    .local v3, "topLeft":[I
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    iget-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
 
-    invoke-virtual {v4, v3}, Landroidx/appcompat/widget/ActionBarContainer;->getLocationInWindow([I)V
+    if-eqz p1, :cond_3
+
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
+
+    if-eqz p1, :cond_3
 
     .line 849
-    aget v1, v3, v1
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    int-to-float v1, v1
+    move-result-object p1
 
-    sub-float/2addr v2, v1
+    invoke-virtual {p1, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     .line 851
-    .end local v3    # "topLeft":[I
-    :cond_2
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    :cond_3
+    sget-object p1, Landroidx/appcompat/app/WindowDecorActionBar;->sHideInterpolator:Landroid/view/animation/Interpolator;
 
-    invoke-static {v1}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-virtual {v0, p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setInterpolator(Landroid/view/animation/Interpolator;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    move-result-object v1
-
-    invoke-virtual {v1, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v1
+    const-wide/16 v1, 0xfa
 
     .line 852
-    .local v1, "a":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
-
-    invoke-virtual {v1, v3}, Landroidx/core/view/ViewPropertyAnimatorCompat;->setUpdateListener(Landroidx/core/view/ViewPropertyAnimatorUpdateListener;)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-virtual {v0, v1, v2}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setDuration(J)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     .line 853
-    invoke-virtual {v0, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
+
+    invoke-virtual {v0, p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setListener(Landroidx/core/view/ViewPropertyAnimatorListener;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     .line 854
-    iget-boolean v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
-
-    if-eqz v3, :cond_3
-
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
-
-    if-eqz v3, :cond_3
-
-    .line 855
-    invoke-static {v3}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v3}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-
-    .line 857
-    :cond_3
-    sget-object v3, Landroidx/appcompat/app/WindowDecorActionBar;->sHideInterpolator:Landroid/view/animation/Interpolator;
-
-    invoke-virtual {v0, v3}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setInterpolator(Landroid/view/animation/Interpolator;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-
-    .line 858
-    const-wide/16 v3, 0xfa
-
-    invoke-virtual {v0, v3, v4}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setDuration(J)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-
-    .line 859
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
-
-    invoke-virtual {v0, v3}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setListener(Landroidx/core/view/ViewPropertyAnimatorListener;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-
-    .line 860
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    .line 861
+    .line 855
     invoke-virtual {v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->start()V
 
-    .line 862
-    .end local v0    # "anim":Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-    .end local v1    # "a":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    .end local v2    # "endingY":F
-    goto :goto_0
-
-    .line 863
-    :cond_4
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
-
-    const/4 v1, 0x0
-
-    invoke-interface {v0, v1}, Landroidx/core/view/ViewPropertyAnimatorListener;->onAnimationEnd(Landroid/view/View;)V
-
-    .line 865
-    :goto_0
     return-void
 
-    nop
+    .line 857
+    :cond_4
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    :array_0
-    .array-data 4
-        0x0
-        0x0
-    .end array-data
+    const/4 v0, 0x0
+
+    invoke-interface {p1, v0}, Landroidx/core/view/ViewPropertyAnimatorListener;->onAnimationEnd(Landroid/view/View;)V
+
+    return-void
 .end method
 
 .method public doShow(Z)V
-    .locals 6
-    .param p1, "fromSystem"    # Z
+    .locals 4
 
-    .line 788
+    .line 782
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     if-eqz v0, :cond_0
 
-    .line 789
+    .line 783
     invoke-virtual {v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->cancel()V
 
-    .line 791
+    .line 785
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
@@ -1727,10 +1560,10 @@
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setVisibility(I)V
 
-    .line 793
+    .line 787
     iget v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurWindowVisibility:I
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
     if-nez v0, :cond_4
 
@@ -1740,13 +1573,13 @@
 
     if-eqz p1, :cond_4
 
-    .line 795
+    .line 789
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setTranslationY(F)V
+    invoke-virtual {v0, v2}, Landroidx/appcompat/widget/ActionBarContainer;->setTranslationY(F)V
 
-    .line 796
+    .line 790
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarContainer;->getHeight()I
@@ -1757,188 +1590,165 @@
 
     int-to-float v0, v0
 
-    .line 797
-    .local v0, "startingY":F
     if-eqz p1, :cond_2
 
-    .line 798
-    const/4 v2, 0x2
+    .line 792
+    filled-new-array {v1, v1}, [I
 
-    new-array v2, v2, [I
+    move-result-object p1
 
-    fill-array-data v2, :array_0
+    .line 793
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
-    .line 799
-    .local v2, "topLeft":[I
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    invoke-virtual {v1, p1}, Landroidx/appcompat/widget/ActionBarContainer;->getLocationInWindow([I)V
 
-    invoke-virtual {v3, v2}, Landroidx/appcompat/widget/ActionBarContainer;->getLocationInWindow([I)V
+    const/4 v1, 0x1
 
-    .line 800
-    const/4 v3, 0x1
+    .line 794
+    aget p1, p1, v1
 
-    aget v3, v2, v3
+    int-to-float p1, p1
 
-    int-to-float v3, v3
+    sub-float/2addr v0, p1
 
-    sub-float/2addr v0, v3
-
-    .line 802
-    .end local v2    # "topLeft":[I
+    .line 796
     :cond_2
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
-    invoke-virtual {v2, v0}, Landroidx/appcompat/widget/ActionBarContainer;->setTranslationY(F)V
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContainer;->setTranslationY(F)V
 
-    .line 803
-    new-instance v2, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    .line 797
+    new-instance p1, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    invoke-direct {v2}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;-><init>()V
+    invoke-direct {p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;-><init>()V
 
-    .line 804
-    .local v2, "anim":Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+    .line 798
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
-    invoke-static {v3}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v1}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v3
-
-    .line 805
-    .local v3, "a":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
-
-    invoke-virtual {v3, v4}, Landroidx/core/view/ViewPropertyAnimatorCompat;->setUpdateListener(Landroidx/core/view/ViewPropertyAnimatorUpdateListener;)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    .line 806
-    invoke-virtual {v2, v3}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-
-    .line 807
-    iget-boolean v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
-
-    if-eqz v4, :cond_3
-
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
-
-    if-eqz v4, :cond_3
-
-    .line 808
-    invoke-virtual {v4, v0}, Landroid/view/View;->setTranslationY(F)V
-
-    .line 809
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
-
-    invoke-static {v4}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v1}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
+    invoke-static {v1}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    invoke-virtual {v1, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    .line 811
-    :cond_3
-    sget-object v1, Landroidx/appcompat/app/WindowDecorActionBar;->sShowInterpolator:Landroid/view/animation/Interpolator;
+    move-result-object v1
 
-    invoke-virtual {v2, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setInterpolator(Landroid/view/animation/Interpolator;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    .line 799
+    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mUpdateListener:Landroidx/core/view/ViewPropertyAnimatorUpdateListener;
 
-    .line 812
-    const-wide/16 v4, 0xfa
+    invoke-virtual {v1, v3}, Landroidx/core/view/ViewPropertyAnimatorCompat;->setUpdateListener(Landroidx/core/view/ViewPropertyAnimatorUpdateListener;)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    invoke-virtual {v2, v4, v5}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setDuration(J)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    .line 800
+    invoke-virtual {p1, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    .line 820
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowListener:Landroidx/core/view/ViewPropertyAnimatorListener;
+    .line 801
+    iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
 
-    invoke-virtual {v2, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setListener(Landroidx/core/view/ViewPropertyAnimatorListener;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    if-eqz v1, :cond_3
 
-    .line 821
-    iput-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
 
-    .line 822
-    invoke-virtual {v2}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->start()V
+    if-eqz v1, :cond_3
 
-    .line 823
-    .end local v0    # "startingY":F
-    .end local v2    # "anim":Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
-    .end local v3    # "a":Landroidx/core/view/ViewPropertyAnimatorCompat;
-    goto :goto_0
+    .line 802
+    invoke-virtual {v1, v0}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 824
-    :cond_4
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-virtual {v0, v2}, Landroidx/appcompat/widget/ActionBarContainer;->setAlpha(F)V
-
-    .line 825
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
-
-    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarContainer;->setTranslationY(F)V
-
-    .line 826
-    iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
-
-    if-eqz v0, :cond_5
-
+    .line 803
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
 
-    if-eqz v0, :cond_5
+    invoke-static {v0}, Landroidx/core/view/ViewCompat;->animate(Landroid/view/View;)Landroidx/core/view/ViewPropertyAnimatorCompat;
 
-    .line 827
-    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+    move-result-object v0
 
-    .line 829
-    :cond_5
+    invoke-virtual {v0, v2}, Landroidx/core/view/ViewPropertyAnimatorCompat;->translationY(F)Landroidx/core/view/ViewPropertyAnimatorCompat;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->play(Landroidx/core/view/ViewPropertyAnimatorCompat;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+
+    .line 805
+    :cond_3
+    sget-object v0, Landroidx/appcompat/app/WindowDecorActionBar;->sShowInterpolator:Landroid/view/animation/Interpolator;
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setInterpolator(Landroid/view/animation/Interpolator;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+
+    const-wide/16 v0, 0xfa
+
+    .line 806
+    invoke-virtual {p1, v0, v1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setDuration(J)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+
+    .line 814
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowListener:Landroidx/core/view/ViewPropertyAnimatorListener;
 
-    const/4 v1, 0x0
+    invoke-virtual {p1, v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->setListener(Landroidx/core/view/ViewPropertyAnimatorListener;)Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    invoke-interface {v0, v1}, Landroidx/core/view/ViewPropertyAnimatorListener;->onAnimationEnd(Landroid/view/View;)V
+    .line 815
+    iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    .line 831
+    .line 816
+    invoke-virtual {p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->start()V
+
+    goto :goto_0
+
+    .line 818
+    :cond_4
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContainer;->setAlpha(F)V
+
+    .line 819
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
+
+    invoke-virtual {p1, v2}, Landroidx/appcompat/widget/ActionBarContainer;->setTranslationY(F)V
+
+    .line 820
+    iget-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
+
+    if-eqz p1, :cond_5
+
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentView:Landroid/view/View;
+
+    if-eqz p1, :cond_5
+
+    .line 821
+    invoke-virtual {p1, v2}, Landroid/view/View;->setTranslationY(F)V
+
+    .line 823
+    :cond_5
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowListener:Landroidx/core/view/ViewPropertyAnimatorListener;
+
+    const/4 v0, 0x0
+
+    invoke-interface {p1, v0}, Landroidx/core/view/ViewPropertyAnimatorListener;->onAnimationEnd(Landroid/view/View;)V
+
+    .line 825
     :goto_0
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
-    if-eqz v0, :cond_6
+    if-eqz p1, :cond_6
 
-    .line 832
-    invoke-static {v0}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
+    .line 826
+    invoke-static {p1}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
 
-    .line 834
     :cond_6
     return-void
-
-    nop
-
-    :array_0
-    .array-data 4
-        0x0
-        0x0
-    .end array-data
 .end method
 
 .method public enableContentAnimations(Z)V
     .locals 0
-    .param p1, "enabled"    # Z
 
-    .line 674
+    .line 668
     iput-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContentAnimations:Z
 
-    .line 675
     return-void
 .end method
 
 .method public getCustomView()Landroid/view/View;
     .locals 1
 
-    .line 498
+    .line 493
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getCustomView()Landroid/view/View;
@@ -1951,7 +1761,7 @@
 .method public getDisplayOptions()I
     .locals 1
 
-    .line 518
+    .line 513
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getDisplayOptions()I
@@ -1964,7 +1774,7 @@
 .method public getElevation()F
     .locals 1
 
-    .line 254
+    .line 249
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-static {v0}, Landroidx/core/view/ViewCompat;->getElevation(Landroid/view/View;)F
@@ -1977,7 +1787,7 @@
 .method public getHeight()I
     .locals 1
 
-    .line 669
+    .line 663
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarContainer;->getHeight()I
@@ -1990,7 +1800,7 @@
 .method public getHideOffset()I
     .locals 1
 
-    .line 746
+    .line 740
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->getActionBarHideOffset()I
@@ -2003,7 +1813,7 @@
 .method public getNavigationItemCount()I
     .locals 2
 
-    .line 1314
+    .line 1304
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getNavigationMode()I
@@ -2018,12 +1828,11 @@
 
     if-eq v0, v1, :cond_0
 
-    .line 1320
     const/4 v0, 0x0
 
     return v0
 
-    .line 1316
+    .line 1306
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
@@ -2033,7 +1842,7 @@
 
     return v0
 
-    .line 1318
+    .line 1308
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
@@ -2047,7 +1856,7 @@
 .method public getNavigationMode()I
     .locals 1
 
-    .line 513
+    .line 508
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getNavigationMode()I
@@ -2060,7 +1869,7 @@
 .method public getSelectedNavigationIndex()I
     .locals 3
 
-    .line 1302
+    .line 1292
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getNavigationMode()I
@@ -2077,10 +1886,9 @@
 
     if-eq v0, v1, :cond_0
 
-    .line 1308
     return v2
 
-    .line 1304
+    .line 1294
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
@@ -2088,12 +1896,14 @@
 
     invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getPosition()I
 
-    move-result v2
+    move-result v0
+
+    return v0
 
     :cond_1
     return v2
 
-    .line 1306
+    .line 1296
     :cond_2
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
@@ -2107,7 +1917,7 @@
 .method public getSelectedTab()Landroidx/appcompat/app/ActionBar$Tab;
     .locals 1
 
-    .line 664
+    .line 658
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
     return-object v0
@@ -2116,7 +1926,7 @@
 .method public getSubtitle()Ljava/lang/CharSequence;
     .locals 1
 
-    .line 508
+    .line 503
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getSubtitle()Ljava/lang/CharSequence;
@@ -2128,24 +1938,23 @@
 
 .method public getTabAt(I)Landroidx/appcompat/app/ActionBar$Tab;
     .locals 1
-    .param p1, "index"    # I
 
-    .line 1361
+    .line 1351
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
 
-    check-cast v0, Landroidx/appcompat/app/ActionBar$Tab;
+    check-cast p1, Landroidx/appcompat/app/ActionBar$Tab;
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public getTabCount()I
     .locals 1
 
-    .line 1326
+    .line 1316
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -2156,62 +1965,55 @@
 .end method
 
 .method public getThemedContext()Landroid/content/Context;
-    .locals 5
+    .locals 4
 
-    .line 921
+    .line 915
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mThemedContext:Landroid/content/Context;
 
     if-nez v0, :cond_1
 
-    .line 922
+    .line 916
     new-instance v0, Landroid/util/TypedValue;
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    .line 923
-    .local v0, "outValue":Landroid/util/TypedValue;
+    .line 917
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
     move-result-object v1
 
-    .line 924
-    .local v1, "currentTheme":Landroid/content/res/Resources$Theme;
+    .line 918
     sget v2, Landroidx/appcompat/R$attr;->actionBarWidgetTheme:I
 
     const/4 v3, 0x1
 
     invoke-virtual {v1, v2, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 
-    .line 925
-    iget v2, v0, Landroid/util/TypedValue;->resourceId:I
+    .line 919
+    iget v0, v0, Landroid/util/TypedValue;->resourceId:I
 
-    .line 927
-    .local v2, "targetThemeRes":I
-    if-eqz v2, :cond_0
+    if-eqz v0, :cond_0
 
-    .line 928
-    new-instance v3, Landroid/view/ContextThemeWrapper;
+    .line 922
+    new-instance v1, Landroid/view/ContextThemeWrapper;
 
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
 
-    invoke-direct {v3, v4, v2}, Landroid/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
+    invoke-direct {v1, v2, v0}, Landroid/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
 
-    iput-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mThemedContext:Landroid/content/Context;
+    iput-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mThemedContext:Landroid/content/Context;
 
     goto :goto_0
 
-    .line 930
+    .line 924
     :cond_0
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
 
-    iput-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mThemedContext:Landroid/content/Context;
+    iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mThemedContext:Landroid/content/Context;
 
-    .line 933
-    .end local v0    # "outValue":Landroid/util/TypedValue;
-    .end local v1    # "currentTheme":Landroid/content/res/Resources$Theme;
-    .end local v2    # "targetThemeRes":I
+    .line 927
     :cond_1
     :goto_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mThemedContext:Landroid/content/Context;
@@ -2222,7 +2024,7 @@
 .method public getTitle()Ljava/lang/CharSequence;
     .locals 1
 
-    .line 503
+    .line 498
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getTitle()Ljava/lang/CharSequence;
@@ -2235,7 +2037,7 @@
 .method public hasIcon()Z
     .locals 1
 
-    .line 1376
+    .line 1366
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->hasIcon()Z
@@ -2248,7 +2050,7 @@
 .method public hasLogo()Z
     .locals 1
 
-    .line 1390
+    .line 1380
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->hasLogo()Z
@@ -2261,22 +2063,21 @@
 .method public hide()V
     .locals 1
 
-    .line 705
+    .line 699
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenByApp:Z
 
     if-nez v0, :cond_0
 
-    .line 706
     const/4 v0, 0x1
 
+    .line 700
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenByApp:Z
 
-    .line 707
     const/4 v0, 0x0
 
+    .line 701
     invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->updateVisibility(Z)V
 
-    .line 709
     :cond_0
     return-void
 .end method
@@ -2284,20 +2085,19 @@
 .method public hideForSystem()V
     .locals 1
 
-    .line 723
+    .line 717
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenBySystem:Z
 
     if-nez v0, :cond_0
 
-    .line 724
     const/4 v0, 0x1
 
+    .line 718
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenBySystem:Z
 
-    .line 725
+    .line 719
     invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->updateVisibility(Z)V
 
-    .line 727
     :cond_0
     return-void
 .end method
@@ -2305,7 +2105,7 @@
 .method public isHideOnContentScrollEnabled()Z
     .locals 1
 
-    .line 741
+    .line 735
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->isHideOnContentScrollEnabled()Z
@@ -2318,13 +2118,12 @@
 .method public isShowing()Z
     .locals 2
 
-    .line 869
+    .line 863
     invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getHeight()I
 
     move-result v0
 
-    .line 871
-    .local v0, "height":I
+    .line 865
     iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mNowShowing:Z
 
     if-eqz v1, :cond_1
@@ -2338,21 +2137,20 @@
     if-ge v1, v0, :cond_1
 
     :cond_0
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_1
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    :goto_0
-    return v1
+    return v0
 .end method
 
 .method public isTitleTruncated()Z
     .locals 1
 
-    .line 938
+    .line 932
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     if-eqz v0, :cond_0
@@ -2365,19 +2163,18 @@
 
     const/4 v0, 0x1
 
-    goto :goto_0
+    return v0
 
     :cond_0
     const/4 v0, 0x0
 
-    :goto_0
     return v0
 .end method
 
 .method public newTab()Landroidx/appcompat/app/ActionBar$Tab;
     .locals 1
 
-    .line 592
+    .line 586
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
     invoke-direct {v0, p0}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;)V
@@ -2386,43 +2183,40 @@
 .end method
 
 .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
-    .locals 1
-    .param p1, "newConfig"    # Landroid/content/res/Configuration;
+    .locals 0
 
-    .line 259
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+    .line 254
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
 
-    invoke-static {v0}, Landroidx/appcompat/view/ActionBarPolicy;->get(Landroid/content/Context;)Landroidx/appcompat/view/ActionBarPolicy;
+    invoke-static {p1}, Landroidx/appcompat/view/ActionBarPolicy;->get(Landroid/content/Context;)Landroidx/appcompat/view/ActionBarPolicy;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {v0}, Landroidx/appcompat/view/ActionBarPolicy;->hasEmbeddedTabs()Z
+    invoke-virtual {p1}, Landroidx/appcompat/view/ActionBarPolicy;->hasEmbeddedTabs()Z
 
-    move-result v0
+    move-result p1
 
-    invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setHasEmbeddedTabs(Z)V
+    invoke-direct {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setHasEmbeddedTabs(Z)V
 
-    .line 260
     return-void
 .end method
 
 .method public onContentScrollStarted()V
     .locals 1
 
-    .line 963
+    .line 957
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
     if-eqz v0, :cond_0
 
-    .line 964
+    .line 958
     invoke-virtual {v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->cancel()V
 
-    .line 965
     const/4 v0, 0x0
 
+    .line 959
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    .line 967
     :cond_0
     return-void
 .end method
@@ -2430,39 +2224,32 @@
 .method public onContentScrollStopped()V
     .locals 0
 
-    .line 971
     return-void
 .end method
 
 .method public onKeyShortcut(ILandroid/view/KeyEvent;)Z
-    .locals 5
-    .param p1, "keyCode"    # I
-    .param p2, "event"    # Landroid/view/KeyEvent;
+    .locals 4
 
-    .line 1402
+    .line 1392
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mActionMode:Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_0
 
-    .line 1403
     return v1
 
-    .line 1405
+    .line 1395
     :cond_0
     invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;->getMenu()Landroid/view/Menu;
 
     move-result-object v0
 
-    .line 1406
-    .local v0, "menu":Landroid/view/Menu;
     if-eqz v0, :cond_3
 
-    .line 1407
     if-eqz p2, :cond_1
 
-    .line 1408
+    .line 1398
     invoke-virtual {p2}, Landroid/view/KeyEvent;->getDeviceId()I
 
     move-result v2
@@ -2472,111 +2259,99 @@
     :cond_1
     const/4 v2, -0x1
 
-    .line 1407
+    .line 1397
     :goto_0
     invoke-static {v2}, Landroid/view/KeyCharacterMap;->load(I)Landroid/view/KeyCharacterMap;
 
     move-result-object v2
 
-    .line 1409
-    .local v2, "kmap":Landroid/view/KeyCharacterMap;
+    .line 1399
     invoke-virtual {v2}, Landroid/view/KeyCharacterMap;->getKeyboardType()I
 
-    move-result v3
+    move-result v2
 
-    const/4 v4, 0x1
+    const/4 v3, 0x1
 
-    if-eq v3, v4, :cond_2
+    if-eq v2, v3, :cond_2
 
     goto :goto_1
 
     :cond_2
-    const/4 v4, 0x0
+    move v3, v1
 
     :goto_1
-    invoke-interface {v0, v4}, Landroid/view/Menu;->setQwertyMode(Z)V
+    invoke-interface {v0, v3}, Landroid/view/Menu;->setQwertyMode(Z)V
 
-    .line 1410
+    .line 1400
     invoke-interface {v0, p1, p2, v1}, Landroid/view/Menu;->performShortcut(ILandroid/view/KeyEvent;I)Z
 
-    move-result v1
+    move-result p1
 
-    return v1
+    return p1
 
-    .line 1412
-    .end local v2    # "kmap":Landroid/view/KeyCharacterMap;
     :cond_3
     return v1
 .end method
 
 .method public onWindowVisibilityChanged(I)V
     .locals 0
-    .param p1, "visibility"    # I
 
-    .line 321
+    .line 316
     iput p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurWindowVisibility:I
 
-    .line 322
     return-void
 .end method
 
 .method public removeAllTabs()V
     .locals 0
 
-    .line 425
+    .line 420
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->cleanupTabs()V
 
-    .line 426
     return-void
 .end method
 
 .method public removeOnMenuVisibilityListener(Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;)V
     .locals 1
-    .param p1, "listener"    # Landroidx/appcompat/app/ActionBar$OnMenuVisibilityListener;
 
-    .line 346
+    .line 341
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mMenuVisibilityListeners:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    .line 347
     return-void
 .end method
 
 .method public removeTab(Landroidx/appcompat/app/ActionBar$Tab;)V
-    .locals 1
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
+    .locals 0
 
-    .line 597
+    .line 591
     invoke-virtual {p1}, Landroidx/appcompat/app/ActionBar$Tab;->getPosition()I
 
-    move-result v0
+    move-result p1
 
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->removeTabAt(I)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->removeTabAt(I)V
 
-    .line 598
     return-void
 .end method
 
 .method public removeTabAt(I)V
-    .locals 6
-    .param p1, "position"    # I
+    .locals 4
 
-    .line 602
+    .line 596
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     if-nez v0, :cond_0
 
-    .line 604
-    return-void
+    goto :goto_3
 
-    .line 607
+    .line 601
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
     if-eqz v0, :cond_1
 
-    .line 608
+    .line 602
     invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getPosition()I
 
     move-result v0
@@ -2586,14 +2361,13 @@
     :cond_1
     iget v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 609
-    .local v0, "selectedTabPosition":I
+    .line 603
     :goto_0
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     invoke-virtual {v1, p1}, Landroidx/appcompat/widget/ScrollingTabContainerView;->removeTabAt(I)V
 
-    .line 610
+    .line 604
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v1, p1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
@@ -2602,154 +2376,141 @@
 
     check-cast v1, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    .line 611
-    .local v1, "removedTab":Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
     if-eqz v1, :cond_2
 
-    .line 612
     const/4 v2, -0x1
 
+    .line 606
     invoke-virtual {v1, v2}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->setPosition(I)V
 
-    .line 615
+    .line 609
     :cond_2
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    move-result v2
+    move-result v1
 
-    .line 616
-    .local v2, "newTabCount":I
-    move v3, p1
+    move v2, p1
 
-    .local v3, "i":I
     :goto_1
-    if-ge v3, v2, :cond_3
+    if-ge v2, v1, :cond_3
 
-    .line 617
-    iget-object v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
-
-    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
-
-    invoke-virtual {v4, v3}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->setPosition(I)V
-
-    .line 616
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_1
-
-    .line 620
-    .end local v3    # "i":I
-    :cond_3
-    if-ne v0, p1, :cond_5
-
-    .line 621
+    .line 611
     iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
-    invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_4
-
-    const/4 v3, 0x0
-
-    goto :goto_2
-
-    :cond_4
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
-
-    const/4 v4, 0x0
-
-    add-int/lit8 v5, p1, -0x1
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->max(II)I
-
-    move-result v4
-
-    invoke-virtual {v3, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v3, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    :goto_2
-    invoke-virtual {p0, v3}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
+    invoke-virtual {v3, v2}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->setPosition(I)V
 
-    .line 623
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1
+
+    :cond_3
+    if-ne v0, p1, :cond_5
+
+    .line 615
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const/4 p1, 0x0
+
+    goto :goto_2
+
+    :cond_4
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
+
+    const/4 v1, 0x0
+
+    add-int/lit8 p1, p1, -0x1
+
+    invoke-static {v1, p1}, Ljava/lang/Math;->max(II)I
+
+    move-result p1
+
+    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroidx/appcompat/app/ActionBar$Tab;
+
+    :goto_2
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
+
     :cond_5
+    :goto_3
     return-void
 .end method
 
 .method public requestFocus()Z
     .locals 2
 
-    .line 451
+    .line 446
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
 
     move-result-object v0
 
-    .line 452
-    .local v0, "viewGroup":Landroid/view/ViewGroup;
     if-eqz v0, :cond_0
 
+    .line 447
     invoke-virtual {v0}, Landroid/view/ViewGroup;->hasFocus()Z
 
     move-result v1
 
     if-nez v1, :cond_0
 
-    .line 453
+    .line 448
     invoke-virtual {v0}, Landroid/view/ViewGroup;->requestFocus()Z
 
-    .line 454
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    return v1
+    return v0
 
-    .line 456
     :cond_0
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    return v1
+    return v0
 .end method
 
 .method public selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
     .locals 3
-    .param p1, "tab"    # Landroidx/appcompat/app/ActionBar$Tab;
 
-    .line 627
+    .line 621
     invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getNavigationMode()I
 
     move-result v0
 
-    const/4 v1, -0x1
+    const/4 v1, 0x2
 
-    const/4 v2, 0x2
+    const/4 v2, -0x1
 
-    if-eq v0, v2, :cond_1
+    if-eq v0, v1, :cond_1
 
-    .line 628
     if-eqz p1, :cond_0
 
+    .line 622
     invoke-virtual {p1}, Landroidx/appcompat/app/ActionBar$Tab;->getPosition()I
 
-    move-result v1
+    move-result v2
 
     :cond_0
-    iput v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
+    iput v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 629
     return-void
 
-    .line 633
+    .line 627
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mActivity:Landroid/app/Activity;
 
@@ -2769,7 +2530,7 @@
 
     if-nez v0, :cond_2
 
-    .line 635
+    .line 629
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mActivity:Landroid/app/Activity;
 
     check-cast v0, Landroidx/fragment/app/FragmentActivity;
@@ -2778,7 +2539,7 @@
 
     move-result-object v0
 
-    .line 636
+    .line 630
     invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->beginTransaction()Landroidx/fragment/app/FragmentTransaction;
 
     move-result-object v0
@@ -2787,26 +2548,21 @@
 
     move-result-object v0
 
-    .local v0, "trans":Landroidx/fragment/app/FragmentTransaction;
     goto :goto_0
 
-    .line 638
-    .end local v0    # "trans":Landroidx/fragment/app/FragmentTransaction;
     :cond_2
     const/4 v0, 0x0
 
-    .line 641
-    .restart local v0    # "trans":Landroidx/fragment/app/FragmentTransaction;
+    .line 635
     :goto_0
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    if-ne v2, p1, :cond_3
+    if-ne v1, p1, :cond_3
 
-    .line 642
-    if-eqz v2, :cond_6
+    if-eqz v1, :cond_6
 
-    .line 643
-    invoke-virtual {v2}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
+    .line 637
+    invoke-virtual {v1}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
 
     move-result-object v1
 
@@ -2814,36 +2570,36 @@
 
     invoke-interface {v1, v2, v0}, Landroidx/appcompat/app/ActionBar$TabListener;->onTabReselected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V
 
-    .line 644
+    .line 638
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     invoke-virtual {p1}, Landroidx/appcompat/app/ActionBar$Tab;->getPosition()I
 
-    move-result v2
+    move-result p1
 
-    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->animateToTab(I)V
+    invoke-virtual {v1, p1}, Landroidx/appcompat/widget/ScrollingTabContainerView;->animateToTab(I)V
 
     goto :goto_1
 
-    .line 647
+    .line 641
     :cond_3
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
+    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     if-eqz p1, :cond_4
 
     invoke-virtual {p1}, Landroidx/appcompat/app/ActionBar$Tab;->getPosition()I
 
-    move-result v1
+    move-result v2
 
     :cond_4
-    invoke-virtual {v2, v1}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setTabSelected(I)V
+    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setTabSelected(I)V
 
-    .line 648
+    .line 642
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
     if-eqz v1, :cond_5
 
-    .line 649
+    .line 643
     invoke-virtual {v1}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
 
     move-result-object v1
@@ -2852,65 +2608,56 @@
 
     invoke-interface {v1, v2, v0}, Landroidx/appcompat/app/ActionBar$TabListener;->onTabUnselected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V
 
-    .line 651
+    .line 645
     :cond_5
-    move-object v1, p1
+    check-cast p1, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    check-cast v1, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
+    iput-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    iput-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
+    if-eqz p1, :cond_6
 
-    .line 652
+    .line 647
+    invoke-virtual {p1}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
+
+    move-result-object p1
+
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
 
-    if-eqz v1, :cond_6
+    invoke-interface {p1, v1, v0}, Landroidx/appcompat/app/ActionBar$TabListener;->onTabSelected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V
 
-    .line 653
-    invoke-virtual {v1}, Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;->getCallback()Landroidx/appcompat/app/ActionBar$TabListener;
-
-    move-result-object v1
-
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSelectedTab:Landroidx/appcompat/app/WindowDecorActionBar$TabImpl;
-
-    invoke-interface {v1, v2, v0}, Landroidx/appcompat/app/ActionBar$TabListener;->onTabSelected(Landroidx/appcompat/app/ActionBar$Tab;Landroidx/fragment/app/FragmentTransaction;)V
-
-    .line 657
     :cond_6
     :goto_1
     if-eqz v0, :cond_7
 
+    .line 651
     invoke-virtual {v0}, Landroidx/fragment/app/FragmentTransaction;->isEmpty()Z
 
-    move-result v1
+    move-result p1
 
-    if-nez v1, :cond_7
+    if-nez p1, :cond_7
 
-    .line 658
+    .line 652
     invoke-virtual {v0}, Landroidx/fragment/app/FragmentTransaction;->commit()I
 
-    .line 660
     :cond_7
     return-void
 .end method
 
 .method public setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "d"    # Landroid/graphics/drawable/Drawable;
 
-    .line 483
+    .line 478
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/widget/ActionBarContainer;->setPrimaryBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 484
     return-void
 .end method
 
 .method public setCustomView(I)V
     .locals 3
-    .param p1, "resId"    # I
 
-    .line 364
+    .line 359
     invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getThemedContext()Landroid/content/Context;
 
     move-result-object v0
@@ -2921,261 +2668,232 @@
 
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    .line 365
+    .line 360
     invoke-interface {v1}, Landroidx/appcompat/widget/DecorToolbar;->getViewGroup()Landroid/view/ViewGroup;
 
     move-result-object v1
 
-    .line 364
     const/4 v2, 0x0
 
+    .line 359
     invoke-virtual {v0, p1, v1, v2}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setCustomView(Landroid/view/View;)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setCustomView(Landroid/view/View;)V
 
-    .line 366
     return-void
 .end method
 
 .method public setCustomView(Landroid/view/View;)V
     .locals 1
-    .param p1, "view"    # Landroid/view/View;
 
-    .line 1286
+    .line 1276
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setCustomView(Landroid/view/View;)V
 
-    .line 1287
     return-void
 .end method
 
 .method public setCustomView(Landroid/view/View;Landroidx/appcompat/app/ActionBar$LayoutParams;)V
-    .locals 1
-    .param p1, "view"    # Landroid/view/View;
-    .param p2, "layoutParams"    # Landroidx/appcompat/app/ActionBar$LayoutParams;
+    .locals 0
 
-    .line 1291
+    .line 1281
     invoke-virtual {p1, p2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1292
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    .line 1282
+    iget-object p2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setCustomView(Landroid/view/View;)V
+    invoke-interface {p2, p1}, Landroidx/appcompat/widget/DecorToolbar;->setCustomView(Landroid/view/View;)V
 
-    .line 1293
     return-void
 .end method
 
 .method public setDefaultDisplayHomeAsUpEnabled(Z)V
     .locals 1
-    .param p1, "enable"    # Z
 
-    .line 1395
+    .line 1385
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDisplayHomeAsUpSet:Z
 
     if-nez v0, :cond_0
 
-    .line 1396
+    .line 1386
     invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayHomeAsUpEnabled(Z)V
 
-    .line 1398
     :cond_0
     return-void
 .end method
 
 .method public setDisplayHomeAsUpEnabled(Z)V
-    .locals 2
-    .param p1, "showHomeAsUp"    # Z
+    .locals 1
 
-    .line 380
     const/4 v0, 0x4
 
     if-eqz p1, :cond_0
 
-    const/4 v1, 0x4
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 375
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
 
-    .line 381
     return-void
 .end method
 
 .method public setDisplayOptions(I)V
     .locals 1
-    .param p1, "options"    # I
 
-    .line 466
     and-int/lit8 v0, p1, 0x4
 
     if-eqz v0, :cond_0
 
-    .line 467
     const/4 v0, 0x1
 
+    .line 462
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDisplayHomeAsUpSet:Z
 
-    .line 469
+    .line 464
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setDisplayOptions(I)V
 
-    .line 470
     return-void
 .end method
 
 .method public setDisplayOptions(II)V
-    .locals 4
-    .param p1, "options"    # I
-    .param p2, "mask"    # I
+    .locals 2
 
-    .line 474
+    .line 469
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getDisplayOptions()I
 
     move-result v0
 
-    .line 475
-    .local v0, "current":I
     and-int/lit8 v1, p2, 0x4
 
     if-eqz v1, :cond_0
 
-    .line 476
     const/4 v1, 0x1
 
+    .line 471
     iput-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDisplayHomeAsUpSet:Z
 
-    .line 478
+    .line 473
     :cond_0
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    and-int v2, p1, p2
+    and-int/2addr p1, p2
 
-    xor-int/lit8 v3, p2, -0x1
+    not-int p2, p2
 
-    and-int/2addr v3, v0
+    and-int/2addr p2, v0
 
-    or-int/2addr v2, v3
+    or-int/2addr p1, p2
 
-    invoke-interface {v1, v2}, Landroidx/appcompat/widget/DecorToolbar;->setDisplayOptions(I)V
+    invoke-interface {v1, p1}, Landroidx/appcompat/widget/DecorToolbar;->setDisplayOptions(I)V
 
-    .line 479
     return-void
 .end method
 
 .method public setDisplayShowCustomEnabled(Z)V
-    .locals 2
-    .param p1, "showCustom"    # Z
+    .locals 1
 
-    .line 390
     const/16 v0, 0x10
 
     if-eqz p1, :cond_0
 
-    const/16 v1, 0x10
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 385
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
 
-    .line 391
     return-void
 .end method
 
 .method public setDisplayShowHomeEnabled(Z)V
-    .locals 2
-    .param p1, "showHome"    # Z
+    .locals 1
 
-    .line 375
     const/4 v0, 0x2
 
     if-eqz p1, :cond_0
 
-    const/4 v1, 0x2
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 370
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
 
-    .line 376
     return-void
 .end method
 
 .method public setDisplayShowTitleEnabled(Z)V
-    .locals 2
-    .param p1, "showTitle"    # Z
+    .locals 1
 
-    .line 385
     const/16 v0, 0x8
 
     if-eqz p1, :cond_0
 
-    const/16 v1, 0x8
+    move p1, v0
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
+    .line 380
     :goto_0
-    invoke-virtual {p0, v1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
+    invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
 
-    .line 386
     return-void
 .end method
 
 .method public setDisplayUseLogoEnabled(Z)V
     .locals 1
-    .param p1, "useLogo"    # Z
 
-    .line 370
     const/4 v0, 0x1
 
+    .line 365
     invoke-virtual {p0, p1, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setDisplayOptions(II)V
 
-    .line 371
     return-void
 .end method
 
 .method public setElevation(F)V
     .locals 1
-    .param p1, "elevation"    # F
 
-    .line 249
+    .line 244
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-static {v0, p1}, Landroidx/core/view/ViewCompat;->setElevation(Landroid/view/View;F)V
 
-    .line 250
     return-void
 .end method
 
 .method public setHideOffset(I)V
-    .locals 2
-    .param p1, "offset"    # I
+    .locals 1
 
-    .line 751
     if-eqz p1, :cond_1
 
+    .line 745
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->isInOverlayMode()Z
@@ -3186,34 +2904,32 @@
 
     goto :goto_0
 
-    .line 752
+    .line 746
     :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v1, "Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to set a non-zero hide offset"
+    const-string v0, "Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to set a non-zero hide offset"
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 
-    .line 755
+    .line 749
     :cond_1
     :goto_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setActionBarHideOffset(I)V
 
-    .line 756
     return-void
 .end method
 
 .method public setHideOnContentScrollEnabled(Z)V
-    .locals 2
-    .param p1, "hideOnContentScroll"    # Z
+    .locals 1
 
-    .line 731
     if-eqz p1, :cond_1
 
+    .line 725
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->isInOverlayMode()Z
@@ -3224,127 +2940,110 @@
 
     goto :goto_0
 
-    .line 732
+    .line 726
     :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v1, "Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll"
+    const-string v0, "Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll"
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 
-    .line 735
+    .line 729
     :cond_1
     :goto_0
     iput-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHideOnContentScroll:Z
 
-    .line 736
+    .line 730
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setHideOnContentScrollEnabled(Z)V
 
-    .line 737
     return-void
 .end method
 
 .method public setHomeActionContentDescription(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 958
+    .line 952
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationContentDescription(I)V
 
-    .line 959
     return-void
 .end method
 
 .method public setHomeActionContentDescription(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "description"    # Ljava/lang/CharSequence;
 
-    .line 953
+    .line 947
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 954
     return-void
 .end method
 
 .method public setHomeAsUpIndicator(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 948
+    .line 942
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationIcon(I)V
 
-    .line 949
     return-void
 .end method
 
 .method public setHomeAsUpIndicator(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "indicator"    # Landroid/graphics/drawable/Drawable;
 
-    .line 943
+    .line 937
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 944
     return-void
 .end method
 
 .method public setHomeButtonEnabled(Z)V
     .locals 1
-    .param p1, "enable"    # Z
 
-    .line 395
+    .line 390
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setHomeButtonEnabled(Z)V
 
-    .line 396
     return-void
 .end method
 
 .method public setIcon(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 1367
+    .line 1357
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setIcon(I)V
 
-    .line 1368
     return-void
 .end method
 
 .method public setIcon(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "icon"    # Landroid/graphics/drawable/Drawable;
 
-    .line 1372
+    .line 1362
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setIcon(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1373
     return-void
 .end method
 
 .method public setListNavigationCallbacks(Landroid/widget/SpinnerAdapter;Landroidx/appcompat/app/ActionBar$OnNavigationListener;)V
     .locals 2
-    .param p1, "adapter"    # Landroid/widget/SpinnerAdapter;
-    .param p2, "callback"    # Landroidx/appcompat/app/ActionBar$OnNavigationListener;
 
-    .line 1297
+    .line 1287
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     new-instance v1, Landroidx/appcompat/app/NavItemSelectedListener;
@@ -3353,56 +3052,48 @@
 
     invoke-interface {v0, p1, v1}, Landroidx/appcompat/widget/DecorToolbar;->setDropdownParams(Landroid/widget/SpinnerAdapter;Landroid/widget/AdapterView$OnItemSelectedListener;)V
 
-    .line 1298
     return-void
 .end method
 
 .method public setLogo(I)V
     .locals 1
-    .param p1, "resId"    # I
 
-    .line 1381
+    .line 1371
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setLogo(I)V
 
-    .line 1382
     return-void
 .end method
 
 .method public setLogo(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "logo"    # Landroid/graphics/drawable/Drawable;
 
-    .line 1386
+    .line 1376
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setLogo(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1387
     return-void
 .end method
 
 .method public setNavigationMode(I)V
-    .locals 6
-    .param p1, "mode"    # I
+    .locals 5
 
-    .line 1331
+    .line 1321
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getNavigationMode()I
 
     move-result v0
 
-    .line 1332
-    .local v0, "oldMode":I
     const/4 v1, 0x2
 
     if-eq v0, v1, :cond_0
 
     goto :goto_0
 
-    .line 1334
+    .line 1324
     :cond_0
     invoke-virtual {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->getSelectedNavigationIndex()I
 
@@ -3410,115 +3101,112 @@
 
     iput v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 1335
     const/4 v2, 0x0
 
+    .line 1325
     invoke-virtual {p0, v2}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
 
-    .line 1336
+    .line 1326
     iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
     const/16 v3, 0x8
 
     invoke-virtual {v2, v3}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 1339
     :goto_0
     if-eq v0, p1, :cond_1
 
-    iget-boolean v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
+    .line 1329
+    iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
 
-    if-nez v2, :cond_1
+    if-nez v0, :cond_1
 
-    .line 1340
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
+    .line 1330
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
-    if-eqz v2, :cond_1
+    if-eqz v0, :cond_1
 
-    .line 1341
-    invoke-static {v2}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
+    .line 1331
+    invoke-static {v0}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
 
-    .line 1344
+    .line 1334
     :cond_1
-    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    invoke-interface {v2, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationMode(I)V
+    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setNavigationMode(I)V
 
-    .line 1345
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
     if-eq p1, v1, :cond_2
 
     goto :goto_1
 
-    .line 1347
+    .line 1337
     :cond_2
     invoke-direct {p0}, Landroidx/appcompat/app/WindowDecorActionBar;->ensureTabsExist()V
 
-    .line 1348
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
+    .line 1338
+    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabScrollView:Landroidx/appcompat/widget/ScrollingTabContainerView;
 
-    invoke-virtual {v3, v2}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
+    invoke-virtual {v2, v0}, Landroidx/appcompat/widget/ScrollingTabContainerView;->setVisibility(I)V
 
-    .line 1349
-    iget v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
+    .line 1339
+    iget v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    const/4 v4, -0x1
+    const/4 v3, -0x1
 
-    if-eq v3, v4, :cond_3
+    if-eq v2, v3, :cond_3
 
-    .line 1350
-    invoke-virtual {p0, v3}, Landroidx/appcompat/app/WindowDecorActionBar;->setSelectedNavigationItem(I)V
+    .line 1340
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/WindowDecorActionBar;->setSelectedNavigationItem(I)V
 
-    .line 1351
-    iput v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
+    .line 1341
+    iput v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mSavedTabPosition:I
 
-    .line 1355
+    .line 1345
     :cond_3
     :goto_1
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
-    const/4 v4, 0x1
+    const/4 v3, 0x1
 
     if-ne p1, v1, :cond_4
 
-    iget-boolean v5, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
+    iget-boolean v4, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
 
-    if-nez v5, :cond_4
+    if-nez v4, :cond_4
 
-    const/4 v5, 0x1
+    move v4, v3
 
     goto :goto_2
 
     :cond_4
-    const/4 v5, 0x0
+    move v4, v0
 
     :goto_2
-    invoke-interface {v3, v5}, Landroidx/appcompat/widget/DecorToolbar;->setCollapsible(Z)V
+    invoke-interface {v2, v4}, Landroidx/appcompat/widget/DecorToolbar;->setCollapsible(Z)V
 
-    .line 1356
-    iget-object v3, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
+    .line 1346
+    iget-object v2, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
     if-ne p1, v1, :cond_5
 
-    iget-boolean v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
+    iget-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHasEmbeddedTabs:Z
 
-    if-nez v1, :cond_5
+    if-nez p1, :cond_5
 
-    const/4 v2, 0x1
+    move v0, v3
 
     :cond_5
-    invoke-virtual {v3, v2}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setHasNonEmbeddedTabs(Z)V
+    invoke-virtual {v2, v0}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setHasNonEmbeddedTabs(Z)V
 
-    .line 1357
     return-void
 .end method
 
 .method public setSelectedNavigationItem(I)V
     .locals 2
-    .param p1, "position"    # I
 
-    .line 410
+    .line 405
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0}, Landroidx/appcompat/widget/DecorToolbar;->getNavigationMode()I
@@ -3533,177 +3221,154 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 412
+    .line 407
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mTabs:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p1
 
-    check-cast v0, Landroidx/appcompat/app/ActionBar$Tab;
+    check-cast p1, Landroidx/appcompat/app/ActionBar$Tab;
 
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->selectTab(Landroidx/appcompat/app/ActionBar$Tab;)V
+
+    return-void
 
     .line 413
-    goto :goto_0
-
-    .line 418
     :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v1, "setSelectedNavigationIndex not valid for current navigation mode"
+    const-string v0, "setSelectedNavigationIndex not valid for current navigation mode"
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 
-    .line 415
+    .line 410
     :cond_1
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setDropdownSelectedPosition(I)V
 
-    .line 416
-    nop
-
-    .line 421
-    :goto_0
     return-void
 .end method
 
 .method public setShowHideAnimationEnabled(Z)V
-    .locals 1
-    .param p1, "enabled"    # Z
+    .locals 0
 
-    .line 333
+    .line 328
     iput-boolean p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mShowHideAnimationEnabled:Z
 
-    .line 334
     if-nez p1, :cond_0
 
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
+    .line 329
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mCurrentShowAnim:Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;
 
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 335
-    invoke-virtual {v0}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->cancel()V
+    .line 330
+    invoke-virtual {p1}, Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;->cancel()V
 
-    .line 337
     :cond_0
     return-void
 .end method
 
 .method public setSplitBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 0
-    .param p1, "d"    # Landroid/graphics/drawable/Drawable;
 
-    .line 494
     return-void
 .end method
 
 .method public setStackedBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     .locals 1
-    .param p1, "d"    # Landroid/graphics/drawable/Drawable;
 
-    .line 488
+    .line 483
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContainerView:Landroidx/appcompat/widget/ActionBarContainer;
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/widget/ActionBarContainer;->setStackedBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 489
     return-void
 .end method
 
 .method public setSubtitle(I)V
     .locals 1
-    .param p1, "resId"    # I
-
-    .line 405
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
-
-    invoke-virtual {v0, p1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setSubtitle(Ljava/lang/CharSequence;)V
-
-    .line 406
-    return-void
-.end method
-
-.method public setSubtitle(Ljava/lang/CharSequence;)V
-    .locals 1
-    .param p1, "subtitle"    # Ljava/lang/CharSequence;
-
-    .line 461
-    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
-
-    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setSubtitle(Ljava/lang/CharSequence;)V
-
-    .line 462
-    return-void
-.end method
-
-.method public setTitle(I)V
-    .locals 1
-    .param p1, "resId"    # I
 
     .line 400
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0, p1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->setTitle(Ljava/lang/CharSequence;)V
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setSubtitle(Ljava/lang/CharSequence;)V
 
-    .line 401
+    return-void
+.end method
+
+.method public setSubtitle(Ljava/lang/CharSequence;)V
+    .locals 1
+
+    .line 456
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
+
+    invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setSubtitle(Ljava/lang/CharSequence;)V
+
+    return-void
+.end method
+
+.method public setTitle(I)V
+    .locals 1
+
+    .line 395
+    iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v0, p1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->setTitle(Ljava/lang/CharSequence;)V
+
     return-void
 .end method
 
 .method public setTitle(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "title"    # Ljava/lang/CharSequence;
 
-    .line 441
+    .line 436
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setTitle(Ljava/lang/CharSequence;)V
 
-    .line 442
     return-void
 .end method
 
 .method public setWindowTitle(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "title"    # Ljava/lang/CharSequence;
 
-    .line 446
+    .line 441
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mDecorToolbar:Landroidx/appcompat/widget/DecorToolbar;
 
     invoke-interface {v0, p1}, Landroidx/appcompat/widget/DecorToolbar;->setWindowTitle(Ljava/lang/CharSequence;)V
 
-    .line 447
     return-void
 .end method
 
 .method public show()V
     .locals 1
 
-    .line 679
+    .line 673
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenByApp:Z
 
     if-eqz v0, :cond_0
 
-    .line 680
     const/4 v0, 0x0
 
+    .line 674
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenByApp:Z
 
-    .line 681
+    .line 675
     invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->updateVisibility(Z)V
 
-    .line 683
     :cond_0
     return-void
 .end method
@@ -3711,39 +3376,37 @@
 .method public showForSystem()V
     .locals 1
 
-    .line 697
+    .line 691
     iget-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenBySystem:Z
 
     if-eqz v0, :cond_0
 
-    .line 698
     const/4 v0, 0x0
 
+    .line 692
     iput-boolean v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mHiddenBySystem:Z
 
-    .line 699
     const/4 v0, 0x1
 
+    .line 693
     invoke-direct {p0, v0}, Landroidx/appcompat/app/WindowDecorActionBar;->updateVisibility(Z)V
 
-    .line 701
     :cond_0
     return-void
 .end method
 
 .method public startActionMode(Landroidx/appcompat/view/ActionMode$Callback;)Landroidx/appcompat/view/ActionMode;
-    .locals 3
-    .param p1, "callback"    # Landroidx/appcompat/view/ActionMode$Callback;
+    .locals 2
 
-    .line 523
+    .line 518
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mActionMode:Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;
 
     if-eqz v0, :cond_0
 
-    .line 524
+    .line 519
     invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;->finish()V
 
-    .line 527
+    .line 522
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mOverlayLayout:Landroidx/appcompat/widget/ActionBarOverlayLayout;
 
@@ -3751,12 +3414,12 @@
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/ActionBarOverlayLayout;->setHideOnContentScrollEnabled(Z)V
 
-    .line 528
+    .line 523
     iget-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
 
     invoke-virtual {v0}, Landroidx/appcompat/widget/ActionBarContextView;->killMode()V
 
-    .line 529
+    .line 524
     new-instance v0, Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;
 
     iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
@@ -3767,43 +3430,33 @@
 
     invoke-direct {v0, p0, v1, p1}, Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;-><init>(Landroidx/appcompat/app/WindowDecorActionBar;Landroid/content/Context;Landroidx/appcompat/view/ActionMode$Callback;)V
 
-    .line 530
-    .local v0, "mode":Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;
+    .line 525
     invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;->dispatchOnCreate()Z
 
-    move-result v1
+    move-result p1
 
-    if-eqz v1, :cond_1
+    if-eqz p1, :cond_1
 
-    .line 533
+    .line 528
     iput-object v0, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mActionMode:Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;
 
-    .line 534
+    .line 529
     invoke-virtual {v0}, Landroidx/appcompat/app/WindowDecorActionBar$ActionModeImpl;->invalidate()V
 
-    .line 535
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
+    .line 530
+    iget-object p1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
 
-    invoke-virtual {v1, v0}, Landroidx/appcompat/widget/ActionBarContextView;->initForMode(Landroidx/appcompat/view/ActionMode;)V
+    invoke-virtual {p1, v0}, Landroidx/appcompat/widget/ActionBarContextView;->initForMode(Landroidx/appcompat/view/ActionMode;)V
 
-    .line 536
-    const/4 v1, 0x1
+    const/4 p1, 0x1
 
-    invoke-virtual {p0, v1}, Landroidx/appcompat/app/WindowDecorActionBar;->animateToMode(Z)V
+    .line 531
+    invoke-virtual {p0, p1}, Landroidx/appcompat/app/WindowDecorActionBar;->animateToMode(Z)V
 
-    .line 537
-    iget-object v1, p0, Landroidx/appcompat/app/WindowDecorActionBar;->mContextView:Landroidx/appcompat/widget/ActionBarContextView;
-
-    const/16 v2, 0x20
-
-    invoke-virtual {v1, v2}, Landroidx/appcompat/widget/ActionBarContextView;->sendAccessibilityEvent(I)V
-
-    .line 538
     return-object v0
 
-    .line 540
     :cond_1
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    return-object v1
+    return-object p1
 .end method

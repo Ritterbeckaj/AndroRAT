@@ -15,7 +15,10 @@
 
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+        Landroidx/core/app/NotificationCompat$MessagingStyle$Message;,
+        Landroidx/core/app/NotificationCompat$MessagingStyle$Api28Impl;,
+        Landroidx/core/app/NotificationCompat$MessagingStyle$Api24Impl;,
+        Landroidx/core/app/NotificationCompat$MessagingStyle$Api26Impl;
     }
 .end annotation
 
@@ -23,9 +26,21 @@
 # static fields
 .field public static final MAXIMUM_RETAINED_MESSAGES:I = 0x19
 
+.field private static final TEMPLATE_CLASS_NAME:Ljava/lang/String; = "androidx.core.app.NotificationCompat$MessagingStyle"
+
 
 # instance fields
 .field private mConversationTitle:Ljava/lang/CharSequence;
+
+.field private final mHistoricMessages:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field private mIsGroupConversation:Ljava/lang/Boolean;
 
@@ -43,38 +58,50 @@
 
 
 # direct methods
-.method private constructor <init>()V
+.method constructor <init>()V
     .locals 1
 
-    .line 2174
+    .line 3649
     invoke-direct {p0}, Landroidx/core/app/NotificationCompat$Style;-><init>()V
 
-    .line 2168
+    .line 3642
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    .line 2174
+    .line 3643
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
     return-void
 .end method
 
 .method public constructor <init>(Landroidx/core/app/Person;)V
-    .locals 2
-    .param p1, "user"    # Landroidx/core/app/Person;
+    .locals 1
 
-    .line 2196
+    .line 3671
     invoke-direct {p0}, Landroidx/core/app/NotificationCompat$Style;-><init>()V
 
-    .line 2168
+    .line 3642
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    .line 2197
+    .line 3643
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    .line 3672
     invoke-virtual {p1}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -85,124 +112,90 @@
 
     if-nez v0, :cond_0
 
-    .line 2200
+    .line 3675
     iput-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
-    .line 2201
     return-void
 
-    .line 2198
+    .line 3673
     :cond_0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const-string v1, "User\'s name must not be empty."
+    const-string v0, "User\'s name must not be empty."
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public constructor <init>(Ljava/lang/CharSequence;)V
     .locals 1
-    .param p1, "userDisplayName"    # Ljava/lang/CharSequence;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2184
+    .line 3659
     invoke-direct {p0}, Landroidx/core/app/NotificationCompat$Style;-><init>()V
 
-    .line 2168
+    .line 3642
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    .line 2185
+    .line 3643
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    .line 3660
     new-instance v0, Landroidx/core/app/Person$Builder;
 
     invoke-direct {v0}, Landroidx/core/app/Person$Builder;-><init>()V
 
     invoke-virtual {v0, p1}, Landroidx/core/app/Person$Builder;->setName(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {v0}, Landroidx/core/app/Person$Builder;->build()Landroidx/core/app/Person;
+    invoke-virtual {p1}, Landroidx/core/app/Person$Builder;->build()Landroidx/core/app/Person;
 
-    move-result-object v0
+    move-result-object p1
 
-    iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
+    iput-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
-    .line 2186
     return-void
 .end method
 
 .method public static extractMessagingStyleFromNotification(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$MessagingStyle;
-    .locals 3
-    .param p0, "notification"    # Landroid/app/Notification;
+    .locals 1
 
-    .line 2359
-    invoke-static {p0}, Landroidx/core/app/NotificationCompat;->getExtras(Landroid/app/Notification;)Landroid/os/Bundle;
+    .line 3879
+    invoke-static {p0}, Landroidx/core/app/NotificationCompat$Style;->extractStyleFromNotification(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$Style;
 
-    move-result-object v0
+    move-result-object p0
 
-    .line 2360
-    .local v0, "extras":Landroid/os/Bundle;
-    const/4 v1, 0x0
+    .line 3880
+    instance-of v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;
 
     if-eqz v0, :cond_0
 
-    .line 2361
-    const-string v2, "android.selfDisplayName"
+    .line 3881
+    check-cast p0, Landroidx/core/app/NotificationCompat$MessagingStyle;
 
-    invoke-virtual {v0, v2}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
+    return-object p0
 
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    .line 2362
-    const-string v2, "android.messagingStyleUser"
-
-    invoke-virtual {v0, v2}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    .line 2363
-    return-object v1
-
-    .line 2367
     :cond_0
-    :try_start_0
-    new-instance v2, Landroidx/core/app/NotificationCompat$MessagingStyle;
+    const/4 p0, 0x0
 
-    invoke-direct {v2}, Landroidx/core/app/NotificationCompat$MessagingStyle;-><init>()V
-
-    .line 2368
-    .local v2, "style":Landroidx/core/app/NotificationCompat$MessagingStyle;
-    invoke-virtual {v2, v0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->restoreFromCompatExtras(Landroid/os/Bundle;)V
-    :try_end_0
-    .catch Ljava/lang/ClassCastException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 2369
-    return-object v2
-
-    .line 2370
-    .end local v2    # "style":Landroidx/core/app/NotificationCompat$MessagingStyle;
-    :catch_0
-    move-exception v2
-
-    .line 2371
-    .local v2, "e":Ljava/lang/ClassCastException;
-    return-object v1
+    return-object p0
 .end method
 
 .method private findLatestIncomingMessage()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
     .locals 3
 
-    .line 2481
+    .line 3989
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -211,11 +204,10 @@
 
     add-int/lit8 v0, v0, -0x1
 
-    .local v0, "i":I
     :goto_0
     if-ltz v0, :cond_1
 
-    .line 2482
+    .line 3990
     iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -224,15 +216,14 @@
 
     check-cast v1, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
 
-    .line 2484
-    .local v1, "message":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+    .line 3992
     invoke-virtual {v1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
 
     move-result-object v2
 
     if-eqz v2, :cond_0
 
-    .line 2485
+    .line 3993
     invoke-virtual {v1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
 
     move-result-object v2
@@ -247,18 +238,14 @@
 
     if-nez v2, :cond_0
 
-    .line 2486
     return-object v1
 
-    .line 2481
-    .end local v1    # "message":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
     :cond_0
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_0
 
-    .line 2489
-    .end local v0    # "i":I
+    .line 3997
     :cond_1
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
@@ -268,7 +255,7 @@
 
     if-nez v0, :cond_2
 
-    .line 2491
+    .line 3999
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -285,7 +272,6 @@
 
     return-object v0
 
-    .line 2493
     :cond_2
     const/4 v0, 0x0
 
@@ -295,7 +281,7 @@
 .method private hasMessagesWithoutSender()Z
     .locals 4
 
-    .line 2497
+    .line 4005
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -306,11 +292,10 @@
 
     sub-int/2addr v0, v1
 
-    .local v0, "i":I
     :goto_0
     if-ltz v0, :cond_1
 
-    .line 2498
+    .line 4006
     iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -319,8 +304,7 @@
 
     check-cast v2, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
 
-    .line 2499
-    .local v2, "message":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+    .line 4007
     invoke-virtual {v2}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
 
     move-result-object v3
@@ -329,26 +313,21 @@
 
     invoke-virtual {v2}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v3}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
+    invoke-virtual {v2}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
 
-    move-result-object v3
+    move-result-object v2
 
-    if-nez v3, :cond_0
+    if-nez v2, :cond_0
 
-    .line 2500
     return v1
 
-    .line 2497
-    .end local v2    # "message":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
     :cond_0
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_0
 
-    .line 2503
-    .end local v0    # "i":I
     :cond_1
     const/4 v0, 0x0
 
@@ -356,15 +335,16 @@
 .end method
 
 .method private makeFontColorSpan(I)Landroid/text/style/TextAppearanceSpan;
-    .locals 7
-    .param p1, "color"    # I
+    .locals 6
 
-    .line 2532
-    new-instance v6, Landroid/text/style/TextAppearanceSpan;
+    .line 4040
+    new-instance v0, Landroid/text/style/TextAppearanceSpan;
 
     invoke-static {p1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 
     move-result-object v4
+
+    const/4 v5, 0x0
 
     const/4 v1, 0x0
 
@@ -372,192 +352,144 @@
 
     const/4 v3, 0x0
 
-    const/4 v5, 0x0
-
-    move-object v0, v6
-
     invoke-direct/range {v0 .. v5}, Landroid/text/style/TextAppearanceSpan;-><init>(Ljava/lang/String;IILandroid/content/res/ColorStateList;Landroid/content/res/ColorStateList;)V
 
-    return-object v6
+    return-object v0
 .end method
 
 .method private makeMessageLine(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;
-    .locals 11
-    .param p1, "message"    # Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+    .locals 7
 
-    .line 2507
+    .line 4015
     invoke-static {}, Landroidx/core/text/BidiFormatter;->getInstance()Landroidx/core/text/BidiFormatter;
 
     move-result-object v0
 
-    .line 2508
-    .local v0, "bidi":Landroidx/core/text/BidiFormatter;
+    .line 4016
     new-instance v1, Landroid/text/SpannableStringBuilder;
 
     invoke-direct {v1}, Landroid/text/SpannableStringBuilder;-><init>()V
 
-    .line 2509
-    .local v1, "sb":Landroid/text/SpannableStringBuilder;
-    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 4020
+    invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
 
-    const/16 v3, 0x15
+    move-result-object v2
 
-    if-lt v2, v3, :cond_0
+    const-string v3, ""
 
-    const/4 v2, 0x1
+    if-nez v2, :cond_0
+
+    move-object v2, v3
 
     goto :goto_0
 
     :cond_0
-    const/4 v2, 0x0
+    invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
 
-    .line 2510
-    .local v2, "afterLollipop":Z
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    .line 4021
     :goto_0
-    if-eqz v2, :cond_1
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    const/high16 v3, -0x1000000
+    move-result v4
+
+    const/high16 v5, -0x1000000
+
+    if-eqz v4, :cond_1
+
+    .line 4022
+    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
+
+    invoke-virtual {v2}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    .line 4023
+    iget-object v4, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mBuilder:Landroidx/core/app/NotificationCompat$Builder;
+
+    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$Builder;->getColor()I
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    .line 4024
+    iget-object v4, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mBuilder:Landroidx/core/app/NotificationCompat$Builder;
+
+    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$Builder;->getColor()I
+
+    move-result v4
+
+    move v5, v4
+
+    .line 4027
+    :cond_1
+    invoke-virtual {v0, v2}, Landroidx/core/text/BidiFormatter;->unicodeWrap(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    .line 4028
+    invoke-virtual {v1, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    .line 4029
+    invoke-direct {p0, v5}, Landroidx/core/app/NotificationCompat$MessagingStyle;->makeFontColorSpan(I)Landroid/text/style/TextAppearanceSpan;
+
+    move-result-object v4
+
+    .line 4030
+    invoke-virtual {v1}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v5
+
+    invoke-interface {v2}, Ljava/lang/CharSequence;->length()I
+
+    move-result v2
+
+    sub-int/2addr v5, v2
+
+    .line 4031
+    invoke-virtual {v1}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v2
+
+    const/16 v6, 0x21
+
+    .line 4029
+    invoke-virtual {v1, v4, v5, v2, v6}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    .line 4033
+    invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    if-nez v2, :cond_2
 
     goto :goto_1
 
-    :cond_1
-    const/4 v3, -0x1
-
-    .line 2511
-    .local v3, "color":I
-    :goto_1
-    nop
-
-    .line 2512
-    invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v4
-
-    const-string v5, ""
-
-    if-nez v4, :cond_2
-
-    move-object v4, v5
-
-    goto :goto_2
-
     :cond_2
-    invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
-
-    move-result-object v4
-
-    .line 2513
-    .local v4, "replyName":Ljava/lang/CharSequence;
-    :goto_2
-    invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_4
-
-    .line 2514
-    iget-object v6, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
-
-    invoke-virtual {v6}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
-
-    move-result-object v4
-
-    .line 2515
-    if-eqz v2, :cond_3
-
-    iget-object v6, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mBuilder:Landroidx/core/app/NotificationCompat$Builder;
-
-    invoke-virtual {v6}, Landroidx/core/app/NotificationCompat$Builder;->getColor()I
-
-    move-result v6
-
-    if-eqz v6, :cond_3
-
-    iget-object v6, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mBuilder:Landroidx/core/app/NotificationCompat$Builder;
-
-    .line 2516
-    invoke-virtual {v6}, Landroidx/core/app/NotificationCompat$Builder;->getColor()I
-
-    move-result v6
-
-    goto :goto_3
-
-    :cond_3
-    move v6, v3
-
-    :goto_3
-    move v3, v6
-
-    .line 2519
-    :cond_4
-    invoke-virtual {v0, v4}, Landroidx/core/text/BidiFormatter;->unicodeWrap(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
-
-    move-result-object v6
-
-    .line 2520
-    .local v6, "senderText":Ljava/lang/CharSequence;
-    invoke-virtual {v1, v6}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
-
-    .line 2521
-    invoke-direct {p0, v3}, Landroidx/core/app/NotificationCompat$MessagingStyle;->makeFontColorSpan(I)Landroid/text/style/TextAppearanceSpan;
-
-    move-result-object v7
-
-    .line 2522
-    invoke-virtual {v1}, Landroid/text/SpannableStringBuilder;->length()I
-
-    move-result v8
-
-    invoke-interface {v6}, Ljava/lang/CharSequence;->length()I
-
-    move-result v9
-
-    sub-int/2addr v8, v9
-
-    .line 2523
-    invoke-virtual {v1}, Landroid/text/SpannableStringBuilder;->length()I
-
-    move-result v9
-
-    const/16 v10, 0x21
-
-    .line 2521
-    invoke-virtual {v1, v7, v8, v9, v10}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
-
-    .line 2525
     invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
 
-    move-result-object v7
+    move-result-object v3
 
-    if-nez v7, :cond_5
+    .line 4034
+    :goto_1
+    const-string p1, "  "
 
-    goto :goto_4
+    invoke-virtual {v1, p1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
-    :cond_5
-    invoke-virtual {p1}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
+    move-result-object p1
 
-    move-result-object v5
+    invoke-virtual {v0, v3}, Landroidx/core/text/BidiFormatter;->unicodeWrap(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
-    .line 2526
-    .local v5, "text":Ljava/lang/CharSequence;
-    :goto_4
-    const-string v7, "  "
+    move-result-object v0
 
-    invoke-virtual {v1, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+    invoke-virtual {p1, v0}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
-    move-result-object v7
-
-    invoke-virtual {v0, v5}, Landroidx/core/text/BidiFormatter;->unicodeWrap(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
-
-    move-result-object v8
-
-    invoke-virtual {v7, v8}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
-
-    .line 2527
     return-object v1
 .end method
 
@@ -565,12 +497,11 @@
 # virtual methods
 .method public addCompatExtras(Landroid/os/Bundle;)V
     .locals 2
-    .param p1, "extras"    # Landroid/os/Bundle;
 
-    .line 2537
+    .line 4045
     invoke-super {p0, p1}, Landroidx/core/app/NotificationCompat$Style;->addCompatExtras(Landroid/os/Bundle;)V
 
-    .line 2538
+    .line 4046
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
     invoke-virtual {v0}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
@@ -581,7 +512,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
-    .line 2539
+    .line 4047
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
     invoke-virtual {v0}, Landroidx/core/app/Person;->toBundle()Landroid/os/Bundle;
@@ -592,14 +523,14 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 
-    .line 2541
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+    .line 4049
+    const-string v0, "android.hiddenConversationTitle"
 
-    const-string v1, "android.hiddenConversationTitle"
+    iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String;Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
-    .line 2542
+    .line 4050
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
     if-eqz v0, :cond_0
@@ -612,14 +543,14 @@
 
     if-eqz v0, :cond_0
 
-    .line 2543
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+    .line 4051
+    const-string v0, "android.conversationTitle"
 
-    const-string v1, "android.conversationTitle"
+    iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String;Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->putCharSequence(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
-    .line 2545
+    .line 4053
     :cond_0
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
@@ -629,97 +560,144 @@
 
     if-nez v0, :cond_1
 
-    .line 2546
+    .line 4054
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    .line 2547
+    .line 4055
     invoke-static {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getBundleArrayForMessages(Ljava/util/List;)[Landroid/os/Bundle;
 
     move-result-object v0
 
-    .line 2546
+    .line 4054
     const-string v1, "android.messages"
 
     invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putParcelableArray(Ljava/lang/String;[Landroid/os/Parcelable;)V
 
-    .line 2549
+    .line 4057
     :cond_1
+    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    .line 4058
+    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    .line 4059
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getBundleArrayForMessages(Ljava/util/List;)[Landroid/os/Bundle;
+
+    move-result-object v0
+
+    .line 4058
+    const-string v1, "android.messages.historic"
+
+    invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putParcelableArray(Ljava/lang/String;[Landroid/os/Parcelable;)V
+
+    .line 4061
+    :cond_2
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_3
 
-    .line 2550
+    .line 4062
+    const-string v1, "android.isGroupConversation"
+
     invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result v0
 
-    const-string v1, "android.isGroupConversation"
-
     invoke-virtual {p1, v1, v0}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 2552
-    :cond_2
+    :cond_3
     return-void
 .end method
 
-.method public addMessage(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;
-    .locals 2
-    .param p1, "message"    # Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+.method public addHistoricMessage(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;
+    .locals 1
 
-    .line 2293
+    if-eqz p1, :cond_0
+
+    .line 3798
+    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 3799
+    iget-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    invoke-interface {p1}, Ljava/util/List;->size()I
+
+    move-result p1
+
+    const/16 v0, 0x19
+
+    if-le p1, v0, :cond_0
+
+    .line 3800
+    iget-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    const/4 v0, 0x0
+
+    invoke-interface {p1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    :cond_0
+    return-object p0
+.end method
+
+.method public addMessage(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;
+    .locals 1
+
+    if-eqz p1, :cond_0
+
+    .line 3775
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2294
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+    .line 3776
+    iget-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    invoke-interface {p1}, Ljava/util/List;->size()I
 
-    move-result v0
+    move-result p1
 
-    const/16 v1, 0x19
+    const/16 v0, 0x19
 
-    if-le v0, v1, :cond_0
+    if-le p1, v0, :cond_0
 
-    .line 2295
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+    .line 3777
+    iget-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    invoke-interface {p1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 2297
     :cond_0
     return-object p0
 .end method
 
 .method public addMessage(Ljava/lang/CharSequence;JLandroidx/core/app/Person;)Landroidx/core/app/NotificationCompat$MessagingStyle;
     .locals 1
-    .param p1, "text"    # Ljava/lang/CharSequence;
-    .param p2, "timestamp"    # J
-    .param p4, "person"    # Landroidx/core/app/Person;
 
-    .line 2281
+    .line 3762
     new-instance v0, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
 
     invoke-direct {v0, p1, p2, p3, p4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;-><init>(Ljava/lang/CharSequence;JLandroidx/core/app/Person;)V
 
     invoke-virtual {p0, v0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->addMessage(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;
 
-    .line 2282
     return-object p0
 .end method
 
 .method public addMessage(Ljava/lang/CharSequence;JLjava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$MessagingStyle;
     .locals 3
-    .param p1, "text"    # Ljava/lang/CharSequence;
-    .param p2, "timestamp"    # J
-    .param p4, "sender"    # Ljava/lang/CharSequence;
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2264
+    .line 3744
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     new-instance v1, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
@@ -728,525 +706,519 @@
 
     invoke-direct {v2}, Landroidx/core/app/Person$Builder;-><init>()V
 
-    .line 2265
+    .line 3745
     invoke-virtual {v2, p4}, Landroidx/core/app/Person$Builder;->setName(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;
 
-    move-result-object v2
+    move-result-object p4
 
-    invoke-virtual {v2}, Landroidx/core/app/Person$Builder;->build()Landroidx/core/app/Person;
+    invoke-virtual {p4}, Landroidx/core/app/Person$Builder;->build()Landroidx/core/app/Person;
 
-    move-result-object v2
+    move-result-object p4
 
-    invoke-direct {v1, p1, p2, p3, v2}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;-><init>(Ljava/lang/CharSequence;JLandroidx/core/app/Person;)V
+    invoke-direct {v1, p1, p2, p3, p4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;-><init>(Ljava/lang/CharSequence;JLandroidx/core/app/Person;)V
 
-    .line 2264
+    .line 3744
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 2266
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+    .line 3746
+    iget-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    invoke-interface {p1}, Ljava/util/List;->size()I
 
-    move-result v0
+    move-result p1
 
-    const/16 v1, 0x19
+    const/16 p2, 0x19
 
-    if-le v0, v1, :cond_0
+    if-le p1, p2, :cond_0
 
-    .line 2267
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+    .line 3747
+    iget-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    const/4 v1, 0x0
+    const/4 p2, 0x0
 
-    invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+    invoke-interface {p1, p2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 2269
     :cond_0
     return-object p0
 .end method
 
 .method public apply(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V
-    .locals 11
-    .param p1, "builder"    # Landroidx/core/app/NotificationBuilderWithBuilderAccessor;
+    .locals 7
 
-    .line 2385
+    .line 3904
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->isGroupConversation()Z
 
     move-result v0
 
     invoke-virtual {p0, v0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->setGroupConversation(Z)Landroidx/core/app/NotificationCompat$MessagingStyle;
 
-    .line 2387
+    .line 3906
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/4 v1, 0x0
+    const/16 v1, 0x18
 
-    const/16 v2, 0x18
+    if-lt v0, v1, :cond_6
 
-    if-lt v0, v2, :cond_9
-
-    .line 2389
+    .line 3908
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    const/16 v2, 0x1c
+    const/16 v1, 0x1c
 
-    if-lt v0, v2, :cond_0
+    if-lt v0, v1, :cond_0
 
-    .line 2390
-    new-instance v0, Landroid/app/Notification$MessagingStyle;
+    .line 3909
+    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
-
-    invoke-virtual {v3}, Landroidx/core/app/Person;->toAndroidPerson()Landroid/app/Person;
-
-    move-result-object v3
-
-    invoke-direct {v0, v3}, Landroid/app/Notification$MessagingStyle;-><init>(Landroid/app/Person;)V
-
-    .local v0, "frameworkStyle":Landroid/app/Notification$MessagingStyle;
-    goto :goto_0
-
-    .line 2392
-    .end local v0    # "frameworkStyle":Landroid/app/Notification$MessagingStyle;
-    :cond_0
-    new-instance v0, Landroid/app/Notification$MessagingStyle;
-
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
-
-    invoke-virtual {v3}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    invoke-direct {v0, v3}, Landroid/app/Notification$MessagingStyle;-><init>(Ljava/lang/CharSequence;)V
-
-    .line 2401
-    .restart local v0    # "frameworkStyle":Landroid/app/Notification$MessagingStyle;
-    :goto_0
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
-
-    invoke-virtual {v3}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v3
-
-    if-nez v3, :cond_1
-
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-lt v3, v2, :cond_2
-
-    .line 2403
-    :cond_1
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
-
-    invoke-virtual {v0, v3}, Landroid/app/Notification$MessagingStyle;->setConversationTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$MessagingStyle;
-
-    .line 2408
-    :cond_2
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-lt v3, v2, :cond_3
-
-    .line 2409
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
-
-    invoke-virtual {v3}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v3
-
-    invoke-virtual {v0, v3}, Landroid/app/Notification$MessagingStyle;->setGroupConversation(Z)Landroid/app/Notification$MessagingStyle;
-
-    .line 2412
-    :cond_3
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
-
-    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v3
-
-    :goto_1
-    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_8
-
-    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-
-    .line 2416
-    .local v4, "compatMessage":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-    sget v5, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    if-lt v5, v2, :cond_5
-
-    .line 2417
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v5
-
-    .line 2418
-    .local v5, "compatMessagePerson":Landroidx/core/app/Person;
-    new-instance v6, Landroid/app/Notification$MessagingStyle$Message;
-
-    .line 2419
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v7
-
-    .line 2420
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getTimestamp()J
-
-    move-result-wide v8
-
-    if-nez v5, :cond_4
-
-    move-object v10, v1
-
-    goto :goto_2
-
-    .line 2423
-    :cond_4
-    invoke-virtual {v5}, Landroidx/core/app/Person;->toAndroidPerson()Landroid/app/Person;
-
-    move-result-object v10
-
-    :goto_2
-    invoke-direct {v6, v7, v8, v9, v10}, Landroid/app/Notification$MessagingStyle$Message;-><init>(Ljava/lang/CharSequence;JLandroid/app/Person;)V
-
-    move-object v5, v6
-
-    .line 2424
-    .local v5, "frameworkMessage":Landroid/app/Notification$MessagingStyle$Message;
-    goto :goto_3
-
-    .line 2425
-    .end local v5    # "frameworkMessage":Landroid/app/Notification$MessagingStyle$Message;
-    :cond_5
-    const/4 v5, 0x0
-
-    .line 2426
-    .local v5, "name":Ljava/lang/CharSequence;
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v6
-
-    if-eqz v6, :cond_6
-
-    .line 2427
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v6
-
-    invoke-virtual {v6}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
-
-    move-result-object v5
-
-    .line 2429
-    :cond_6
-    new-instance v6, Landroid/app/Notification$MessagingStyle$Message;
-
-    .line 2430
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v7
-
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getTimestamp()J
-
-    move-result-wide v8
-
-    invoke-direct {v6, v7, v8, v9, v5}, Landroid/app/Notification$MessagingStyle$Message;-><init>(Ljava/lang/CharSequence;JLjava/lang/CharSequence;)V
-
-    move-object v5, v6
-
-    .line 2433
-    .local v5, "frameworkMessage":Landroid/app/Notification$MessagingStyle$Message;
-    :goto_3
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getDataMimeType()Ljava/lang/String;
-
-    move-result-object v6
-
-    if-eqz v6, :cond_7
-
-    .line 2434
-    nop
-
-    .line 2435
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getDataMimeType()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v4}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getDataUri()Landroid/net/Uri;
-
-    move-result-object v7
-
-    .line 2434
-    invoke-virtual {v5, v6, v7}, Landroid/app/Notification$MessagingStyle$Message;->setData(Ljava/lang/String;Landroid/net/Uri;)Landroid/app/Notification$MessagingStyle$Message;
-
-    .line 2437
-    :cond_7
-    invoke-virtual {v0, v5}, Landroid/app/Notification$MessagingStyle;->addMessage(Landroid/app/Notification$MessagingStyle$Message;)Landroid/app/Notification$MessagingStyle;
-
-    .line 2438
-    .end local v4    # "compatMessage":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-    .end local v5    # "frameworkMessage":Landroid/app/Notification$MessagingStyle$Message;
-    goto :goto_1
-
-    .line 2439
-    :cond_8
-    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/app/Notification$MessagingStyle;->setBuilder(Landroid/app/Notification$Builder;)V
-
-    .line 2440
-    .end local v0    # "frameworkStyle":Landroid/app/Notification$MessagingStyle;
-    goto/16 :goto_a
-
-    .line 2441
-    :cond_9
-    invoke-direct {p0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->findLatestIncomingMessage()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+    invoke-virtual {v0}, Landroidx/core/app/Person;->toAndroidPerson()Landroid/app/Person;
 
     move-result-object v0
 
-    .line 2443
-    .local v0, "latestIncomingMessage":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Api28Impl;->createMessagingStyle(Landroid/app/Person;)Landroid/app/Notification$MessagingStyle;
 
-    if-eqz v2, :cond_a
+    move-result-object v0
 
+    goto :goto_0
+
+    .line 3911
+    :cond_0
+    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
+
+    .line 3913
+    invoke-virtual {v0}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
+
+    move-result-object v0
+
+    .line 3912
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Api24Impl;->createMessagingStyle(Ljava/lang/CharSequence;)Landroid/app/Notification$MessagingStyle;
+
+    move-result-object v0
+
+    .line 3916
+    :goto_0
+    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_1
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+
+    .line 3917
+    invoke-static {v0}, Landroidx/activity/ComponentDialog$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/app/Notification$MessagingStyle;
+
+    move-result-object v4
+
+    .line 3918
+    invoke-virtual {v3}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->toAndroidMessage()Landroid/app/Notification$MessagingStyle$Message;
+
+    move-result-object v3
+
+    .line 3917
+    invoke-static {v4, v3}, Landroidx/core/app/NotificationCompat$MessagingStyle$Api24Impl;->addMessage(Landroid/app/Notification$MessagingStyle;Landroid/app/Notification$MessagingStyle$Message;)Landroid/app/Notification$MessagingStyle;
+
+    goto :goto_1
+
+    .line 3921
+    :cond_1
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1a
+
+    if-lt v2, v3, :cond_2
+
+    .line 3922
+    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_2
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+
+    .line 3923
+    invoke-static {v0}, Landroidx/activity/ComponentDialog$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/app/Notification$MessagingStyle;
+
+    move-result-object v4
+
+    .line 3924
+    invoke-virtual {v3}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->toAndroidMessage()Landroid/app/Notification$MessagingStyle$Message;
+
+    move-result-object v3
+
+    .line 3923
+    invoke-static {v4, v3}, Landroidx/core/app/NotificationCompat$MessagingStyle$Api26Impl;->addHistoricMessage(Landroid/app/Notification$MessagingStyle;Landroid/app/Notification$MessagingStyle$Message;)Landroid/app/Notification$MessagingStyle;
+
+    goto :goto_2
+
+    .line 3934
+    :cond_2
     iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
 
     invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result v2
 
-    if-eqz v2, :cond_a
+    if-nez v2, :cond_3
 
-    .line 2444
-    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt v2, v1, :cond_4
+
+    .line 3936
+    :cond_3
+    invoke-static {v0}, Landroidx/activity/ComponentDialog$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/app/Notification$MessagingStyle;
 
     move-result-object v2
 
     iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    invoke-virtual {v2, v3}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+    invoke-static {v2, v3}, Landroidx/core/app/NotificationCompat$MessagingStyle$Api24Impl;->setConversationTitle(Landroid/app/Notification$MessagingStyle;Ljava/lang/CharSequence;)Landroid/app/Notification$MessagingStyle;
+
+    .line 3942
+    :cond_4
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    if-lt v2, v1, :cond_5
+
+    .line 3943
+    invoke-static {v0}, Landroidx/activity/ComponentDialog$$ExternalSyntheticApiModelOutline0;->m(Ljava/lang/Object;)Landroid/app/Notification$MessagingStyle;
+
+    move-result-object v1
+
+    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
+
+    .line 3944
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    .line 3943
+    invoke-static {v1, v2}, Landroidx/core/app/NotificationCompat$MessagingStyle$Api28Impl;->setGroupConversation(Landroid/app/Notification$MessagingStyle;Z)Landroid/app/Notification$MessagingStyle;
+
+    .line 3946
+    :cond_5
+    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+
+    move-result-object p1
+
+    .line 3947
+    check-cast v0, Landroid/app/Notification$Style;
+
+    invoke-virtual {v0, p1}, Landroid/app/Notification$Style;->setBuilder(Landroid/app/Notification$Builder;)V
+
+    return-void
+
+    .line 3949
+    :cond_6
+    invoke-direct {p0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->findLatestIncomingMessage()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+
+    move-result-object v0
+
+    .line 3951
+    iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+
+    if-eqz v1, :cond_7
+
+    iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7
+
+    .line 3952
+    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+
+    move-result-object v1
+
+    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+
+    invoke-virtual {v1, v2}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+
+    goto :goto_3
+
+    :cond_7
+    if-eqz v0, :cond_8
+
+    .line 3954
+    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+
+    move-result-object v1
+
+    const-string v2, ""
+
+    invoke-virtual {v1, v2}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+
+    .line 3955
+    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_8
+
+    .line 3956
+    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+
+    move-result-object v1
+
+    .line 3957
+    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
+
+    move-result-object v2
+
+    .line 3956
+    invoke-virtual {v1, v2}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
+
+    :cond_8
+    :goto_3
+    if-eqz v0, :cond_a
+
+    .line 3962
+    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+
+    move-result-object v1
+
+    iget-object v2, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+
+    if-eqz v2, :cond_9
+
+    .line 3963
+    invoke-direct {p0, v0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->makeMessageLine(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;
+
+    move-result-object v0
 
     goto :goto_4
 
-    .line 2445
-    :cond_a
-    if-eqz v0, :cond_b
+    .line 3964
+    :cond_9
+    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
 
-    .line 2446
-    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+    move-result-object v0
 
-    move-result-object v2
-
-    const-string v3, ""
-
-    invoke-virtual {v2, v3}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
-
-    .line 2447
-    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_b
-
-    .line 2448
-    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
-
-    move-result-object v2
-
-    .line 2449
-    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getPerson()Landroidx/core/app/Person;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    .line 2448
-    invoke-virtual {v2, v3}, Landroid/app/Notification$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
-
-    .line 2453
-    :cond_b
+    .line 3962
     :goto_4
-    if-eqz v0, :cond_d
+    invoke-virtual {v1, v0}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
 
-    .line 2454
-    invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
+    .line 3967
+    :cond_a
+    new-instance v0, Landroid/text/SpannableStringBuilder;
 
-    move-result-object v2
+    invoke-direct {v0}, Landroid/text/SpannableStringBuilder;-><init>()V
 
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+    .line 3968
+    iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    if-eqz v3, :cond_c
+    const/4 v2, 0x0
 
-    .line 2455
-    invoke-direct {p0, v0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->makeMessageLine(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;
+    const/4 v3, 0x1
 
-    move-result-object v3
+    if-nez v1, :cond_c
+
+    .line 3969
+    invoke-direct {p0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->hasMessagesWithoutSender()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b
 
     goto :goto_5
 
-    .line 2456
-    :cond_c
-    invoke-virtual {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v3
-
-    .line 2454
-    :goto_5
-    invoke-virtual {v2, v3}, Landroid/app/Notification$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;
-
-    .line 2459
-    :cond_d
-    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v3, 0x10
-
-    if-lt v2, v3, :cond_13
-
-    .line 2460
-    new-instance v2, Landroid/text/SpannableStringBuilder;
-
-    invoke-direct {v2}, Landroid/text/SpannableStringBuilder;-><init>()V
-
-    .line 2461
-    .local v2, "completeMessage":Landroid/text/SpannableStringBuilder;
-    iget-object v3, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
-
-    const/4 v4, 0x0
-
-    const/4 v5, 0x1
-
-    if-nez v3, :cond_f
-
-    .line 2462
-    invoke-direct {p0}, Landroidx/core/app/NotificationCompat$MessagingStyle;->hasMessagesWithoutSender()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_e
+    :cond_b
+    move v1, v2
 
     goto :goto_6
 
-    :cond_e
-    const/4 v3, 0x0
+    :cond_c
+    :goto_5
+    move v1, v3
 
-    goto :goto_7
-
-    :cond_f
+    .line 3970
     :goto_6
-    const/4 v3, 0x1
+    iget-object v4, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
-    .line 2463
-    .local v3, "showNames":Z
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    sub-int/2addr v4, v3
+
     :goto_7
+    if-ltz v4, :cond_f
+
+    .line 3971
+    iget-object v5, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+
+    invoke-interface {v5, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+
+    if-eqz v1, :cond_d
+
+    .line 3973
+    invoke-direct {p0, v5}, Landroidx/core/app/NotificationCompat$MessagingStyle;->makeMessageLine(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    goto :goto_8
+
+    :cond_d
+    invoke-virtual {v5}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v5
+
+    .line 3974
+    :goto_8
     iget-object v6, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v6
 
-    sub-int/2addr v6, v5
+    sub-int/2addr v6, v3
 
-    .local v6, "i":I
-    :goto_8
-    if-ltz v6, :cond_12
+    if-eq v4, v6, :cond_e
 
-    .line 2464
-    iget-object v7, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
+    .line 3975
+    const-string v6, "\n"
 
-    invoke-interface {v7, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v6}, Landroid/text/SpannableStringBuilder;->insert(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
-    move-result-object v7
+    .line 3977
+    :cond_e
+    invoke-virtual {v0, v2, v5}, Landroid/text/SpannableStringBuilder;->insert(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
-    check-cast v7, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
+    add-int/lit8 v4, v4, -0x1
 
-    .line 2466
-    .local v7, "message":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-    if-eqz v3, :cond_10
+    goto :goto_7
 
-    invoke-direct {p0, v7}, Landroidx/core/app/NotificationCompat$MessagingStyle;->makeMessageLine(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;
-
-    move-result-object v8
-
-    goto :goto_9
-
-    :cond_10
-    invoke-virtual {v7}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v8
-
-    .line 2467
-    .local v8, "line":Ljava/lang/CharSequence;
-    :goto_9
-    iget-object v9, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
-
-    invoke-interface {v9}, Ljava/util/List;->size()I
-
-    move-result v9
-
-    sub-int/2addr v9, v5
-
-    if-eq v6, v9, :cond_11
-
-    .line 2468
-    const-string v9, "\n"
-
-    invoke-virtual {v2, v4, v9}, Landroid/text/SpannableStringBuilder;->insert(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
-
-    .line 2470
-    :cond_11
-    invoke-virtual {v2, v4, v8}, Landroid/text/SpannableStringBuilder;->insert(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
-
-    .line 2463
-    .end local v7    # "message":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-    .end local v8    # "line":Ljava/lang/CharSequence;
-    add-int/lit8 v6, v6, -0x1
-
-    goto :goto_8
-
-    .line 2472
-    .end local v6    # "i":I
-    :cond_12
-    new-instance v4, Landroid/app/Notification$BigTextStyle;
-
+    .line 3979
+    :cond_f
     invoke-interface {p1}, Landroidx/core/app/NotificationBuilderWithBuilderAccessor;->getBuilder()Landroid/app/Notification$Builder;
 
-    move-result-object v5
+    move-result-object p1
 
-    invoke-direct {v4, v5}, Landroid/app/Notification$BigTextStyle;-><init>(Landroid/app/Notification$Builder;)V
+    .line 3980
+    new-instance v1, Landroid/app/Notification$BigTextStyle;
 
-    .line 2473
-    invoke-virtual {v4, v1}, Landroid/app/Notification$BigTextStyle;->setBigContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
+    invoke-direct {v1, p1}, Landroid/app/Notification$BigTextStyle;-><init>(Landroid/app/Notification$Builder;)V
 
-    move-result-object v1
+    const/4 p1, 0x0
 
-    .line 2474
-    invoke-virtual {v1, v2}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
+    .line 3982
+    invoke-virtual {v1, p1}, Landroid/app/Notification$BigTextStyle;->setBigContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
 
-    .line 2477
-    .end local v0    # "latestIncomingMessage":Landroidx/core/app/NotificationCompat$MessagingStyle$Message;
-    .end local v2    # "completeMessage":Landroid/text/SpannableStringBuilder;
-    .end local v3    # "showNames":Z
-    :cond_13
-    :goto_a
+    move-result-object p1
+
+    .line 3983
+    invoke-virtual {p1, v0}, Landroid/app/Notification$BigTextStyle;->bigText(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;
+
     return-void
+.end method
+
+.method protected clearCompatExtraKeys(Landroid/os/Bundle;)V
+    .locals 1
+
+    .line 4107
+    invoke-super {p0, p1}, Landroidx/core/app/NotificationCompat$Style;->clearCompatExtraKeys(Landroid/os/Bundle;)V
+
+    .line 4108
+    const-string v0, "android.messagingStyleUser"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    .line 4109
+    const-string v0, "android.selfDisplayName"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    .line 4110
+    const-string v0, "android.conversationTitle"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    .line 4111
+    const-string v0, "android.hiddenConversationTitle"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    .line 4112
+    const-string v0, "android.messages"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    .line 4113
+    const-string v0, "android.messages.historic"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    .line 4114
+    const-string v0, "android.isGroupConversation"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->remove(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method protected getClassName()Ljava/lang/String;
+    .locals 1
+
+    .line 3892
+    const-string v0, "androidx.core.app.NotificationCompat$MessagingStyle"
+
+    return-object v0
 .end method
 
 .method public getConversationTitle()Ljava/lang/CharSequence;
     .locals 1
 
-    .line 2241
+    .line 3719
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
+
+    return-object v0
+.end method
+
+.method public getHistoricMessages()Ljava/util/List;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+            ">;"
+        }
+    .end annotation
+
+    .line 3817
+    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
 
     return-object v0
 .end method
@@ -1262,7 +1234,7 @@
         }
     .end annotation
 
-    .line 2304
+    .line 3810
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     return-object v0
@@ -1271,7 +1243,7 @@
 .method public getUser()Landroidx/core/app/Person;
     .locals 1
 
-    .line 2215
+    .line 3691
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
     return-object v0
@@ -1282,7 +1254,7 @@
     .annotation runtime Ljava/lang/Deprecated;
     .end annotation
 
-    .line 2210
+    .line 3686
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
     invoke-virtual {v0}, Landroidx/core/app/Person;->getName()Ljava/lang/CharSequence;
@@ -1295,7 +1267,7 @@
 .method public isGroupConversation()Z
     .locals 3
 
-    .line 2336
+    .line 3856
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mBuilder:Landroidx/core/app/NotificationCompat$Builder;
 
     const/4 v1, 0x0
@@ -1306,7 +1278,7 @@
 
     iget-object v0, v0, Landroidx/core/app/NotificationCompat$Builder;->mContext:Landroid/content/Context;
 
-    .line 2337
+    .line 3857
     invoke-virtual {v0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object v0
@@ -1321,17 +1293,19 @@
 
     if-nez v0, :cond_1
 
-    .line 2340
+    .line 3860
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
     if-eqz v0, :cond_0
 
-    const/4 v1, 0x1
+    const/4 v0, 0x1
+
+    return v0
 
     :cond_0
     return v1
 
-    .line 2344
+    .line 3864
     :cond_1
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
 
@@ -1339,22 +1313,26 @@
 
     invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
 
-    move-result v1
+    move-result v0
+
+    return v0
 
     :cond_2
     return v1
 .end method
 
 .method protected restoreFromCompatExtras(Landroid/os/Bundle;)V
-    .locals 3
-    .param p1, "extras"    # Landroid/os/Bundle;
+    .locals 2
 
-    .line 2560
+    .line 4072
+    invoke-super {p0, p1}, Landroidx/core/app/NotificationCompat$Style;->restoreFromCompatExtras(Landroid/os/Bundle;)V
+
+    .line 4073
     iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 2562
+    .line 4075
     const-string v0, "android.messagingStyleUser"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
@@ -1363,7 +1341,7 @@
 
     if-eqz v1, :cond_0
 
-    .line 2564
+    .line 4077
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBundle(Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object v0
@@ -1376,15 +1354,15 @@
 
     goto :goto_0
 
-    .line 2567
+    .line 4080
     :cond_0
     new-instance v0, Landroidx/core/app/Person$Builder;
 
     invoke-direct {v0}, Landroidx/core/app/Person$Builder;-><init>()V
 
-    .line 2568
     const-string v1, "android.selfDisplayName"
 
+    .line 4081
     invoke-virtual {p1, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1393,14 +1371,14 @@
 
     move-result-object v0
 
-    .line 2569
+    .line 4082
     invoke-virtual {v0}, Landroidx/core/app/Person$Builder;->build()Landroidx/core/app/Person;
 
     move-result-object v0
 
     iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mUser:Landroidx/core/app/Person;
 
-    .line 2572
+    .line 4085
     :goto_0
     const-string v0, "android.conversationTitle"
 
@@ -1410,12 +1388,9 @@
 
     iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    .line 2573
-    iget-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
-
     if-nez v0, :cond_1
 
-    .line 2574
+    .line 4087
     const-string v0, "android.hiddenConversationTitle"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getCharSequence(Ljava/lang/String;)Ljava/lang/CharSequence;
@@ -1424,7 +1399,7 @@
 
     iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    .line 2576
+    .line 4089
     :cond_1
     const-string v0, "android.messages"
 
@@ -1432,67 +1407,79 @@
 
     move-result-object v0
 
-    .line 2577
-    .local v0, "parcelables":[Landroid/os/Parcelable;
     if-eqz v0, :cond_2
 
-    .line 2578
+    .line 4091
     iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mMessages:Ljava/util/List;
 
     invoke-static {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getMessagesFromBundleArray([Landroid/os/Parcelable;)Ljava/util/List;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-interface {v1, v2}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+    invoke-interface {v1, v0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 2580
+    .line 4093
     :cond_2
-    const-string v1, "android.isGroupConversation"
+    const-string v0, "android.messages.historic"
 
-    invoke-virtual {p1, v1}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getParcelableArray(Ljava/lang/String;)[Landroid/os/Parcelable;
 
-    move-result v2
+    move-result-object v0
 
-    if-eqz v2, :cond_3
+    if-eqz v0, :cond_3
 
-    .line 2581
-    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+    .line 4095
+    iget-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mHistoricMessages:Ljava/util/List;
+
+    invoke-static {v0}, Landroidx/core/app/NotificationCompat$MessagingStyle$Message;->getMessagesFromBundleArray([Landroid/os/Parcelable;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v1, v0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+
+    .line 4097
+    :cond_3
+    const-string v0, "android.isGroupConversation"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->containsKey(Ljava/lang/String;)Z
 
     move-result v1
 
-    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    if-eqz v1, :cond_4
 
-    move-result-object v1
+    .line 4098
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
 
-    iput-object v1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
+    move-result p1
 
-    .line 2583
-    :cond_3
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
+
+    :cond_4
     return-void
 .end method
 
 .method public setConversationTitle(Ljava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$MessagingStyle;
     .locals 0
-    .param p1, "conversationTitle"    # Ljava/lang/CharSequence;
 
-    .line 2232
+    .line 3710
     iput-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mConversationTitle:Ljava/lang/CharSequence;
 
-    .line 2233
     return-object p0
 .end method
 
 .method public setGroupConversation(Z)Landroidx/core/app/NotificationCompat$MessagingStyle;
-    .locals 1
-    .param p1, "isGroupConversation"    # Z
+    .locals 0
 
-    .line 2314
+    .line 3834
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object v0
+    move-result-object p1
 
-    iput-object v0, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
+    iput-object p1, p0, Landroidx/core/app/NotificationCompat$MessagingStyle;->mIsGroupConversation:Ljava/lang/Boolean;
 
-    .line 2315
     return-object p0
 .end method

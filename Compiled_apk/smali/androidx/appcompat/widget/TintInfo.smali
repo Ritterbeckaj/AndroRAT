@@ -1,4 +1,4 @@
-.class Landroidx/appcompat/widget/TintInfo;
+.class public Landroidx/appcompat/widget/TintInfo;
 .super Ljava/lang/Object;
 .source "TintInfo.java"
 
@@ -14,10 +14,10 @@
 
 
 # direct methods
-.method constructor <init>()V
+.method public constructor <init>()V
     .locals 0
 
-    .line 22
+    .line 27
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -28,22 +28,21 @@
 .method clear()V
     .locals 2
 
-    .line 29
     const/4 v0, 0x0
 
+    .line 34
     iput-object v0, p0, Landroidx/appcompat/widget/TintInfo;->mTintList:Landroid/content/res/ColorStateList;
 
-    .line 30
     const/4 v1, 0x0
 
+    .line 35
     iput-boolean v1, p0, Landroidx/appcompat/widget/TintInfo;->mHasTintList:Z
 
-    .line 31
+    .line 36
     iput-object v0, p0, Landroidx/appcompat/widget/TintInfo;->mTintMode:Landroid/graphics/PorterDuff$Mode;
 
-    .line 32
+    .line 37
     iput-boolean v1, p0, Landroidx/appcompat/widget/TintInfo;->mHasTintMode:Z
 
-    .line 33
     return-void
 .end method

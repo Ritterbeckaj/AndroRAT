@@ -24,10 +24,8 @@
 # direct methods
 .method constructor <init>(Landroidx/lifecycle/LiveData;)V
     .locals 0
-    .param p1, "this$0"    # Landroidx/lifecycle/LiveData;
 
-    .line 82
-    .local p0, "this":Landroidx/lifecycle/LiveData$1;, "Landroidx/lifecycle/LiveData$1;"
+    .line 84
     iput-object p1, p0, Landroidx/lifecycle/LiveData$1;->this$0:Landroidx/lifecycle/LiveData;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,62 +38,46 @@
 .method public run()V
     .locals 4
 
-    .line 86
-    .local p0, "this":Landroidx/lifecycle/LiveData$1;, "Landroidx/lifecycle/LiveData$1;"
+    .line 89
     iget-object v0, p0, Landroidx/lifecycle/LiveData$1;->this$0:Landroidx/lifecycle/LiveData;
 
     iget-object v0, v0, Landroidx/lifecycle/LiveData;->mDataLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 87
-    const/4 v1, 0x0
-
+    .line 90
     :try_start_0
-    iget-object v2, p0, Landroidx/lifecycle/LiveData$1;->this$0:Landroidx/lifecycle/LiveData;
+    iget-object v1, p0, Landroidx/lifecycle/LiveData$1;->this$0:Landroidx/lifecycle/LiveData;
 
-    iget-object v1, v2, Landroidx/lifecycle/LiveData;->mPendingData:Ljava/lang/Object;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    iget-object v1, v1, Landroidx/lifecycle/LiveData;->mPendingData:Ljava/lang/Object;
 
-    .line 88
-    .local v1, "newValue":Ljava/lang/Object;
-    :try_start_1
+    .line 91
     iget-object v2, p0, Landroidx/lifecycle/LiveData$1;->this$0:Landroidx/lifecycle/LiveData;
 
     sget-object v3, Landroidx/lifecycle/LiveData;->NOT_SET:Ljava/lang/Object;
 
     iput-object v3, v2, Landroidx/lifecycle/LiveData;->mPendingData:Ljava/lang/Object;
 
-    .line 89
+    .line 92
     monitor-exit v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 91
+    .line 93
     iget-object v0, p0, Landroidx/lifecycle/LiveData$1;->this$0:Landroidx/lifecycle/LiveData;
 
     invoke-virtual {v0, v1}, Landroidx/lifecycle/LiveData;->setValue(Ljava/lang/Object;)V
 
-    .line 92
     return-void
 
-    .line 89
-    .end local v1    # "newValue":Ljava/lang/Object;
     :catchall_0
-    move-exception v2
+    move-exception v1
 
-    .restart local v1    # "newValue":Ljava/lang/Object;
-    :goto_0
-    :try_start_2
+    .line 92
+    :try_start_1
     monitor-exit v0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    throw v2
-
-    :catchall_1
-    move-exception v2
-
-    goto :goto_0
+    throw v1
 .end method

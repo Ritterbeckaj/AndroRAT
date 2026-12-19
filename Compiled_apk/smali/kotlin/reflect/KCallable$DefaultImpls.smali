@@ -14,21 +14,35 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     k = 0x3
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
 # direct methods
+.method public static synthetic getName$annotations()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public static synthetic getTypeParameters$annotations()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public static synthetic getVisibility$annotations()V
+    .locals 0
+
+    return-void
+.end method
+
 .method public static synthetic isAbstract$annotations()V
     .locals 0
 
@@ -48,18 +62,6 @@
 .end method
 
 .method public static synthetic isSuspend$annotations()V
-    .locals 0
-
-    return-void
-.end method
-
-.method public static synthetic typeParameters$annotations()V
-    .locals 0
-
-    return-void
-.end method
-
-.method public static synthetic visibility$annotations()V
     .locals 0
 
     return-void

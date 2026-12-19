@@ -32,48 +32,39 @@
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
     .locals 1
-    .param p1, "context"    # Landroid/content/Context;
 
-    .line 59
     const/4 v0, 0x0
 
+    .line 58
     invoke-direct {p0, p1, v0}, Landroidx/appcompat/widget/ContentFrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
-    .line 60
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .locals 1
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "attrs"    # Landroid/util/AttributeSet;
 
-    .line 63
     const/4 v0, 0x0
 
+    .line 62
     invoke-direct {p0, p1, p2, v0}, Landroidx/appcompat/widget/ContentFrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
-    .line 64
     return-void
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-    .locals 1
-    .param p1, "context"    # Landroid/content/Context;
-    .param p2, "attrs"    # Landroid/util/AttributeSet;
-    .param p3, "defStyleAttr"    # I
+    .locals 0
 
     .line 67
     invoke-direct {p0, p1, p2, p3}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
 
     .line 68
-    new-instance v0, Landroid/graphics/Rect;
+    new-instance p1, Landroid/graphics/Rect;
 
-    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
+    invoke-direct {p1}, Landroid/graphics/Rect;-><init>()V
 
-    iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
+    iput-object p1, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
 
-    .line 69
     return-void
 .end method
 
@@ -81,19 +72,17 @@
 # virtual methods
 .method public dispatchFitSystemWindows(Landroid/graphics/Rect;)V
     .locals 0
-    .param p1, "insets"    # Landroid/graphics/Rect;
 
-    .line 76
+    .line 75
     invoke-virtual {p0, p1}, Landroidx/appcompat/widget/ContentFrameLayout;->fitSystemWindows(Landroid/graphics/Rect;)Z
 
-    .line 77
     return-void
 .end method
 
 .method public getFixedHeightMajor()Landroid/util/TypedValue;
     .locals 1
 
-    .line 195
+    .line 193
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMajor:Landroid/util/TypedValue;
 
     if-nez v0, :cond_0
@@ -104,7 +93,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMajor:Landroid/util/TypedValue;
 
-    .line 196
+    .line 194
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMajor:Landroid/util/TypedValue;
 
@@ -114,7 +103,7 @@
 .method public getFixedHeightMinor()Landroid/util/TypedValue;
     .locals 1
 
-    .line 200
+    .line 198
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMinor:Landroid/util/TypedValue;
 
     if-nez v0, :cond_0
@@ -125,7 +114,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMinor:Landroid/util/TypedValue;
 
-    .line 201
+    .line 199
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMinor:Landroid/util/TypedValue;
 
@@ -135,7 +124,7 @@
 .method public getFixedWidthMajor()Landroid/util/TypedValue;
     .locals 1
 
-    .line 185
+    .line 183
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMajor:Landroid/util/TypedValue;
 
     if-nez v0, :cond_0
@@ -146,7 +135,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMajor:Landroid/util/TypedValue;
 
-    .line 186
+    .line 184
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMajor:Landroid/util/TypedValue;
 
@@ -156,7 +145,7 @@
 .method public getFixedWidthMinor()Landroid/util/TypedValue;
     .locals 1
 
-    .line 190
+    .line 188
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMinor:Landroid/util/TypedValue;
 
     if-nez v0, :cond_0
@@ -167,7 +156,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMinor:Landroid/util/TypedValue;
 
-    .line 191
+    .line 189
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMinor:Landroid/util/TypedValue;
 
@@ -177,7 +166,7 @@
 .method public getMinWidthMajor()Landroid/util/TypedValue;
     .locals 1
 
-    .line 175
+    .line 173
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMajor:Landroid/util/TypedValue;
 
     if-nez v0, :cond_0
@@ -188,7 +177,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMajor:Landroid/util/TypedValue;
 
-    .line 176
+    .line 174
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMajor:Landroid/util/TypedValue;
 
@@ -198,7 +187,7 @@
 .method public getMinWidthMinor()Landroid/util/TypedValue;
     .locals 1
 
-    .line 180
+    .line 178
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMinor:Landroid/util/TypedValue;
 
     if-nez v0, :cond_0
@@ -209,7 +198,7 @@
 
     iput-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMinor:Landroid/util/TypedValue;
 
-    .line 181
+    .line 179
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMinor:Landroid/util/TypedValue;
 
@@ -219,18 +208,17 @@
 .method protected onAttachedToWindow()V
     .locals 1
 
-    .line 206
+    .line 204
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
 
-    .line 207
+    .line 205
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mAttachListener:Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;
 
     if-eqz v0, :cond_0
 
-    .line 208
+    .line 206
     invoke-interface {v0}, Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;->onAttachedFromWindow()V
 
-    .line 210
     :cond_0
     return-void
 .end method
@@ -238,28 +226,25 @@
 .method protected onDetachedFromWindow()V
     .locals 1
 
-    .line 214
+    .line 212
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
 
-    .line 215
+    .line 213
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mAttachListener:Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;
 
     if-eqz v0, :cond_0
 
-    .line 216
+    .line 214
     invoke-interface {v0}, Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;->onDetachedFromWindow()V
 
-    .line 218
     :cond_0
     return-void
 .end method
 
 .method protected onMeasure(II)V
     .locals 13
-    .param p1, "widthMeasureSpec"    # I
-    .param p2, "heightMeasureSpec"    # I
 
-    .line 99
+    .line 97
     invoke-virtual {p0}, Landroidx/appcompat/widget/ContentFrameLayout;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -272,94 +257,85 @@
 
     move-result-object v0
 
-    .line 100
-    .local v0, "metrics":Landroid/util/DisplayMetrics;
+    .line 98
     iget v1, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
     iget v2, v0, Landroid/util/DisplayMetrics;->heightPixels:I
 
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
     if-ge v1, v2, :cond_0
 
-    const/4 v1, 0x1
+    move v1, v3
 
     goto :goto_0
 
     :cond_0
-    const/4 v1, 0x0
+    move v1, v4
 
-    .line 102
-    .local v1, "isPortrait":Z
+    .line 100
     :goto_0
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
     move-result v2
 
-    .line 103
-    .local v2, "widthMode":I
+    .line 101
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
-    move-result v3
+    move-result v5
 
-    .line 105
-    .local v3, "heightMode":I
-    const/4 v4, 0x0
+    const/4 v6, 0x6
 
-    .line 106
-    .local v4, "fixedWidth":Z
-    const/4 v5, 0x6
+    const/4 v7, 0x5
 
-    const/4 v6, 0x5
+    const/high16 v8, -0x80000000
 
-    const/high16 v7, -0x80000000
+    const/high16 v9, 0x40000000    # 2.0f
 
-    const/high16 v8, 0x40000000    # 2.0f
+    if-ne v2, v8, :cond_4
 
-    if-ne v2, v7, :cond_4
-
-    .line 107
     if-eqz v1, :cond_1
 
-    iget-object v9, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMinor:Landroid/util/TypedValue;
+    .line 105
+    iget-object v10, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMinor:Landroid/util/TypedValue;
 
     goto :goto_1
 
     :cond_1
-    iget-object v9, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMajor:Landroid/util/TypedValue;
+    iget-object v10, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedWidthMajor:Landroid/util/TypedValue;
 
-    .line 108
-    .local v9, "tvw":Landroid/util/TypedValue;
     :goto_1
-    if-eqz v9, :cond_4
-
-    iget v10, v9, Landroid/util/TypedValue;->type:I
-
     if-eqz v10, :cond_4
 
+    .line 106
+    iget v11, v10, Landroid/util/TypedValue;->type:I
+
+    if-eqz v11, :cond_4
+
+    .line 108
+    iget v11, v10, Landroid/util/TypedValue;->type:I
+
+    if-ne v11, v7, :cond_2
+
     .line 109
-    const/4 v10, 0x0
+    invoke-virtual {v10, v0}, Landroid/util/TypedValue;->getDimension(Landroid/util/DisplayMetrics;)F
+
+    move-result v10
+
+    :goto_2
+    float-to-int v10, v10
+
+    goto :goto_3
 
     .line 110
-    .local v10, "w":I
-    iget v11, v9, Landroid/util/TypedValue;->type:I
+    :cond_2
+    iget v11, v10, Landroid/util/TypedValue;->type:I
 
-    if-ne v11, v6, :cond_2
+    if-ne v11, v6, :cond_3
 
     .line 111
-    invoke-virtual {v9, v0}, Landroid/util/TypedValue;->getDimension(Landroid/util/DisplayMetrics;)F
-
-    move-result v11
-
-    float-to-int v10, v11
-
-    goto :goto_2
-
-    .line 112
-    :cond_2
-    iget v11, v9, Landroid/util/TypedValue;->type:I
-
-    if-ne v11, v5, :cond_3
-
-    .line 113
     iget v11, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
     int-to-float v11, v11
@@ -368,18 +344,19 @@
 
     int-to-float v12, v12
 
-    invoke-virtual {v9, v11, v12}, Landroid/util/TypedValue;->getFraction(FF)F
+    invoke-virtual {v10, v11, v12}, Landroid/util/TypedValue;->getFraction(FF)F
 
-    move-result v11
+    move-result v10
 
-    float-to-int v10, v11
+    goto :goto_2
 
-    .line 115
     :cond_3
-    :goto_2
+    move v10, v4
+
+    :goto_3
     if-lez v10, :cond_4
 
-    .line 116
+    .line 114
     iget-object v11, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
 
     iget v11, v11, Landroid/graphics/Rect;->left:I
@@ -392,79 +369,71 @@
 
     sub-int/2addr v10, v11
 
-    .line 117
+    .line 115
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
-
-    move-result v11
-
-    .line 118
-    .local v11, "widthSize":I
-    nop
-
-    .line 119
-    invoke-static {v10, v11}, Ljava/lang/Math;->min(II)I
-
-    move-result v12
-
-    .line 118
-    invoke-static {v12, v8}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result p1
 
-    .line 120
-    const/4 v4, 0x1
+    .line 117
+    invoke-static {v10, p1}, Ljava/lang/Math;->min(II)I
 
-    .line 125
-    .end local v9    # "tvw":Landroid/util/TypedValue;
-    .end local v10    # "w":I
-    .end local v11    # "widthSize":I
-    :cond_4
-    if-ne v3, v7, :cond_8
+    move-result p1
 
-    .line 126
-    if-eqz v1, :cond_5
+    .line 116
+    invoke-static {p1, v9}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
-    iget-object v9, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMajor:Landroid/util/TypedValue;
+    move-result p1
 
-    goto :goto_3
-
-    :cond_5
-    iget-object v9, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMinor:Landroid/util/TypedValue;
-
-    .line 127
-    .local v9, "tvh":Landroid/util/TypedValue;
-    :goto_3
-    if-eqz v9, :cond_8
-
-    iget v10, v9, Landroid/util/TypedValue;->type:I
-
-    if-eqz v10, :cond_8
-
-    .line 128
-    const/4 v10, 0x0
-
-    .line 129
-    .local v10, "h":I
-    iget v11, v9, Landroid/util/TypedValue;->type:I
-
-    if-ne v11, v6, :cond_6
-
-    .line 130
-    invoke-virtual {v9, v0}, Landroid/util/TypedValue;->getDimension(Landroid/util/DisplayMetrics;)F
-
-    move-result v11
-
-    float-to-int v10, v11
+    move v10, v3
 
     goto :goto_4
 
-    .line 131
+    :cond_4
+    move v10, v4
+
+    :goto_4
+    if-ne v5, v8, :cond_8
+
+    if-eqz v1, :cond_5
+
+    .line 124
+    iget-object v5, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMajor:Landroid/util/TypedValue;
+
+    goto :goto_5
+
+    :cond_5
+    iget-object v5, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mFixedHeightMinor:Landroid/util/TypedValue;
+
+    :goto_5
+    if-eqz v5, :cond_8
+
+    .line 125
+    iget v11, v5, Landroid/util/TypedValue;->type:I
+
+    if-eqz v11, :cond_8
+
+    .line 127
+    iget v11, v5, Landroid/util/TypedValue;->type:I
+
+    if-ne v11, v7, :cond_6
+
+    .line 128
+    invoke-virtual {v5, v0}, Landroid/util/TypedValue;->getDimension(Landroid/util/DisplayMetrics;)F
+
+    move-result v5
+
+    :goto_6
+    float-to-int v5, v5
+
+    goto :goto_7
+
+    .line 129
     :cond_6
-    iget v11, v9, Landroid/util/TypedValue;->type:I
+    iget v11, v5, Landroid/util/TypedValue;->type:I
 
-    if-ne v11, v5, :cond_7
+    if-ne v11, v6, :cond_7
 
-    .line 132
+    .line 130
     iget v11, v0, Landroid/util/DisplayMetrics;->heightPixels:I
 
     int-to-float v11, v11
@@ -473,18 +442,19 @@
 
     int-to-float v12, v12
 
-    invoke-virtual {v9, v11, v12}, Landroid/util/TypedValue;->getFraction(FF)F
+    invoke-virtual {v5, v11, v12}, Landroid/util/TypedValue;->getFraction(FF)F
 
-    move-result v11
+    move-result v5
 
-    float-to-int v10, v11
+    goto :goto_6
 
-    .line 134
     :cond_7
-    :goto_4
-    if-lez v10, :cond_8
+    move v5, v4
 
-    .line 135
+    :goto_7
+    if-lez v5, :cond_8
+
+    .line 133
     iget-object v11, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
 
     iget v11, v11, Landroid/graphics/Rect;->top:I
@@ -495,190 +465,164 @@
 
     add-int/2addr v11, v12
 
-    sub-int/2addr v10, v11
+    sub-int/2addr v5, v11
 
-    .line 136
+    .line 134
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getSize(I)I
-
-    move-result v11
-
-    .line 137
-    .local v11, "heightSize":I
-    nop
-
-    .line 138
-    invoke-static {v10, v11}, Ljava/lang/Math;->min(II)I
-
-    move-result v12
-
-    .line 137
-    invoke-static {v12, v8}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result p2
 
-    .line 143
-    .end local v9    # "tvh":Landroid/util/TypedValue;
-    .end local v10    # "h":I
-    .end local v11    # "heightSize":I
+    .line 136
+    invoke-static {v5, p2}, Ljava/lang/Math;->min(II)I
+
+    move-result p2
+
+    .line 135
+    invoke-static {p2, v9}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    move-result p2
+
+    .line 141
     :cond_8
     invoke-super {p0, p1, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V
 
-    .line 145
+    .line 143
     invoke-virtual {p0}, Landroidx/appcompat/widget/ContentFrameLayout;->getMeasuredWidth()I
 
-    move-result v9
+    move-result p1
 
     .line 146
-    .local v9, "width":I
-    const/4 v10, 0x0
+    invoke-static {p1, v9}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
-    .line 148
-    .local v10, "measure":Z
-    invoke-static {v9, v8}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+    move-result v5
 
-    move-result p1
+    if-nez v10, :cond_d
 
-    .line 150
-    if-nez v4, :cond_d
+    if-ne v2, v8, :cond_d
 
-    if-ne v2, v7, :cond_d
-
-    .line 151
     if-eqz v1, :cond_9
 
-    iget-object v7, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMinor:Landroid/util/TypedValue;
+    .line 149
+    iget-object v1, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMinor:Landroid/util/TypedValue;
 
-    goto :goto_5
+    goto :goto_8
 
     :cond_9
-    iget-object v7, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMajor:Landroid/util/TypedValue;
+    iget-object v1, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mMinWidthMajor:Landroid/util/TypedValue;
+
+    :goto_8
+    if-eqz v1, :cond_d
+
+    .line 150
+    iget v2, v1, Landroid/util/TypedValue;->type:I
+
+    if-eqz v2, :cond_d
 
     .line 152
-    .local v7, "tv":Landroid/util/TypedValue;
-    :goto_5
-    if-eqz v7, :cond_d
+    iget v2, v1, Landroid/util/TypedValue;->type:I
 
-    iget v11, v7, Landroid/util/TypedValue;->type:I
-
-    if-eqz v11, :cond_d
+    if-ne v2, v7, :cond_a
 
     .line 153
-    const/4 v11, 0x0
+    invoke-virtual {v1, v0}, Landroid/util/TypedValue;->getDimension(Landroid/util/DisplayMetrics;)F
+
+    move-result v0
+
+    :goto_9
+    float-to-int v0, v0
+
+    goto :goto_a
 
     .line 154
-    .local v11, "min":I
-    iget v12, v7, Landroid/util/TypedValue;->type:I
+    :cond_a
+    iget v2, v1, Landroid/util/TypedValue;->type:I
 
-    if-ne v12, v6, :cond_a
+    if-ne v2, v6, :cond_b
 
     .line 155
-    invoke-virtual {v7, v0}, Landroid/util/TypedValue;->getDimension(Landroid/util/DisplayMetrics;)F
+    iget v2, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    move-result v5
+    int-to-float v2, v2
 
-    float-to-int v11, v5
+    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
-    goto :goto_6
+    int-to-float v0, v0
 
-    .line 156
-    :cond_a
-    iget v6, v7, Landroid/util/TypedValue;->type:I
+    invoke-virtual {v1, v2, v0}, Landroid/util/TypedValue;->getFraction(FF)F
 
-    if-ne v6, v5, :cond_b
+    move-result v0
 
-    .line 157
-    iget v5, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+    goto :goto_9
 
-    int-to-float v5, v5
-
-    iget v6, v0, Landroid/util/DisplayMetrics;->widthPixels:I
-
-    int-to-float v6, v6
-
-    invoke-virtual {v7, v5, v6}, Landroid/util/TypedValue;->getFraction(FF)F
-
-    move-result v5
-
-    float-to-int v11, v5
-
-    .line 159
     :cond_b
-    :goto_6
-    if-lez v11, :cond_c
+    move v0, v4
 
-    .line 160
-    iget-object v5, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
+    :goto_a
+    if-lez v0, :cond_c
 
-    iget v5, v5, Landroid/graphics/Rect;->left:I
+    .line 158
+    iget-object v1, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
 
-    iget-object v6, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
+    iget v1, v1, Landroid/graphics/Rect;->left:I
 
-    iget v6, v6, Landroid/graphics/Rect;->right:I
+    iget-object v2, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
 
-    add-int/2addr v5, v6
+    iget v2, v2, Landroid/graphics/Rect;->right:I
 
-    sub-int/2addr v11, v5
+    add-int/2addr v1, v2
 
-    .line 162
+    sub-int/2addr v0, v1
+
     :cond_c
-    if-ge v9, v11, :cond_d
+    if-ge p1, v0, :cond_d
 
-    .line 163
-    invoke-static {v11, v8}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+    .line 161
+    invoke-static {v0, v9}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
-    move-result p1
+    move-result v5
 
-    .line 164
-    const/4 v10, 0x1
+    goto :goto_b
 
-    .line 169
-    .end local v7    # "tv":Landroid/util/TypedValue;
-    .end local v11    # "min":I
     :cond_d
-    if-eqz v10, :cond_e
+    move v3, v4
 
-    .line 170
-    invoke-super {p0, p1, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V
+    :goto_b
+    if-eqz v3, :cond_e
 
-    .line 172
+    .line 168
+    invoke-super {p0, v5, p2}, Landroid/widget/FrameLayout;->onMeasure(II)V
+
     :cond_e
     return-void
 .end method
 
 .method public setAttachListener(Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;)V
     .locals 0
-    .param p1, "attachListener"    # Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;
 
-    .line 80
+    .line 79
     iput-object p1, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mAttachListener:Landroidx/appcompat/widget/ContentFrameLayout$OnAttachListener;
 
-    .line 81
     return-void
 .end method
 
 .method public setDecorPadding(IIII)V
     .locals 1
-    .param p1, "left"    # I
-    .param p2, "top"    # I
-    .param p3, "right"    # I
-    .param p4, "bottom"    # I
 
-    .line 91
+    .line 89
     iget-object v0, p0, Landroidx/appcompat/widget/ContentFrameLayout;->mDecorPadding:Landroid/graphics/Rect;
 
     invoke-virtual {v0, p1, p2, p3, p4}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 92
-    invoke-static {p0}, Landroidx/core/view/ViewCompat;->isLaidOut(Landroid/view/View;)Z
+    .line 90
+    invoke-virtual {p0}, Landroidx/appcompat/widget/ContentFrameLayout;->isLaidOut()Z
 
-    move-result v0
+    move-result p1
 
-    if-eqz v0, :cond_0
+    if-eqz p1, :cond_0
 
-    .line 93
+    .line 91
     invoke-virtual {p0}, Landroidx/appcompat/widget/ContentFrameLayout;->requestLayout()V
 
-    .line 95
     :cond_0
     return-void
 .end method

@@ -13,11 +13,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\u000c\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0008\u0005\u0008\u0086\u0001\u0018\u00002\u0008\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\u0008\u0002\u00a2\u0006\u0002\u0010\u0002j\u0002\u0008\u0003j\u0002\u0008\u0004j\u0002\u0008\u0005\u00a8\u0006\u0006"
     }
@@ -33,9 +28,10 @@
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -50,48 +46,73 @@
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 4
+.method private static final synthetic $values()[Lkotlin/LazyThreadSafetyMode;
+    .locals 3
 
     const/4 v0, 0x3
 
     new-array v0, v0, [Lkotlin/LazyThreadSafetyMode;
 
-    new-instance v1, Lkotlin/LazyThreadSafetyMode;
+    sget-object v1, Lkotlin/LazyThreadSafetyMode;->SYNCHRONIZED:Lkotlin/LazyThreadSafetyMode;
 
     const/4 v2, 0x0
 
-    const-string v3, "SYNCHRONIZED"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/LazyThreadSafetyMode;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/LazyThreadSafetyMode;->SYNCHRONIZED:Lkotlin/LazyThreadSafetyMode;
-
     aput-object v1, v0, v2
 
-    new-instance v1, Lkotlin/LazyThreadSafetyMode;
+    sget-object v1, Lkotlin/LazyThreadSafetyMode;->PUBLICATION:Lkotlin/LazyThreadSafetyMode;
 
     const/4 v2, 0x1
 
-    const-string v3, "PUBLICATION"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/LazyThreadSafetyMode;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/LazyThreadSafetyMode;->PUBLICATION:Lkotlin/LazyThreadSafetyMode;
-
     aput-object v1, v0, v2
 
-    new-instance v1, Lkotlin/LazyThreadSafetyMode;
+    sget-object v1, Lkotlin/LazyThreadSafetyMode;->NONE:Lkotlin/LazyThreadSafetyMode;
 
     const/4 v2, 0x2
 
-    const-string v3, "NONE"
-
-    invoke-direct {v1, v3, v2}, Lkotlin/LazyThreadSafetyMode;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lkotlin/LazyThreadSafetyMode;->NONE:Lkotlin/LazyThreadSafetyMode;
-
     aput-object v1, v0, v2
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .locals 3
+
+    .line 54
+    new-instance v0, Lkotlin/LazyThreadSafetyMode;
+
+    const-string v1, "SYNCHRONIZED"
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2}, Lkotlin/LazyThreadSafetyMode;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/LazyThreadSafetyMode;->SYNCHRONIZED:Lkotlin/LazyThreadSafetyMode;
+
+    .line 60
+    new-instance v0, Lkotlin/LazyThreadSafetyMode;
+
+    const-string v1, "PUBLICATION"
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, v1, v2}, Lkotlin/LazyThreadSafetyMode;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/LazyThreadSafetyMode;->PUBLICATION:Lkotlin/LazyThreadSafetyMode;
+
+    .line 67
+    new-instance v0, Lkotlin/LazyThreadSafetyMode;
+
+    const-string v1, "NONE"
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v1, v2}, Lkotlin/LazyThreadSafetyMode;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lkotlin/LazyThreadSafetyMode;->NONE:Lkotlin/LazyThreadSafetyMode;
+
+    invoke-static {}, Lkotlin/LazyThreadSafetyMode;->$values()[Lkotlin/LazyThreadSafetyMode;
+
+    move-result-object v0
 
     sput-object v0, Lkotlin/LazyThreadSafetyMode;->$VALUES:[Lkotlin/LazyThreadSafetyMode;
 
@@ -100,8 +121,6 @@
 
 .method private constructor <init>(Ljava/lang/String;I)V
     .locals 0
-    .param p1, "$enum_name_or_ordinal$0"    # Ljava/lang/String;
-    .param p2, "$enum_name_or_ordinal$1"    # I
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -133,7 +152,7 @@
 
     sget-object v0, Lkotlin/LazyThreadSafetyMode;->$VALUES:[Lkotlin/LazyThreadSafetyMode;
 
-    invoke-virtual {v0}, [Lkotlin/LazyThreadSafetyMode;->clone()Ljava/lang/Object;
+    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
 
     move-result-object v0
 

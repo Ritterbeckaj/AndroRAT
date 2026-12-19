@@ -14,11 +14,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\u0006\n\u0002\u0010\u0011\n\u0002\u0008\u0004\n\u0002\u0010\u0002\n\u0002\u0008\t\u0008&\u0018\u0000*\u0008\u0008\u0000\u0010\u0001*\u00020\u00022\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u00a2\u0006\u0002\u0010\u0005J\u0013\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00028\u0000\u00a2\u0006\u0002\u0010\u0012J\u0008\u0010\u0003\u001a\u00020\u0004H\u0004J\u001d\u0010\u0013\u001a\u00028\u00002\u0006\u0010\u0014\u001a\u00028\u00002\u0006\u0010\u0015\u001a\u00028\u0000H\u0004\u00a2\u0006\u0002\u0010\u0016J\u0011\u0010\u0017\u001a\u00020\u0004*\u00028\u0000H$\u00a2\u0006\u0002\u0010\u0018R\u001a\u0010\u0006\u001a\u00020\u0004X\u0084\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\u0008\u0007\u0010\u0008\"\u0004\u0008\t\u0010\u0005R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001e\u0010\n\u001a\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\u000bX\u0082\u0004\u00a2\u0006\n\n\u0002\u0010\u000e\u0012\u0004\u0008\u000c\u0010\r\u00a8\u0006\u0019"
     }
@@ -35,7 +30,7 @@
         "setPosition",
         "spreads",
         "",
-        "spreads$annotations",
+        "getSpreads$annotations",
         "()V",
         "[Ljava/lang/Object;",
         "addSpread",
@@ -53,9 +48,10 @@
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -75,8 +71,7 @@
 
 # direct methods
 .method public constructor <init>(I)V
-    .locals 1
-    .param p1, "size"    # I
+    .locals 0
 
     .line 8
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -84,16 +79,14 @@
     iput p1, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
 
     .line 14
-    iget v0, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
+    new-array p1, p1, [Ljava/lang/Object;
 
-    new-array v0, v0, [Ljava/lang/Object;
-
-    iput-object v0, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->spreads:[Ljava/lang/Object;
+    iput-object p1, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->spreads:[Ljava/lang/Object;
 
     return-void
 .end method
 
-.method private static synthetic spreads$annotations()V
+.method private static synthetic getSpreads$annotations()V
     .locals 0
 
     return-void
@@ -103,7 +96,6 @@
 # virtual methods
 .method public final addSpread(Ljava/lang/Object;)V
     .locals 3
-    .param p1, "spreadArgument"    # Ljava/lang/Object;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(TT;)V"
@@ -112,7 +104,7 @@
 
     const-string v0, "spreadArgument"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 17
     iget-object v0, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->spreads:[Ljava/lang/Object;
@@ -125,7 +117,6 @@
 
     aput-object p1, v0, v1
 
-    .line 18
     return-void
 .end method
 
@@ -148,7 +139,6 @@
 
 .method protected final setPosition(I)V
     .locals 0
-    .param p1, "<set-?>"    # I
 
     .line 11
     iput p1, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->position:I
@@ -159,59 +149,61 @@
 .method protected final size()I
     .locals 5
 
-    .line 21
-    const/4 v0, 0x0
-
     .line 22
-    .local v0, "totalLength":I
+    new-instance v0, Lkotlin/ranges/IntRange;
+
     iget v1, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
 
     const/4 v2, 0x1
 
     sub-int/2addr v1, v2
 
-    if-ltz v1, :cond_1
-
     const/4 v3, 0x0
 
-    .line 23
-    .local v3, "i":I
+    invoke-direct {v0, v3, v1}, Lkotlin/ranges/IntRange;-><init>(II)V
+
+    invoke-virtual {v0}, Lkotlin/ranges/IntRange;->iterator()Lkotlin/collections/IntIterator;
+
+    move-result-object v0
+
     :goto_0
+    invoke-virtual {v0}, Lkotlin/collections/IntIterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v0}, Lkotlin/collections/IntIterator;->nextInt()I
+
+    move-result v1
+
+    .line 23
     iget-object v4, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->spreads:[Ljava/lang/Object;
 
-    aget-object v4, v4, v3
+    aget-object v1, v4, v1
 
-    if-eqz v4, :cond_0
+    if-eqz v1, :cond_0
 
-    invoke-virtual {p0, v4}, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->getSize(Ljava/lang/Object;)I
+    invoke-virtual {p0, v1}, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->getSize(Ljava/lang/Object;)I
 
-    move-result v4
+    move-result v1
 
     goto :goto_1
 
     :cond_0
-    const/4 v4, 0x1
+    move v1, v2
 
     :goto_1
-    add-int/2addr v0, v4
-
-    .line 22
-    if-eq v3, v1, :cond_1
-
-    .end local v3    # "i":I
-    add-int/lit8 v3, v3, 0x1
+    add-int/2addr v3, v1
 
     goto :goto_0
 
-    .line 25
     :cond_1
-    return v0
+    return v3
 .end method
 
 .method protected final toArray(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     .locals 7
-    .param p1, "values"    # Ljava/lang/Object;
-    .param p2, "result"    # Ljava/lang/Object;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(TT;TT;)TT;"
@@ -220,94 +212,85 @@
 
     const-string v0, "values"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "result"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
-
-    .line 29
-    const/4 v0, 0x0
-
-    .line 30
-    .local v0, "dstIndex":I
-    const/4 v1, 0x0
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 31
-    .local v1, "copyValuesFrom":I
-    iget v2, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
+    new-instance v0, Lkotlin/ranges/IntRange;
 
-    add-int/lit8 v2, v2, -0x1
+    iget v1, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
 
-    if-ltz v2, :cond_2
+    add-int/lit8 v1, v1, -0x1
 
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    move v4, v3
+    invoke-direct {v0, v2, v1}, Lkotlin/ranges/IntRange;-><init>(II)V
+
+    invoke-virtual {v0}, Lkotlin/ranges/IntRange;->iterator()Lkotlin/collections/IntIterator;
+
+    move-result-object v0
+
+    move v1, v2
+
+    move v3, v1
+
+    :cond_0
+    :goto_0
+    invoke-virtual {v0}, Lkotlin/collections/IntIterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    invoke-virtual {v0}, Lkotlin/collections/IntIterator;->nextInt()I
+
+    move-result v4
 
     .line 32
-    .local v4, "i":I
-    :goto_0
     iget-object v5, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->spreads:[Ljava/lang/Object;
 
     aget-object v5, v5, v4
 
-    .line 33
-    .local v5, "spreadArgument":Ljava/lang/Object;
-    if-eqz v5, :cond_1
+    if-eqz v5, :cond_0
 
-    .line 34
-    if-ge v1, v4, :cond_0
+    if-ge v1, v4, :cond_1
+
+    sub-int v6, v4, v1
 
     .line 35
-    sub-int v6, v4, v1
+    invoke-static {p1, v1, p2, v3, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    invoke-static {p1, v1, p2, v0, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    .line 36
-    sub-int v6, v4, v1
-
-    add-int/2addr v0, v6
+    add-int/2addr v3, v6
 
     .line 38
-    :cond_0
+    :cond_1
     invoke-virtual {p0, v5}, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->getSize(Ljava/lang/Object;)I
 
-    move-result v6
+    move-result v1
 
     .line 39
-    .local v6, "spreadSize":I
-    invoke-static {v5, v3, p2, v0, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    invoke-static {v5, v2, p2, v3, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 40
-    add-int/2addr v0, v6
+    add-int/2addr v3, v1
 
-    .line 41
     add-int/lit8 v1, v4, 0x1
-
-    .line 31
-    .end local v5    # "spreadArgument":Ljava/lang/Object;
-    .end local v6    # "spreadSize":I
-    :cond_1
-    if-eq v4, v2, :cond_2
-
-    .end local v4    # "i":I
-    add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
     .line 44
     :cond_2
-    iget v2, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
+    iget v0, p0, Lkotlin/jvm/internal/PrimitiveSpreadBuilder;->size:I
 
-    if-ge v1, v2, :cond_3
+    if-ge v1, v0, :cond_3
+
+    sub-int/2addr v0, v1
 
     .line 45
-    sub-int/2addr v2, v1
+    invoke-static {p1, v1, p2, v3, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    invoke-static {p1, v1, p2, v0, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    .line 48
     :cond_3
     return-object p2
 .end method

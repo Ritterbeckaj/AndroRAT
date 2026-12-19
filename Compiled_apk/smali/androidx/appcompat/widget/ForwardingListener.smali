@@ -10,8 +10,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/appcompat/widget/ForwardingListener$TriggerLongPress;,
-        Landroidx/appcompat/widget/ForwardingListener$DisallowIntercept;
+        Landroidx/appcompat/widget/ForwardingListener$DisallowIntercept;,
+        Landroidx/appcompat/widget/ForwardingListener$TriggerLongPress;
     }
 .end annotation
 
@@ -38,230 +38,199 @@
 
 # direct methods
 .method public constructor <init>(Landroid/view/View;)V
-    .locals 3
-    .param p1, "src"    # Landroid/view/View;
+    .locals 2
 
-    .line 68
+    .line 67
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 66
     const/4 v0, 0x2
 
+    .line 65
     new-array v1, v0, [I
 
     iput-object v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTmpLocation:[I
 
-    .line 69
+    .line 68
     iput-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
-    .line 70
     const/4 v1, 0x1
 
+    .line 69
     invoke-virtual {p1, v1}, Landroid/view/View;->setLongClickable(Z)V
 
-    .line 71
+    .line 70
     invoke-virtual {p1, p0}, Landroid/view/View;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 73
+    .line 72
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-static {v1}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
+    invoke-static {p1}, Landroid/view/ViewConfiguration;->get(Landroid/content/Context;)Landroid/view/ViewConfiguration;
 
-    move-result-object v1
+    move-result-object p1
 
-    invoke-virtual {v1}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
+    invoke-virtual {p1}, Landroid/view/ViewConfiguration;->getScaledTouchSlop()I
 
-    move-result v1
+    move-result p1
 
-    int-to-float v1, v1
+    int-to-float p1, p1
 
-    iput v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mScaledTouchSlop:F
+    iput p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mScaledTouchSlop:F
 
-    .line 74
+    .line 73
     invoke-static {}, Landroid/view/ViewConfiguration;->getTapTimeout()I
 
-    move-result v1
+    move-result p1
 
-    iput v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTapTimeout:I
+    iput p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTapTimeout:I
 
-    .line 77
-    iget v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTapTimeout:I
-
+    .line 76
     invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
 
-    move-result v2
+    move-result v1
 
-    add-int/2addr v1, v2
+    add-int/2addr p1, v1
 
-    div-int/2addr v1, v0
+    div-int/2addr p1, v0
 
-    iput v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mLongPressTimeout:I
+    iput p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mLongPressTimeout:I
 
-    .line 78
     return-void
 .end method
 
 .method private clearCallbacks()V
     .locals 2
 
-    .line 216
+    .line 215
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
 
     if-eqz v0, :cond_0
 
-    .line 217
+    .line 216
     iget-object v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
     invoke-virtual {v1, v0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 220
+    .line 219
     :cond_0
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
 
     if-eqz v0, :cond_1
 
-    .line 221
+    .line 220
     iget-object v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
     invoke-virtual {v1, v0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 223
     :cond_1
     return-void
 .end method
 
 .method private onTouchForwarded(Landroid/view/MotionEvent;)Z
-    .locals 9
-    .param p1, "srcEvent"    # Landroid/view/MotionEvent;
+    .locals 4
 
-    .line 259
+    .line 258
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
-    .line 260
-    .local v0, "src":Landroid/view/View;
+    .line 259
     invoke-virtual {p0}, Landroidx/appcompat/widget/ForwardingListener;->getPopup()Landroidx/appcompat/view/menu/ShowableListMenu;
 
     move-result-object v1
 
-    .line 261
-    .local v1, "popup":Landroidx/appcompat/view/menu/ShowableListMenu;
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_5
+    if-eqz v1, :cond_3
 
+    .line 260
     invoke-interface {v1}, Landroidx/appcompat/view/menu/ShowableListMenu;->isShowing()Z
 
     move-result v3
 
     if-nez v3, :cond_0
 
-    goto :goto_2
+    goto :goto_1
 
-    .line 265
+    .line 264
     :cond_0
     invoke-interface {v1}, Landroidx/appcompat/view/menu/ShowableListMenu;->getListView()Landroid/widget/ListView;
 
-    move-result-object v3
+    move-result-object v1
 
-    check-cast v3, Landroidx/appcompat/widget/DropDownListView;
+    check-cast v1, Landroidx/appcompat/widget/DropDownListView;
 
-    .line 266
-    .local v3, "dst":Landroidx/appcompat/widget/DropDownListView;
-    if-eqz v3, :cond_4
+    if-eqz v1, :cond_3
 
-    invoke-virtual {v3}, Landroidx/appcompat/widget/DropDownListView;->isShown()Z
+    .line 265
+    invoke-virtual {v1}, Landroidx/appcompat/widget/DropDownListView;->isShown()Z
 
-    move-result v4
+    move-result v3
 
-    if-nez v4, :cond_1
+    if-nez v3, :cond_1
 
     goto :goto_1
 
-    .line 271
+    .line 270
     :cond_1
     invoke-static {p1}, Landroid/view/MotionEvent;->obtainNoHistory(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
 
-    move-result-object v4
+    move-result-object v3
+
+    .line 271
+    invoke-direct {p0, v0, v3}, Landroidx/appcompat/widget/ForwardingListener;->toGlobalMotionEvent(Landroid/view/View;Landroid/view/MotionEvent;)Z
 
     .line 272
-    .local v4, "dstEvent":Landroid/view/MotionEvent;
-    invoke-direct {p0, v0, v4}, Landroidx/appcompat/widget/ForwardingListener;->toGlobalMotionEvent(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    invoke-direct {p0, v1, v3}, Landroidx/appcompat/widget/ForwardingListener;->toLocalMotionEvent(Landroid/view/View;Landroid/view/MotionEvent;)Z
 
-    .line 273
-    invoke-direct {p0, v3, v4}, Landroidx/appcompat/widget/ForwardingListener;->toLocalMotionEvent(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .line 275
+    iget v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
+
+    invoke-virtual {v1, v3, v0}, Landroidx/appcompat/widget/DropDownListView;->onForwardedEvent(Landroid/view/MotionEvent;I)Z
+
+    move-result v0
 
     .line 276
-    iget v5, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
+    invoke-virtual {v3}, Landroid/view/MotionEvent;->recycle()V
 
-    invoke-virtual {v3, v4, v5}, Landroidx/appcompat/widget/DropDownListView;->onForwardedEvent(Landroid/view/MotionEvent;I)Z
-
-    move-result v5
-
-    .line 277
-    .local v5, "handled":Z
-    invoke-virtual {v4}, Landroid/view/MotionEvent;->recycle()V
-
-    .line 280
+    .line 279
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
-    move-result v6
+    move-result p1
 
-    .line 281
-    .local v6, "action":I
-    const/4 v7, 0x1
+    const/4 v1, 0x1
 
-    if-eq v6, v7, :cond_2
+    if-eq p1, v1, :cond_2
 
-    const/4 v8, 0x3
+    const/4 v3, 0x3
 
-    if-eq v6, v8, :cond_2
+    if-eq p1, v3, :cond_2
 
-    const/4 v8, 0x1
+    move p1, v1
 
     goto :goto_0
 
     :cond_2
-    const/4 v8, 0x0
+    move p1, v2
 
-    .line 284
-    .local v8, "keepForwarding":Z
     :goto_0
-    if-eqz v5, :cond_3
+    if-eqz v0, :cond_3
 
-    if-eqz v8, :cond_3
+    if-eqz p1, :cond_3
 
-    const/4 v2, 0x1
+    return v1
 
     :cond_3
-    return v2
-
-    .line 267
-    .end local v4    # "dstEvent":Landroid/view/MotionEvent;
-    .end local v5    # "handled":Z
-    .end local v6    # "action":I
-    .end local v8    # "keepForwarding":Z
-    :cond_4
     :goto_1
-    return v2
-
-    .line 262
-    .end local v3    # "dst":Landroidx/appcompat/widget/DropDownListView;
-    :cond_5
-    :goto_2
     return v2
 .end method
 
 .method private onTouchObserved(Landroid/view/MotionEvent;)Z
-    .locals 8
-    .param p1, "srcEvent"    # Landroid/view/MotionEvent;
+    .locals 5
 
-    .line 170
+    .line 169
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
-    .line 171
-    .local v0, "src":Landroid/view/View;
+    .line 170
     invoke-virtual {v0}, Landroid/view/View;->isEnabled()Z
 
     move-result v1
@@ -270,174 +239,148 @@
 
     if-nez v1, :cond_0
 
-    .line 172
     return v2
 
-    .line 175
+    .line 174
     :cond_0
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v1
 
-    .line 176
-    .local v1, "actionMasked":I
-    if-eqz v1, :cond_4
+    if-eqz v1, :cond_3
 
     const/4 v3, 0x1
 
-    if-eq v1, v3, :cond_3
+    if-eq v1, v3, :cond_2
 
     const/4 v4, 0x2
 
     if-eq v1, v4, :cond_1
 
-    const/4 v3, 0x3
+    const/4 p1, 0x3
 
-    if-eq v1, v3, :cond_3
+    if-eq v1, p1, :cond_2
 
     goto :goto_0
 
-    .line 191
+    .line 190
     :cond_1
-    iget v4, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
+    iget v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
 
-    invoke-virtual {p1, v4}, Landroid/view/MotionEvent;->findPointerIndex(I)I
+    invoke-virtual {p1, v1}, Landroid/view/MotionEvent;->findPointerIndex(I)I
+
+    move-result v1
+
+    if-ltz v1, :cond_6
+
+    .line 192
+    invoke-virtual {p1, v1}, Landroid/view/MotionEvent;->getX(I)F
 
     move-result v4
 
-    .line 192
-    .local v4, "activePointerIndex":I
-    if-ltz v4, :cond_7
-
     .line 193
-    invoke-virtual {p1, v4}, Landroid/view/MotionEvent;->getX(I)F
+    invoke-virtual {p1, v1}, Landroid/view/MotionEvent;->getY(I)F
 
-    move-result v5
+    move-result p1
 
-    .line 194
-    .local v5, "x":F
-    invoke-virtual {p1, v4}, Landroid/view/MotionEvent;->getY(I)F
+    .line 196
+    iget v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mScaledTouchSlop:F
 
-    move-result v6
+    invoke-static {v0, v4, p1, v1}, Landroidx/appcompat/widget/ForwardingListener;->pointInView(Landroid/view/View;FFF)Z
+
+    move-result p1
+
+    if-nez p1, :cond_6
 
     .line 197
-    .local v6, "y":F
-    iget v7, p0, Landroidx/appcompat/widget/ForwardingListener;->mScaledTouchSlop:F
-
-    invoke-static {v0, v5, v6, v7}, Landroidx/appcompat/widget/ForwardingListener;->pointInView(Landroid/view/View;FFF)Z
-
-    move-result v7
-
-    if-nez v7, :cond_2
-
-    .line 198
     invoke-direct {p0}, Landroidx/appcompat/widget/ForwardingListener;->clearCallbacks()V
 
-    .line 201
+    .line 200
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v2
+    move-result-object p1
 
-    invoke-interface {v2, v3}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
+    invoke-interface {p1, v3}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 202
     return v3
 
-    .line 204
-    .end local v5    # "x":F
-    .end local v6    # "y":F
+    .line 207
     :cond_2
-    goto :goto_0
-
-    .line 208
-    .end local v4    # "activePointerIndex":I
-    :cond_3
     invoke-direct {p0}, Landroidx/appcompat/widget/ForwardingListener;->clearCallbacks()V
 
     goto :goto_0
 
-    .line 178
-    :cond_4
+    .line 177
+    :cond_3
     invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getPointerId(I)I
 
-    move-result v3
+    move-result p1
 
-    iput v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
+    iput p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
+
+    .line 179
+    iget-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
+
+    if-nez p1, :cond_4
 
     .line 180
-    iget-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
+    new-instance p1, Landroidx/appcompat/widget/ForwardingListener$DisallowIntercept;
 
-    if-nez v3, :cond_5
+    invoke-direct {p1, p0}, Landroidx/appcompat/widget/ForwardingListener$DisallowIntercept;-><init>(Landroidx/appcompat/widget/ForwardingListener;)V
 
-    .line 181
-    new-instance v3, Landroidx/appcompat/widget/ForwardingListener$DisallowIntercept;
+    iput-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
 
-    invoke-direct {v3, p0}, Landroidx/appcompat/widget/ForwardingListener$DisallowIntercept;-><init>(Landroidx/appcompat/widget/ForwardingListener;)V
+    .line 182
+    :cond_4
+    iget-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
 
-    iput-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
+    iget v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTapTimeout:I
 
-    .line 183
-    :cond_5
-    iget-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
+    int-to-long v3, v1
 
-    iget v4, p0, Landroidx/appcompat/widget/ForwardingListener;->mTapTimeout:I
+    invoke-virtual {v0, p1, v3, v4}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    int-to-long v4, v4
+    .line 184
+    iget-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
 
-    invoke-virtual {v0, v3, v4, v5}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+    if-nez p1, :cond_5
 
     .line 185
-    iget-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
+    new-instance p1, Landroidx/appcompat/widget/ForwardingListener$TriggerLongPress;
 
-    if-nez v3, :cond_6
+    invoke-direct {p1, p0}, Landroidx/appcompat/widget/ForwardingListener$TriggerLongPress;-><init>(Landroidx/appcompat/widget/ForwardingListener;)V
 
-    .line 186
-    new-instance v3, Landroidx/appcompat/widget/ForwardingListener$TriggerLongPress;
+    iput-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
 
-    invoke-direct {v3, p0}, Landroidx/appcompat/widget/ForwardingListener$TriggerLongPress;-><init>(Landroidx/appcompat/widget/ForwardingListener;)V
+    .line 187
+    :cond_5
+    iget-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
 
-    iput-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
+    iget v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mLongPressTimeout:I
 
-    .line 188
+    int-to-long v3, v1
+
+    invoke-virtual {v0, p1, v3, v4}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
+
     :cond_6
-    iget-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mTriggerLongPress:Ljava/lang/Runnable;
-
-    iget v4, p0, Landroidx/appcompat/widget/ForwardingListener;->mLongPressTimeout:I
-
-    int-to-long v4, v4
-
-    invoke-virtual {v0, v3, v4, v5}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 189
-    nop
-
-    .line 212
-    :cond_7
     :goto_0
     return v2
 .end method
 
 .method private static pointInView(Landroid/view/View;FFF)Z
     .locals 2
-    .param p0, "view"    # Landroid/view/View;
-    .param p1, "localX"    # F
-    .param p2, "localY"    # F
-    .param p3, "slop"    # F
-
-    .line 288
-    neg-float v0, p3
-
-    cmpl-float v0, p1, v0
-
-    if-ltz v0, :cond_0
 
     neg-float v0, p3
+
+    cmpl-float v1, p1, v0
+
+    if-ltz v1, :cond_0
 
     cmpl-float v0, p2, v0
 
     if-ltz v0, :cond_0
 
-    .line 289
+    .line 288
     invoke-virtual {p0}, Landroid/view/View;->getRight()I
 
     move-result v0
@@ -452,104 +395,95 @@
 
     add-float/2addr v0, p3
 
-    cmpg-float v0, p1, v0
+    cmpg-float p1, p1, v0
 
-    if-gez v0, :cond_0
+    if-gez p1, :cond_0
 
-    .line 290
+    .line 289
     invoke-virtual {p0}, Landroid/view/View;->getBottom()I
 
-    move-result v0
+    move-result p1
 
     invoke-virtual {p0}, Landroid/view/View;->getTop()I
 
-    move-result v1
+    move-result p0
 
-    sub-int/2addr v0, v1
+    sub-int/2addr p1, p0
 
-    int-to-float v0, v0
+    int-to-float p0, p1
 
-    add-float/2addr v0, p3
+    add-float/2addr p0, p3
 
-    cmpg-float v0, p2, v0
+    cmpg-float p0, p2, p0
 
-    if-gez v0, :cond_0
+    if-gez p0, :cond_0
 
-    const/4 v0, 0x1
+    const/4 p0, 0x1
 
-    goto :goto_0
+    return p0
 
     :cond_0
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    :goto_0
-    return v0
+    return p0
 .end method
 
 .method private toGlobalMotionEvent(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 4
-    .param p1, "view"    # Landroid/view/View;
-    .param p2, "event"    # Landroid/view/MotionEvent;
+    .locals 2
 
-    .line 309
+    .line 308
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mTmpLocation:[I
 
-    .line 310
-    .local v0, "loc":[I
+    .line 309
     invoke-virtual {p1, v0}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 311
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    aget v1, v0, v1
+    .line 310
+    aget p1, v0, p1
 
-    int-to-float v1, v1
+    int-to-float p1, p1
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    aget v3, v0, v2
+    aget v0, v0, v1
 
-    int-to-float v3, v3
+    int-to-float v0, v0
 
-    invoke-virtual {p2, v1, v3}, Landroid/view/MotionEvent;->offsetLocation(FF)V
+    invoke-virtual {p2, p1, v0}, Landroid/view/MotionEvent;->offsetLocation(FF)V
 
-    .line 312
-    return v2
+    return v1
 .end method
 
 .method private toLocalMotionEvent(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 4
-    .param p1, "view"    # Landroid/view/View;
-    .param p2, "event"    # Landroid/view/MotionEvent;
+    .locals 2
 
-    .line 298
+    .line 297
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mTmpLocation:[I
 
-    .line 299
-    .local v0, "loc":[I
+    .line 298
     invoke-virtual {p1, v0}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 300
-    const/4 v1, 0x0
+    const/4 p1, 0x0
 
-    aget v1, v0, v1
+    .line 299
+    aget p1, v0, p1
 
-    neg-int v1, v1
+    neg-int p1, p1
 
-    int-to-float v1, v1
+    int-to-float p1, p1
 
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    aget v3, v0, v2
+    aget v0, v0, v1
 
-    neg-int v3, v3
+    neg-int v0, v0
 
-    int-to-float v3, v3
+    int-to-float v0, v0
 
-    invoke-virtual {p2, v1, v3}, Landroid/view/MotionEvent;->offsetLocation(FF)V
+    invoke-virtual {p2, p1, v0}, Landroid/view/MotionEvent;->offsetLocation(FF)V
 
-    .line 301
-    return v2
+    return v1
 .end method
 
 
@@ -560,70 +494,65 @@
 .method protected onForwardingStarted()Z
     .locals 2
 
-    .line 139
+    .line 138
     invoke-virtual {p0}, Landroidx/appcompat/widget/ForwardingListener;->getPopup()Landroidx/appcompat/view/menu/ShowableListMenu;
 
     move-result-object v0
 
-    .line 140
-    .local v0, "popup":Landroidx/appcompat/view/menu/ShowableListMenu;
     if-eqz v0, :cond_0
 
+    .line 139
     invoke-interface {v0}, Landroidx/appcompat/view/menu/ShowableListMenu;->isShowing()Z
 
     move-result v1
 
     if-nez v1, :cond_0
 
-    .line 141
+    .line 140
     invoke-interface {v0}, Landroidx/appcompat/view/menu/ShowableListMenu;->show()V
 
-    .line 143
     :cond_0
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    return v1
+    return v0
 .end method
 
 .method protected onForwardingStopped()Z
     .locals 2
 
-    .line 156
+    .line 155
     invoke-virtual {p0}, Landroidx/appcompat/widget/ForwardingListener;->getPopup()Landroidx/appcompat/view/menu/ShowableListMenu;
 
     move-result-object v0
 
-    .line 157
-    .local v0, "popup":Landroidx/appcompat/view/menu/ShowableListMenu;
     if-eqz v0, :cond_0
 
+    .line 156
     invoke-interface {v0}, Landroidx/appcompat/view/menu/ShowableListMenu;->isShowing()Z
 
     move-result v1
 
     if-eqz v1, :cond_0
 
-    .line 158
+    .line 157
     invoke-interface {v0}, Landroidx/appcompat/view/menu/ShowableListMenu;->dismiss()V
 
-    .line 160
     :cond_0
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    return v1
+    return v0
 .end method
 
 .method onLongPress()V
-    .locals 13
+    .locals 11
 
-    .line 226
+    .line 225
     invoke-direct {p0}, Landroidx/appcompat/widget/ForwardingListener;->clearCallbacks()V
 
-    .line 228
+    .line 227
     iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
-    .line 229
-    .local v0, "src":Landroid/view/View;
+    .line 228
     invoke-virtual {v0}, Landroid/view/View;->isEnabled()Z
 
     move-result v1
@@ -638,7 +567,7 @@
 
     goto :goto_0
 
-    .line 235
+    .line 234
     :cond_0
     invoke-virtual {p0}, Landroidx/appcompat/widget/ForwardingListener;->onForwardingStarted()Z
 
@@ -646,10 +575,9 @@
 
     if-nez v1, :cond_1
 
-    .line 236
-    return-void
+    goto :goto_0
 
-    .line 240
+    .line 239
     :cond_1
     invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -659,212 +587,178 @@
 
     invoke-interface {v1, v2}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
 
-    .line 243
+    .line 242
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v11
-
-    .line 244
-    .local v11, "now":J
-    const/4 v7, 0x3
-
-    const/4 v8, 0x0
+    move-result-wide v3
 
     const/4 v9, 0x0
 
     const/4 v10, 0x0
 
-    move-wide v3, v11
+    const/4 v7, 0x3
 
-    move-wide v5, v11
+    const/4 v8, 0x0
 
+    move-wide v5, v3
+
+    .line 243
     invoke-static/range {v3 .. v10}, Landroid/view/MotionEvent;->obtain(JJIFFI)Landroid/view/MotionEvent;
 
     move-result-object v1
 
-    .line 245
-    .local v1, "e":Landroid/view/MotionEvent;
+    .line 244
     invoke-virtual {v0, v1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 246
+    .line 245
     invoke-virtual {v1}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 248
+    .line 247
     iput-boolean v2, p0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
 
-    .line 249
-    return-void
-
-    .line 232
-    .end local v1    # "e":Landroid/view/MotionEvent;
-    .end local v11    # "now":J
     :cond_2
     :goto_0
     return-void
 .end method
 
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 16
-    .param p1, "v"    # Landroid/view/View;
-    .param p2, "event"    # Landroid/view/MotionEvent;
+    .locals 10
 
-    .line 94
-    move-object/from16 v0, p0
+    .line 93
+    iget-boolean p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
 
-    move-object/from16 v1, p2
+    const/4 v0, 0x1
 
-    iget-boolean v2, v0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_2
 
     .line 96
-    .local v2, "wasForwarding":Z
-    const/4 v3, 0x1
+    invoke-direct {p0, p2}, Landroidx/appcompat/widget/ForwardingListener;->onTouchForwarded(Landroid/view/MotionEvent;)Z
 
-    const/4 v4, 0x0
+    move-result p2
 
-    if-eqz v2, :cond_2
+    if-nez p2, :cond_1
 
-    .line 97
-    invoke-direct {v0, v1}, Landroidx/appcompat/widget/ForwardingListener;->onTouchForwarded(Landroid/view/MotionEvent;)Z
+    invoke-virtual {p0}, Landroidx/appcompat/widget/ForwardingListener;->onForwardingStopped()Z
 
-    move-result v5
+    move-result p2
 
-    if-nez v5, :cond_1
-
-    invoke-virtual/range {p0 .. p0}, Landroidx/appcompat/widget/ForwardingListener;->onForwardingStopped()Z
-
-    move-result v5
-
-    if-nez v5, :cond_0
+    if-nez p2, :cond_0
 
     goto :goto_0
 
     :cond_0
-    const/4 v5, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 v5, 0x1
-
-    .local v5, "forwarding":Z
-    :goto_1
-    goto :goto_3
-
-    .line 99
-    .end local v5    # "forwarding":Z
-    :cond_2
-    invoke-direct {v0, v1}, Landroidx/appcompat/widget/ForwardingListener;->onTouchObserved(Landroid/view/MotionEvent;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_3
-
-    invoke-virtual/range {p0 .. p0}, Landroidx/appcompat/widget/ForwardingListener;->onForwardingStarted()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_3
-
-    const/4 v5, 0x1
+    move p2, v1
 
     goto :goto_2
 
+    :cond_1
+    :goto_0
+    move p2, v0
+
+    goto :goto_2
+
+    .line 98
+    :cond_2
+    invoke-direct {p0, p2}, Landroidx/appcompat/widget/ForwardingListener;->onTouchObserved(Landroid/view/MotionEvent;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_3
+
+    invoke-virtual {p0}, Landroidx/appcompat/widget/ForwardingListener;->onForwardingStarted()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_3
+
+    move p2, v0
+
+    goto :goto_1
+
     :cond_3
-    const/4 v5, 0x0
+    move p2, v1
 
-    .line 101
-    .restart local v5    # "forwarding":Z
-    :goto_2
-    if-eqz v5, :cond_4
+    :goto_1
+    if-eqz p2, :cond_4
 
-    .line 103
+    .line 102
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v14
+    move-result-wide v2
 
-    .line 104
-    .local v14, "now":J
-    const/4 v10, 0x3
+    const/4 v8, 0x0
 
-    const/4 v11, 0x0
+    const/4 v9, 0x0
 
-    const/4 v12, 0x0
+    const/4 v6, 0x3
 
-    const/4 v13, 0x0
+    const/4 v7, 0x0
 
-    move-wide v6, v14
+    move-wide v4, v2
 
-    move-wide v8, v14
+    .line 103
+    invoke-static/range {v2 .. v9}, Landroid/view/MotionEvent;->obtain(JJIFFI)Landroid/view/MotionEvent;
 
-    invoke-static/range {v6 .. v13}, Landroid/view/MotionEvent;->obtain(JJIFFI)Landroid/view/MotionEvent;
+    move-result-object v2
 
-    move-result-object v6
+    .line 105
+    iget-object v3, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
+
+    invoke-virtual {v3, v2}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
     .line 106
-    .local v6, "e":Landroid/view/MotionEvent;
-    iget-object v7, v0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
+    invoke-virtual {v2}, Landroid/view/MotionEvent;->recycle()V
 
-    invoke-virtual {v7, v6}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
-
-    .line 107
-    invoke-virtual {v6}, Landroid/view/MotionEvent;->recycle()V
-
-    .line 111
-    .end local v6    # "e":Landroid/view/MotionEvent;
-    .end local v14    # "now":J
+    .line 110
     :cond_4
-    :goto_3
-    iput-boolean v5, v0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
+    :goto_2
+    iput-boolean p2, p0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
 
-    .line 112
-    if-nez v5, :cond_6
+    if-nez p2, :cond_6
 
-    if-eqz v2, :cond_5
+    if-eqz p1, :cond_5
 
-    goto :goto_4
+    goto :goto_3
 
     :cond_5
-    const/4 v3, 0x0
+    return v1
 
     :cond_6
-    :goto_4
-    return v3
+    :goto_3
+    return v0
 .end method
 
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .locals 0
-    .param p1, "v"    # Landroid/view/View;
 
-    .line 117
     return-void
 .end method
 
 .method public onViewDetachedFromWindow(Landroid/view/View;)V
-    .locals 2
-    .param p1, "v"    # Landroid/view/View;
+    .locals 1
+
+    const/4 p1, 0x0
+
+    .line 120
+    iput-boolean p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
+
+    const/4 p1, -0x1
 
     .line 121
-    const/4 v0, 0x0
+    iput p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
 
-    iput-boolean v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mForwarding:Z
+    .line 123
+    iget-object p1, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
 
-    .line 122
-    const/4 v0, -0x1
-
-    iput v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mActivePointerId:I
+    if-eqz p1, :cond_0
 
     .line 124
-    iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mDisallowIntercept:Ljava/lang/Runnable;
+    iget-object v0, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
 
-    if-eqz v0, :cond_0
+    invoke-virtual {v0, p1}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 125
-    iget-object v1, p0, Landroidx/appcompat/widget/ForwardingListener;->mSrc:Landroid/view/View;
-
-    invoke-virtual {v1, v0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
-
-    .line 127
     :cond_0
     return-void
 .end method

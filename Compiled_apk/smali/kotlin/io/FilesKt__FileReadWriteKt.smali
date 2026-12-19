@@ -5,17 +5,12 @@
 
 # annotations
 .annotation system Ldalvik/annotation/SourceDebugExtension;
-    value = "SMAP\nFileReadWrite.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FileReadWrite.kt\nkotlin/io/FilesKt__FileReadWriteKt\n*L\n1#1,209:1\n22#1:210\n31#1:211\n38#1:212\n47#1:213\n54#1:214\n208#1:215\n*E\n"
+    value = "SMAP\nFileReadWrite.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FileReadWrite.kt\nkotlin/io/FilesKt__FileReadWriteKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,232:1\n231#1:234\n1#2:233\n1#2:235\n*S KotlinDebug\n*F\n+ 1 FileReadWrite.kt\nkotlin/io/FilesKt__FileReadWriteKt\n*L\n230#1:234\n230#1:235\n*E\n"
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
-        "\u0000z\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\u0008\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0010 \n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0000\u001a\u0012\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u001c\u0010\u0005\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u00072\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a!\u0010\n\u001a\u00020\u000b*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2\u0008\u0008\u0002\u0010\u000c\u001a\u00020\rH\u0087\u0008\u001a!\u0010\u000e\u001a\u00020\u000f*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2\u0008\u0008\u0002\u0010\u000c\u001a\u00020\rH\u0087\u0008\u001aB\u0010\u0010\u001a\u00020\u0001*\u00020\u000226\u0010\u0011\u001a2\u0012\u0013\u0012\u00110\u0004\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0015\u0012\u0013\u0012\u00110\r\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0016\u0012\u0004\u0012\u00020\u00010\u0012\u001aJ\u0010\u0010\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0017\u001a\u00020\r26\u0010\u0011\u001a2\u0012\u0013\u0012\u00110\u0004\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0015\u0012\u0013\u0012\u00110\r\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0016\u0012\u0004\u0012\u00020\u00010\u0012\u001a7\u0010\u0018\u001a\u00020\u0001*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2!\u0010\u0011\u001a\u001d\u0012\u0013\u0012\u00110\u0007\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u001a\u0012\u0004\u0012\u00020\u00010\u0019\u001a\r\u0010\u001b\u001a\u00020\u001c*\u00020\u0002H\u0087\u0008\u001a\r\u0010\u001d\u001a\u00020\u001e*\u00020\u0002H\u0087\u0008\u001a\u0017\u0010\u001f\u001a\u00020 *\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\tH\u0087\u0008\u001a\n\u0010!\u001a\u00020\u0004*\u00020\u0002\u001a\u001a\u0010\"\u001a\u0008\u0012\u0004\u0012\u00020\u00070#*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a\u0014\u0010$\u001a\u00020\u0007*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a\u0017\u0010%\u001a\u00020&*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\tH\u0087\u0008\u001a?\u0010\'\u001a\u0002H(\"\u0004\u0008\u0000\u0010(*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2\u0018\u0010)\u001a\u0014\u0012\n\u0012\u0008\u0012\u0004\u0012\u00020\u00070*\u0012\u0004\u0012\u0002H(0\u0019H\u0086\u0008\u00f8\u0001\u0000\u00a2\u0006\u0002\u0010,\u001a\u0012\u0010-\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u001c\u0010.\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u00072\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a\u0017\u0010/\u001a\u000200*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\tH\u0087\u0008\u0082\u0002\u0008\n\u0006\u0008\u0011(+0\u0001\u00a8\u00061"
+        "\u0000z\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\u0008\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0010 \n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0004\n\u0002\u0018\u0002\n\u0000\u001a\u0012\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u001c\u0010\u0005\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u00072\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a!\u0010\n\u001a\u00020\u000b*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2\u0008\u0008\u0002\u0010\u000c\u001a\u00020\rH\u0087\u0008\u001a!\u0010\u000e\u001a\u00020\u000f*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2\u0008\u0008\u0002\u0010\u000c\u001a\u00020\rH\u0087\u0008\u001aB\u0010\u0010\u001a\u00020\u0001*\u00020\u000226\u0010\u0011\u001a2\u0012\u0013\u0012\u00110\u0004\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0015\u0012\u0013\u0012\u00110\r\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0016\u0012\u0004\u0012\u00020\u00010\u0012\u001aJ\u0010\u0010\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0017\u001a\u00020\r26\u0010\u0011\u001a2\u0012\u0013\u0012\u00110\u0004\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0015\u0012\u0013\u0012\u00110\r\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u0016\u0012\u0004\u0012\u00020\u00010\u0012\u001a7\u0010\u0018\u001a\u00020\u0001*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2!\u0010\u0011\u001a\u001d\u0012\u0013\u0012\u00110\u0007\u00a2\u0006\u000c\u0008\u0013\u0012\u0008\u0008\u0014\u0012\u0004\u0008\u0008(\u001a\u0012\u0004\u0012\u00020\u00010\u0019\u001a\r\u0010\u001b\u001a\u00020\u001c*\u00020\u0002H\u0087\u0008\u001a\r\u0010\u001d\u001a\u00020\u001e*\u00020\u0002H\u0087\u0008\u001a\u0017\u0010\u001f\u001a\u00020 *\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\tH\u0087\u0008\u001a\n\u0010!\u001a\u00020\u0004*\u00020\u0002\u001a\u001a\u0010\"\u001a\u0008\u0012\u0004\u0012\u00020\u00070#*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a\u0014\u0010$\u001a\u00020\u0007*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a\u0017\u0010%\u001a\u00020&*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\tH\u0087\u0008\u001a?\u0010\'\u001a\u0002H(\"\u0004\u0008\u0000\u0010(*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t2\u0018\u0010)\u001a\u0014\u0012\n\u0012\u0008\u0012\u0004\u0012\u00020\u00070*\u0012\u0004\u0012\u0002H(0\u0019H\u0086\u0008\u00f8\u0001\u0000\u00a2\u0006\u0002\u0010+\u001a\u0012\u0010,\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u001c\u0010-\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u00072\u0008\u0008\u0002\u0010\u0008\u001a\u00020\t\u001a\u0017\u0010.\u001a\u00020/*\u00020\u00022\u0008\u0008\u0002\u0010\u0008\u001a\u00020\tH\u0087\u0008\u0082\u0002\u0007\n\u0005\u0008\u009920\u0001\u00a8\u00060"
     }
     d2 = {
         "appendBytes",
@@ -61,7 +56,6 @@
         "T",
         "block",
         "Lkotlin/sequences/Sequence;",
-        "Requires newer compiler version to be inlined correctly.",
         "(Ljava/io/File;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;",
         "writeBytes",
         "writeText",
@@ -72,10 +66,10 @@
     k = 0x5
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
-    xi = 0x1
+    xi = 0x31
     xs = "kotlin/io/FilesKt"
 .end annotation
 
@@ -90,19 +84,17 @@
 .end method
 
 .method public static final appendBytes(Ljava/io/File;[B)V
-    .locals 4
-    .param p0, "$this$appendBytes"    # Ljava/io/File;
-    .param p1, "array"    # [B
+    .locals 2
 
-    const-string v0, "$this$appendBytes"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "array"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 91
+    .line 115
     new-instance v0, Ljava/io/FileOutputStream;
 
     const/4 v1, 0x1
@@ -111,79 +103,64 @@
 
     check-cast v0, Ljava/io/Closeable;
 
-    const/4 v1, 0x0
-
-    check-cast v1, Ljava/lang/Throwable;
-
     :try_start_0
-    move-object v2, v0
+    move-object p0, v0
 
-    check-cast v2, Ljava/io/FileOutputStream;
+    check-cast p0, Ljava/io/FileOutputStream;
 
-    .local v2, "it":Ljava/io/FileOutputStream;
-    const/4 v3, 0x0
+    invoke-virtual {p0, p1}, Ljava/io/FileOutputStream;->write([B)V
 
-    .local v3, "$i$a$-use-FilesKt__FileReadWriteKt$appendBytes$1":I
-    invoke-virtual {v2, p1}, Ljava/io/FileOutputStream;->write([B)V
-
-    .end local v2    # "it":Ljava/io/FileOutputStream;
-    .end local v3    # "$i$a$-use-FilesKt__FileReadWriteKt$appendBytes$1":I
-    sget-object v2, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-static {v0, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    const/4 p0, 0x0
+
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
     return-void
 
     :catchall_0
-    move-exception v1
+    move-exception p0
 
-    .end local p0    # "$this$appendBytes":Ljava/io/File;
-    .end local p1    # "array":[B
     :try_start_1
-    throw v1
+    throw p0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .restart local p0    # "$this$appendBytes":Ljava/io/File;
-    .restart local p1    # "array":[B
     :catchall_1
-    move-exception v2
+    move-exception p1
 
-    invoke-static {v0, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
-    throw v2
+    throw p1
 .end method
 
 .method public static final appendText(Ljava/io/File;Ljava/lang/String;Ljava/nio/charset/Charset;)V
-    .locals 2
-    .param p0, "$this$appendText"    # Ljava/io/File;
-    .param p1, "text"    # Ljava/lang/String;
-    .param p2, "charset"    # Ljava/nio/charset/Charset;
+    .locals 1
 
-    const-string v0, "$this$appendText"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "text"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "charset"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 118
+    .line 142
     invoke-virtual {p1, p2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
-    move-result-object v0
+    move-result-object p1
 
-    const-string v1, "(this as java.lang.String).getBytes(charset)"
+    const-string p2, "this as java.lang.String).getBytes(charset)"
 
-    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0, v0}, Lkotlin/io/FilesKt;->appendBytes(Ljava/io/File;[B)V
+    invoke-static {p0, p1}, Lkotlin/io/FilesKt;->appendBytes(Ljava/io/File;[B)V
 
     return-void
 .end method
@@ -195,7 +172,7 @@
 
     if-eqz p3, :cond_0
 
-    .line 118
+    .line 142
     sget-object p2, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
@@ -205,51 +182,47 @@
 .end method
 
 .method private static final bufferedReader(Ljava/io/File;Ljava/nio/charset/Charset;I)Ljava/io/BufferedReader;
-    .locals 3
-    .param p0, "$this$bufferedReader"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "bufferSize"    # I
+    .locals 2
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "charset"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 31
-    .local v0, "$i$f$bufferedReader":I
+    new-instance v0, Ljava/io/InputStreamReader;
+
     new-instance v1, Ljava/io/FileInputStream;
 
     invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     check-cast v1, Ljava/io/InputStream;
 
-    new-instance v2, Ljava/io/InputStreamReader;
+    invoke-direct {v0, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v2, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+    check-cast v0, Ljava/io/Reader;
 
-    check-cast v2, Ljava/io/Reader;
+    instance-of p0, v0, Ljava/io/BufferedReader;
 
-    instance-of v1, v2, Ljava/io/BufferedReader;
+    if-eqz p0, :cond_0
 
-    if-eqz v1, :cond_0
+    check-cast v0, Ljava/io/BufferedReader;
 
-    check-cast v2, Ljava/io/BufferedReader;
-
-    move-object v1, v2
-
-    goto :goto_0
+    return-object v0
 
     :cond_0
-    new-instance v1, Ljava/io/BufferedReader;
+    new-instance p0, Ljava/io/BufferedReader;
 
-    invoke-direct {v1, v2, p2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
+    invoke-direct {p0, v0, p2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
 
-    :goto_0
-    return-object v1
+    return-object p0
 .end method
 
 .method static synthetic bufferedReader$default(Ljava/io/File;Ljava/nio/charset/Charset;IILjava/lang/Object;)Ljava/io/BufferedReader;
-    .locals 1
-    .param p0, "$this$bufferedReader"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "bufferSize"    # I
+    .locals 0
 
     and-int/lit8 p4, p3, 0x1
 
@@ -266,87 +239,85 @@
     const/16 p2, 0x2000
 
     :cond_1
-    const/4 p3, 0x0
+    const-string p3, "<this>"
 
-    .line 211
-    .local p3, "$i$f$bufferedReader":I
+    invoke-static {p0, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string p3, "charset"
+
+    invoke-static {p1, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 31
+    new-instance p3, Ljava/io/InputStreamReader;
+
     new-instance p4, Ljava/io/FileInputStream;
 
     invoke-direct {p4, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     check-cast p4, Ljava/io/InputStream;
 
-    new-instance v0, Ljava/io/InputStreamReader;
+    invoke-direct {p3, p4, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v0, p4, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+    check-cast p3, Ljava/io/Reader;
 
-    check-cast v0, Ljava/io/Reader;
+    instance-of p0, p3, Ljava/io/BufferedReader;
 
-    instance-of p4, v0, Ljava/io/BufferedReader;
+    if-eqz p0, :cond_2
 
-    if-eqz p4, :cond_2
+    check-cast p3, Ljava/io/BufferedReader;
 
-    check-cast v0, Ljava/io/BufferedReader;
-
-    move-object p4, v0
-
-    goto :goto_0
+    return-object p3
 
     :cond_2
-    new-instance p4, Ljava/io/BufferedReader;
+    new-instance p0, Ljava/io/BufferedReader;
 
-    invoke-direct {p4, v0, p2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
+    invoke-direct {p0, p3, p2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
 
-    :goto_0
-    return-object p4
+    return-object p0
 .end method
 
 .method private static final bufferedWriter(Ljava/io/File;Ljava/nio/charset/Charset;I)Ljava/io/BufferedWriter;
-    .locals 3
-    .param p0, "$this$bufferedWriter"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "bufferSize"    # I
+    .locals 2
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "charset"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 47
-    .local v0, "$i$f$bufferedWriter":I
+    new-instance v0, Ljava/io/OutputStreamWriter;
+
     new-instance v1, Ljava/io/FileOutputStream;
 
     invoke-direct {v1, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     check-cast v1, Ljava/io/OutputStream;
 
-    new-instance v2, Ljava/io/OutputStreamWriter;
+    invoke-direct {v0, v1, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v2, v1, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+    check-cast v0, Ljava/io/Writer;
 
-    check-cast v2, Ljava/io/Writer;
+    instance-of p0, v0, Ljava/io/BufferedWriter;
 
-    instance-of v1, v2, Ljava/io/BufferedWriter;
+    if-eqz p0, :cond_0
 
-    if-eqz v1, :cond_0
+    check-cast v0, Ljava/io/BufferedWriter;
 
-    check-cast v2, Ljava/io/BufferedWriter;
-
-    move-object v1, v2
-
-    goto :goto_0
+    return-object v0
 
     :cond_0
-    new-instance v1, Ljava/io/BufferedWriter;
+    new-instance p0, Ljava/io/BufferedWriter;
 
-    invoke-direct {v1, v2, p2}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
+    invoke-direct {p0, v0, p2}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
 
-    :goto_0
-    return-object v1
+    return-object p0
 .end method
 
 .method static synthetic bufferedWriter$default(Ljava/io/File;Ljava/nio/charset/Charset;IILjava/lang/Object;)Ljava/io/BufferedWriter;
-    .locals 1
-    .param p0, "$this$bufferedWriter"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "bufferSize"    # I
+    .locals 0
 
     and-int/lit8 p4, p3, 0x1
 
@@ -363,46 +334,45 @@
     const/16 p2, 0x2000
 
     :cond_1
-    const/4 p3, 0x0
+    const-string p3, "<this>"
 
-    .line 213
-    .local p3, "$i$f$bufferedWriter":I
+    invoke-static {p0, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string p3, "charset"
+
+    invoke-static {p1, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 47
+    new-instance p3, Ljava/io/OutputStreamWriter;
+
     new-instance p4, Ljava/io/FileOutputStream;
 
     invoke-direct {p4, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     check-cast p4, Ljava/io/OutputStream;
 
-    new-instance v0, Ljava/io/OutputStreamWriter;
+    invoke-direct {p3, p4, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v0, p4, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+    check-cast p3, Ljava/io/Writer;
 
-    check-cast v0, Ljava/io/Writer;
+    instance-of p0, p3, Ljava/io/BufferedWriter;
 
-    instance-of p4, v0, Ljava/io/BufferedWriter;
+    if-eqz p0, :cond_2
 
-    if-eqz p4, :cond_2
+    check-cast p3, Ljava/io/BufferedWriter;
 
-    check-cast v0, Ljava/io/BufferedWriter;
-
-    move-object p4, v0
-
-    goto :goto_0
+    return-object p3
 
     :cond_2
-    new-instance p4, Ljava/io/BufferedWriter;
+    new-instance p0, Ljava/io/BufferedWriter;
 
-    invoke-direct {p4, v0, p2}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
+    invoke-direct {p0, p3, p2}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
 
-    :goto_0
-    return-object p4
+    return-object p0
 .end method
 
 .method public static final forEachBlock(Ljava/io/File;ILkotlin/jvm/functions/Function2;)V
-    .locals 7
-    .param p0, "$this$forEachBlock"    # Ljava/io/File;
-    .param p1, "blockSize"    # I
-    .param p2, "action"    # Lkotlin/jvm/functions/Function2;
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -416,132 +386,87 @@
         }
     .end annotation
 
-    const-string v0, "$this$forEachBlock"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "action"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 141
     const/16 v0, 0x200
 
+    .line 165
     invoke-static {p1, v0}, Lkotlin/ranges/RangesKt;->coerceAtLeast(II)I
 
-    move-result v0
+    move-result p1
 
-    new-array v0, v0, [B
+    new-array p1, p1, [B
 
-    .line 143
-    .local v0, "arr":[B
-    new-instance v1, Ljava/io/FileInputStream;
+    new-instance v0, Ljava/io/FileInputStream;
 
-    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    .line 167
+    invoke-direct {v0, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    check-cast v1, Ljava/io/Closeable;
-
-    const/4 v2, 0x0
-
-    check-cast v2, Ljava/lang/Throwable;
+    check-cast v0, Ljava/io/Closeable;
 
     :try_start_0
-    move-object v3, v1
+    move-object p0, v0
 
-    check-cast v3, Ljava/io/FileInputStream;
+    check-cast p0, Ljava/io/FileInputStream;
 
-    .local v3, "input":Ljava/io/FileInputStream;
-    const/4 v4, 0x0
-
-    .line 144
-    .local v4, "$i$a$-use-FilesKt__FileReadWriteKt$forEachBlock$1":I
+    .line 169
     :goto_0
-    nop
+    invoke-virtual {p0, p1}, Ljava/io/FileInputStream;->read([B)I
 
-    .line 145
-    invoke-virtual {v3, v0}, Ljava/io/FileInputStream;->read([B)I
+    move-result v1
 
-    move-result v5
+    if-gtz v1, :cond_0
 
-    .line 146
-    .local v5, "size":I
-    if-gtz v5, :cond_0
-
-    .line 147
-    nop
-
-    .line 152
-    .end local v5    # "size":I
-    sget-object v3, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    .line 176
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 143
-    .end local v3    # "input":Ljava/io/FileInputStream;
-    .end local v4    # "$i$a$-use-FilesKt__FileReadWriteKt$forEachBlock$1":I
-    invoke-static {v1, v2}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    const/4 p0, 0x0
 
-    .line 153
+    .line 167
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
     return-void
 
-    .line 149
-    .restart local v3    # "input":Ljava/io/FileInputStream;
-    .restart local v4    # "$i$a$-use-FilesKt__FileReadWriteKt$forEachBlock$1":I
-    .restart local v5    # "size":I
+    .line 173
     :cond_0
     :try_start_1
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v6
+    move-result-object v1
 
-    invoke-interface {p2, v0, v6}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {p2, p1, v1}, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 150
-    nop
-
-    .line 151
     goto :goto_0
 
-    .line 143
-    .end local v3    # "input":Ljava/io/FileInputStream;
-    .end local v4    # "$i$a$-use-FilesKt__FileReadWriteKt$forEachBlock$1":I
-    .end local v5    # "size":I
     :catchall_0
-    move-exception v2
+    move-exception p0
 
-    .end local v0    # "arr":[B
-    .end local p0    # "$this$forEachBlock":Ljava/io/File;
-    .end local p1    # "blockSize":I
-    .end local p2    # "action":Lkotlin/jvm/functions/Function2;
+    .line 167
     :try_start_2
-    throw v2
+    throw p0
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .restart local v0    # "arr":[B
-    .restart local p0    # "$this$forEachBlock":Ljava/io/File;
-    .restart local p1    # "blockSize":I
-    .restart local p2    # "action":Lkotlin/jvm/functions/Function2;
     :catchall_1
-    move-exception v3
+    move-exception p1
 
-    invoke-static {v1, v2}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
-    goto :goto_2
-
-    :goto_1
-    throw v3
-
-    :goto_2
-    goto :goto_1
+    throw p1
 .end method
 
 .method public static final forEachBlock(Ljava/io/File;Lkotlin/jvm/functions/Function2;)V
     .locals 1
-    .param p0, "$this$forEachBlock"    # Ljava/io/File;
-    .param p1, "action"    # Lkotlin/jvm/functions/Function2;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -554,17 +479,17 @@
         }
     .end annotation
 
-    const-string v0, "$this$forEachBlock"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "action"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 129
     const/16 v0, 0x1000
 
+    .line 153
     invoke-static {p0, v0, p1}, Lkotlin/io/FilesKt;->forEachBlock(Ljava/io/File;ILkotlin/jvm/functions/Function2;)V
 
     return-void
@@ -572,9 +497,6 @@
 
 .method public static final forEachLine(Ljava/io/File;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;)V
     .locals 3
-    .param p0, "$this$forEachLine"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "action"    # Lkotlin/jvm/functions/Function1;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -588,19 +510,19 @@
         }
     .end annotation
 
-    const-string v0, "$this$forEachLine"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "charset"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "action"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 166
+    .line 190
     new-instance v0, Ljava/io/BufferedReader;
 
     new-instance v1, Ljava/io/InputStreamReader;
@@ -621,7 +543,6 @@
 
     invoke-static {v0, p2}, Lkotlin/io/TextStreamsKt;->forEachLine(Ljava/io/Reader;Lkotlin/jvm/functions/Function1;)V
 
-    .line 167
     return-void
 .end method
 
@@ -632,7 +553,7 @@
 
     if-eqz p3, :cond_0
 
-    .line 164
+    .line 188
     sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
@@ -642,87 +563,88 @@
 .end method
 
 .method private static final inputStream(Ljava/io/File;)Ljava/io/FileInputStream;
-    .locals 2
-    .param p0, "$this$inputStream"    # Ljava/io/File;
+    .locals 1
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
 
-    .line 174
-    .local v0, "$i$f$inputStream":I
-    new-instance v1, Ljava/io/FileInputStream;
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    .line 198
+    new-instance v0, Ljava/io/FileInputStream;
 
-    return-object v1
+    invoke-direct {v0, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    return-object v0
 .end method
 
 .method private static final outputStream(Ljava/io/File;)Ljava/io/FileOutputStream;
-    .locals 2
-    .param p0, "$this$outputStream"    # Ljava/io/File;
+    .locals 1
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
 
-    .line 182
-    .local v0, "$i$f$outputStream":I
-    new-instance v1, Ljava/io/FileOutputStream;
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {v1, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    .line 206
+    new-instance v0, Ljava/io/FileOutputStream;
 
-    return-object v1
+    invoke-direct {v0, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    return-object v0
 .end method
 
 .method private static final printWriter(Ljava/io/File;Ljava/nio/charset/Charset;)Ljava/io/PrintWriter;
-    .locals 4
-    .param p0, "$this$printWriter"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
+    .locals 3
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "charset"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 54
-    .local v0, "$i$f$printWriter":I
-    new-instance v1, Ljava/io/FileOutputStream;
+    new-instance v0, Ljava/io/PrintWriter;
 
-    invoke-direct {v1, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    new-instance v1, Ljava/io/OutputStreamWriter;
 
-    check-cast v1, Ljava/io/OutputStream;
+    new-instance v2, Ljava/io/FileOutputStream;
 
-    new-instance v2, Ljava/io/OutputStreamWriter;
+    invoke-direct {v2, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    invoke-direct {v2, v1, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+    check-cast v2, Ljava/io/OutputStream;
 
-    check-cast v2, Ljava/io/Writer;
+    invoke-direct {v1, v2, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
 
-    instance-of v1, v2, Ljava/io/BufferedWriter;
+    check-cast v1, Ljava/io/Writer;
 
-    if-eqz v1, :cond_0
+    instance-of p0, v1, Ljava/io/BufferedWriter;
 
-    check-cast v2, Ljava/io/BufferedWriter;
+    if-eqz p0, :cond_0
 
-    move-object v1, v2
+    check-cast v1, Ljava/io/BufferedWriter;
 
     goto :goto_0
 
     :cond_0
-    new-instance v1, Ljava/io/BufferedWriter;
+    new-instance p0, Ljava/io/BufferedWriter;
 
-    const/16 v3, 0x2000
+    const/16 p1, 0x2000
 
-    invoke-direct {v1, v2, v3}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
+    invoke-direct {p0, v1, p1}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
+
+    move-object v1, p0
 
     :goto_0
     check-cast v1, Ljava/io/Writer;
 
-    new-instance v2, Ljava/io/PrintWriter;
+    invoke-direct {v0, v1}, Ljava/io/PrintWriter;-><init>(Ljava/io/Writer;)V
 
-    invoke-direct {v2, v1}, Ljava/io/PrintWriter;-><init>(Ljava/io/Writer;)V
-
-    return-object v2
+    return-object v0
 .end method
 
 .method static synthetic printWriter$default(Ljava/io/File;Ljava/nio/charset/Charset;ILjava/lang/Object;)Ljava/io/PrintWriter;
-    .locals 2
-    .param p0, "$this$printWriter"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
+    .locals 1
 
     and-int/lit8 p2, p2, 0x1
 
@@ -732,11 +654,18 @@
     sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
-    const/4 p2, 0x0
+    const-string p2, "<this>"
 
-    .line 214
-    .local p2, "$i$f$printWriter":I
-    const/16 p3, 0x2000
+    invoke-static {p0, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string p2, "charset"
+
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 54
+    new-instance p2, Ljava/io/PrintWriter;
+
+    new-instance p3, Ljava/io/OutputStreamWriter;
 
     new-instance v0, Ljava/io/FileOutputStream;
 
@@ -744,250 +673,264 @@
 
     check-cast v0, Ljava/io/OutputStream;
 
-    new-instance v1, Ljava/io/OutputStreamWriter;
+    invoke-direct {p3, v0, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v1, v0, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+    check-cast p3, Ljava/io/Writer;
 
-    check-cast v1, Ljava/io/Writer;
+    instance-of p0, p3, Ljava/io/BufferedWriter;
 
-    instance-of v0, v1, Ljava/io/BufferedWriter;
+    if-eqz p0, :cond_1
 
-    if-eqz v0, :cond_1
-
-    check-cast v1, Ljava/io/BufferedWriter;
-
-    move-object v0, v1
+    check-cast p3, Ljava/io/BufferedWriter;
 
     goto :goto_0
 
     :cond_1
-    new-instance v0, Ljava/io/BufferedWriter;
+    new-instance p0, Ljava/io/BufferedWriter;
 
-    invoke-direct {v0, v1, p3}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
+    const/16 p1, 0x2000
+
+    invoke-direct {p0, p3, p1}, Ljava/io/BufferedWriter;-><init>(Ljava/io/Writer;I)V
+
+    move-object p3, p0
 
     :goto_0
-    check-cast v0, Ljava/io/Writer;
+    check-cast p3, Ljava/io/Writer;
 
-    new-instance p3, Ljava/io/PrintWriter;
+    invoke-direct {p2, p3}, Ljava/io/PrintWriter;-><init>(Ljava/io/Writer;)V
 
-    invoke-direct {p3, v0}, Ljava/io/PrintWriter;-><init>(Ljava/io/Writer;)V
-
-    return-object p3
+    return-object p2
 .end method
 
 .method public static final readBytes(Ljava/io/File;)[B
-    .locals 13
-    .param p0, "$this$readBytes"    # Ljava/io/File;
+    .locals 11
 
-    const-string v0, "$this$readBytes"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 63
     new-instance v0, Ljava/io/FileInputStream;
 
+    .line 63
     invoke-direct {v0, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     check-cast v0, Ljava/io/Closeable;
 
-    const/4 v1, 0x0
-
-    check-cast v1, Ljava/lang/Throwable;
-
     :try_start_0
-    move-object v2, v0
+    move-object v1, v0
 
-    check-cast v2, Ljava/io/FileInputStream;
-
-    .local v2, "input":Ljava/io/FileInputStream;
-    const/4 v3, 0x0
-
-    .line 64
-    .local v3, "$i$a$-use-FilesKt__FileReadWriteKt$readBytes$1":I
-    const/4 v4, 0x0
-
-    .line 65
-    .local v4, "offset":I
-    nop
-
-    .line 67
-    nop
+    check-cast v1, Ljava/io/FileInputStream;
 
     .line 65
     invoke-virtual {p0}, Ljava/io/File;->length()J
 
-    move-result-wide v5
-
-    move-wide v7, v5
-
-    .local v7, "length":J
-    const/4 v9, 0x0
-
-    .line 66
-    .local v9, "$i$a$-also-FilesKt__FileReadWriteKt$readBytes$1$remaining$1":I
-    const v10, 0x7fffffff
-
-    int-to-long v10, v10
-
-    cmp-long v12, v7, v10
-
-    if-gtz v12, :cond_3
-
-    .line 67
-    .end local v7    # "length":J
-    .end local v9    # "$i$a$-also-FilesKt__FileReadWriteKt$readBytes$1$remaining$1":I
-    nop
-
-    .line 65
-    nop
-
-    .line 67
-    long-to-int v6, v5
-
-    .line 65
-    move v5, v6
-
-    .line 68
-    .local v5, "remaining":I
-    new-array v6, v5, [B
-
-    .line 69
-    .local v6, "result":[B
-    :goto_0
-    if-lez v5, :cond_1
-
-    .line 70
-    invoke-virtual {v2, v6, v4, v5}, Ljava/io/FileInputStream;->read([BII)I
-
-    move-result v7
-
-    .line 71
-    .local v7, "read":I
-    if-gez v7, :cond_0
-
-    goto :goto_1
-
-    .line 72
-    :cond_0
-    sub-int/2addr v5, v7
-
-    .line 73
-    add-int/2addr v4, v7
-
-    .line 69
-    .end local v7    # "read":I
-    goto :goto_0
-
-    .line 75
-    :cond_1
-    :goto_1
-    if-nez v5, :cond_2
-
-    goto :goto_2
-
-    :cond_2
-    invoke-static {v6, v4}, Ljava/util/Arrays;->copyOf([BI)[B
-
-    move-result-object v7
-
-    const-string v8, "java.util.Arrays.copyOf(this, newSize)"
-
-    invoke-static {v7, v8}, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    move-result-wide v2
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    move-object v6, v7
+    const-wide/32 v4, 0x7fffffff
 
-    .line 63
-    .end local v2    # "input":Ljava/io/FileInputStream;
-    .end local v3    # "$i$a$-use-FilesKt__FileReadWriteKt$readBytes$1":I
-    .end local v4    # "offset":I
-    .end local v5    # "remaining":I
-    .end local v6    # "result":[B
-    :goto_2
-    invoke-static {v0, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
-
-    .line 76
-    return-object v6
+    cmp-long v4, v2, v4
 
     .line 66
-    .restart local v2    # "input":Ljava/io/FileInputStream;
-    .restart local v3    # "$i$a$-use-FilesKt__FileReadWriteKt$readBytes$1":I
-    .restart local v4    # "offset":I
-    .local v7, "length":J
-    .restart local v9    # "$i$a$-also-FilesKt__FileReadWriteKt$readBytes$1$remaining$1":I
-    :cond_3
+    const-string v5, "File "
+
+    if-gtz v4, :cond_4
+
+    long-to-int v2, v2
+
+    .line 68
     :try_start_1
-    new-instance v1, Ljava/lang/OutOfMemoryError;
+    new-array v3, v2, [B
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    const/4 v4, 0x0
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    move v6, v2
 
-    const-string v6, "File "
+    move v7, v4
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :goto_0
+    if-lez v6, :cond_0
 
-    invoke-virtual {v5, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    .line 70
+    invoke-virtual {v1, v3, v7, v6}, Ljava/io/FileInputStream;->read([BII)I
 
-    const-string v6, " is too big ("
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    const-string v6, " bytes) to fit in memory."
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-direct {v1, v5}, Ljava/lang/OutOfMemoryError;-><init>(Ljava/lang/String;)V
-
-    check-cast v1, Ljava/lang/Throwable;
-
-    .end local p0    # "$this$readBytes":Ljava/io/File;
-    throw v1
+    move-result v8
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
+    if-ltz v8, :cond_0
+
+    sub-int/2addr v6, v8
+
+    add-int/2addr v7, v8
+
+    goto :goto_0
+
+    .line 75
+    :cond_0
+    const-string v8, "copyOf(this, newSize)"
+
+    const/4 v9, 0x0
+
+    if-lez v6, :cond_1
+
+    :try_start_2
+    invoke-static {v3, v7}, Ljava/util/Arrays;->copyOf([BI)[B
+
+    move-result-object v3
+
+    invoke-static {v3, v8}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_1
+
+    .line 77
+    :cond_1
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->read()I
+
+    move-result v6
+
+    const/4 v7, -0x1
+
+    if-ne v6, v7, :cond_2
+
+    goto :goto_1
+
+    .line 84
+    :cond_2
+    new-instance v7, Lkotlin/io/ExposingBufferByteArrayOutputStream;
+
+    const/16 v10, 0x2001
+
+    invoke-direct {v7, v10}, Lkotlin/io/ExposingBufferByteArrayOutputStream;-><init>(I)V
+
+    .line 85
+    invoke-virtual {v7, v6}, Lkotlin/io/ExposingBufferByteArrayOutputStream;->write(I)V
+
+    .line 86
+    check-cast v1, Ljava/io/InputStream;
+
+    move-object v6, v7
+
+    check-cast v6, Ljava/io/OutputStream;
+
+    const/4 v10, 0x2
+
+    invoke-static {v1, v6, v4, v10, v9}, Lkotlin/io/ByteStreamsKt;->copyTo$default(Ljava/io/InputStream;Ljava/io/OutputStream;IILjava/lang/Object;)J
+
+    .line 88
+    invoke-virtual {v7}, Lkotlin/io/ExposingBufferByteArrayOutputStream;->size()I
+
+    move-result v1
+
+    add-int/2addr v1, v2
+
+    if-ltz v1, :cond_3
+
+    .line 91
+    invoke-virtual {v7}, Lkotlin/io/ExposingBufferByteArrayOutputStream;->getBuffer()[B
+
+    move-result-object p0
+
+    .line 92
+    invoke-static {v3, v1}, Ljava/util/Arrays;->copyOf([BI)[B
+
+    move-result-object v1
+
+    invoke-static {v1, v8}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 94
+    invoke-virtual {v7}, Lkotlin/io/ExposingBufferByteArrayOutputStream;->size()I
+
+    move-result v3
+
+    .line 91
+    invoke-static {p0, v1, v2, v4, v3}, Lkotlin/collections/ArraysKt;->copyInto([B[BIII)[B
+
+    move-result-object v3
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
     .line 63
-    .end local v2    # "input":Ljava/io/FileInputStream;
-    .end local v3    # "$i$a$-use-FilesKt__FileReadWriteKt$readBytes$1":I
-    .end local v4    # "offset":I
-    .end local v7    # "length":J
-    .end local v9    # "$i$a$-also-FilesKt__FileReadWriteKt$readBytes$1$remaining$1":I
-    .restart local p0    # "$this$readBytes":Ljava/io/File;
+    :goto_1
+    invoke-static {v0, v9}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    return-object v3
+
+    .line 89
+    :cond_3
+    :try_start_3
+    new-instance v1, Ljava/lang/OutOfMemoryError;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p0, " is too big to fit in memory."
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v1, p0}, Ljava/lang/OutOfMemoryError;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 66
+    :cond_4
+    new-instance v1, Ljava/lang/OutOfMemoryError;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p0, " is too big ("
+
+    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string p0, " bytes) to fit in memory."
+
+    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v1, p0}, Ljava/lang/OutOfMemoryError;-><init>(Ljava/lang/String;)V
+
+    throw v1
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
     :catchall_0
+    move-exception p0
+
+    .line 63
+    :try_start_4
+    throw p0
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    :catchall_1
     move-exception v1
 
-    .end local p0    # "$this$readBytes":Ljava/io/File;
-    :try_start_2
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
     throw v1
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    .restart local p0    # "$this$readBytes":Ljava/io/File;
-    :catchall_1
-    move-exception v2
-
-    invoke-static {v0, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
-
-    goto :goto_4
-
-    :goto_3
-    throw v2
-
-    :goto_4
-    goto :goto_3
 .end method
 
 .method public static final readLines(Ljava/io/File;Ljava/nio/charset/Charset;)Ljava/util/List;
     .locals 2
-    .param p0, "$this$readLines"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1000,21 +943,20 @@
         }
     .end annotation
 
-    const-string v0, "$this$readLines"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "charset"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 194
+    .line 218
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 195
-    .local v0, "result":Ljava/util/ArrayList;
+    .line 219
     new-instance v1, Lkotlin/io/FilesKt__FileReadWriteKt$readLines$1;
 
     invoke-direct {v1, v0}, Lkotlin/io/FilesKt__FileReadWriteKt$readLines$1;-><init>(Ljava/util/ArrayList;)V
@@ -1023,12 +965,10 @@
 
     invoke-static {p0, p1, v1}, Lkotlin/io/FilesKt;->forEachLine(Ljava/io/File;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;)V
 
-    .line 196
-    move-object v1, v0
+    .line 220
+    check-cast v0, Ljava/util/List;
 
-    check-cast v1, Ljava/util/List;
-
-    return-object v1
+    return-object v0
 .end method
 
 .method public static synthetic readLines$default(Ljava/io/File;Ljava/nio/charset/Charset;ILjava/lang/Object;)Ljava/util/List;
@@ -1038,7 +978,7 @@
 
     if-eqz p2, :cond_0
 
-    .line 193
+    .line 217
     sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
@@ -1051,27 +991,61 @@
 
 .method public static final readText(Ljava/io/File;Ljava/nio/charset/Charset;)Ljava/lang/String;
     .locals 2
-    .param p0, "$this$readText"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
 
-    const-string v0, "$this$readText"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "charset"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 101
-    invoke-static {p0}, Lkotlin/io/FilesKt;->readBytes(Ljava/io/File;)[B
+    .line 125
+    new-instance v0, Ljava/io/InputStreamReader;
 
-    move-result-object v0
+    new-instance v1, Ljava/io/FileInputStream;
 
-    new-instance v1, Ljava/lang/String;
+    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    invoke-direct {v1, v0, p1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+    check-cast v1, Ljava/io/InputStream;
 
-    return-object v1
+    invoke-direct {v0, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+
+    check-cast v0, Ljava/io/Closeable;
+
+    :try_start_0
+    move-object p0, v0
+
+    check-cast p0, Ljava/io/InputStreamReader;
+
+    check-cast p0, Ljava/io/Reader;
+
+    invoke-static {p0}, Lkotlin/io/TextStreamsKt;->readText(Ljava/io/Reader;)Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 p1, 0x0
+
+    invoke-static {v0, p1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    return-object p0
+
+    :catchall_0
+    move-exception p0
+
+    :try_start_1
+    throw p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    :catchall_1
+    move-exception p1
+
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    throw p1
 .end method
 
 .method public static synthetic readText$default(Ljava/io/File;Ljava/nio/charset/Charset;ILjava/lang/Object;)Ljava/lang/String;
@@ -1081,7 +1055,7 @@
 
     if-eqz p2, :cond_0
 
-    .line 101
+    .line 125
     sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
@@ -1093,31 +1067,32 @@
 .end method
 
 .method private static final reader(Ljava/io/File;Ljava/nio/charset/Charset;)Ljava/io/InputStreamReader;
-    .locals 3
-    .param p0, "$this$reader"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
+    .locals 2
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "charset"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 22
-    .local v0, "$i$f$reader":I
+    new-instance v0, Ljava/io/InputStreamReader;
+
     new-instance v1, Ljava/io/FileInputStream;
 
     invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     check-cast v1, Ljava/io/InputStream;
 
-    new-instance v2, Ljava/io/InputStreamReader;
+    invoke-direct {v0, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v2, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
-
-    return-object v2
+    return-object v0
 .end method
 
 .method static synthetic reader$default(Ljava/io/File;Ljava/nio/charset/Charset;ILjava/lang/Object;)Ljava/io/InputStreamReader;
-    .locals 1
-    .param p0, "$this$reader"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
+    .locals 0
 
     and-int/lit8 p2, p2, 0x1
 
@@ -1127,28 +1102,30 @@
     sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
-    const/4 p2, 0x0
+    const-string p2, "<this>"
 
-    .line 210
-    .local p2, "$i$f$reader":I
+    invoke-static {p0, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string p2, "charset"
+
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 22
+    new-instance p2, Ljava/io/InputStreamReader;
+
     new-instance p3, Ljava/io/FileInputStream;
 
     invoke-direct {p3, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
     check-cast p3, Ljava/io/InputStream;
 
-    new-instance v0, Ljava/io/InputStreamReader;
+    invoke-direct {p2, p3, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v0, p3, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
-
-    return-object v0
+    return-object p2
 .end method
 
 .method public static final useLines(Ljava/io/File;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
-    .locals 8
-    .param p0, "$this$useLines"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "block"    # Lkotlin/jvm/functions/Function1;
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<T:",
@@ -1164,184 +1141,20 @@
         }
     .end annotation
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
 
-    .local v0, "$i$f$useLines":I
-    const-string v1, "$this$useLines"
-
-    invoke-static {p0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v1, "charset"
-
-    invoke-static {p1, v1}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v1, "block"
-
-    invoke-static {p2, v1}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
-
-    .line 208
-    new-instance v1, Ljava/io/FileInputStream;
-
-    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
-
-    check-cast v1, Ljava/io/InputStream;
-
-    new-instance v2, Ljava/io/InputStreamReader;
-
-    invoke-direct {v2, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
-
-    check-cast v2, Ljava/io/Reader;
-
-    instance-of v1, v2, Ljava/io/BufferedReader;
-
-    if-eqz v1, :cond_0
-
-    check-cast v2, Ljava/io/BufferedReader;
-
-    move-object v1, v2
-
-    goto :goto_0
-
-    :cond_0
-    new-instance v1, Ljava/io/BufferedReader;
-
-    const/16 v3, 0x2000
-
-    invoke-direct {v1, v2, v3}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
-
-    :goto_0
-    check-cast v1, Ljava/io/Closeable;
-
-    const/4 v2, 0x0
-
-    check-cast v2, Ljava/lang/Throwable;
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x1
-
-    :try_start_0
-    move-object v5, v1
-
-    check-cast v5, Ljava/io/BufferedReader;
-
-    .local v5, "it":Ljava/io/BufferedReader;
-    const/4 v6, 0x0
-
-    .local v6, "$i$a$-use-FilesKt__FileReadWriteKt$useLines$1":I
-    invoke-static {v5}, Lkotlin/io/TextStreamsKt;->lineSequence(Ljava/io/BufferedReader;)Lkotlin/sequences/Sequence;
-
-    move-result-object v7
-
-    invoke-interface {p2, v7}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v7
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .end local v5    # "it":Ljava/io/BufferedReader;
-    .end local v6    # "$i$a$-use-FilesKt__FileReadWriteKt$useLines$1":I
-    invoke-static {v4}, Lkotlin/jvm/internal/InlineMarker;->finallyStart(I)V
-
-    invoke-static {v4, v4, v3}, Lkotlin/internal/PlatformImplementationsKt;->apiVersionIsAtLeast(III)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_1
-
-    invoke-static {v1, v2}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
-
-    goto :goto_1
-
-    :cond_1
-    invoke-interface {v1}, Ljava/io/Closeable;->close()V
-
-    :goto_1
-    invoke-static {v4}, Lkotlin/jvm/internal/InlineMarker;->finallyEnd(I)V
-
-    return-object v7
-
-    :catchall_0
-    move-exception v2
-
-    .end local v0    # "$i$f$useLines":I
-    .end local p0    # "$this$useLines":Ljava/io/File;
-    .end local p1    # "charset":Ljava/nio/charset/Charset;
-    .end local p2    # "block":Lkotlin/jvm/functions/Function1;
-    :try_start_1
-    throw v2
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    .restart local v0    # "$i$f$useLines":I
-    .restart local p0    # "$this$useLines":Ljava/io/File;
-    .restart local p1    # "charset":Ljava/nio/charset/Charset;
-    .restart local p2    # "block":Lkotlin/jvm/functions/Function1;
-    :catchall_1
-    move-exception v5
-
-    invoke-static {v4}, Lkotlin/jvm/internal/InlineMarker;->finallyStart(I)V
-
-    invoke-static {v4, v4, v3}, Lkotlin/internal/PlatformImplementationsKt;->apiVersionIsAtLeast(III)Z
-
-    move-result v3
-
-    if-nez v3, :cond_2
-
-    :try_start_2
-    invoke-interface {v1}, Ljava/io/Closeable;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
-
-    goto :goto_2
-
-    :catchall_2
-    move-exception v1
-
-    goto :goto_2
-
-    :cond_2
-    invoke-static {v1, v2}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
-
-    :goto_2
-    invoke-static {v4}, Lkotlin/jvm/internal/InlineMarker;->finallyEnd(I)V
-
-    throw v5
-.end method
-
-.method public static synthetic useLines$default(Ljava/io/File;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
-    .locals 6
-    .param p0, "$this$useLines"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
-    .param p2, "block"    # Lkotlin/jvm/functions/Function1;
-
-    const/4 p4, 0x1
-
-    and-int/2addr p3, p4
-
-    if-eqz p3, :cond_0
-
-    .line 207
-    sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
-
-    :cond_0
-    const/4 p3, 0x0
-
-    .local p3, "$i$f$useLines":I
-    const-string v0, "$this$useLines"
-
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "charset"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "block"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 215
-    const/16 v0, 0x2000
+    .line 231
+    new-instance v0, Ljava/io/InputStreamReader;
 
     new-instance v1, Ljava/io/FileInputStream;
 
@@ -1349,218 +1162,224 @@
 
     check-cast v1, Ljava/io/InputStream;
 
-    new-instance v2, Ljava/io/InputStreamReader;
+    invoke-direct {v0, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v2, v1, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+    check-cast v0, Ljava/io/Reader;
 
-    check-cast v2, Ljava/io/Reader;
+    instance-of p0, v0, Ljava/io/BufferedReader;
 
-    instance-of v1, v2, Ljava/io/BufferedReader;
+    if-eqz p0, :cond_0
 
-    if-eqz v1, :cond_1
+    check-cast v0, Ljava/io/BufferedReader;
 
-    check-cast v2, Ljava/io/BufferedReader;
+    goto :goto_0
 
-    move-object v1, v2
+    :cond_0
+    new-instance p0, Ljava/io/BufferedReader;
+
+    const/16 p1, 0x2000
+
+    invoke-direct {p0, v0, p1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
+
+    move-object v0, p0
+
+    :goto_0
+    check-cast v0, Ljava/io/Closeable;
+
+    :try_start_0
+    move-object p0, v0
+
+    check-cast p0, Ljava/io/BufferedReader;
+
+    invoke-static {p0}, Lkotlin/io/TextStreamsKt;->lineSequence(Ljava/io/BufferedReader;)Lkotlin/sequences/Sequence;
+
+    move-result-object p0
+
+    invoke-interface {p2, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 p1, 0x0
+
+    invoke-static {v0, p1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    return-object p0
+
+    :catchall_0
+    move-exception p0
+
+    :try_start_1
+    throw p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    :catchall_1
+    move-exception p1
+
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    throw p1
+.end method
+
+.method public static synthetic useLines$default(Ljava/io/File;Ljava/nio/charset/Charset;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    and-int/lit8 p3, p3, 0x1
+
+    if-eqz p3, :cond_0
+
+    .line 230
+    sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    .line 234
+    :cond_0
+    new-instance p3, Ljava/io/InputStreamReader;
+
+    new-instance p4, Ljava/io/FileInputStream;
+
+    invoke-direct {p4, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    check-cast p4, Ljava/io/InputStream;
+
+    invoke-direct {p3, p4, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+
+    check-cast p3, Ljava/io/Reader;
+
+    instance-of p0, p3, Ljava/io/BufferedReader;
+
+    if-eqz p0, :cond_1
+
+    check-cast p3, Ljava/io/BufferedReader;
 
     goto :goto_0
 
     :cond_1
-    new-instance v1, Ljava/io/BufferedReader;
+    new-instance p0, Ljava/io/BufferedReader;
 
-    invoke-direct {v1, v2, v0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
+    const/16 p1, 0x2000
+
+    invoke-direct {p0, p3, p1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
+
+    move-object p3, p0
 
     :goto_0
-    check-cast v1, Ljava/io/Closeable;
-
-    const/4 v0, 0x0
-
-    check-cast v0, Ljava/lang/Throwable;
-
-    const/4 v2, 0x0
+    check-cast p3, Ljava/io/Closeable;
 
     :try_start_0
-    move-object v3, v1
+    move-object p0, p3
 
-    check-cast v3, Ljava/io/BufferedReader;
+    check-cast p0, Ljava/io/BufferedReader;
 
-    .local v3, "it":Ljava/io/BufferedReader;
-    const/4 v4, 0x0
+    invoke-static {p0}, Lkotlin/io/TextStreamsKt;->lineSequence(Ljava/io/BufferedReader;)Lkotlin/sequences/Sequence;
 
-    .local v4, "$i$a$-use-FilesKt__FileReadWriteKt$useLines$1":I
-    invoke-static {v3}, Lkotlin/io/TextStreamsKt;->lineSequence(Ljava/io/BufferedReader;)Lkotlin/sequences/Sequence;
+    move-result-object p0
 
-    move-result-object v5
+    invoke-interface {p2, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-interface {p2, v5}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v5
+    move-result-object p0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .end local v3    # "it":Ljava/io/BufferedReader;
-    .end local v4    # "$i$a$-use-FilesKt__FileReadWriteKt$useLines$1":I
-    invoke-static {p4}, Lkotlin/jvm/internal/InlineMarker;->finallyStart(I)V
+    const/4 p1, 0x0
 
-    invoke-static {p4, p4, v2}, Lkotlin/internal/PlatformImplementationsKt;->apiVersionIsAtLeast(III)Z
+    invoke-static {p3, p1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    invoke-static {v1, v0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
-
-    goto :goto_1
-
-    :cond_2
-    invoke-interface {v1}, Ljava/io/Closeable;->close()V
-
-    :goto_1
-    invoke-static {p4}, Lkotlin/jvm/internal/InlineMarker;->finallyEnd(I)V
-
-    return-object v5
+    return-object p0
 
     :catchall_0
-    move-exception v0
+    move-exception p0
 
-    .end local p0    # "$this$useLines":Ljava/io/File;
-    .end local p1    # "charset":Ljava/nio/charset/Charset;
-    .end local p2    # "block":Lkotlin/jvm/functions/Function1;
-    .end local p3    # "$i$f$useLines":I
     :try_start_1
-    throw v0
+    throw p0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .restart local p0    # "$this$useLines":Ljava/io/File;
-    .restart local p1    # "charset":Ljava/nio/charset/Charset;
-    .restart local p2    # "block":Lkotlin/jvm/functions/Function1;
-    .restart local p3    # "$i$f$useLines":I
     :catchall_1
-    move-exception v3
+    move-exception p1
 
-    invoke-static {p4}, Lkotlin/jvm/internal/InlineMarker;->finallyStart(I)V
+    invoke-static {p3, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
-    invoke-static {p4, p4, v2}, Lkotlin/internal/PlatformImplementationsKt;->apiVersionIsAtLeast(III)Z
-
-    move-result v2
-
-    if-nez v2, :cond_3
-
-    :try_start_2
-    invoke-interface {v1}, Ljava/io/Closeable;->close()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_2
-
-    goto :goto_2
-
-    :catchall_2
-    move-exception v0
-
-    goto :goto_2
-
-    :cond_3
-    invoke-static {v1, v0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
-
-    :goto_2
-    invoke-static {p4}, Lkotlin/jvm/internal/InlineMarker;->finallyEnd(I)V
-
-    throw v3
+    throw p1
 .end method
 
 .method public static final writeBytes(Ljava/io/File;[B)V
-    .locals 4
-    .param p0, "$this$writeBytes"    # Ljava/io/File;
-    .param p1, "array"    # [B
+    .locals 1
 
-    const-string v0, "$this$writeBytes"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "array"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 84
+    .line 108
     new-instance v0, Ljava/io/FileOutputStream;
 
     invoke-direct {v0, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     check-cast v0, Ljava/io/Closeable;
 
-    const/4 v1, 0x0
-
-    check-cast v1, Ljava/lang/Throwable;
-
     :try_start_0
-    move-object v2, v0
+    move-object p0, v0
 
-    check-cast v2, Ljava/io/FileOutputStream;
+    check-cast p0, Ljava/io/FileOutputStream;
 
-    .local v2, "it":Ljava/io/FileOutputStream;
-    const/4 v3, 0x0
+    invoke-virtual {p0, p1}, Ljava/io/FileOutputStream;->write([B)V
 
-    .local v3, "$i$a$-use-FilesKt__FileReadWriteKt$writeBytes$1":I
-    invoke-virtual {v2, p1}, Ljava/io/FileOutputStream;->write([B)V
-
-    .end local v2    # "it":Ljava/io/FileOutputStream;
-    .end local v3    # "$i$a$-use-FilesKt__FileReadWriteKt$writeBytes$1":I
-    sget-object v2, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-static {v0, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    const/4 p0, 0x0
+
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
     return-void
 
     :catchall_0
-    move-exception v1
+    move-exception p0
 
-    .end local p0    # "$this$writeBytes":Ljava/io/File;
-    .end local p1    # "array":[B
     :try_start_1
-    throw v1
+    throw p0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .restart local p0    # "$this$writeBytes":Ljava/io/File;
-    .restart local p1    # "array":[B
     :catchall_1
-    move-exception v2
+    move-exception p1
 
-    invoke-static {v0, v1}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    invoke-static {v0, p0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
 
-    throw v2
+    throw p1
 .end method
 
 .method public static final writeText(Ljava/io/File;Ljava/lang/String;Ljava/nio/charset/Charset;)V
-    .locals 2
-    .param p0, "$this$writeText"    # Ljava/io/File;
-    .param p1, "text"    # Ljava/lang/String;
-    .param p2, "charset"    # Ljava/nio/charset/Charset;
+    .locals 1
 
-    const-string v0, "$this$writeText"
+    const-string v0, "<this>"
 
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "text"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     const-string v0, "charset"
 
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 110
+    .line 134
     invoke-virtual {p1, p2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
-    move-result-object v0
+    move-result-object p1
 
-    const-string v1, "(this as java.lang.String).getBytes(charset)"
+    const-string p2, "this as java.lang.String).getBytes(charset)"
 
-    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0, v0}, Lkotlin/io/FilesKt;->writeBytes(Ljava/io/File;[B)V
+    invoke-static {p0, p1}, Lkotlin/io/FilesKt;->writeBytes(Ljava/io/File;[B)V
 
     return-void
 .end method
@@ -1572,7 +1391,7 @@
 
     if-eqz p3, :cond_0
 
-    .line 110
+    .line 134
     sget-object p2, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
@@ -1582,31 +1401,32 @@
 .end method
 
 .method private static final writer(Ljava/io/File;Ljava/nio/charset/Charset;)Ljava/io/OutputStreamWriter;
-    .locals 3
-    .param p0, "$this$writer"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
+    .locals 2
 
-    const/4 v0, 0x0
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "charset"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 38
-    .local v0, "$i$f$writer":I
+    new-instance v0, Ljava/io/OutputStreamWriter;
+
     new-instance v1, Ljava/io/FileOutputStream;
 
     invoke-direct {v1, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     check-cast v1, Ljava/io/OutputStream;
 
-    new-instance v2, Ljava/io/OutputStreamWriter;
+    invoke-direct {v0, v1, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v2, v1, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
-
-    return-object v2
+    return-object v0
 .end method
 
 .method static synthetic writer$default(Ljava/io/File;Ljava/nio/charset/Charset;ILjava/lang/Object;)Ljava/io/OutputStreamWriter;
-    .locals 1
-    .param p0, "$this$writer"    # Ljava/io/File;
-    .param p1, "charset"    # Ljava/nio/charset/Charset;
+    .locals 0
 
     and-int/lit8 p2, p2, 0x1
 
@@ -1616,19 +1436,24 @@
     sget-object p1, Lkotlin/text/Charsets;->UTF_8:Ljava/nio/charset/Charset;
 
     :cond_0
-    const/4 p2, 0x0
+    const-string p2, "<this>"
 
-    .line 212
-    .local p2, "$i$f$writer":I
+    invoke-static {p0, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string p2, "charset"
+
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 38
+    new-instance p2, Ljava/io/OutputStreamWriter;
+
     new-instance p3, Ljava/io/FileOutputStream;
 
     invoke-direct {p3, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     check-cast p3, Ljava/io/OutputStream;
 
-    new-instance v0, Ljava/io/OutputStreamWriter;
+    invoke-direct {p2, p3, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
 
-    invoke-direct {v0, p3, p1}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
-
-    return-object v0
+    return-object p2
 .end method

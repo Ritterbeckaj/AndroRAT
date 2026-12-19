@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 2027
+    .line 2491
     invoke-direct {p0}, Landroidx/core/view/AccessibilityDelegateCompat;-><init>()V
 
     return-void
@@ -27,309 +27,314 @@
 
 # virtual methods
 .method public onInitializeAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-    .locals 3
-    .param p1, "host"    # Landroid/view/View;
-    .param p2, "event"    # Landroid/view/accessibility/AccessibilityEvent;
+    .locals 1
 
-    .line 2084
+    .line 2563
     invoke-super {p0, p1, p2}, Landroidx/core/view/AccessibilityDelegateCompat;->onInitializeAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
 
-    .line 2085
-    move-object v0, p1
+    .line 2564
+    check-cast p1, Landroidx/core/widget/NestedScrollView;
 
-    check-cast v0, Landroidx/core/widget/NestedScrollView;
+    .line 2565
+    const-class v0, Landroid/widget/ScrollView;
 
-    .line 2086
-    .local v0, "nsvHost":Landroidx/core/widget/NestedScrollView;
-    const-class v1, Landroid/widget/ScrollView;
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+    move-result-object v0
 
-    move-result-object v1
+    invoke-virtual {p2, v0}, Landroid/view/accessibility/AccessibilityEvent;->setClassName(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityEvent;->setClassName(Ljava/lang/CharSequence;)V
+    .line 2566
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
 
-    .line 2087
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
+    move-result v0
+
+    if-lez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 2567
+    :goto_0
+    invoke-virtual {p2, v0}, Landroid/view/accessibility/AccessibilityEvent;->setScrollable(Z)V
+
+    .line 2568
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollX()I
+
+    move-result v0
+
+    invoke-virtual {p2, v0}, Landroid/view/accessibility/AccessibilityEvent;->setScrollX(I)V
+
+    .line 2569
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
+
+    move-result v0
+
+    invoke-virtual {p2, v0}, Landroid/view/accessibility/AccessibilityEvent;->setScrollY(I)V
+
+    .line 2570
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollX()I
+
+    move-result v0
+
+    invoke-static {p2, v0}, Landroidx/core/view/accessibility/AccessibilityRecordCompat;->setMaxScrollX(Landroid/view/accessibility/AccessibilityRecord;I)V
+
+    .line 2571
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
+
+    move-result p1
+
+    invoke-static {p2, p1}, Landroidx/core/view/accessibility/AccessibilityRecordCompat;->setMaxScrollY(Landroid/view/accessibility/AccessibilityRecord;I)V
+
+    return-void
+.end method
+
+.method public onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
+    .locals 2
+
+    .line 2538
+    invoke-super {p0, p1, p2}, Landroidx/core/view/AccessibilityDelegateCompat;->onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
+
+    .line 2539
+    check-cast p1, Landroidx/core/widget/NestedScrollView;
+
+    .line 2540
+    const-class v0, Landroid/widget/ScrollView;
+
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setClassName(Ljava/lang/CharSequence;)V
+
+    .line 2541
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->isEnabled()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    .line 2542
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
+
+    move-result v0
+
+    if-lez v0, :cond_1
+
+    const/4 v1, 0x1
+
+    .line 2544
+    invoke-virtual {p2, v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setScrollable(Z)V
+
+    .line 2545
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
 
     move-result v1
 
     if-lez v1, :cond_0
 
-    const/4 v1, 0x1
+    .line 2546
+    sget-object v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_BACKWARD:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
 
-    goto :goto_0
+    invoke-virtual {p2, v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
 
+    .line 2548
+    sget-object v1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_UP:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
+
+    invoke-virtual {p2, v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
+
+    .line 2551
     :cond_0
-    const/4 v1, 0x0
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
 
-    .line 2088
-    .local v1, "scrollable":Z
-    :goto_0
-    invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityEvent;->setScrollable(Z)V
+    move-result p1
 
-    .line 2089
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollX()I
+    if-ge p1, v0, :cond_1
 
-    move-result v2
+    .line 2552
+    sget-object p1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_FORWARD:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
 
-    invoke-virtual {p2, v2}, Landroid/view/accessibility/AccessibilityEvent;->setScrollX(I)V
+    invoke-virtual {p2, p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
 
-    .line 2090
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
+    .line 2554
+    sget-object p1, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;->ACTION_SCROLL_DOWN:Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;
 
-    move-result v2
+    invoke-virtual {p2, p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat$AccessibilityActionCompat;)V
 
-    invoke-virtual {p2, v2}, Landroid/view/accessibility/AccessibilityEvent;->setScrollY(I)V
-
-    .line 2091
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollX()I
-
-    move-result v2
-
-    invoke-static {p2, v2}, Landroidx/core/view/accessibility/AccessibilityRecordCompat;->setMaxScrollX(Landroid/view/accessibility/AccessibilityRecord;I)V
-
-    .line 2092
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result v2
-
-    invoke-static {p2, v2}, Landroidx/core/view/accessibility/AccessibilityRecordCompat;->setMaxScrollY(Landroid/view/accessibility/AccessibilityRecord;I)V
-
-    .line 2093
-    return-void
-.end method
-
-.method public onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
-    .locals 3
-    .param p1, "host"    # Landroid/view/View;
-    .param p2, "info"    # Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;
-
-    .line 2065
-    invoke-super {p0, p1, p2}, Landroidx/core/view/AccessibilityDelegateCompat;->onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
-
-    .line 2066
-    move-object v0, p1
-
-    check-cast v0, Landroidx/core/widget/NestedScrollView;
-
-    .line 2067
-    .local v0, "nsvHost":Landroidx/core/widget/NestedScrollView;
-    const-class v1, Landroid/widget/ScrollView;
-
-    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {p2, v1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setClassName(Ljava/lang/CharSequence;)V
-
-    .line 2068
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->isEnabled()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    .line 2069
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result v1
-
-    .line 2070
-    .local v1, "scrollRange":I
-    if-lez v1, :cond_1
-
-    .line 2071
-    const/4 v2, 0x1
-
-    invoke-virtual {p2, v2}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setScrollable(Z)V
-
-    .line 2072
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
-
-    move-result v2
-
-    if-lez v2, :cond_0
-
-    .line 2073
-    const/16 v2, 0x2000
-
-    invoke-virtual {p2, v2}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(I)V
-
-    .line 2075
-    :cond_0
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
-
-    move-result v2
-
-    if-ge v2, v1, :cond_1
-
-    .line 2076
-    const/16 v2, 0x1000
-
-    invoke-virtual {p2, v2}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(I)V
-
-    .line 2080
-    .end local v1    # "scrollRange":I
     :cond_1
     return-void
 .end method
 
 .method public performAccessibilityAction(Landroid/view/View;ILandroid/os/Bundle;)Z
-    .locals 6
-    .param p1, "host"    # Landroid/view/View;
-    .param p2, "action"    # I
-    .param p3, "arguments"    # Landroid/os/Bundle;
+    .locals 4
 
-    .line 2030
+    .line 2494
     invoke-super {p0, p1, p2, p3}, Landroidx/core/view/AccessibilityDelegateCompat;->performAccessibilityAction(Landroid/view/View;ILandroid/os/Bundle;)Z
 
-    move-result v0
+    move-result p3
 
-    const/4 v1, 0x1
+    const/4 v0, 0x1
 
-    if-eqz v0, :cond_0
+    if-eqz p3, :cond_0
 
-    .line 2031
+    return v0
+
+    .line 2497
+    :cond_0
+    check-cast p1, Landroidx/core/widget/NestedScrollView;
+
+    .line 2498
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->isEnabled()Z
+
+    move-result p3
+
+    const/4 v1, 0x0
+
+    if-nez p3, :cond_1
+
     return v1
 
-    .line 2033
-    :cond_0
-    move-object v0, p1
-
-    check-cast v0, Landroidx/core/widget/NestedScrollView;
-
-    .line 2034
-    .local v0, "nsvHost":Landroidx/core/widget/NestedScrollView;
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->isEnabled()Z
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    if-nez v2, :cond_1
-
-    .line 2035
-    return v3
-
-    .line 2037
+    .line 2501
     :cond_1
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getHeight()I
+
+    move-result p3
+
+    .line 2502
+    new-instance v2, Landroid/graphics/Rect;
+
+    invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
+
+    .line 2505
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getMatrix()Landroid/graphics/Matrix;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/graphics/Matrix;->isIdentity()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    invoke-virtual {p1, v2}, Landroidx/core/widget/NestedScrollView;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    .line 2506
+    invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
+
+    move-result p3
+
+    :cond_2
     const/16 v2, 0x1000
 
-    if-eq p2, v2, :cond_4
+    if-eq p2, v2, :cond_5
 
     const/16 v2, 0x2000
 
-    if-eq p2, v2, :cond_2
+    if-eq p2, v2, :cond_3
 
-    .line 2060
-    return v3
+    const v2, 0x1020038
 
-    .line 2050
-    :cond_2
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getHeight()I
+    if-eq p2, v2, :cond_3
 
-    move-result v2
+    const v2, 0x102003a
 
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getPaddingBottom()I
+    if-eq p2, v2, :cond_5
 
-    move-result v4
-
-    sub-int/2addr v2, v4
-
-    .line 2051
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getPaddingTop()I
-
-    move-result v4
-
-    sub-int/2addr v2, v4
-
-    .line 2052
-    .local v2, "viewportHeight":I
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
-
-    move-result v4
-
-    sub-int/2addr v4, v2
-
-    invoke-static {v4, v3}, Ljava/lang/Math;->max(II)I
-
-    move-result v4
-
-    .line 2053
-    .local v4, "targetScrollY":I
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
-
-    move-result v5
-
-    if-eq v4, v5, :cond_3
-
-    .line 2054
-    invoke-virtual {v0, v3, v4}, Landroidx/core/widget/NestedScrollView;->smoothScrollTo(II)V
-
-    .line 2055
     return v1
 
-    .line 2058
-    .end local v2    # "viewportHeight":I
-    .end local v4    # "targetScrollY":I
+    .line 2523
     :cond_3
-    return v3
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getPaddingBottom()I
 
-    .line 2039
+    move-result p2
+
+    sub-int/2addr p3, p2
+
+    .line 2524
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getPaddingTop()I
+
+    move-result p2
+
+    sub-int/2addr p3, p2
+
+    .line 2525
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
+
+    move-result p2
+
+    sub-int/2addr p2, p3
+
+    invoke-static {p2, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result p2
+
+    .line 2526
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
+
+    move-result p3
+
+    if-eq p2, p3, :cond_4
+
+    .line 2527
+    invoke-virtual {p1, v1, p2, v0}, Landroidx/core/widget/NestedScrollView;->smoothScrollTo(IIZ)V
+
+    return v0
+
     :cond_4
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getHeight()I
-
-    move-result v2
-
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getPaddingBottom()I
-
-    move-result v4
-
-    sub-int/2addr v2, v4
-
-    .line 2040
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getPaddingTop()I
-
-    move-result v4
-
-    sub-int/2addr v2, v4
-
-    .line 2041
-    .restart local v2    # "viewportHeight":I
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
-
-    move-result v4
-
-    add-int/2addr v4, v2
-
-    .line 2042
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result v5
-
-    .line 2041
-    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
-
-    move-result v4
-
-    .line 2043
-    .restart local v4    # "targetScrollY":I
-    invoke-virtual {v0}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
-
-    move-result v5
-
-    if-eq v4, v5, :cond_5
-
-    .line 2044
-    invoke-virtual {v0, v3, v4}, Landroidx/core/widget/NestedScrollView;->smoothScrollTo(II)V
-
-    .line 2045
     return v1
 
-    .line 2048
-    .end local v2    # "viewportHeight":I
-    .end local v4    # "targetScrollY":I
+    .line 2511
     :cond_5
-    return v3
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getPaddingBottom()I
+
+    move-result p2
+
+    sub-int/2addr p3, p2
+
+    .line 2512
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getPaddingTop()I
+
+    move-result p2
+
+    sub-int/2addr p3, p2
+
+    .line 2513
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
+
+    move-result p2
+
+    add-int/2addr p2, p3
+
+    .line 2514
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
+
+    move-result p3
+
+    .line 2513
+    invoke-static {p2, p3}, Ljava/lang/Math;->min(II)I
+
+    move-result p2
+
+    .line 2515
+    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollY()I
+
+    move-result p3
+
+    if-eq p2, p3, :cond_6
+
+    .line 2516
+    invoke-virtual {p1, v1, p2, v0}, Landroidx/core/widget/NestedScrollView;->smoothScrollTo(IIZ)V
+
+    return v0
+
+    :cond_6
+    return v1
 .end method

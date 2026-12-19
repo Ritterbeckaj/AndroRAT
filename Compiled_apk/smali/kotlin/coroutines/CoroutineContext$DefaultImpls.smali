@@ -14,38 +14,30 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     k = 0x3
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
 # direct methods
 .method public static plus(Lkotlin/coroutines/CoroutineContext;Lkotlin/coroutines/CoroutineContext;)Lkotlin/coroutines/CoroutineContext;
     .locals 1
-    .param p0, "$this"    # Lkotlin/coroutines/CoroutineContext;
-    .param p1, "context"    # Lkotlin/coroutines/CoroutineContext;
 
     const-string v0, "context"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 31
     sget-object v0, Lkotlin/coroutines/EmptyCoroutineContext;->INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
 
     if-ne p1, v0, :cond_0
 
-    move-object v0, p0
-
-    goto :goto_0
+    return-object p0
 
     .line 32
     :cond_0
@@ -55,14 +47,9 @@
 
     invoke-interface {p1, p0, v0}, Lkotlin/coroutines/CoroutineContext;->fold(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p0
 
-    check-cast v0, Lkotlin/coroutines/CoroutineContext;
+    check-cast p0, Lkotlin/coroutines/CoroutineContext;
 
-    .line 31
-    :goto_0
-    nop
-
-    .line 43
-    return-object v0
+    return-object p0
 .end method

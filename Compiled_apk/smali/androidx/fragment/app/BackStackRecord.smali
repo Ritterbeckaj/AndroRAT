@@ -4,856 +4,398 @@
 
 # interfaces
 .implements Landroidx/fragment/app/FragmentManager$BackStackEntry;
-.implements Landroidx/fragment/app/FragmentManagerImpl$OpGenerator;
-
-
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Landroidx/fragment/app/BackStackRecord$Op;
-    }
-.end annotation
+.implements Landroidx/fragment/app/FragmentManager$OpGenerator;
 
 
 # static fields
-.field static final OP_ADD:I = 0x1
-
-.field static final OP_ATTACH:I = 0x7
-
-.field static final OP_DETACH:I = 0x6
-
-.field static final OP_HIDE:I = 0x4
-
-.field static final OP_NULL:I = 0x0
-
-.field static final OP_REMOVE:I = 0x3
-
-.field static final OP_REPLACE:I = 0x2
-
-.field static final OP_SET_PRIMARY_NAV:I = 0x8
-
-.field static final OP_SHOW:I = 0x5
-
-.field static final OP_UNSET_PRIMARY_NAV:I = 0x9
-
-.field static final TAG:Ljava/lang/String; = "FragmentManager"
+.field private static final TAG:Ljava/lang/String; = "FragmentManager"
 
 
 # instance fields
-.field mAddToBackStack:Z
-
-.field mAllowAddToBackStack:Z
-
-.field mBreadCrumbShortTitleRes:I
-
-.field mBreadCrumbShortTitleText:Ljava/lang/CharSequence;
-
-.field mBreadCrumbTitleRes:I
-
-.field mBreadCrumbTitleText:Ljava/lang/CharSequence;
-
-.field mCommitRunnables:Ljava/util/ArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/ArrayList<",
-            "Ljava/lang/Runnable;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field mBeingSaved:Z
 
 .field mCommitted:Z
 
-.field mEnterAnim:I
-
-.field mExitAnim:I
-
 .field mIndex:I
 
-.field final mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-.field mName:Ljava/lang/String;
-
-.field mOps:Ljava/util/ArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/ArrayList<",
-            "Landroidx/fragment/app/BackStackRecord$Op;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field mPopEnterAnim:I
-
-.field mPopExitAnim:I
-
-.field mReorderingAllowed:Z
-
-.field mSharedElementSourceNames:Ljava/util/ArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/ArrayList<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field mSharedElementTargetNames:Ljava/util/ArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/ArrayList<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field mTransition:I
-
-.field mTransitionStyle:I
+.field final mManager:Landroidx/fragment/app/FragmentManager;
 
 
 # direct methods
-.method public constructor <init>(Landroidx/fragment/app/FragmentManagerImpl;)V
-    .locals 1
-    .param p1, "manager"    # Landroidx/fragment/app/FragmentManagerImpl;
+.method constructor <init>(Landroidx/fragment/app/BackStackRecord;)V
+    .locals 2
 
-    .line 332
-    invoke-direct {p0}, Landroidx/fragment/app/FragmentTransaction;-><init>()V
+    .line 146
+    iget-object v0, p1, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 209
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    .line 217
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAllowAddToBackStack:Z
-
-    .line 220
-    const/4 v0, -0x1
-
-    iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
-
-    .line 229
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mReorderingAllowed:Z
-
-    .line 333
-    iput-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    .line 334
-    return-void
-.end method
-
-.method private doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
-    .locals 7
-    .param p1, "containerViewId"    # I
-    .param p2, "fragment"    # Landroidx/fragment/app/Fragment;
-    .param p3, "tag"    # Ljava/lang/String;
-    .param p4, "opcmd"    # I
-
-    .line 396
-    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->getFragmentFactory()Landroidx/fragment/app/FragmentFactory;
 
     move-result-object v0
 
-    .line 397
-    .local v0, "fragmentClass":Ljava/lang/Class;
-    invoke-virtual {v0}, Ljava/lang/Class;->getModifiers()I
+    iget-object v1, p1, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    move-result v1
+    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->getHost()Landroidx/fragment/app/FragmentHostCallback;
 
-    .line 398
-    .local v1, "modifiers":I
-    invoke-virtual {v0}, Ljava/lang/Class;->isAnonymousClass()Z
-
-    move-result v2
-
-    if-nez v2, :cond_8
-
-    invoke-static {v1}, Ljava/lang/reflect/Modifier;->isPublic(I)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_8
-
-    .line 399
-    invoke-virtual {v0}, Ljava/lang/Class;->isMemberClass()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_0
-
-    invoke-static {v1}, Ljava/lang/reflect/Modifier;->isStatic(I)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_8
-
-    .line 405
-    :cond_0
-    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    iput-object v2, p2, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    .line 407
-    const-string v2, " now "
-
-    const-string v3, ": was "
-
-    if-eqz p3, :cond_3
-
-    .line 408
-    iget-object v4, p2, Landroidx/fragment/app/Fragment;->mTag:Ljava/lang/String;
-
-    if-eqz v4, :cond_2
-
-    iget-object v4, p2, Landroidx/fragment/app/Fragment;->mTag:Ljava/lang/String;
-
-    invoke-virtual {p3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_1
-
-    goto :goto_0
-
-    .line 409
-    :cond_1
-    new-instance v4, Ljava/lang/IllegalStateException;
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "Can\'t change tag of fragment "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v3, p2, Landroidx/fragment/app/Fragment;->mTag:Ljava/lang/String;
-
-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {v4, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v4
-
-    .line 413
-    :cond_2
-    :goto_0
-    iput-object p3, p2, Landroidx/fragment/app/Fragment;->mTag:Ljava/lang/String;
-
-    .line 416
-    :cond_3
-    if-eqz p1, :cond_7
-
-    .line 417
-    const/4 v4, -0x1
-
-    if-eq p1, v4, :cond_6
-
-    .line 421
-    iget v4, p2, Landroidx/fragment/app/Fragment;->mFragmentId:I
-
-    if-eqz v4, :cond_5
-
-    iget v4, p2, Landroidx/fragment/app/Fragment;->mFragmentId:I
-
-    if-ne v4, p1, :cond_4
-
-    goto :goto_1
-
-    .line 422
-    :cond_4
-    new-instance v4, Ljava/lang/IllegalStateException;
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v6, "Can\'t change container ID of fragment "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget v3, p2, Landroidx/fragment/app/Fragment;->mFragmentId:I
-
-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {v4, v2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v4
-
-    .line 426
-    :cond_5
-    :goto_1
-    iput p1, p2, Landroidx/fragment/app/Fragment;->mFragmentId:I
-
-    iput p1, p2, Landroidx/fragment/app/Fragment;->mContainerId:I
-
-    goto :goto_2
-
-    .line 418
-    :cond_6
-    new-instance v2, Ljava/lang/IllegalArgumentException;
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "Can\'t add fragment "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const-string v4, " with tag "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v4, " to container view with no id"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-
-    .line 429
-    :cond_7
-    :goto_2
-    new-instance v2, Landroidx/fragment/app/BackStackRecord$Op;
-
-    invoke-direct {v2, p4, p2}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
-
-    invoke-virtual {p0, v2}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
-
-    .line 430
-    return-void
-
-    .line 400
-    :cond_8
-    new-instance v2, Ljava/lang/IllegalStateException;
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "Fragment "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getCanonicalName()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v4, " must be a public static class to be  properly recreated from"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v4, " instance state."
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v2
-.end method
-
-.method private static isFragmentPostponed(Landroidx/fragment/app/BackStackRecord$Op;)Z
-    .locals 2
-    .param p0, "op"    # Landroidx/fragment/app/BackStackRecord$Op;
-
-    .line 1009
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    .line 1010
-    .local v0, "fragment":Landroidx/fragment/app/Fragment;
-    if-eqz v0, :cond_0
-
-    iget-boolean v1, v0, Landroidx/fragment/app/Fragment;->mAdded:Z
+    move-result-object v1
 
     if-eqz v1, :cond_0
 
-    iget-object v1, v0, Landroidx/fragment/app/Fragment;->mView:Landroid/view/View;
+    .line 147
+    iget-object v1, p1, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    if-eqz v1, :cond_0
+    invoke-virtual {v1}, Landroidx/fragment/app/FragmentManager;->getHost()Landroidx/fragment/app/FragmentHostCallback;
 
-    iget-boolean v1, v0, Landroidx/fragment/app/Fragment;->mDetached:Z
+    move-result-object v1
 
-    if-nez v1, :cond_0
+    invoke-virtual {v1}, Landroidx/fragment/app/FragmentHostCallback;->getContext()Landroid/content/Context;
 
-    iget-boolean v1, v0, Landroidx/fragment/app/Fragment;->mHidden:Z
+    move-result-object v1
 
-    if-nez v1, :cond_0
+    invoke-virtual {v1}, Landroid/content/Context;->getClassLoader()Ljava/lang/ClassLoader;
 
-    .line 1011
-    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->isPostponed()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    const/4 v1, 0x1
+    move-result-object v1
 
     goto :goto_0
 
     :cond_0
     const/4 v1, 0x0
 
+    .line 146
     :goto_0
-    return v1
+    invoke-direct {p0, v0, v1, p1}, Landroidx/fragment/app/FragmentTransaction;-><init>(Landroidx/fragment/app/FragmentFactory;Ljava/lang/ClassLoader;Landroidx/fragment/app/FragmentTransaction;)V
+
+    const/4 v0, -0x1
+
+    .line 38
+    iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
+
+    const/4 v0, 0x0
+
+    .line 39
+    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mBeingSaved:Z
+
+    .line 149
+    iget-object v0, p1, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    .line 150
+    iget-boolean v0, p1, Landroidx/fragment/app/BackStackRecord;->mCommitted:Z
+
+    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitted:Z
+
+    .line 151
+    iget v0, p1, Landroidx/fragment/app/BackStackRecord;->mIndex:I
+
+    iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
+
+    .line 152
+    iget-boolean p1, p1, Landroidx/fragment/app/BackStackRecord;->mBeingSaved:Z
+
+    iput-boolean p1, p0, Landroidx/fragment/app/BackStackRecord;->mBeingSaved:Z
+
+    return-void
+.end method
+
+.method constructor <init>(Landroidx/fragment/app/FragmentManager;)V
+    .locals 2
+
+    .line 139
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->getFragmentFactory()Landroidx/fragment/app/FragmentFactory;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->getHost()Landroidx/fragment/app/FragmentHostCallback;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    .line 140
+    invoke-virtual {p1}, Landroidx/fragment/app/FragmentManager;->getHost()Landroidx/fragment/app/FragmentHostCallback;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroidx/fragment/app/FragmentHostCallback;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/Context;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    .line 139
+    :goto_0
+    invoke-direct {p0, v0, v1}, Landroidx/fragment/app/FragmentTransaction;-><init>(Landroidx/fragment/app/FragmentFactory;Ljava/lang/ClassLoader;)V
+
+    const/4 v0, -0x1
+
+    .line 38
+    iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
+
+    const/4 v0, 0x0
+
+    .line 39
+    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mBeingSaved:Z
+
+    .line 142
+    iput-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    return-void
 .end method
 
 
 # virtual methods
-.method public add(ILandroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "containerViewId"    # I
-    .param p2, "fragment"    # Landroidx/fragment/app/Fragment;
-
-    .line 385
-    const/4 v0, 0x0
-
-    const/4 v1, 0x1
-
-    invoke-direct {p0, p1, p2, v0, v1}, Landroidx/fragment/app/BackStackRecord;->doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
-
-    .line 386
-    return-object p0
-.end method
-
-.method public add(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "containerViewId"    # I
-    .param p2, "fragment"    # Landroidx/fragment/app/Fragment;
-    .param p3, "tag"    # Ljava/lang/String;
-
-    .line 391
-    const/4 v0, 0x1
-
-    invoke-direct {p0, p1, p2, p3, v0}, Landroidx/fragment/app/BackStackRecord;->doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
-
-    .line 392
-    return-object p0
-.end method
-
-.method public add(Landroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
-    .param p2, "tag"    # Ljava/lang/String;
-
-    .line 379
-    const/4 v0, 0x0
-
-    const/4 v1, 0x1
-
-    invoke-direct {p0, v0, p1, p2, v1}, Landroidx/fragment/app/BackStackRecord;->doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
-
-    .line 380
-    return-object p0
-.end method
-
-.method addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
-    .locals 1
-    .param p1, "op"    # Landroidx/fragment/app/BackStackRecord$Op;
-
-    .line 370
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 371
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mEnterAnim:I
-
-    iput v0, p1, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
-
-    .line 372
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mExitAnim:I
-
-    iput v0, p1, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
-
-    .line 373
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mPopEnterAnim:I
-
-    iput v0, p1, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
-
-    .line 374
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mPopExitAnim:I
-
-    iput v0, p1, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
-
-    .line 375
-    return-void
-.end method
-
-.method public addSharedElement(Landroid/view/View;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 4
-    .param p1, "sharedElement"    # Landroid/view/View;
-    .param p2, "name"    # Ljava/lang/String;
-
-    .line 513
-    invoke-static {}, Landroidx/fragment/app/FragmentTransition;->supportsTransition()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_4
-
-    .line 514
-    invoke-static {p1}, Landroidx/core/view/ViewCompat;->getTransitionName(Landroid/view/View;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 515
-    .local v0, "transitionName":Ljava/lang/String;
-    if-eqz v0, :cond_3
-
-    .line 519
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementSourceNames:Ljava/util/ArrayList;
-
-    if-nez v1, :cond_0
-
-    .line 520
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementSourceNames:Ljava/util/ArrayList;
-
-    .line 521
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementTargetNames:Ljava/util/ArrayList;
-
-    goto :goto_0
-
-    .line 522
-    :cond_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementTargetNames:Ljava/util/ArrayList;
-
-    invoke-virtual {v1, p2}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_2
-
-    .line 525
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementSourceNames:Ljava/util/ArrayList;
-
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    .line 530
-    :goto_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementSourceNames:Ljava/util/ArrayList;
-
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 531
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementTargetNames:Ljava/util/ArrayList;
-
-    invoke-virtual {v1, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_1
-
-    .line 526
-    :cond_1
-    new-instance v1, Ljava/lang/IllegalArgumentException;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "A shared element with the source name \'"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v3, " has already been added to the transaction."
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v1
-
-    .line 523
-    :cond_2
-    new-instance v1, Ljava/lang/IllegalArgumentException;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "A shared element with the target name \'"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v3, "\' has already been added to the transaction."
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v1
-
-    .line 516
-    :cond_3
-    new-instance v1, Ljava/lang/IllegalArgumentException;
-
-    const-string v2, "Unique transitionNames are required for all sharedElements"
-
-    invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v1
-
-    .line 533
-    .end local v0    # "transitionName":Ljava/lang/String;
-    :cond_4
-    :goto_1
-    return-object p0
-.end method
-
-.method public addToBackStack(Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "name"    # Ljava/lang/String;
-
-    .line 544
-    iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAllowAddToBackStack:Z
-
-    if-eqz v0, :cond_0
-
-    .line 548
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAddToBackStack:Z
-
-    .line 549
-    iput-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mName:Ljava/lang/String;
-
-    .line 550
-    return-object p0
-
-    .line 545
-    :cond_0
-    new-instance v0, Ljava/lang/IllegalStateException;
-
-    const-string v1, "This FragmentTransaction is not allowed to be added to the back stack."
-
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-.end method
-
-.method public attach(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
-
-    .line 478
-    new-instance v0, Landroidx/fragment/app/BackStackRecord$Op;
-
-    const/4 v1, 0x7
-
-    invoke-direct {v0, v1, p1}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
-
-    invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
-
-    .line 480
-    return-object p0
-.end method
-
 .method bumpBackStackNesting(I)V
-    .locals 6
-    .param p1, "amt"    # I
+    .locals 7
 
-    .line 597
+    .line 276
     iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAddToBackStack:Z
 
     if-nez v0, :cond_0
 
-    .line 598
-    return-void
+    goto :goto_1
 
-    .line 600
     :cond_0
-    sget-boolean v0, Landroidx/fragment/app/FragmentManagerImpl;->DEBUG:Z
+    const/4 v0, 0x2
 
-    const-string v1, "FragmentManager"
+    .line 279
+    invoke-static {v0}, Landroidx/fragment/app/FragmentManager;->isLoggingEnabled(I)Z
 
-    if-eqz v0, :cond_1
+    move-result v1
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    const-string v2, "FragmentManager"
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    if-eqz v1, :cond_1
 
-    const-string v2, "Bump nesting in "
+    .line 280
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, "Bump nesting in "
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string v2, " by "
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v3, " by "
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v1, v0}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+    move-result-object v1
 
-    .line 602
+    invoke-static {v2, v1}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 282
     :cond_1
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v1, :cond_3
+
+    .line 284
+    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Landroidx/fragment/app/FragmentTransaction$Op;
+
+    .line 285
+    iget-object v5, v4, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    if-eqz v5, :cond_2
+
+    .line 286
+    iget-object v5, v4, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    iget v6, v5, Landroidx/fragment/app/Fragment;->mBackStackNesting:I
+
+    add-int/2addr v6, p1
+
+    iput v6, v5, Landroidx/fragment/app/Fragment;->mBackStackNesting:I
+
+    .line 287
+    invoke-static {v0}, Landroidx/fragment/app/FragmentManager;->isLoggingEnabled(I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_2
+
+    .line 288
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    const-string v6, "Bump nesting of "
+
+    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v6, v4, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v6, " to "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v4, v4, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    iget v4, v4, Landroidx/fragment/app/Fragment;->mBackStackNesting:I
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v2, v4}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_3
+    :goto_1
+    return-void
+.end method
+
+.method collapseOps()V
+    .locals 5
+
+    .line 618
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 603
-    .local v0, "numOps":I
-    const/4 v2, 0x0
+    add-int/lit8 v0, v0, -0x1
 
-    .local v2, "opNum":I
     :goto_0
-    if-ge v2, v0, :cond_3
+    if-ltz v0, :cond_4
 
-    .line 604
+    .line 619
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/fragment/app/FragmentTransaction$Op;
+
+    .line 620
+    iget-boolean v2, v1, Landroidx/fragment/app/FragmentTransaction$Op;->mFromExpandedOp:Z
+
+    if-nez v2, :cond_0
+
+    goto :goto_2
+
+    .line 623
+    :cond_0
+    iget v2, v1, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
+
+    const/16 v3, 0x8
+
+    const/4 v4, 0x0
+
+    if-ne v2, v3, :cond_1
+
+    .line 626
+    iput-boolean v4, v1, Landroidx/fragment/app/FragmentTransaction$Op;->mFromExpandedOp:Z
+
+    .line 628
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    add-int/lit8 v2, v0, -0x1
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_2
+
+    .line 634
+    :cond_1
+    iget-object v2, v1, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    iget v2, v2, Landroidx/fragment/app/Fragment;->mContainerId:I
+
+    const/4 v3, 0x2
+
+    .line 636
+    iput v3, v1, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
+
+    .line 637
+    iput-boolean v4, v1, Landroidx/fragment/app/FragmentTransaction$Op;->mFromExpandedOp:Z
+
+    add-int/lit8 v1, v0, -0x1
+
+    :goto_1
+    if-ltz v1, :cond_3
+
+    .line 640
     iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    invoke-virtual {v3, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v3, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
-    check-cast v3, Landroidx/fragment/app/BackStackRecord$Op;
+    check-cast v3, Landroidx/fragment/app/FragmentTransaction$Op;
 
-    .line 605
-    .local v3, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget-object v4, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    if-eqz v4, :cond_2
-
-    .line 606
-    iget-object v4, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    iget v5, v4, Landroidx/fragment/app/Fragment;->mBackStackNesting:I
-
-    add-int/2addr v5, p1
-
-    iput v5, v4, Landroidx/fragment/app/Fragment;->mBackStackNesting:I
-
-    .line 607
-    sget-boolean v4, Landroidx/fragment/app/FragmentManagerImpl;->DEBUG:Z
+    .line 641
+    iget-boolean v4, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mFromExpandedOp:Z
 
     if-eqz v4, :cond_2
 
-    new-instance v4, Ljava/lang/StringBuilder;
+    iget-object v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    iget v3, v3, Landroidx/fragment/app/Fragment;->mContainerId:I
 
-    const-string v5, "Bump nesting of "
+    if-ne v3, v2, :cond_2
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 643
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    iget-object v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    invoke-virtual {v3, v1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    add-int/lit8 v0, v0, -0x1
 
-    const-string v5, " to "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    iget v5, v5, Landroidx/fragment/app/Fragment;->mBackStackNesting:I
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v1, v4}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 603
-    .end local v3    # "op":Landroidx/fragment/app/BackStackRecord$Op;
     :cond_2
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v1, v1, -0x1
+
+    goto :goto_1
+
+    :cond_3
+    :goto_2
+    add-int/lit8 v0, v0, -0x1
 
     goto :goto_0
 
-    .line 611
-    .end local v2    # "opNum":I
-    :cond_3
+    :cond_4
     return-void
 .end method
 
 .method public commit()I
     .locals 1
 
-    .line 637
     const/4 v0, 0x0
 
+    .line 306
     invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->commitInternal(Z)I
 
     move-result v0
@@ -864,9 +406,9 @@
 .method public commitAllowingStateLoss()I
     .locals 1
 
-    .line 642
     const/4 v0, 0x1
 
+    .line 311
     invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->commitInternal(Z)I
 
     move-result v0
@@ -875,27 +417,28 @@
 .end method
 
 .method commitInternal(Z)I
-    .locals 4
-    .param p1, "allowStateLoss"    # Z
+    .locals 2
 
-    .line 669
+    .line 327
     iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitted:Z
 
     if-nez v0, :cond_2
 
-    .line 670
-    sget-boolean v0, Landroidx/fragment/app/FragmentManagerImpl;->DEBUG:Z
+    const/4 v0, 0x2
+
+    .line 328
+    invoke-static {v0}, Landroidx/fragment/app/FragmentManager;->isLoggingEnabled(I)Z
+
+    move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 671
+    .line 329
     new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "Commit: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -907,45 +450,39 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 672
-    new-instance v0, Landroidx/core/util/LogWriter;
+    .line 330
+    new-instance v0, Landroidx/fragment/app/LogWriter;
 
-    invoke-direct {v0, v1}, Landroidx/core/util/LogWriter;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, v1}, Landroidx/fragment/app/LogWriter;-><init>(Ljava/lang/String;)V
 
-    .line 673
-    .local v0, "logw":Landroidx/core/util/LogWriter;
+    .line 331
     new-instance v1, Ljava/io/PrintWriter;
 
     invoke-direct {v1, v0}, Ljava/io/PrintWriter;-><init>(Ljava/io/Writer;)V
 
-    .line 674
-    .local v1, "pw":Ljava/io/PrintWriter;
-    const/4 v2, 0x0
+    .line 332
+    const-string v0, "  "
 
-    const-string v3, "  "
+    invoke-virtual {p0, v0, v1}, Landroidx/fragment/app/BackStackRecord;->dump(Ljava/lang/String;Ljava/io/PrintWriter;)V
 
-    invoke-virtual {p0, v3, v2, v1, v2}, Landroidx/fragment/app/BackStackRecord;->dump(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
-
-    .line 675
+    .line 333
     invoke-virtual {v1}, Ljava/io/PrintWriter;->close()V
 
-    .line 677
-    .end local v0    # "logw":Landroidx/core/util/LogWriter;
-    .end local v1    # "pw":Ljava/io/PrintWriter;
     :cond_0
     const/4 v0, 0x1
 
+    .line 335
     iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitted:Z
 
-    .line 678
+    .line 336
     iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAddToBackStack:Z
 
     if-eqz v0, :cond_1
 
-    .line 679
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    .line 337
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v0, p0}, Landroidx/fragment/app/FragmentManagerImpl;->allocBackStackIndex(Landroidx/fragment/app/BackStackRecord;)I
+    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->allocBackStackIndex()I
 
     move-result v0
 
@@ -953,138 +490,152 @@
 
     goto :goto_0
 
-    .line 681
     :cond_1
     const/4 v0, -0x1
 
+    .line 339
     iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
 
-    .line 683
+    .line 341
     :goto_0
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v0, p0, p1}, Landroidx/fragment/app/FragmentManagerImpl;->enqueueAction(Landroidx/fragment/app/FragmentManagerImpl$OpGenerator;Z)V
+    invoke-virtual {v0, p0, p1}, Landroidx/fragment/app/FragmentManager;->enqueueAction(Landroidx/fragment/app/FragmentManager$OpGenerator;Z)V
 
-    .line 684
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
+    .line 342
+    iget p1, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
 
-    return v0
+    return p1
 
-    .line 669
+    .line 327
     :cond_2
-    new-instance v0, Ljava/lang/IllegalStateException;
+    new-instance p1, Ljava/lang/IllegalStateException;
 
-    const-string v1, "commit already called"
+    const-string v0, "commit already called"
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    throw v0
+    throw p1
 .end method
 
 .method public commitNow()V
     .locals 2
 
-    .line 647
+    .line 316
     invoke-virtual {p0}, Landroidx/fragment/app/BackStackRecord;->disallowAddToBackStack()Landroidx/fragment/app/FragmentTransaction;
 
-    .line 648
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    .line 317
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
     const/4 v1, 0x0
 
-    invoke-virtual {v0, p0, v1}, Landroidx/fragment/app/FragmentManagerImpl;->execSingleAction(Landroidx/fragment/app/FragmentManagerImpl$OpGenerator;Z)V
+    invoke-virtual {v0, p0, v1}, Landroidx/fragment/app/FragmentManager;->execSingleAction(Landroidx/fragment/app/FragmentManager$OpGenerator;Z)V
 
-    .line 649
     return-void
 .end method
 
 .method public commitNowAllowingStateLoss()V
     .locals 2
 
-    .line 653
+    .line 322
     invoke-virtual {p0}, Landroidx/fragment/app/BackStackRecord;->disallowAddToBackStack()Landroidx/fragment/app/FragmentTransaction;
 
-    .line 654
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    .line 323
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
     const/4 v1, 0x1
 
-    invoke-virtual {v0, p0, v1}, Landroidx/fragment/app/FragmentManagerImpl;->execSingleAction(Landroidx/fragment/app/FragmentManagerImpl$OpGenerator;Z)V
+    invoke-virtual {v0, p0, v1}, Landroidx/fragment/app/FragmentManager;->execSingleAction(Landroidx/fragment/app/FragmentManager$OpGenerator;Z)V
 
-    .line 655
     return-void
 .end method
 
 .method public detach(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
+    .locals 3
 
-    .line 471
-    new-instance v0, Landroidx/fragment/app/BackStackRecord$Op;
+    .line 235
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    const/4 v1, 0x6
+    if-eqz v0, :cond_1
 
-    invoke-direct {v0, v1, p1}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 473
-    return-object p0
-.end method
+    if-ne v0, v1, :cond_0
 
-.method public disallowAddToBackStack()Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
+    goto :goto_0
 
-    .line 560
-    iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAddToBackStack:Z
-
-    if-nez v0, :cond_0
-
-    .line 564
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAllowAddToBackStack:Z
-
-    .line 565
-    return-object p0
-
-    .line 561
+    .line 236
     :cond_0
     new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "This transaction is already being added to the back stack"
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    const-string v2, "Cannot detach Fragment attached to a different FragmentManager. Fragment "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 237
+    invoke-virtual {p1}, Landroidx/fragment/app/Fragment;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, " is already attached to a FragmentManager."
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw v0
+
+    .line 240
+    :cond_1
+    :goto_0
+    invoke-super {p0, p1}, Landroidx/fragment/app/FragmentTransaction;->detach(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object p1
+
+    return-object p1
 .end method
 
-.method public dump(Ljava/lang/String;Ljava/io/FileDescriptor;Ljava/io/PrintWriter;[Ljava/lang/String;)V
-    .locals 1
-    .param p1, "prefix"    # Ljava/lang/String;
-    .param p2, "fd"    # Ljava/io/FileDescriptor;
-    .param p3, "writer"    # Ljava/io/PrintWriter;
-    .param p4, "args"    # [Ljava/lang/String;
+.method doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
+    .locals 0
 
-    .line 251
+    .line 195
+    invoke-super {p0, p1, p2, p3, p4}, Landroidx/fragment/app/FragmentTransaction;->doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
+
+    .line 196
+    iget-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    iput-object p1, p2, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+
+    return-void
+.end method
+
+.method public dump(Ljava/lang/String;Ljava/io/PrintWriter;)V
+    .locals 1
+
     const/4 v0, 0x1
 
-    invoke-virtual {p0, p1, p3, v0}, Landroidx/fragment/app/BackStackRecord;->dump(Ljava/lang/String;Ljava/io/PrintWriter;Z)V
+    .line 59
+    invoke-virtual {p0, p1, p2, v0}, Landroidx/fragment/app/BackStackRecord;->dump(Ljava/lang/String;Ljava/io/PrintWriter;Z)V
 
-    .line 252
     return-void
 .end method
 
 .method public dump(Ljava/lang/String;Ljava/io/PrintWriter;Z)V
-    .locals 6
-    .param p1, "prefix"    # Ljava/lang/String;
-    .param p2, "writer"    # Ljava/io/PrintWriter;
-    .param p3, "full"    # Z
+    .locals 5
 
-    .line 255
     if-eqz p3, :cond_8
 
-    .line 256
+    .line 64
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
     const-string v0, "mName="
@@ -1095,7 +646,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 257
+    .line 65
     const-string v0, " mIndex="
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
@@ -1104,7 +655,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(I)V
 
-    .line 258
+    .line 66
     const-string v0, " mCommitted="
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
@@ -1113,19 +664,19 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Z)V
 
-    .line 259
+    .line 67
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mTransition:I
 
     if-eqz v0, :cond_0
 
-    .line 260
+    .line 68
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
     const-string v0, "mTransition=#"
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 261
+    .line 69
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mTransition:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1134,21 +685,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 262
-    const-string v0, " mTransitionStyle=#"
-
-    invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
-
-    .line 263
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mTransitionStyle:I
-
-    invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
-
-    .line 265
+    .line 71
     :cond_0
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mEnterAnim:I
 
@@ -1158,7 +695,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 266
+    .line 72
     :cond_1
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
@@ -1166,7 +703,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 267
+    .line 73
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mEnterAnim:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1175,12 +712,12 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 268
+    .line 74
     const-string v0, " mExitAnim=#"
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 269
+    .line 75
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mExitAnim:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1189,7 +726,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 
-    .line 271
+    .line 77
     :cond_2
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mPopEnterAnim:I
 
@@ -1199,7 +736,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 272
+    .line 78
     :cond_3
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
@@ -1207,7 +744,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 273
+    .line 79
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mPopEnterAnim:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1216,12 +753,12 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 274
+    .line 80
     const-string v0, " mPopExitAnim=#"
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 275
+    .line 81
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mPopExitAnim:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1230,7 +767,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 
-    .line 277
+    .line 83
     :cond_4
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleRes:I
 
@@ -1240,7 +777,7 @@
 
     if-eqz v0, :cond_6
 
-    .line 278
+    .line 84
     :cond_5
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
@@ -1248,7 +785,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 279
+    .line 85
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleRes:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1257,17 +794,17 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 280
+    .line 86
     const-string v0, " mBreadCrumbTitleText="
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 281
+    .line 87
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleText:Ljava/lang/CharSequence;
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
 
-    .line 283
+    .line 89
     :cond_6
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleRes:I
 
@@ -1277,7 +814,7 @@
 
     if-eqz v0, :cond_8
 
-    .line 284
+    .line 90
     :cond_7
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
@@ -1285,7 +822,7 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 285
+    .line 91
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleRes:I
 
     invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
@@ -1294,17 +831,17 @@
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 286
+    .line 92
     const-string v0, " mBreadCrumbShortTitleText="
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 287
+    .line 93
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleText:Ljava/lang/CharSequence;
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
 
-    .line 291
+    .line 97
     :cond_8
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
@@ -1314,284 +851,242 @@
 
     if-nez v0, :cond_d
 
-    .line 292
+    .line 98
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
     const-string v0, "Operations:"
 
     invoke-virtual {p2, v0}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 
-    .line 293
-    new-instance v0, Ljava/lang/StringBuilder;
+    .line 99
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result v0
 
-    const-string v1, "    "
+    const/4 v1, 0x0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 294
-    .local v0, "innerPrefix":Ljava/lang/String;
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result v1
-
-    .line 295
-    .local v1, "numOps":I
-    const/4 v2, 0x0
-
-    .local v2, "opNum":I
     :goto_0
-    if-ge v2, v1, :cond_d
+    if-ge v1, v0, :cond_d
 
-    .line 296
-    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    .line 101
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    invoke-virtual {v3, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/fragment/app/FragmentTransaction$Op;
+
+    .line 103
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
+
+    packed-switch v3, :pswitch_data_0
+
+    .line 115
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "cmd="
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v3
 
-    check-cast v3, Landroidx/fragment/app/BackStackRecord$Op;
-
-    .line 298
-    .local v3, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget v4, v3, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
-
-    packed-switch v4, :pswitch_data_0
-
-    .line 309
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "cmd="
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    .local v4, "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 308
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 114
     :pswitch_0
-    const-string v4, "UNSET_PRIMARY_NAV"
+    const-string v3, "OP_SET_MAX_LIFECYCLE"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 307
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 113
     :pswitch_1
-    const-string v4, "SET_PRIMARY_NAV"
+    const-string v3, "UNSET_PRIMARY_NAV"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 306
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 112
     :pswitch_2
-    const-string v4, "ATTACH"
+    const-string v3, "SET_PRIMARY_NAV"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 305
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 111
     :pswitch_3
-    const-string v4, "DETACH"
+    const-string v3, "ATTACH"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 304
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 110
     :pswitch_4
-    const-string v4, "SHOW"
+    const-string v3, "DETACH"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 303
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 109
     :pswitch_5
-    const-string v4, "HIDE"
+    const-string v3, "SHOW"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 302
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 108
     :pswitch_6
-    const-string v4, "REMOVE"
+    const-string v3, "HIDE"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 301
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 107
     :pswitch_7
-    const-string v4, "REPLACE"
+    const-string v3, "REMOVE"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 300
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 106
     :pswitch_8
-    const-string v4, "ADD"
+    const-string v3, "REPLACE"
 
-    .restart local v4    # "cmdStr":Ljava/lang/String;
     goto :goto_1
 
-    .line 299
-    .end local v4    # "cmdStr":Ljava/lang/String;
+    .line 105
     :pswitch_9
-    const-string v4, "NULL"
+    const-string v3, "ADD"
 
-    .line 311
-    .restart local v4    # "cmdStr":Ljava/lang/String;
+    goto :goto_1
+
+    .line 104
+    :pswitch_a
+    const-string v3, "NULL"
+
+    .line 117
     :goto_1
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    const-string v5, "  Op #"
-
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
-
-    invoke-virtual {p2, v2}, Ljava/io/PrintWriter;->print(I)V
-
-    .line 312
-    const-string v5, ": "
-
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    const-string v4, "  Op #"
 
     invoke-virtual {p2, v4}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 313
-    const-string v5, " "
+    invoke-virtual {p2, v1}, Ljava/io/PrintWriter;->print(I)V
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    .line 118
+    const-string v4, ": "
 
-    iget-object v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    invoke-virtual {p2, v4}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 314
+    .line 119
+    const-string v3, " "
+
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+
+    iget-object v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->println(Ljava/lang/Object;)V
+
     if-eqz p3, :cond_c
 
-    .line 315
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    .line 121
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    if-nez v5, :cond_9
+    if-nez v3, :cond_9
 
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    if-eqz v5, :cond_a
+    if-eqz v3, :cond_a
 
-    .line 316
+    .line 122
     :cond_9
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    const-string v5, "enterAnim=#"
+    const-string v3, "enterAnim=#"
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 317
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    .line 123
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-static {v5}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+    invoke-static {v3}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v3
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 318
-    const-string v5, " exitAnim=#"
+    .line 124
+    const-string v3, " exitAnim=#"
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 319
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    .line 125
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    invoke-static {v5}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+    invoke-static {v3}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v3
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 
-    .line 321
+    .line 127
     :cond_a
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    if-nez v5, :cond_b
+    if-nez v3, :cond_b
 
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    if-eqz v5, :cond_c
+    if-eqz v3, :cond_c
 
-    .line 322
+    .line 128
     :cond_b
     invoke-virtual {p2, p1}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    const-string v5, "popEnterAnim=#"
+    const-string v3, "popEnterAnim=#"
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 323
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    .line 129
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-static {v5}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+    invoke-static {v3}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v3
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 324
-    const-string v5, " popExitAnim=#"
+    .line 130
+    const-string v3, " popExitAnim=#"
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
+    invoke-virtual {p2, v3}, Ljava/io/PrintWriter;->print(Ljava/lang/String;)V
 
-    .line 325
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    .line 131
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    invoke-static {v5}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+    invoke-static {v2}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v2
 
-    invoke-virtual {p2, v5}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+    invoke-virtual {p2, v2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
 
-    .line 295
-    .end local v3    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    .end local v4    # "cmdStr":Ljava/lang/String;
     :cond_c
-    add-int/lit8 v2, v2, 0x1
+    add-int/lit8 v1, v1, 0x1
 
     goto/16 :goto_0
 
-    .line 330
-    .end local v0    # "innerPrefix":Ljava/lang/String;
-    .end local v1    # "numOps":I
-    .end local v2    # "opNum":I
     :cond_d
     return-void
 
+    nop
+
     :pswitch_data_0
     .packed-switch 0x0
+        :pswitch_a
         :pswitch_9
         :pswitch_8
         :pswitch_7
@@ -1606,232 +1101,254 @@
 .end method
 
 .method executeOps()V
-    .locals 7
+    .locals 8
 
-    .line 755
+    .line 373
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    .line 756
-    .local v0, "numOps":I
     const/4 v1, 0x0
 
-    .local v1, "opNum":I
+    move v2, v1
+
     :goto_0
-    const/4 v2, 0x1
+    if-ge v2, v0, :cond_1
 
-    if-ge v1, v0, :cond_2
-
-    .line 757
+    .line 375
     iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    invoke-virtual {v3, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v3, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
-    check-cast v3, Landroidx/fragment/app/BackStackRecord$Op;
+    check-cast v3, Landroidx/fragment/app/FragmentTransaction$Op;
 
-    .line 758
-    .local v3, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget-object v4, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    .line 376
+    iget-object v4, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    .line 759
-    .local v4, "f":Landroidx/fragment/app/Fragment;
     if-eqz v4, :cond_0
 
-    .line 760
+    .line 378
+    iget-boolean v5, p0, Landroidx/fragment/app/BackStackRecord;->mBeingSaved:Z
+
+    iput-boolean v5, v4, Landroidx/fragment/app/Fragment;->mBeingSaved:Z
+
+    .line 379
+    invoke-virtual {v4, v1}, Landroidx/fragment/app/Fragment;->setPopDirection(Z)V
+
+    .line 380
     iget v5, p0, Landroidx/fragment/app/BackStackRecord;->mTransition:I
 
-    iget v6, p0, Landroidx/fragment/app/BackStackRecord;->mTransitionStyle:I
+    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextTransition(I)V
 
-    invoke-virtual {v4, v5, v6}, Landroidx/fragment/app/Fragment;->setNextTransition(II)V
+    .line 381
+    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementSourceNames:Ljava/util/ArrayList;
 
-    .line 762
+    iget-object v6, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementTargetNames:Ljava/util/ArrayList;
+
+    invoke-virtual {v4, v5, v6}, Landroidx/fragment/app/Fragment;->setSharedElementNames(Ljava/util/ArrayList;Ljava/util/ArrayList;)V
+
+    .line 383
     :cond_0
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
     packed-switch v5, :pswitch_data_0
 
-    .line 794
+    .line 421
     :pswitch_0
-    new-instance v2, Ljava/lang/IllegalArgumentException;
+    new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "Unknown cmd: "
 
-    const-string v6, "Unknown cmd: "
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget v2, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
-    iget v6, v3, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v5
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v2, v5}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    throw v0
 
-    throw v2
-
-    .line 791
+    .line 418
     :pswitch_1
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    const/4 v6, 0x0
+    iget-object v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mCurrentMaxState:Landroidx/lifecycle/Lifecycle$State;
 
-    invoke-virtual {v5, v6}, Landroidx/fragment/app/FragmentManagerImpl;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
+    invoke-virtual {v5, v4, v3}, Landroidx/fragment/app/FragmentManager;->setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)V
 
-    .line 792
-    goto :goto_1
+    goto/16 :goto_1
 
-    .line 788
+    .line 415
     :pswitch_2
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v5, v4}, Landroidx/fragment/app/FragmentManagerImpl;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
+    const/4 v4, 0x0
 
-    .line 789
-    goto :goto_1
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
 
-    .line 784
+    goto/16 :goto_1
+
+    .line 412
     :pswitch_3
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
 
-    .line 785
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    goto/16 :goto_1
 
-    invoke-virtual {v5, v4}, Landroidx/fragment/app/FragmentManagerImpl;->attachFragment(Landroidx/fragment/app/Fragment;)V
-
-    .line 786
-    goto :goto_1
-
-    .line 780
+    .line 407
     :pswitch_4
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v6, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 781
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v7, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v5, v4}, Landroidx/fragment/app/FragmentManagerImpl;->detachFragment(Landroidx/fragment/app/Fragment;)V
+    iget v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 782
+    invoke-virtual {v4, v5, v6, v7, v3}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 408
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4, v1}, Landroidx/fragment/app/FragmentManager;->setExitAnimationOrder(Landroidx/fragment/app/Fragment;Z)V
+
+    .line 409
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->attachFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 776
+    .line 403
     :pswitch_5
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v6, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 777
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v7, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v5, v4}, Landroidx/fragment/app/FragmentManagerImpl;->showFragment(Landroidx/fragment/app/Fragment;)V
+    iget v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 778
+    invoke-virtual {v4, v5, v6, v7, v3}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 404
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->detachFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 772
+    .line 398
     :pswitch_6
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v6, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 773
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v7, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v5, v4}, Landroidx/fragment/app/FragmentManagerImpl;->hideFragment(Landroidx/fragment/app/Fragment;)V
+    iget v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 774
+    invoke-virtual {v4, v5, v6, v7, v3}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 399
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4, v1}, Landroidx/fragment/app/FragmentManager;->setExitAnimationOrder(Landroidx/fragment/app/Fragment;Z)V
+
+    .line 400
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->showFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 768
+    .line 394
     :pswitch_7
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v6, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 769
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v7, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v5, v4}, Landroidx/fragment/app/FragmentManagerImpl;->removeFragment(Landroidx/fragment/app/Fragment;)V
+    iget v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 770
+    invoke-virtual {v4, v5, v6, v7, v3}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 395
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->hideFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 764
+    .line 390
     :pswitch_8
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v6, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 765
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v7, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    const/4 v6, 0x0
+    iget v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    invoke-virtual {v5, v4, v6}, Landroidx/fragment/app/FragmentManagerImpl;->addFragment(Landroidx/fragment/app/Fragment;Z)V
+    invoke-virtual {v4, v5, v6, v7, v3}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
 
-    .line 766
-    nop
+    .line 391
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 796
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->removeFragment(Landroidx/fragment/app/Fragment;)V
+
+    goto :goto_1
+
+    .line 385
+    :pswitch_9
+    iget v5, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
+
+    iget v6, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
+
+    iget v7, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
+
+    iget v3, v3, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
+
+    invoke-virtual {v4, v5, v6, v7, v3}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 386
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4, v1}, Landroidx/fragment/app/FragmentManager;->setExitAnimationOrder(Landroidx/fragment/app/Fragment;Z)V
+
+    .line 387
+    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/FragmentManager;->addFragment(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentStateManager;
+
     :goto_1
-    iget-boolean v5, p0, Landroidx/fragment/app/BackStackRecord;->mReorderingAllowed:Z
-
-    if-nez v5, :cond_1
-
-    iget v5, v3, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
-
-    if-eq v5, v2, :cond_1
-
-    if-eqz v4, :cond_1
-
-    .line 797
-    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    invoke-virtual {v2, v4}, Landroidx/fragment/app/FragmentManagerImpl;->moveFragmentToExpectedState(Landroidx/fragment/app/Fragment;)V
-
-    .line 756
-    .end local v3    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    .end local v4    # "f":Landroidx/fragment/app/Fragment;
-    :cond_1
-    add-int/lit8 v1, v1, 0x1
+    add-int/lit8 v2, v2, 0x1
 
     goto/16 :goto_0
 
-    .line 800
-    .end local v1    # "opNum":I
-    :cond_2
-    iget-boolean v1, p0, Landroidx/fragment/app/BackStackRecord;->mReorderingAllowed:Z
-
-    if-nez v1, :cond_3
-
-    .line 802
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    iget v3, v1, Landroidx/fragment/app/FragmentManagerImpl;->mCurState:I
-
-    invoke-virtual {v1, v3, v2}, Landroidx/fragment/app/FragmentManagerImpl;->moveToState(IZ)V
-
-    .line 804
-    :cond_3
+    :cond_1
     return-void
+
+    nop
 
     :pswitch_data_0
     .packed-switch 0x1
-        :pswitch_8
+        :pswitch_9
         :pswitch_0
+        :pswitch_8
         :pswitch_7
         :pswitch_6
         :pswitch_5
@@ -1842,11 +1359,10 @@
     .end packed-switch
 .end method
 
-.method executePopOps(Z)V
-    .locals 6
-    .param p1, "moveToState"    # Z
+.method executePopOps()V
+    .locals 7
 
-    .line 814
+    .line 430
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -1857,227 +1373,245 @@
 
     sub-int/2addr v0, v1
 
-    .local v0, "opNum":I
     :goto_0
-    if-ltz v0, :cond_2
+    if-ltz v0, :cond_1
 
-    .line 815
+    .line 431
     iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v2
 
-    check-cast v2, Landroidx/fragment/app/BackStackRecord$Op;
+    check-cast v2, Landroidx/fragment/app/FragmentTransaction$Op;
 
-    .line 816
-    .local v2, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget-object v3, v2, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    .line 432
+    iget-object v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    .line 817
-    .local v3, "f":Landroidx/fragment/app/Fragment;
     if-eqz v3, :cond_0
 
-    .line 818
+    .line 434
+    iget-boolean v4, p0, Landroidx/fragment/app/BackStackRecord;->mBeingSaved:Z
+
+    iput-boolean v4, v3, Landroidx/fragment/app/Fragment;->mBeingSaved:Z
+
+    .line 435
+    invoke-virtual {v3, v1}, Landroidx/fragment/app/Fragment;->setPopDirection(Z)V
+
+    .line 436
     iget v4, p0, Landroidx/fragment/app/BackStackRecord;->mTransition:I
 
-    invoke-static {v4}, Landroidx/fragment/app/FragmentManagerImpl;->reverseTransit(I)I
+    invoke-static {v4}, Landroidx/fragment/app/FragmentManager;->reverseTransit(I)I
 
     move-result v4
 
-    iget v5, p0, Landroidx/fragment/app/BackStackRecord;->mTransitionStyle:I
+    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextTransition(I)V
 
-    invoke-virtual {v3, v4, v5}, Landroidx/fragment/app/Fragment;->setNextTransition(II)V
+    .line 438
+    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementTargetNames:Ljava/util/ArrayList;
 
-    .line 821
+    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mSharedElementSourceNames:Ljava/util/ArrayList;
+
+    invoke-virtual {v3, v4, v5}, Landroidx/fragment/app/Fragment;->setSharedElementNames(Ljava/util/ArrayList;Ljava/util/ArrayList;)V
+
+    .line 440
     :cond_0
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
     packed-switch v4, :pswitch_data_0
 
-    .line 853
+    .line 478
     :pswitch_0
-    new-instance v1, Ljava/lang/IllegalArgumentException;
+    new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    new-instance v4, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v3, "Unknown cmd: "
 
-    const-string v5, "Unknown cmd: "
+    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
-    iget v5, v2, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v4
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v1, v4}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    throw v0
 
-    throw v1
-
-    .line 850
+    .line 475
     :pswitch_1
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
+    iget-object v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mOldMaxState:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 851
-    goto :goto_1
+    invoke-virtual {v4, v3, v2}, Landroidx/fragment/app/FragmentManager;->setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)V
 
-    .line 847
+    goto/16 :goto_1
+
+    .line 472
     :pswitch_2
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    const/4 v5, 0x0
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
 
-    invoke-virtual {v4, v5}, Landroidx/fragment/app/FragmentManagerImpl;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
+    goto/16 :goto_1
 
-    .line 848
-    goto :goto_1
-
-    .line 843
+    .line 469
     :pswitch_3
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    const/4 v3, 0x0
 
-    .line 844
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)V
 
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->detachFragment(Landroidx/fragment/app/Fragment;)V
+    goto/16 :goto_1
 
-    .line 845
-    goto :goto_1
-
-    .line 839
+    .line 464
     :pswitch_4
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v5, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 840
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v6, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->attachFragment(Landroidx/fragment/app/Fragment;)V
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 841
+    invoke-virtual {v3, v4, v5, v6, v2}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 465
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3, v1}, Landroidx/fragment/app/FragmentManager;->setExitAnimationOrder(Landroidx/fragment/app/Fragment;Z)V
+
+    .line 466
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->detachFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 835
+    .line 460
     :pswitch_5
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v5, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 836
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v6, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->hideFragment(Landroidx/fragment/app/Fragment;)V
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 837
+    invoke-virtual {v3, v4, v5, v6, v2}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 461
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->attachFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 831
+    .line 455
     :pswitch_6
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v5, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 832
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v6, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->showFragment(Landroidx/fragment/app/Fragment;)V
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 833
+    invoke-virtual {v3, v4, v5, v6, v2}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 456
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3, v1}, Landroidx/fragment/app/FragmentManager;->setExitAnimationOrder(Landroidx/fragment/app/Fragment;Z)V
+
+    .line 457
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->hideFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 827
+    .line 451
     :pswitch_7
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v5, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 828
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v6, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    const/4 v5, 0x0
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    invoke-virtual {v4, v3, v5}, Landroidx/fragment/app/FragmentManagerImpl;->addFragment(Landroidx/fragment/app/Fragment;Z)V
+    invoke-virtual {v3, v4, v5, v6, v2}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
 
-    .line 829
+    .line 452
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->showFragment(Landroidx/fragment/app/Fragment;)V
+
     goto :goto_1
 
-    .line 823
+    .line 447
     :pswitch_8
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
 
-    invoke-virtual {v3, v4}, Landroidx/fragment/app/Fragment;->setNextAnim(I)V
+    iget v5, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
 
-    .line 824
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    iget v6, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
 
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->removeFragment(Landroidx/fragment/app/Fragment;)V
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
 
-    .line 825
-    nop
+    invoke-virtual {v3, v4, v5, v6, v2}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
 
-    .line 855
+    .line 448
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->addFragment(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentStateManager;
+
+    goto :goto_1
+
+    .line 442
+    :pswitch_9
+    iget v4, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
+
+    iget v5, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
+
+    iget v6, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
+
+    iget v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
+
+    invoke-virtual {v3, v4, v5, v6, v2}, Landroidx/fragment/app/Fragment;->setAnimations(IIII)V
+
+    .line 443
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3, v1}, Landroidx/fragment/app/FragmentManager;->setExitAnimationOrder(Landroidx/fragment/app/Fragment;Z)V
+
+    .line 444
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {v2, v3}, Landroidx/fragment/app/FragmentManager;->removeFragment(Landroidx/fragment/app/Fragment;)V
+
     :goto_1
-    iget-boolean v4, p0, Landroidx/fragment/app/BackStackRecord;->mReorderingAllowed:Z
-
-    if-nez v4, :cond_1
-
-    iget v4, v2, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
-
-    const/4 v5, 0x3
-
-    if-eq v4, v5, :cond_1
-
-    if-eqz v3, :cond_1
-
-    .line 856
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    invoke-virtual {v4, v3}, Landroidx/fragment/app/FragmentManagerImpl;->moveFragmentToExpectedState(Landroidx/fragment/app/Fragment;)V
-
-    .line 814
-    .end local v2    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    .end local v3    # "f":Landroidx/fragment/app/Fragment;
-    :cond_1
     add-int/lit8 v0, v0, -0x1
 
     goto/16 :goto_0
 
-    .line 859
-    .end local v0    # "opNum":I
-    :cond_2
-    iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mReorderingAllowed:Z
-
-    if-nez v0, :cond_3
-
-    if-eqz p1, :cond_3
-
-    .line 860
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
-
-    iget v2, v0, Landroidx/fragment/app/FragmentManagerImpl;->mCurState:I
-
-    invoke-virtual {v0, v2, v1}, Landroidx/fragment/app/FragmentManagerImpl;->moveToState(IZ)V
-
-    .line 862
-    :cond_3
+    :cond_1
     return-void
 
     nop
 
     :pswitch_data_0
     .packed-switch 0x1
-        :pswitch_8
+        :pswitch_9
         :pswitch_0
+        :pswitch_8
         :pswitch_7
         :pswitch_6
         :pswitch_5
@@ -2089,8 +1623,7 @@
 .end method
 
 .method expandOps(Ljava/util/ArrayList;Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/Fragment;
-    .locals 12
-    .param p2, "oldPrimaryNav"    # Landroidx/fragment/app/Fragment;
+    .locals 16
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2103,270 +1636,247 @@
         }
     .end annotation
 
-    .line 888
-    .local p1, "added":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/fragment/app/Fragment;>;"
-    const/4 v0, 0x0
+    move-object/from16 v0, p0
 
-    .local v0, "opNum":I
+    move-object/from16 v1, p1
+
+    move-object/from16 v3, p2
+
+    const/4 v4, 0x0
+
+    .line 507
     :goto_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    iget-object v5, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    invoke-virtual {v5}, Ljava/util/ArrayList;->size()I
 
-    move-result v1
+    move-result v5
 
-    if-ge v0, v1, :cond_a
+    if-ge v4, v5, :cond_a
 
-    .line 889
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    .line 508
+    iget-object v5, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v5, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v5
 
-    check-cast v1, Landroidx/fragment/app/BackStackRecord$Op;
+    check-cast v5, Landroidx/fragment/app/FragmentTransaction$Op;
 
-    .line 890
-    .local v1, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    .line 509
+    iget v6, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
-    const/4 v3, 0x1
-
-    if-eq v2, v3, :cond_8
-
-    const/4 v4, 0x2
-
-    const/4 v5, 0x3
-
-    const/16 v6, 0x9
-
-    if-eq v2, v4, :cond_2
-
-    if-eq v2, v5, :cond_1
-
-    const/4 v4, 0x6
-
-    if-eq v2, v4, :cond_1
-
-    const/4 v4, 0x7
-
-    if-eq v2, v4, :cond_8
-
-    const/16 v4, 0x8
-
-    if-eq v2, v4, :cond_0
-
-    goto/16 :goto_4
-
-    .line 945
-    :cond_0
-    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    new-instance v4, Landroidx/fragment/app/BackStackRecord$Op;
-
-    invoke-direct {v4, v6, p2}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
-
-    invoke-virtual {v2, v0, v4}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-
-    .line 946
-    add-int/lit8 v0, v0, 0x1
-
-    .line 948
-    iget-object p2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    goto/16 :goto_4
-
-    .line 897
-    :cond_1
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    invoke-virtual {p1, v2}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
-
-    .line 898
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    if-ne v2, p2, :cond_9
-
-    .line 899
-    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    new-instance v4, Landroidx/fragment/app/BackStackRecord$Op;
-
-    iget-object v5, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    invoke-direct {v4, v6, v5}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
-
-    invoke-virtual {v2, v0, v4}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-
-    .line 900
-    add-int/lit8 v0, v0, 0x1
-
-    .line 901
-    const/4 p2, 0x0
-
-    goto :goto_4
-
-    .line 906
-    :cond_2
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    .line 907
-    .local v2, "f":Landroidx/fragment/app/Fragment;
-    iget v4, v2, Landroidx/fragment/app/Fragment;->mContainerId:I
-
-    .line 908
-    .local v4, "containerId":I
-    const/4 v7, 0x0
-
-    .line 909
-    .local v7, "alreadyAdded":Z
-    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
-
-    move-result v8
-
-    sub-int/2addr v8, v3
-
-    .local v8, "i":I
-    :goto_1
-    if-ltz v8, :cond_6
-
-    .line 910
-    invoke-virtual {p1, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v9
-
-    check-cast v9, Landroidx/fragment/app/Fragment;
-
-    .line 911
-    .local v9, "old":Landroidx/fragment/app/Fragment;
-    iget v10, v9, Landroidx/fragment/app/Fragment;->mContainerId:I
-
-    if-ne v10, v4, :cond_5
-
-    .line 912
-    if-ne v9, v2, :cond_3
-
-    .line 913
     const/4 v7, 0x1
 
-    goto :goto_2
+    if-eq v6, v7, :cond_8
 
-    .line 917
-    :cond_3
-    if-ne v9, p2, :cond_4
+    const/4 v8, 0x2
 
-    .line 918
-    iget-object v10, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    const/4 v9, 0x0
 
-    new-instance v11, Landroidx/fragment/app/BackStackRecord$Op;
+    const/4 v10, 0x3
 
-    invoke-direct {v11, v6, v9}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+    const/16 v11, 0x9
 
-    invoke-virtual {v10, v0, v11}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+    if-eq v6, v8, :cond_2
 
-    .line 919
-    add-int/lit8 v0, v0, 0x1
+    if-eq v6, v10, :cond_1
 
-    .line 920
-    const/4 p2, 0x0
+    const/4 v8, 0x6
 
-    .line 922
-    :cond_4
-    new-instance v10, Landroidx/fragment/app/BackStackRecord$Op;
+    if-eq v6, v8, :cond_1
 
-    invoke-direct {v10, v5, v9}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+    const/4 v8, 0x7
 
-    .line 923
-    .local v10, "removeOp":Landroidx/fragment/app/BackStackRecord$Op;
-    iget v11, v1, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    if-eq v6, v8, :cond_8
 
-    iput v11, v10, Landroidx/fragment/app/BackStackRecord$Op;->enterAnim:I
+    const/16 v8, 0x8
 
-    .line 924
-    iget v11, v1, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    if-eq v6, v8, :cond_0
 
-    iput v11, v10, Landroidx/fragment/app/BackStackRecord$Op;->popEnterAnim:I
+    goto/16 :goto_3
 
-    .line 925
-    iget v11, v1, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    .line 565
+    :cond_0
+    iget-object v6, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    iput v11, v10, Landroidx/fragment/app/BackStackRecord$Op;->exitAnim:I
+    new-instance v8, Landroidx/fragment/app/FragmentTransaction$Op;
 
-    .line 926
-    iget v11, v1, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    invoke-direct {v8, v11, v3, v7}, Landroidx/fragment/app/FragmentTransaction$Op;-><init>(ILandroidx/fragment/app/Fragment;Z)V
 
-    iput v11, v10, Landroidx/fragment/app/BackStackRecord$Op;->popExitAnim:I
+    invoke-virtual {v6, v4, v8}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
 
-    .line 927
-    iget-object v11, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    .line 566
+    iput-boolean v7, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFromExpandedOp:Z
 
-    invoke-virtual {v11, v0, v10}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+    add-int/lit8 v4, v4, 0x1
 
-    .line 928
-    invoke-virtual {p1, v9}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+    .line 569
+    iget-object v3, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    .line 929
-    add-int/2addr v0, v3
+    goto/16 :goto_3
 
-    .line 909
-    .end local v9    # "old":Landroidx/fragment/app/Fragment;
-    .end local v10    # "removeOp":Landroidx/fragment/app/BackStackRecord$Op;
-    :cond_5
-    :goto_2
-    add-int/lit8 v8, v8, -0x1
+    .line 516
+    :cond_1
+    iget-object v6, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    goto :goto_1
+    invoke-virtual {v1, v6}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    .line 933
-    .end local v8    # "i":I
-    :cond_6
-    if-eqz v7, :cond_7
+    .line 517
+    iget-object v6, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    .line 934
-    iget-object v5, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    if-ne v6, v3, :cond_9
 
-    invoke-virtual {v5, v0}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+    .line 518
+    iget-object v3, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    .line 935
-    add-int/lit8 v0, v0, -0x1
+    new-instance v6, Landroidx/fragment/app/FragmentTransaction$Op;
+
+    iget-object v5, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    invoke-direct {v6, v11, v5}, Landroidx/fragment/app/FragmentTransaction$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+
+    invoke-virtual {v3, v4, v6}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    add-int/lit8 v4, v4, 0x1
+
+    move-object v3, v9
 
     goto :goto_3
 
-    .line 937
+    .line 525
+    :cond_2
+    iget-object v6, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    .line 526
+    iget v8, v6, Landroidx/fragment/app/Fragment;->mContainerId:I
+
+    .line 528
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v12
+
+    sub-int/2addr v12, v7
+
+    const/4 v13, 0x0
+
+    :goto_1
+    if-ltz v12, :cond_6
+
+    .line 529
+    invoke-virtual {v1, v12}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v14
+
+    check-cast v14, Landroidx/fragment/app/Fragment;
+
+    .line 530
+    iget v15, v14, Landroidx/fragment/app/Fragment;->mContainerId:I
+
+    if-ne v15, v8, :cond_5
+
+    if-ne v14, v6, :cond_3
+
+    move v13, v7
+
+    goto :goto_2
+
+    :cond_3
+    if-ne v14, v3, :cond_4
+
+    .line 537
+    iget-object v3, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    new-instance v15, Landroidx/fragment/app/FragmentTransaction$Op;
+
+    invoke-direct {v15, v11, v14, v7}, Landroidx/fragment/app/FragmentTransaction$Op;-><init>(ILandroidx/fragment/app/Fragment;Z)V
+
+    invoke-virtual {v3, v4, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    add-int/lit8 v4, v4, 0x1
+
+    move-object v3, v9
+
+    .line 541
+    :cond_4
+    new-instance v15, Landroidx/fragment/app/FragmentTransaction$Op;
+
+    invoke-direct {v15, v10, v14, v7}, Landroidx/fragment/app/FragmentTransaction$Op;-><init>(ILandroidx/fragment/app/Fragment;Z)V
+
+    .line 542
+    iget v2, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
+
+    iput v2, v15, Landroidx/fragment/app/FragmentTransaction$Op;->mEnterAnim:I
+
+    .line 543
+    iget v2, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
+
+    iput v2, v15, Landroidx/fragment/app/FragmentTransaction$Op;->mPopEnterAnim:I
+
+    .line 544
+    iget v2, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
+
+    iput v2, v15, Landroidx/fragment/app/FragmentTransaction$Op;->mExitAnim:I
+
+    .line 545
+    iget v2, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
+
+    iput v2, v15, Landroidx/fragment/app/FragmentTransaction$Op;->mPopExitAnim:I
+
+    .line 546
+    iget-object v2, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    invoke-virtual {v2, v4, v15}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    .line 547
+    invoke-virtual {v1, v14}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+
+    add-int/2addr v4, v7
+
+    :cond_5
+    :goto_2
+    add-int/lit8 v12, v12, -0x1
+
+    goto :goto_1
+
+    :cond_6
+    if-eqz v13, :cond_7
+
+    .line 553
+    iget-object v2, v0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    add-int/lit8 v4, v4, -0x1
+
+    goto :goto_3
+
+    .line 556
     :cond_7
-    iput v3, v1, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    iput v7, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
-    .line 938
-    invoke-virtual {p1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    .line 557
+    iput-boolean v7, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFromExpandedOp:Z
 
-    .line 941
-    .end local v2    # "f":Landroidx/fragment/app/Fragment;
-    .end local v4    # "containerId":I
-    .end local v7    # "alreadyAdded":Z
-    :goto_3
-    goto :goto_4
+    .line 558
+    invoke-virtual {v1, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 893
+    goto :goto_3
+
+    .line 512
     :cond_8
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    iget-object v2, v5, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
-    invoke-virtual {p1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 894
-    nop
-
-    .line 888
-    .end local v1    # "op":Landroidx/fragment/app/BackStackRecord$Op;
     :cond_9
-    :goto_4
-    add-int/2addr v0, v3
+    :goto_3
+    add-int/2addr v4, v7
 
     goto/16 :goto_0
 
-    .line 953
-    .end local v0    # "opNum":I
     :cond_a
-    return-object p2
+    return-object v3
 .end method
 
 .method public generateOps(Ljava/util/ArrayList;Ljava/util/ArrayList;)Z
@@ -2383,21 +1893,21 @@
         }
     .end annotation
 
-    .line 698
-    .local p1, "records":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/fragment/app/BackStackRecord;>;"
-    .local p2, "isRecordPop":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Ljava/lang/Boolean;>;"
-    sget-boolean v0, Landroidx/fragment/app/FragmentManagerImpl;->DEBUG:Z
+    const/4 v0, 0x2
+
+    .line 357
+    invoke-static {v0}, Landroidx/fragment/app/FragmentManager;->isLoggingEnabled(I)Z
+
+    move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 699
+    .line 358
     new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "Run: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -2409,48 +1919,49 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 702
+    .line 361
     :cond_0
     invoke-virtual {p1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 703
-    const/4 v0, 0x0
+    const/4 p1, 0x0
 
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    .line 362
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {p2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {p2, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 704
-    iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAddToBackStack:Z
+    .line 363
+    iget-boolean p1, p0, Landroidx/fragment/app/BackStackRecord;->mAddToBackStack:Z
 
-    if-eqz v0, :cond_1
+    if-eqz p1, :cond_1
 
-    .line 705
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    .line 364
+    iget-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {v0, p0}, Landroidx/fragment/app/FragmentManagerImpl;->addBackStackState(Landroidx/fragment/app/BackStackRecord;)V
+    invoke-virtual {p1, p0}, Landroidx/fragment/app/FragmentManager;->addBackStackState(Landroidx/fragment/app/BackStackRecord;)V
 
-    .line 707
     :cond_1
-    const/4 v0, 0x1
+    const/4 p1, 0x1
 
-    return v0
+    return p1
 .end method
 
 .method public getBreadCrumbShortTitle()Ljava/lang/CharSequence;
     .locals 2
 
-    .line 363
+    .line 187
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleRes:I
 
     if-eqz v0, :cond_0
 
-    .line 364
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    .line 188
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    iget-object v0, v0, Landroidx/fragment/app/FragmentManagerImpl;->mHost:Landroidx/fragment/app/FragmentHostCallback;
+    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->getHost()Landroidx/fragment/app/FragmentHostCallback;
+
+    move-result-object v0
 
     invoke-virtual {v0}, Landroidx/fragment/app/FragmentHostCallback;->getContext()Landroid/content/Context;
 
@@ -2464,7 +1975,7 @@
 
     return-object v0
 
-    .line 366
+    .line 190
     :cond_0
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleText:Ljava/lang/CharSequence;
 
@@ -2474,7 +1985,7 @@
 .method public getBreadCrumbShortTitleRes()I
     .locals 1
 
-    .line 348
+    .line 170
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleRes:I
 
     return v0
@@ -2483,15 +1994,17 @@
 .method public getBreadCrumbTitle()Ljava/lang/CharSequence;
     .locals 2
 
-    .line 354
+    .line 177
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleRes:I
 
     if-eqz v0, :cond_0
 
-    .line 355
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManagerImpl;
+    .line 178
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    iget-object v0, v0, Landroidx/fragment/app/FragmentManagerImpl;->mHost:Landroidx/fragment/app/FragmentHostCallback;
+    invoke-virtual {v0}, Landroidx/fragment/app/FragmentManager;->getHost()Landroidx/fragment/app/FragmentHostCallback;
+
+    move-result-object v0
 
     invoke-virtual {v0}, Landroidx/fragment/app/FragmentHostCallback;->getContext()Landroid/content/Context;
 
@@ -2505,7 +2018,7 @@
 
     return-object v0
 
-    .line 357
+    .line 180
     :cond_0
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleText:Ljava/lang/CharSequence;
 
@@ -2515,7 +2028,7 @@
 .method public getBreadCrumbTitleRes()I
     .locals 1
 
-    .line 343
+    .line 164
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleRes:I
 
     return v0
@@ -2524,7 +2037,7 @@
 .method public getId()I
     .locals 1
 
-    .line 338
+    .line 158
     iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
 
     return v0
@@ -2533,298 +2046,71 @@
 .method public getName()Ljava/lang/String;
     .locals 1
 
-    .line 1017
+    .line 654
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mName:Ljava/lang/String;
 
     return-object v0
 .end method
 
-.method public getTransition()I
-    .locals 1
-
-    .line 1021
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mTransition:I
-
-    return v0
-.end method
-
-.method public getTransitionStyle()I
-    .locals 1
-
-    .line 1025
-    iget v0, p0, Landroidx/fragment/app/BackStackRecord;->mTransitionStyle:I
-
-    return v0
-.end method
-
 .method public hide(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
+    .locals 3
 
-    .line 457
-    new-instance v0, Landroidx/fragment/app/BackStackRecord$Op;
+    .line 213
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    const/4 v1, 0x4
+    if-eqz v0, :cond_1
 
-    invoke-direct {v0, v1, p1}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 459
-    return-object p0
-.end method
-
-.method interactsWith(I)Z
-    .locals 5
-    .param p1, "containerId"    # I
-
-    .line 711
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    .line 712
-    .local v0, "numOps":I
-    const/4 v1, 0x0
-
-    .local v1, "opNum":I
-    :goto_0
-    const/4 v2, 0x0
-
-    if-ge v1, v0, :cond_2
-
-    .line 713
-    iget-object v3, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v3, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Landroidx/fragment/app/BackStackRecord$Op;
-
-    .line 714
-    .local v3, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget-object v4, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    if-eqz v4, :cond_0
-
-    iget-object v2, v3, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    iget v2, v2, Landroidx/fragment/app/Fragment;->mContainerId:I
-
-    .line 715
-    .local v2, "fragContainer":I
-    :cond_0
-    if-eqz v2, :cond_1
-
-    if-ne v2, p1, :cond_1
-
-    .line 716
-    const/4 v4, 0x1
-
-    return v4
-
-    .line 712
-    .end local v2    # "fragContainer":I
-    .end local v3    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    :cond_1
-    add-int/lit8 v1, v1, 0x1
+    if-ne v0, v1, :cond_0
 
     goto :goto_0
 
-    .line 719
-    .end local v1    # "opNum":I
-    :cond_2
-    return v2
-.end method
-
-.method interactsWith(Ljava/util/ArrayList;II)Z
-    .locals 12
-    .param p2, "startIndex"    # I
-    .param p3, "endIndex"    # I
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/ArrayList<",
-            "Landroidx/fragment/app/BackStackRecord;",
-            ">;II)Z"
-        }
-    .end annotation
-
-    .line 723
-    .local p1, "records":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/fragment/app/BackStackRecord;>;"
-    const/4 v0, 0x0
-
-    if-ne p3, p2, :cond_0
-
-    .line 724
-    return v0
-
-    .line 726
+    .line 214
     :cond_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    new-instance v0, Ljava/lang/IllegalStateException;
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    move-result v1
+    const-string v2, "Cannot hide Fragment attached to a different FragmentManager. Fragment "
 
-    .line 727
-    .local v1, "numOps":I
-    const/4 v2, -0x1
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 728
-    .local v2, "lastContainer":I
-    const/4 v3, 0x0
+    .line 215
+    invoke-virtual {p1}, Landroidx/fragment/app/Fragment;->toString()Ljava/lang/String;
 
-    .local v3, "opNum":I
-    :goto_0
-    if-ge v3, v1, :cond_6
+    move-result-object p1
 
-    .line 729
-    iget-object v4, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    const-string p1, " is already attached to a FragmentManager."
 
-    move-result-object v4
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    check-cast v4, Landroidx/fragment/app/BackStackRecord$Op;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 730
-    .local v4, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget-object v5, v4, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    move-result-object p1
 
-    if-eqz v5, :cond_1
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    iget-object v5, v4, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    throw v0
 
-    iget v5, v5, Landroidx/fragment/app/Fragment;->mContainerId:I
-
-    goto :goto_1
-
+    .line 218
     :cond_1
-    const/4 v5, 0x0
+    :goto_0
+    invoke-super {p0, p1}, Landroidx/fragment/app/FragmentTransaction;->hide(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
 
-    .line 731
-    .local v5, "container":I
-    :goto_1
-    if-eqz v5, :cond_5
+    move-result-object p1
 
-    if-eq v5, v2, :cond_5
-
-    .line 732
-    move v2, v5
-
-    .line 733
-    move v6, p2
-
-    .local v6, "i":I
-    :goto_2
-    if-ge v6, p3, :cond_5
-
-    .line 734
-    invoke-virtual {p1, v6}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v7
-
-    check-cast v7, Landroidx/fragment/app/BackStackRecord;
-
-    .line 735
-    .local v7, "record":Landroidx/fragment/app/BackStackRecord;
-    iget-object v8, v7, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v8}, Ljava/util/ArrayList;->size()I
-
-    move-result v8
-
-    .line 736
-    .local v8, "numThoseOps":I
-    const/4 v9, 0x0
-
-    .local v9, "thoseOpIndex":I
-    :goto_3
-    if-ge v9, v8, :cond_4
-
-    .line 737
-    iget-object v10, v7, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v10, v9}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v10
-
-    check-cast v10, Landroidx/fragment/app/BackStackRecord$Op;
-
-    .line 738
-    .local v10, "thatOp":Landroidx/fragment/app/BackStackRecord$Op;
-    iget-object v11, v10, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    if-eqz v11, :cond_2
-
-    iget-object v11, v10, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    iget v11, v11, Landroidx/fragment/app/Fragment;->mContainerId:I
-
-    goto :goto_4
-
-    :cond_2
-    const/4 v11, 0x0
-
-    .line 740
-    .local v11, "thatContainer":I
-    :goto_4
-    if-ne v11, v5, :cond_3
-
-    .line 741
-    const/4 v0, 0x1
-
-    return v0
-
-    .line 736
-    .end local v10    # "thatOp":Landroidx/fragment/app/BackStackRecord$Op;
-    .end local v11    # "thatContainer":I
-    :cond_3
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_3
-
-    .line 733
-    .end local v7    # "record":Landroidx/fragment/app/BackStackRecord;
-    .end local v8    # "numThoseOps":I
-    .end local v9    # "thoseOpIndex":I
-    :cond_4
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_2
-
-    .line 728
-    .end local v4    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    .end local v5    # "container":I
-    .end local v6    # "i":I
-    :cond_5
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_0
-
-    .line 747
-    .end local v3    # "opNum":I
-    :cond_6
-    return v0
-.end method
-
-.method public isAddToBackStackAllowed()Z
-    .locals 1
-
-    .line 555
-    iget-boolean v0, p0, Landroidx/fragment/app/BackStackRecord;->mAllowAddToBackStack:Z
-
-    return v0
+    return-object p1
 .end method
 
 .method public isEmpty()Z
     .locals 1
 
-    .line 1030
+    .line 659
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -2834,460 +2120,340 @@
     return v0
 .end method
 
-.method isPostponed()Z
+.method public remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
     .locals 3
 
-    .line 990
-    const/4 v0, 0x0
+    .line 202
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    .local v0, "opNum":I
-    :goto_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    if-eqz v0, :cond_1
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    move-result v1
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    if-ge v0, v1, :cond_1
-
-    .line 991
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
-
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroidx/fragment/app/BackStackRecord$Op;
-
-    .line 992
-    .local v1, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    invoke-static {v1}, Landroidx/fragment/app/BackStackRecord;->isFragmentPostponed(Landroidx/fragment/app/BackStackRecord$Op;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_0
-
-    .line 993
-    const/4 v2, 0x1
-
-    return v2
-
-    .line 990
-    .end local v1    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    :cond_0
-    add-int/lit8 v0, v0, 0x1
+    if-ne v0, v1, :cond_0
 
     goto :goto_0
 
-    .line 996
-    .end local v0    # "opNum":I
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
-.method public remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
-
-    .line 450
-    new-instance v0, Landroidx/fragment/app/BackStackRecord$Op;
-
-    const/4 v1, 0x3
-
-    invoke-direct {v0, v1, p1}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
-
-    invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
-
-    .line 452
-    return-object p0
-.end method
-
-.method public replace(ILandroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "containerViewId"    # I
-    .param p2, "fragment"    # Landroidx/fragment/app/Fragment;
-
-    .line 434
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, p1, p2, v0}, Landroidx/fragment/app/BackStackRecord;->replace(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public replace(ILandroidx/fragment/app/Fragment;Ljava/lang/String;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "containerViewId"    # I
-    .param p2, "fragment"    # Landroidx/fragment/app/Fragment;
-    .param p3, "tag"    # Ljava/lang/String;
-
-    .line 440
-    if-eqz p1, :cond_0
-
-    .line 444
-    const/4 v0, 0x2
-
-    invoke-direct {p0, p1, p2, p3, v0}, Landroidx/fragment/app/BackStackRecord;->doAddOp(ILandroidx/fragment/app/Fragment;Ljava/lang/String;I)V
-
-    .line 445
-    return-object p0
-
-    .line 441
+    .line 203
     :cond_0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    new-instance v0, Ljava/lang/IllegalStateException;
 
-    const-string v1, "Must use non-zero containerViewId"
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    const-string v2, "Cannot remove Fragment attached to a different FragmentManager. Fragment "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 204
+    invoke-virtual {p1}, Landroidx/fragment/app/Fragment;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, " is already attached to a FragmentManager."
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw v0
-.end method
 
-.method public runOnCommit(Ljava/lang/Runnable;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "runnable"    # Ljava/lang/Runnable;
-
-    .line 615
-    if-eqz p1, :cond_1
-
-    .line 618
-    invoke-virtual {p0}, Landroidx/fragment/app/BackStackRecord;->disallowAddToBackStack()Landroidx/fragment/app/FragmentTransaction;
-
-    .line 619
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
-
-    if-nez v0, :cond_0
-
-    .line 620
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
-
-    .line 622
-    :cond_0
-    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
-
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 623
-    return-object p0
-
-    .line 616
+    .line 207
     :cond_1
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    :goto_0
+    invoke-super {p0, p1}, Landroidx/fragment/app/FragmentTransaction;->remove(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
 
-    const-string v1, "runnable cannot be null"
+    move-result-object p1
 
-    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
+    return-object p1
 .end method
 
 .method public runOnCommitRunnables()V
-    .locals 3
+    .locals 2
 
-    .line 627
+    .line 296
     iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
 
     if-eqz v0, :cond_1
 
-    .line 628
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    .local v1, "i":I
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    .local v0, "N":I
+    .line 297
     :goto_0
-    if-ge v1, v0, :cond_0
-
-    .line 629
-    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
-
-    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Runnable;
-
-    invoke-interface {v2}, Ljava/lang/Runnable;->run()V
-
-    .line 628
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_0
-
-    .line 631
-    .end local v0    # "N":I
-    .end local v1    # "i":I
-    :cond_0
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
-
-    .line 633
-    :cond_1
-    return-void
-.end method
-
-.method public setAllowOptimization(Z)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "allowOptimization"    # Z
-
-    .line 665
-    invoke-virtual {p0, p1}, Landroidx/fragment/app/BackStackRecord;->setReorderingAllowed(Z)Landroidx/fragment/app/FragmentTransaction;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public setBreadCrumbShortTitle(I)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "res"    # I
-
-    .line 584
-    iput p1, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleRes:I
-
-    .line 585
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleText:Ljava/lang/CharSequence;
-
-    .line 586
-    return-object p0
-.end method
-
-.method public setBreadCrumbShortTitle(Ljava/lang/CharSequence;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "text"    # Ljava/lang/CharSequence;
-
-    .line 591
-    const/4 v0, 0x0
-
-    iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleRes:I
-
-    .line 592
-    iput-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbShortTitleText:Ljava/lang/CharSequence;
-
-    .line 593
-    return-object p0
-.end method
-
-.method public setBreadCrumbTitle(I)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "res"    # I
-
-    .line 570
-    iput p1, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleRes:I
-
-    .line 571
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleText:Ljava/lang/CharSequence;
-
-    .line 572
-    return-object p0
-.end method
-
-.method public setBreadCrumbTitle(Ljava/lang/CharSequence;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "text"    # Ljava/lang/CharSequence;
-
-    .line 577
-    const/4 v0, 0x0
-
-    iput v0, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleRes:I
-
-    .line 578
-    iput-object p1, p0, Landroidx/fragment/app/BackStackRecord;->mBreadCrumbTitleText:Ljava/lang/CharSequence;
-
-    .line 579
-    return-object p0
-.end method
-
-.method public setCustomAnimations(II)Landroidx/fragment/app/FragmentTransaction;
-    .locals 1
-    .param p1, "enter"    # I
-    .param p2, "exit"    # I
-
-    .line 492
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, p1, p2, v0, v0}, Landroidx/fragment/app/BackStackRecord;->setCustomAnimations(IIII)Landroidx/fragment/app/FragmentTransaction;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public setCustomAnimations(IIII)Landroidx/fragment/app/FragmentTransaction;
-    .locals 0
-    .param p1, "enter"    # I
-    .param p2, "exit"    # I
-    .param p3, "popEnter"    # I
-    .param p4, "popExit"    # I
-
-    .line 498
-    iput p1, p0, Landroidx/fragment/app/BackStackRecord;->mEnterAnim:I
-
-    .line 499
-    iput p2, p0, Landroidx/fragment/app/BackStackRecord;->mExitAnim:I
-
-    .line 500
-    iput p3, p0, Landroidx/fragment/app/BackStackRecord;->mPopEnterAnim:I
-
-    .line 501
-    iput p4, p0, Landroidx/fragment/app/BackStackRecord;->mPopExitAnim:I
-
-    .line 502
-    return-object p0
-.end method
-
-.method setOnStartPostponedListener(Landroidx/fragment/app/Fragment$OnStartEnterTransitionListener;)V
-    .locals 3
-    .param p1, "listener"    # Landroidx/fragment/app/Fragment$OnStartEnterTransitionListener;
-
-    .line 1000
-    const/4 v0, 0x0
-
-    .local v0, "opNum":I
-    :goto_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_1
+    if-ge v0, v1, :cond_0
 
-    .line 1001
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    .line 298
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
-    check-cast v1, Landroidx/fragment/app/BackStackRecord$Op;
+    check-cast v1, Ljava/lang/Runnable;
 
-    .line 1002
-    .local v1, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    invoke-static {v1}, Landroidx/fragment/app/BackStackRecord;->isFragmentPostponed(Landroidx/fragment/app/BackStackRecord$Op;)Z
+    invoke-interface {v1}, Ljava/lang/Runnable;->run()V
 
-    move-result v2
-
-    if-eqz v2, :cond_0
-
-    .line 1003
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
-
-    invoke-virtual {v2, p1}, Landroidx/fragment/app/Fragment;->setOnStartEnterTransitionListener(Landroidx/fragment/app/Fragment$OnStartEnterTransitionListener;)V
-
-    .line 1000
-    .end local v1    # "op":Landroidx/fragment/app/BackStackRecord$Op;
-    :cond_0
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 1006
-    .end local v0    # "opNum":I
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 300
+    iput-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mCommitRunnables:Ljava/util/ArrayList;
+
     :cond_1
     return-void
 .end method
 
+.method public setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)Landroidx/fragment/app/FragmentTransaction;
+    .locals 3
+
+    .line 259
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
+
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    if-ne v0, v1, :cond_3
+
+    .line 263
+    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
+
+    const-string v1, "Cannot set maximum Lifecycle to "
+
+    if-ne p2, v0, :cond_1
+
+    iget v0, p1, Landroidx/fragment/app/Fragment;->mState:I
+
+    const/4 v2, -0x1
+
+    if-gt v0, v2, :cond_0
+
+    goto :goto_0
+
+    .line 264
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p2, " after the Fragment has been created"
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    .line 267
+    :cond_1
+    :goto_0
+    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
+
+    if-eq p2, v0, :cond_2
+
+    .line 272
+    invoke-super {p0, p1, p2}, Landroidx/fragment/app/FragmentTransaction;->setMaxLifecycle(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/Lifecycle$State;)Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 268
+    :cond_2
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p2, ". Use remove() to remove the fragment from the FragmentManager and trigger its destruction."
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    .line 260
+    :cond_3
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v0, "Cannot setMaxLifecycle for Fragment not attached to FragmentManager "
+
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
 .method public setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
+    .locals 3
 
-    .line 485
-    new-instance v0, Landroidx/fragment/app/BackStackRecord$Op;
+    if-eqz p1, :cond_1
 
-    const/16 v1, 0x8
+    .line 246
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-direct {v0, v1, p1}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+    if-eqz v0, :cond_1
 
-    invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 487
-    return-object p0
-.end method
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-.method public setReorderingAllowed(Z)Landroidx/fragment/app/FragmentTransaction;
-    .locals 0
-    .param p1, "reorderingAllowed"    # Z
+    if-ne v0, v1, :cond_0
 
-    .line 659
-    iput-boolean p1, p0, Landroidx/fragment/app/BackStackRecord;->mReorderingAllowed:Z
+    goto :goto_0
 
-    .line 660
-    return-object p0
-.end method
+    .line 248
+    :cond_0
+    new-instance v0, Ljava/lang/IllegalStateException;
 
-.method public setTransition(I)Landroidx/fragment/app/FragmentTransaction;
-    .locals 0
-    .param p1, "transition"    # I
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    .line 507
-    iput p1, p0, Landroidx/fragment/app/BackStackRecord;->mTransition:I
+    const-string v2, "Cannot setPrimaryNavigation for Fragment attached to a different FragmentManager. Fragment "
 
-    .line 508
-    return-object p0
-.end method
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-.method public setTransitionStyle(I)Landroidx/fragment/app/FragmentTransaction;
-    .locals 0
-    .param p1, "styleRes"    # I
+    .line 249
+    invoke-virtual {p1}, Landroidx/fragment/app/Fragment;->toString()Ljava/lang/String;
 
-    .line 538
-    iput p1, p0, Landroidx/fragment/app/BackStackRecord;->mTransitionStyle:I
+    move-result-object p1
 
-    .line 539
-    return-object p0
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, " is already attached to a FragmentManager."
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 252
+    :cond_1
+    :goto_0
+    invoke-super {p0, p1}, Landroidx/fragment/app/FragmentTransaction;->setPrimaryNavigationFragment(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object p1
+
+    return-object p1
 .end method
 
 .method public show(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
-    .locals 2
-    .param p1, "fragment"    # Landroidx/fragment/app/Fragment;
+    .locals 3
 
-    .line 464
-    new-instance v0, Landroidx/fragment/app/BackStackRecord$Op;
+    .line 224
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    const/4 v1, 0x5
+    if-eqz v0, :cond_1
 
-    invoke-direct {v0, v1, p1}, Landroidx/fragment/app/BackStackRecord$Op;-><init>(ILandroidx/fragment/app/Fragment;)V
+    iget-object v0, p1, Landroidx/fragment/app/Fragment;->mFragmentManager:Landroidx/fragment/app/FragmentManager;
 
-    invoke-virtual {p0, v0}, Landroidx/fragment/app/BackStackRecord;->addOp(Landroidx/fragment/app/BackStackRecord$Op;)V
+    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mManager:Landroidx/fragment/app/FragmentManager;
 
-    .line 466
-    return-object p0
+    if-ne v0, v1, :cond_0
+
+    goto :goto_0
+
+    .line 225
+    :cond_0
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Cannot show Fragment attached to a different FragmentManager. Fragment "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 226
+    invoke-virtual {p1}, Landroidx/fragment/app/Fragment;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, " is already attached to a FragmentManager."
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 229
+    :cond_1
+    :goto_0
+    invoke-super {p0, p1}, Landroidx/fragment/app/FragmentTransaction;->show(Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/FragmentTransaction;
+
+    move-result-object p1
+
+    return-object p1
 .end method
 
 .method public toString()Ljava/lang/String;
     .locals 2
 
-    .line 235
+    .line 43
     new-instance v0, Ljava/lang/StringBuilder;
 
     const/16 v1, 0x80
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 236
-    .local v0, "sb":Ljava/lang/StringBuilder;
+    .line 44
     const-string v1, "BackStackEntry{"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 237
+    .line 45
     invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
     move-result v1
@@ -3298,54 +2464,53 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 238
+    .line 46
     iget v1, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
 
     if-ltz v1, :cond_0
 
-    .line 239
+    .line 47
     const-string v1, " #"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 240
+    .line 48
     iget v1, p0, Landroidx/fragment/app/BackStackRecord;->mIndex:I
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 242
+    .line 50
     :cond_0
     iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mName:Ljava/lang/String;
 
     if-eqz v1, :cond_1
 
-    .line 243
+    .line 51
     const-string v1, " "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 244
+    .line 52
     iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mName:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 246
+    .line 54
     :cond_1
     const-string v1, "}"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 247
+    .line 55
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 .end method
 
 .method trackAddedFragmentsInPop(Ljava/util/ArrayList;Landroidx/fragment/app/Fragment;)Landroidx/fragment/app/Fragment;
-    .locals 4
-    .param p2, "oldPrimaryNav"    # Landroidx/fragment/app/Fragment;
+    .locals 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -3358,94 +2523,90 @@
         }
     .end annotation
 
-    .line 967
-    .local p1, "added":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroidx/fragment/app/Fragment;>;"
-    const/4 v0, 0x0
+    .line 588
+    iget-object v0, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    .local v0, "opNum":I
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    sub-int/2addr v0, v1
+
     :goto_0
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    if-ltz v0, :cond_2
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    .line 589
+    iget-object v2, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
 
-    move-result v1
+    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    if-ge v0, v1, :cond_2
+    move-result-object v2
 
-    .line 968
-    iget-object v1, p0, Landroidx/fragment/app/BackStackRecord;->mOps:Ljava/util/ArrayList;
+    check-cast v2, Landroidx/fragment/app/FragmentTransaction$Op;
 
-    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    .line 590
+    iget v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mCmd:I
 
-    move-result-object v1
+    if-eq v3, v1, :cond_1
 
-    check-cast v1, Landroidx/fragment/app/BackStackRecord$Op;
+    const/4 v4, 0x3
 
-    .line 969
-    .local v1, "op":Landroidx/fragment/app/BackStackRecord$Op;
-    iget v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->cmd:I
+    if-eq v3, v4, :cond_0
 
-    const/4 v3, 0x1
-
-    if-eq v2, v3, :cond_1
-
-    const/4 v3, 0x3
-
-    if-eq v2, v3, :cond_0
-
-    packed-switch v2, :pswitch_data_0
+    packed-switch v3, :pswitch_data_0
 
     goto :goto_1
 
-    .line 979
+    .line 606
     :pswitch_0
-    iget-object p2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    iget-object v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mOldMaxState:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 980
+    iput-object v3, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mCurrentMaxState:Landroidx/lifecycle/Lifecycle$State;
+
     goto :goto_1
 
-    .line 982
+    .line 600
     :pswitch_1
+    iget-object p2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
+
+    goto :goto_1
+
+    :pswitch_2
     const/4 p2, 0x0
 
     goto :goto_1
 
-    .line 976
+    .line 597
     :cond_0
-    :pswitch_2
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    :pswitch_3
+    iget-object v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
     invoke-virtual {p1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 977
     goto :goto_1
 
-    .line 972
+    .line 593
     :cond_1
-    :pswitch_3
-    iget-object v2, v1, Landroidx/fragment/app/BackStackRecord$Op;->fragment:Landroidx/fragment/app/Fragment;
+    :pswitch_4
+    iget-object v2, v2, Landroidx/fragment/app/FragmentTransaction$Op;->mFragment:Landroidx/fragment/app/Fragment;
 
     invoke-virtual {p1, v2}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    .line 973
-    nop
-
-    .line 967
-    .end local v1    # "op":Landroidx/fragment/app/BackStackRecord$Op;
     :goto_1
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 v0, v0, -0x1
 
     goto :goto_0
 
-    .line 986
-    .end local v0    # "opNum":I
     :cond_2
     return-object p2
 
     :pswitch_data_0
     .packed-switch 0x6
-        :pswitch_2
         :pswitch_3
+        :pswitch_4
+        :pswitch_2
         :pswitch_1
         :pswitch_0
     .end packed-switch

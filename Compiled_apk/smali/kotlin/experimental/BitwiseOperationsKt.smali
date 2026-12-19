@@ -5,11 +5,6 @@
 
 # annotations
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000\u0010\n\u0000\n\u0002\u0010\u0005\n\u0000\n\u0002\u0010\n\n\u0002\u0008\u0004\u001a\u0015\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\u0087\u000c\u001a\u0015\u0010\u0000\u001a\u00020\u0003*\u00020\u00032\u0006\u0010\u0002\u001a\u00020\u0003H\u0087\u000c\u001a\r\u0010\u0004\u001a\u00020\u0001*\u00020\u0001H\u0087\u0008\u001a\r\u0010\u0004\u001a\u00020\u0003*\u00020\u0003H\u0087\u0008\u001a\u0015\u0010\u0005\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\u0087\u000c\u001a\u0015\u0010\u0005\u001a\u00020\u0003*\u00020\u00032\u0006\u0010\u0002\u001a\u00020\u0003H\u0087\u000c\u001a\u0015\u0010\u0006\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\u0087\u000c\u001a\u0015\u0010\u0006\u001a\u00020\u0003*\u00020\u00032\u0006\u0010\u0002\u001a\u00020\u0003H\u0087\u000c\u00a8\u0006\u0007"
     }
@@ -26,135 +21,90 @@
     k = 0x2
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
 # direct methods
 .method private static final and(BB)B
-    .locals 2
-    .param p0, "$this$and"    # B
-    .param p1, "other"    # B
+    .locals 0
 
-    const/4 v0, 0x0
+    and-int/2addr p0, p1
 
-    .line 11
-    .local v0, "$i$f$and":I
-    and-int v1, p0, p1
+    int-to-byte p0, p0
 
-    int-to-byte v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final and(SS)S
-    .locals 2
-    .param p0, "$this$and"    # S
-    .param p1, "other"    # S
+    .locals 0
 
-    const/4 v0, 0x0
+    and-int/2addr p0, p1
 
-    .line 32
-    .local v0, "$i$f$and":I
-    and-int v1, p0, p1
+    int-to-short p0, p0
 
-    int-to-short v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final inv(B)B
-    .locals 2
-    .param p0, "$this$inv"    # B
+    .locals 0
 
-    const/4 v0, 0x0
+    not-int p0, p0
 
-    .line 26
-    .local v0, "$i$f$inv":I
-    xor-int/lit8 v1, p0, -0x1
+    int-to-byte p0, p0
 
-    int-to-byte v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final inv(S)S
-    .locals 2
-    .param p0, "$this$inv"    # S
+    .locals 0
 
-    const/4 v0, 0x0
+    not-int p0, p0
 
-    .line 47
-    .local v0, "$i$f$inv":I
-    xor-int/lit8 v1, p0, -0x1
+    int-to-short p0, p0
 
-    int-to-short v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final or(BB)B
-    .locals 2
-    .param p0, "$this$or"    # B
-    .param p1, "other"    # B
+    .locals 0
 
-    const/4 v0, 0x0
+    or-int/2addr p0, p1
 
-    .line 16
-    .local v0, "$i$f$or":I
-    or-int v1, p0, p1
+    int-to-byte p0, p0
 
-    int-to-byte v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final or(SS)S
-    .locals 2
-    .param p0, "$this$or"    # S
-    .param p1, "other"    # S
+    .locals 0
 
-    const/4 v0, 0x0
+    or-int/2addr p0, p1
 
-    .line 37
-    .local v0, "$i$f$or":I
-    or-int v1, p0, p1
+    int-to-short p0, p0
 
-    int-to-short v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final xor(BB)B
-    .locals 2
-    .param p0, "$this$xor"    # B
-    .param p1, "other"    # B
+    .locals 0
 
-    const/4 v0, 0x0
+    xor-int/2addr p0, p1
 
-    .line 21
-    .local v0, "$i$f$xor":I
-    xor-int v1, p0, p1
+    int-to-byte p0, p0
 
-    int-to-byte v1, v1
-
-    return v1
+    return p0
 .end method
 
 .method private static final xor(SS)S
-    .locals 2
-    .param p0, "$this$xor"    # S
-    .param p1, "other"    # S
+    .locals 0
 
-    const/4 v0, 0x0
+    xor-int/2addr p0, p1
 
-    .line 42
-    .local v0, "$i$f$xor":I
-    xor-int v1, p0, p1
+    int-to-short p0, p0
 
-    int-to-short v1, v1
-
-    return v1
+    return p0
 .end method

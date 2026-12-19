@@ -39,9 +39,7 @@
 
 .method public static capabilityToString(I)Ljava/lang/String;
     .locals 1
-    .param p0, "capability"    # I
 
-    .line 307
     const/4 v0, 0x1
 
     if-eq p0, v0, :cond_3
@@ -58,56 +56,53 @@
 
     if-eq p0, v0, :cond_0
 
-    .line 317
-    const-string v0, "UNKNOWN"
+    .line 306
+    const-string p0, "UNKNOWN"
 
-    return-object v0
+    return-object p0
 
-    .line 315
+    .line 304
     :cond_0
-    const-string v0, "CAPABILITY_CAN_FILTER_KEY_EVENTS"
+    const-string p0, "CAPABILITY_CAN_FILTER_KEY_EVENTS"
 
-    return-object v0
+    return-object p0
 
-    .line 313
+    .line 302
     :cond_1
-    const-string v0, "CAPABILITY_CAN_REQUEST_ENHANCED_WEB_ACCESSIBILITY"
+    const-string p0, "CAPABILITY_CAN_REQUEST_ENHANCED_WEB_ACCESSIBILITY"
 
-    return-object v0
+    return-object p0
 
-    .line 311
+    .line 300
     :cond_2
-    const-string v0, "CAPABILITY_CAN_REQUEST_TOUCH_EXPLORATION"
+    const-string p0, "CAPABILITY_CAN_REQUEST_TOUCH_EXPLORATION"
 
-    return-object v0
+    return-object p0
 
-    .line 309
+    .line 298
     :cond_3
-    const-string v0, "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT"
+    const-string p0, "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT"
 
-    return-object v0
+    return-object p0
 .end method
 
 .method public static feedbackTypeToString(I)Ljava/lang/String;
     .locals 4
-    .param p0, "feedbackType"    # I
 
-    .line 215
+    .line 211
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 216
-    .local v0, "builder":Ljava/lang/StringBuilder;
+    .line 212
     const-string v1, "["
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 217
     :goto_0
     if-lez p0, :cond_6
 
-    .line 218
+    .line 214
     invoke-static {p0}, Ljava/lang/Integer;->numberOfTrailingZeros(I)I
 
     move-result v1
@@ -116,25 +111,22 @@
 
     shl-int v1, v2, v1
 
-    .line 219
-    .local v1, "feedbackTypeFlag":I
-    xor-int/lit8 v3, v1, -0x1
+    not-int v3, v1
 
     and-int/2addr p0, v3
 
-    .line 220
+    .line 216
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v3
 
     if-le v3, v2, :cond_0
 
-    .line 221
+    .line 217
     const-string v3, ", "
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 223
     :cond_0
     if-eq v1, v2, :cond_5
 
@@ -154,76 +146,65 @@
 
     if-eq v1, v2, :cond_1
 
-    goto :goto_1
-
-    .line 231
-    :cond_1
-    const-string v2, "FEEDBACK_GENERIC"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 232
-    goto :goto_1
-
-    .line 237
-    :cond_2
-    const-string v2, "FEEDBACK_VISUAL"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    goto :goto_1
-
-    .line 225
-    :cond_3
-    const-string v2, "FEEDBACK_AUDIBLE"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 226
-    goto :goto_1
-
-    .line 228
-    :cond_4
-    const-string v2, "FEEDBACK_HAPTIC"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 229
-    goto :goto_1
-
-    .line 234
-    :cond_5
-    const-string v2, "FEEDBACK_SPOKEN"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 235
-    nop
-
-    .line 240
-    .end local v1    # "feedbackTypeFlag":I
-    :goto_1
     goto :goto_0
 
-    .line 241
-    :cond_6
-    const-string v1, "]"
+    .line 227
+    :cond_1
+    const-string v1, "FEEDBACK_GENERIC"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 242
+    goto :goto_0
+
+    .line 233
+    :cond_2
+    const-string v1, "FEEDBACK_VISUAL"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    .line 221
+    :cond_3
+    const-string v1, "FEEDBACK_AUDIBLE"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    .line 224
+    :cond_4
+    const-string v1, "FEEDBACK_HAPTIC"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    .line 230
+    :cond_5
+    const-string v1, "FEEDBACK_SPOKEN"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    .line 237
+    :cond_6
+    const-string p0, "]"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 238
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p0
 
-    return-object v1
+    return-object p0
 .end method
 
 .method public static flagToString(I)Ljava/lang/String;
     .locals 1
-    .param p0, "flag"    # I
 
-    .line 255
     const/4 v0, 0x1
 
     if-eq p0, v0, :cond_5
@@ -248,110 +229,65 @@
 
     if-eq p0, v0, :cond_0
 
-    .line 269
-    const/4 v0, 0x0
+    const/4 p0, 0x0
 
-    return-object v0
-
-    .line 267
-    :cond_0
-    const-string v0, "FLAG_REQUEST_FILTER_KEY_EVENTS"
-
-    return-object v0
-
-    .line 265
-    :cond_1
-    const-string v0, "FLAG_REPORT_VIEW_IDS"
-
-    return-object v0
+    return-object p0
 
     .line 263
-    :cond_2
-    const-string v0, "FLAG_REQUEST_ENHANCED_WEB_ACCESSIBILITY"
+    :cond_0
+    const-string p0, "FLAG_REQUEST_FILTER_KEY_EVENTS"
 
-    return-object v0
+    return-object p0
 
     .line 261
-    :cond_3
-    const-string v0, "FLAG_REQUEST_TOUCH_EXPLORATION_MODE"
+    :cond_1
+    const-string p0, "FLAG_REPORT_VIEW_IDS"
 
-    return-object v0
+    return-object p0
 
     .line 259
-    :cond_4
-    const-string v0, "FLAG_INCLUDE_NOT_IMPORTANT_VIEWS"
+    :cond_2
+    const-string p0, "FLAG_REQUEST_ENHANCED_WEB_ACCESSIBILITY"
 
-    return-object v0
+    return-object p0
 
     .line 257
-    :cond_5
-    const-string v0, "DEFAULT"
+    :cond_3
+    const-string p0, "FLAG_REQUEST_TOUCH_EXPLORATION_MODE"
 
-    return-object v0
+    return-object p0
+
+    .line 255
+    :cond_4
+    const-string p0, "FLAG_INCLUDE_NOT_IMPORTANT_VIEWS"
+
+    return-object p0
+
+    .line 253
+    :cond_5
+    const-string p0, "DEFAULT"
+
+    return-object p0
 .end method
 
 .method public static getCapabilities(Landroid/accessibilityservice/AccessibilityServiceInfo;)I
-    .locals 2
-    .param p0, "info"    # Landroid/accessibilityservice/AccessibilityServiceInfo;
+    .locals 0
 
-    .line 286
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x12
-
-    if-lt v0, v1, :cond_0
-
-    .line 287
+    .line 283
     invoke-virtual {p0}, Landroid/accessibilityservice/AccessibilityServiceInfo;->getCapabilities()I
 
-    move-result v0
+    move-result p0
 
-    return v0
-
-    .line 290
-    :cond_0
-    invoke-virtual {p0}, Landroid/accessibilityservice/AccessibilityServiceInfo;->getCanRetrieveWindowContent()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    .line 291
-    const/4 v0, 0x1
-
-    return v0
-
-    .line 293
-    :cond_1
-    const/4 v0, 0x0
-
-    return v0
+    return p0
 .end method
 
 .method public static loadDescription(Landroid/accessibilityservice/AccessibilityServiceInfo;Landroid/content/pm/PackageManager;)Ljava/lang/String;
-    .locals 2
-    .param p0, "info"    # Landroid/accessibilityservice/AccessibilityServiceInfo;
-    .param p1, "packageManager"    # Landroid/content/pm/PackageManager;
-
-    .line 197
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x10
-
-    if-lt v0, v1, :cond_0
+    .locals 0
 
     .line 198
     invoke-virtual {p0, p1}, Landroid/accessibilityservice/AccessibilityServiceInfo;->loadDescription(Landroid/content/pm/PackageManager;)Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
-
-    .line 201
-    :cond_0
-    invoke-virtual {p0}, Landroid/accessibilityservice/AccessibilityServiceInfo;->getDescription()Ljava/lang/String;
-
-    move-result-object v0
-
-    return-object v0
+    return-object p0
 .end method

@@ -90,6 +90,8 @@
 
 .field static final STYLEABLE_VECTOR_DRAWABLE_CLIP_PATH:[I
 
+.field static final STYLEABLE_VECTOR_DRAWABLE_CLIP_PATH_FILLTYPE:I = 0x2
+
 .field static final STYLEABLE_VECTOR_DRAWABLE_CLIP_PATH_NAME:I = 0x0
 
 .field static final STYLEABLE_VECTOR_DRAWABLE_CLIP_PATH_PATH_DATA:I = 0x1
@@ -163,107 +165,131 @@
 .method static constructor <clinit>()V
     .locals 6
 
-    .line 22
     const/16 v0, 0x9
 
+    .line 22
     new-array v0, v0, [I
 
     fill-array-data v0, :array_0
 
     sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_VECTOR_DRAWABLE_TYPE_ARRAY:[I
 
-    .line 36
     const/16 v0, 0x8
 
+    .line 36
     new-array v1, v0, [I
 
     fill-array-data v1, :array_1
 
     sput-object v1, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_VECTOR_DRAWABLE_GROUP:[I
 
-    .line 49
     const/16 v1, 0xe
 
+    .line 49
     new-array v1, v1, [I
 
     fill-array-data v1, :array_2
 
     sput-object v1, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_VECTOR_DRAWABLE_PATH:[I
 
+    const v1, 0x1010003
+
+    const v2, 0x1010405
+
+    const v3, 0x101051e
+
     .line 70
-    const/4 v1, 0x2
+    filled-new-array {v1, v2, v3}, [I
 
-    new-array v2, v1, [I
+    move-result-object v3
 
-    fill-array-data v2, :array_3
+    sput-object v3, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_VECTOR_DRAWABLE_CLIP_PATH:[I
 
-    sput-object v2, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_VECTOR_DRAWABLE_CLIP_PATH:[I
+    const v3, 0x1010199
 
-    .line 76
-    const/4 v2, 0x1
+    .line 77
+    filled-new-array {v3}, [I
 
-    new-array v3, v2, [I
-
-    const/4 v4, 0x0
-
-    const v5, 0x1010199
-
-    aput v5, v3, v4
+    move-result-object v3
 
     sput-object v3, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_ANIMATED_VECTOR_DRAWABLE:[I
 
-    .line 80
-    new-array v1, v1, [I
+    const v3, 0x10101cd
 
-    fill-array-data v1, :array_4
+    .line 81
+    filled-new-array {v1, v3}, [I
+
+    move-result-object v1
 
     sput-object v1, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_ANIMATED_VECTOR_DRAWABLE_TARGET:[I
 
-    .line 90
+    .line 91
     new-array v0, v0, [I
 
-    fill-array-data v0, :array_5
+    fill-array-data v0, :array_3
 
     sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_ANIMATOR:[I
 
-    .line 103
-    new-array v0, v2, [I
+    const v0, 0x10102e2
 
-    const v1, 0x10102e2
+    .line 104
+    filled-new-array {v0}, [I
 
-    aput v1, v0, v4
+    move-result-object v0
 
     sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_ANIMATOR_SET:[I
 
-    .line 108
-    const/4 v0, 0x4
+    const v0, 0x10102de
 
-    new-array v1, v0, [I
+    const v1, 0x10102df
 
-    fill-array-data v1, :array_6
+    const v3, 0x10102e0
 
-    sput-object v1, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_PROPERTY_VALUES_HOLDER:[I
+    const v4, 0x10102e1
 
-    .line 116
-    new-array v1, v0, [I
+    .line 109
+    filled-new-array {v0, v1, v3, v4}, [I
 
-    fill-array-data v1, :array_7
+    move-result-object v0
 
-    sput-object v1, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_KEYFRAME:[I
+    sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_PROPERTY_VALUES_HOLDER:[I
 
-    .line 124
-    new-array v0, v0, [I
+    const v0, 0x1010024
 
-    fill-array-data v0, :array_8
+    const v1, 0x10104d8
+
+    const v5, 0x1010141
+
+    .line 117
+    filled-new-array {v0, v5, v3, v1}, [I
+
+    move-result-object v0
+
+    sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_KEYFRAME:[I
+
+    const v0, 0x1010474
+
+    const v1, 0x1010475
+
+    .line 125
+    filled-new-array {v4, v2, v0, v1}, [I
+
+    move-result-object v0
 
     sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_PROPERTY_ANIMATOR:[I
 
-    .line 133
-    const/4 v0, 0x5
+    const v0, 0x10103fe
 
-    new-array v0, v0, [I
+    const v1, 0x10103ff
 
-    fill-array-data v0, :array_9
+    const v3, 0x10103fc
+
+    const v4, 0x10103fd
+
+    .line 134
+    filled-new-array {v3, v4, v0, v1, v2}, [I
+
+    move-result-object v0
 
     sput-object v0, Landroidx/vectordrawable/graphics/drawable/AndroidResources;->STYLEABLE_PATH_INTERPOLATOR:[I
 
@@ -314,18 +340,6 @@
 
     :array_3
     .array-data 4
-        0x1010003
-        0x1010405
-    .end array-data
-
-    :array_4
-    .array-data 4
-        0x1010003
-        0x10101cd
-    .end array-data
-
-    :array_5
-    .array-data 4
         0x1010141
         0x1010198
         0x10101be
@@ -335,47 +349,13 @@
         0x10102df
         0x10102e0
     .end array-data
-
-    :array_6
-    .array-data 4
-        0x10102de
-        0x10102df
-        0x10102e0
-        0x10102e1
-    .end array-data
-
-    :array_7
-    .array-data 4
-        0x1010024
-        0x1010141
-        0x10102e0
-        0x10104d8
-    .end array-data
-
-    :array_8
-    .array-data 4
-        0x10102e1
-        0x1010405
-        0x1010474
-        0x1010475
-    .end array-data
-
-    :array_9
-    .array-data 4
-        0x10103fc
-        0x10103fd
-        0x10103fe
-        0x10103ff
-        0x1010405
-    .end array-data
 .end method
 
 .method private constructor <init>()V
     .locals 0
 
-    .line 150
+    .line 151
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 151
     return-void
 .end method

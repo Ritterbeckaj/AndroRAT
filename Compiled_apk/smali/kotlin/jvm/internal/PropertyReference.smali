@@ -6,42 +6,116 @@
 .implements Lkotlin/reflect/KProperty;
 
 
+# instance fields
+.field private final syntheticJavaProperty:Z
+
+
 # direct methods
 .method public constructor <init>()V
-    .locals 0
+    .locals 1
 
-    .line 14
+    .line 17
     invoke-direct {p0}, Lkotlin/jvm/internal/CallableReference;-><init>()V
 
-    .line 15
+    const/4 v0, 0x0
+
+    .line 19
+    iput-boolean v0, p0, Lkotlin/jvm/internal/PropertyReference;->syntheticJavaProperty:Z
+
     return-void
 .end method
 
 .method public constructor <init>(Ljava/lang/Object;)V
     .locals 0
-    .param p1, "receiver"    # Ljava/lang/Object;
 
-    .line 19
+    .line 24
     invoke-direct {p0, p1}, Lkotlin/jvm/internal/CallableReference;-><init>(Ljava/lang/Object;)V
 
-    .line 20
+    const/4 p1, 0x0
+
+    .line 26
+    iput-boolean p1, p0, Lkotlin/jvm/internal/PropertyReference;->syntheticJavaProperty:Z
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+    .locals 9
+
+    and-int/lit8 v0, p5, 0x1
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-ne v0, v2, :cond_0
+
+    move v8, v2
+
+    goto :goto_0
+
+    :cond_0
+    move v8, v1
+
+    :goto_0
+    move-object v3, p0
+
+    move-object v4, p1
+
+    move-object v5, p2
+
+    move-object v6, p3
+
+    move-object v7, p4
+
+    .line 31
+    invoke-direct/range {v3 .. v8}, Lkotlin/jvm/internal/CallableReference;-><init>(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)V
+
+    const/4 p1, 0x2
+
+    and-int/lit8 p2, p5, 0x2
+
+    if-ne p2, p1, :cond_1
+
+    move v1, v2
+
+    .line 33
+    :cond_1
+    iput-boolean v1, v3, Lkotlin/jvm/internal/PropertyReference;->syntheticJavaProperty:Z
+
     return-void
 .end method
 
 
 # virtual methods
-.method public equals(Ljava/lang/Object;)Z
-    .locals 5
-    .param p1, "obj"    # Ljava/lang/Object;
+.method public compute()Lkotlin/reflect/KCallable;
+    .locals 1
 
-    .line 42
+    .line 47
+    iget-boolean v0, p0, Lkotlin/jvm/internal/PropertyReference;->syntheticJavaProperty:Z
+
+    if-eqz v0, :cond_0
+
+    return-object p0
+
+    :cond_0
+    invoke-super {p0}, Lkotlin/jvm/internal/CallableReference;->compute()Lkotlin/reflect/KCallable;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .locals 4
+
     const/4 v0, 0x1
 
     if-ne p1, p0, :cond_0
 
     return v0
 
-    .line 43
+    .line 65
     :cond_0
     instance-of v1, p1, Lkotlin/jvm/internal/PropertyReference;
 
@@ -49,96 +123,91 @@
 
     if-eqz v1, :cond_2
 
-    .line 44
-    move-object v1, p1
+    .line 66
+    check-cast p1, Lkotlin/jvm/internal/PropertyReference;
 
-    check-cast v1, Lkotlin/jvm/internal/PropertyReference;
-
-    .line 45
-    .local v1, "other":Lkotlin/jvm/internal/PropertyReference;
+    .line 67
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getOwner()Lkotlin/reflect/KDeclarationContainer;
 
+    move-result-object v1
+
+    invoke-virtual {p1}, Lkotlin/jvm/internal/PropertyReference;->getOwner()Lkotlin/reflect/KDeclarationContainer;
+
     move-result-object v3
 
-    invoke-virtual {v1}, Lkotlin/jvm/internal/PropertyReference;->getOwner()Lkotlin/reflect/KDeclarationContainer;
+    invoke-virtual {v1, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    move-result-object v4
+    move-result v1
 
-    invoke-virtual {v3, v4}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    if-eqz v1, :cond_1
 
-    move-result v3
-
-    if-eqz v3, :cond_1
-
+    .line 68
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getName()Ljava/lang/String;
 
+    move-result-object v1
+
+    invoke-virtual {p1}, Lkotlin/jvm/internal/PropertyReference;->getName()Ljava/lang/String;
+
     move-result-object v3
 
-    invoke-virtual {v1}, Lkotlin/jvm/internal/PropertyReference;->getName()Ljava/lang/String;
+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result-object v4
+    move-result v1
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-eqz v1, :cond_1
 
-    move-result v3
-
-    if-eqz v3, :cond_1
-
+    .line 69
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getSignature()Ljava/lang/String;
 
+    move-result-object v1
+
+    invoke-virtual {p1}, Lkotlin/jvm/internal/PropertyReference;->getSignature()Ljava/lang/String;
+
     move-result-object v3
 
-    invoke-virtual {v1}, Lkotlin/jvm/internal/PropertyReference;->getSignature()Ljava/lang/String;
+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result-object v4
+    move-result v1
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-eqz v1, :cond_1
 
-    move-result v3
-
-    if-eqz v3, :cond_1
-
+    .line 70
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getBoundReceiver()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v1}, Lkotlin/jvm/internal/PropertyReference;->getBoundReceiver()Ljava/lang/Object;
+    invoke-virtual {p1}, Lkotlin/jvm/internal/PropertyReference;->getBoundReceiver()Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object p1
 
-    invoke-static {v3, v4}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+    invoke-static {v1, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    move-result v3
+    move-result p1
 
-    if-eqz v3, :cond_1
+    if-eqz p1, :cond_1
 
-    goto :goto_0
-
-    :cond_1
-    const/4 v0, 0x0
-
-    :goto_0
     return v0
 
-    .line 50
-    .end local v1    # "other":Lkotlin/jvm/internal/PropertyReference;
+    :cond_1
+    return v2
+
+    .line 72
     :cond_2
     instance-of v0, p1, Lkotlin/reflect/KProperty;
 
     if-eqz v0, :cond_3
 
-    .line 51
+    .line 73
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->compute()Lkotlin/reflect/KCallable;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result p1
 
-    return v0
+    return p1
 
-    .line 53
     :cond_3
     return v2
 .end method
@@ -155,9 +224,14 @@
 .end method
 
 .method protected getReflected()Lkotlin/reflect/KProperty;
-    .locals 1
+    .locals 2
 
-    .line 25
+    .line 39
+    iget-boolean v0, p0, Lkotlin/jvm/internal/PropertyReference;->syntheticJavaProperty:Z
+
+    if-nez v0, :cond_0
+
+    .line 42
     invoke-super {p0}, Lkotlin/jvm/internal/CallableReference;->getReflected()Lkotlin/reflect/KCallable;
 
     move-result-object v0
@@ -165,12 +239,22 @@
     check-cast v0, Lkotlin/reflect/KProperty;
 
     return-object v0
+
+    .line 40
+    :cond_0
+    new-instance v0, Ljava/lang/UnsupportedOperationException;
+
+    const-string v1, "Kotlin reflection is not yet supported for synthetic Java properties"
+
+    invoke-direct {v0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw v0
 .end method
 
 .method public hashCode()I
     .locals 2
 
-    .line 58
+    .line 80
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getOwner()Lkotlin/reflect/KDeclarationContainer;
 
     move-result-object v0
@@ -209,7 +293,7 @@
 .method public isConst()Z
     .locals 1
 
-    .line 37
+    .line 59
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getReflected()Lkotlin/reflect/KProperty;
 
     move-result-object v0
@@ -224,7 +308,7 @@
 .method public isLateinit()Z
     .locals 1
 
-    .line 31
+    .line 53
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getReflected()Lkotlin/reflect/KProperty;
 
     move-result-object v0
@@ -237,47 +321,43 @@
 .end method
 
 .method public toString()Ljava/lang/String;
-    .locals 3
+    .locals 2
 
-    .line 63
+    .line 85
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->compute()Lkotlin/reflect/KCallable;
 
     move-result-object v0
 
-    .line 64
-    .local v0, "reflected":Lkotlin/reflect/KCallable;
     if-eq v0, p0, :cond_0
 
-    .line 65
+    .line 87
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    return-object v1
+    return-object v0
 
-    .line 68
+    .line 90
     :cond_0
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "property "
 
-    const-string v2, "property "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {p0}, Lkotlin/jvm/internal/PropertyReference;->getName()Ljava/lang/String;
 
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, " (Kotlin reflection is not available)"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
     move-result-object v1
 
-    return-object v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, " (Kotlin reflection is not available)"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method

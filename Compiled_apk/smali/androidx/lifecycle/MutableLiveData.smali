@@ -19,9 +19,22 @@
 .method public constructor <init>()V
     .locals 0
 
-    .line 25
-    .local p0, "this":Landroidx/lifecycle/MutableLiveData;, "Landroidx/lifecycle/MutableLiveData<TT;>;"
+    .line 40
     invoke-direct {p0}, Landroidx/lifecycle/LiveData;-><init>()V
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Object;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .line 33
+    invoke-direct {p0, p1}, Landroidx/lifecycle/LiveData;-><init>(Ljava/lang/Object;)V
 
     return-void
 .end method
@@ -36,12 +49,9 @@
         }
     .end annotation
 
-    .line 28
-    .local p0, "this":Landroidx/lifecycle/MutableLiveData;, "Landroidx/lifecycle/MutableLiveData<TT;>;"
-    .local p1, "value":Ljava/lang/Object;, "TT;"
+    .line 45
     invoke-super {p0, p1}, Landroidx/lifecycle/LiveData;->postValue(Ljava/lang/Object;)V
 
-    .line 29
     return-void
 .end method
 
@@ -53,11 +63,8 @@
         }
     .end annotation
 
-    .line 33
-    .local p0, "this":Landroidx/lifecycle/MutableLiveData;, "Landroidx/lifecycle/MutableLiveData<TT;>;"
-    .local p1, "value":Ljava/lang/Object;, "TT;"
+    .line 50
     invoke-super {p0, p1}, Landroidx/lifecycle/LiveData;->setValue(Ljava/lang/Object;)V
 
-    .line 34
     return-void
 .end method

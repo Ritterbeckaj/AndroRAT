@@ -24,39 +24,31 @@
 # direct methods
 .method constructor <init>(Landroid/net/Uri;Landroid/content/ClipDescription;Landroid/net/Uri;)V
     .locals 1
-    .param p1, "contentUri"    # Landroid/net/Uri;
-    .param p2, "description"    # Landroid/content/ClipDescription;
-    .param p3, "linkUri"    # Landroid/net/Uri;
 
-    .line 114
+    .line 112
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 115
+    .line 113
     new-instance v0, Landroid/view/inputmethod/InputContentInfo;
 
     invoke-direct {v0, p1, p2, p3}, Landroid/view/inputmethod/InputContentInfo;-><init>(Landroid/net/Uri;Landroid/content/ClipDescription;Landroid/net/Uri;)V
 
     iput-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
-    .line 116
     return-void
 .end method
 
 .method constructor <init>(Ljava/lang/Object;)V
-    .locals 1
-    .param p1, "inputContentInfo"    # Ljava/lang/Object;
+    .locals 0
 
-    .line 109
+    .line 107
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 110
-    move-object v0, p1
+    .line 108
+    check-cast p1, Landroid/view/inputmethod/InputContentInfo;
 
-    check-cast v0, Landroid/view/inputmethod/InputContentInfo;
+    iput-object p1, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
-    iput-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
-
-    .line 111
     return-void
 .end method
 
@@ -65,7 +57,7 @@
 .method public getContentUri()Landroid/net/Uri;
     .locals 1
 
-    .line 121
+    .line 119
     iget-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
     invoke-virtual {v0}, Landroid/view/inputmethod/InputContentInfo;->getContentUri()Landroid/net/Uri;
@@ -78,7 +70,7 @@
 .method public getDescription()Landroid/content/ClipDescription;
     .locals 1
 
-    .line 127
+    .line 125
     iget-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
     invoke-virtual {v0}, Landroid/view/inputmethod/InputContentInfo;->getDescription()Landroid/content/ClipDescription;
@@ -91,7 +83,7 @@
 .method public getInputContentInfo()Ljava/lang/Object;
     .locals 1
 
-    .line 139
+    .line 137
     iget-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
     return-object v0
@@ -100,7 +92,7 @@
 .method public getLinkUri()Landroid/net/Uri;
     .locals 1
 
-    .line 133
+    .line 131
     iget-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
     invoke-virtual {v0}, Landroid/view/inputmethod/InputContentInfo;->getLinkUri()Landroid/net/Uri;
@@ -113,23 +105,21 @@
 .method public releasePermission()V
     .locals 1
 
-    .line 149
+    .line 147
     iget-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
     invoke-virtual {v0}, Landroid/view/inputmethod/InputContentInfo;->releasePermission()V
 
-    .line 150
     return-void
 .end method
 
 .method public requestPermission()V
     .locals 1
 
-    .line 144
+    .line 142
     iget-object v0, p0, Landroidx/core/view/inputmethod/InputContentInfoCompat$InputContentInfoCompatApi25Impl;->mObject:Landroid/view/inputmethod/InputContentInfo;
 
     invoke-virtual {v0}, Landroid/view/inputmethod/InputContentInfo;->requestPermission()V
 
-    .line 145
     return-void
 .end method

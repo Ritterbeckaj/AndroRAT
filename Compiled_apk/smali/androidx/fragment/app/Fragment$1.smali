@@ -7,8 +7,8 @@
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Landroidx/fragment/app/Fragment;->startPostponedEnterTransition()V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/fragment/app/Fragment;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,9 +24,8 @@
 # direct methods
 .method constructor <init>(Landroidx/fragment/app/Fragment;)V
     .locals 0
-    .param p1, "this$0"    # Landroidx/fragment/app/Fragment;
 
-    .line 2255
+    .line 267
     iput-object p1, p0, Landroidx/fragment/app/Fragment$1;->this$0:Landroidx/fragment/app/Fragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -39,11 +38,10 @@
 .method public run()V
     .locals 1
 
-    .line 2258
+    .line 270
     iget-object v0, p0, Landroidx/fragment/app/Fragment$1;->this$0:Landroidx/fragment/app/Fragment;
 
-    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->callStartTransitionListener()V
+    invoke-virtual {v0}, Landroidx/fragment/app/Fragment;->startPostponedEnterTransition()V
 
-    .line 2259
     return-void
 .end method

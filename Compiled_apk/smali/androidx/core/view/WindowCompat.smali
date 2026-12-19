@@ -3,6 +3,16 @@
 .source "WindowCompat.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/core/view/WindowCompat$Api28Impl;,
+        Landroidx/core/view/WindowCompat$Api30Impl;,
+        Landroidx/core/view/WindowCompat$Api16Impl;
+    }
+.end annotation
+
+
 # static fields
 .field public static final FEATURE_ACTION_BAR:I = 0x8
 
@@ -15,16 +25,25 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 65
+    .line 69
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
+.method public static getInsetsController(Landroid/view/Window;Landroid/view/View;)Landroidx/core/view/WindowInsetsControllerCompat;
+    .locals 1
+
+    .line 136
+    new-instance v0, Landroidx/core/view/WindowInsetsControllerCompat;
+
+    invoke-direct {v0, p0, p1}, Landroidx/core/view/WindowInsetsControllerCompat;-><init>(Landroid/view/Window;Landroid/view/View;)V
+
+    return-object v0
+.end method
+
 .method public static requireViewById(Landroid/view/Window;I)Landroid/view/View;
-    .locals 3
-    .param p0, "window"    # Landroid/view/Window;
-    .param p1, "id"    # I
+    .locals 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "<T:",
@@ -35,40 +54,61 @@
         }
     .end annotation
 
-    .line 85
+    .line 90
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1c
 
     if-lt v0, v1, :cond_0
 
-    .line 86
-    invoke-virtual {p0, p1}, Landroid/view/Window;->requireViewById(I)Landroid/view/View;
+    .line 91
+    invoke-static {p0, p1}, Landroidx/core/view/WindowCompat$Api28Impl;->requireViewById(Landroid/view/Window;I)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p0
 
-    return-object v0
+    check-cast p0, Landroid/view/View;
 
-    .line 89
+    return-object p0
+
+    .line 94
     :cond_0
     invoke-virtual {p0, p1}, Landroid/view/Window;->findViewById(I)Landroid/view/View;
 
-    move-result-object v0
+    move-result-object p0
 
-    .line 90
-    .local v0, "view":Landroid/view/View;, "TT;"
-    if-eqz v0, :cond_1
+    if-eqz p0, :cond_1
 
-    .line 93
-    return-object v0
+    return-object p0
 
-    .line 91
+    .line 96
     :cond_1
-    new-instance v1, Ljava/lang/IllegalArgumentException;
+    new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const-string v2, "ID does not reference a View inside this Window"
+    const-string p1, "ID does not reference a View inside this Window"
 
-    invoke-direct {v1, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    throw v1
+    throw p0
+.end method
+
+.method public static setDecorFitsSystemWindows(Landroid/view/Window;Z)V
+    .locals 2
+
+    .line 119
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1e
+
+    if-lt v0, v1, :cond_0
+
+    .line 120
+    invoke-static {p0, p1}, Landroidx/core/view/WindowCompat$Api30Impl;->setDecorFitsSystemWindows(Landroid/view/Window;Z)V
+
+    return-void
+
+    .line 122
+    :cond_0
+    invoke-static {p0, p1}, Landroidx/core/view/WindowCompat$Api16Impl;->setDecorFitsSystemWindows(Landroid/view/Window;Z)V
+
+    return-void
 .end method

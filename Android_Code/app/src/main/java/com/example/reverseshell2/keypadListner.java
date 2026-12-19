@@ -8,9 +8,13 @@ import android.util.Log;
 public class keypadListner extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.d("adadadd","in");
+        Log.d("keypadListner", "secret code received");
         Intent i = new Intent(context, controlPanel.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(i);
+        try {
+            context.startActivity(i);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

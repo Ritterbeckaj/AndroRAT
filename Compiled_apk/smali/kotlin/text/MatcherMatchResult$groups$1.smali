@@ -26,11 +26,6 @@
 .end annotation
 
 .annotation runtime Lkotlin/Metadata;
-    bv = {
-        0x1,
-        0x0,
-        0x3
-    }
     d1 = {
         "\u0000-\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0008\n\u0002\u0008\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010(\n\u0000*\u0001\u0000\u0008\n\u0018\u00002\u00020\u00012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0002J\u0013\u0010\u0008\u001a\u0004\u0018\u00010\u00032\u0006\u0010\t\u001a\u00020\u0005H\u0096\u0002J\u0013\u0010\u0008\u001a\u0004\u0018\u00010\u00032\u0006\u0010\n\u001a\u00020\u000bH\u0096\u0002J\u0008\u0010\u000c\u001a\u00020\rH\u0016J\u0011\u0010\u000e\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u000fH\u0096\u0002R\u0014\u0010\u0004\u001a\u00020\u00058VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\u0008\u0006\u0010\u0007\u00a8\u0006\u0010"
     }
@@ -56,9 +51,10 @@
     k = 0x1
     mv = {
         0x1,
-        0x1,
-        0xf
+        0x8,
+        0x0
     }
+    xi = 0x30
 .end annotation
 
 
@@ -69,16 +65,10 @@
 # direct methods
 .method constructor <init>(Lkotlin/text/MatcherMatchResult;)V
     .locals 0
-    .param p1, "$outer"    # Lkotlin/text/MatcherMatchResult;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 274
     iput-object p1, p0, Lkotlin/text/MatcherMatchResult$groups$1;->this$0:Lkotlin/text/MatcherMatchResult;
 
+    .line 358
     invoke-direct {p0}, Lkotlin/collections/AbstractCollection;-><init>()V
 
     return-void
@@ -89,19 +79,24 @@
 .method public final bridge contains(Ljava/lang/Object;)Z
     .locals 1
 
-    .line 274
-    if-eqz p1, :cond_0
+    if-nez p1, :cond_0
 
-    instance-of v0, p1, Lkotlin/text/MatchGroup;
+    const/4 v0, 0x1
 
     goto :goto_0
 
+    .line 358
     :cond_0
-    const/4 v0, 0x1
+    instance-of v0, p1, Lkotlin/text/MatchGroup;
 
     :goto_0
-    if-eqz v0, :cond_1
+    if-nez v0, :cond_1
 
+    const/4 p1, 0x0
+
+    return p1
+
+    :cond_1
     check-cast p1, Lkotlin/text/MatchGroup;
 
     invoke-virtual {p0, p1}, Lkotlin/text/MatcherMatchResult$groups$1;->contains(Lkotlin/text/MatchGroup;)Z
@@ -109,17 +104,12 @@
     move-result p1
 
     return p1
-
-    :cond_1
-    const/4 p1, 0x0
-
-    return p1
 .end method
 
 .method public bridge contains(Lkotlin/text/MatchGroup;)Z
     .locals 0
 
-    .line 274
+    .line 358
     invoke-super {p0, p1}, Lkotlin/collections/AbstractCollection;->contains(Ljava/lang/Object;)Z
 
     move-result p1
@@ -128,13 +118,12 @@
 .end method
 
 .method public get(I)Lkotlin/text/MatchGroup;
-    .locals 4
-    .param p1, "index"    # I
+    .locals 3
 
-    .line 280
+    .line 364
     iget-object v0, p0, Lkotlin/text/MatcherMatchResult$groups$1;->this$0:Lkotlin/text/MatcherMatchResult;
 
-    invoke-static {v0}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult$p(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
+    invoke-static {v0}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
 
     move-result-object v0
 
@@ -142,8 +131,7 @@
 
     move-result-object v0
 
-    .line 281
-    .local v0, "range":Lkotlin/ranges/IntRange;
+    .line 365
     invoke-virtual {v0}, Lkotlin/ranges/IntRange;->getStart()Ljava/lang/Integer;
 
     move-result-object v1
@@ -154,67 +142,63 @@
 
     if-ltz v1, :cond_0
 
-    .line 282
+    .line 366
     new-instance v1, Lkotlin/text/MatchGroup;
 
     iget-object v2, p0, Lkotlin/text/MatcherMatchResult$groups$1;->this$0:Lkotlin/text/MatcherMatchResult;
 
-    invoke-static {v2}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult$p(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
+    invoke-static {v2}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
 
     move-result-object v2
 
     invoke-interface {v2, p1}, Ljava/util/regex/MatchResult;->group(I)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object p1
 
-    const-string v3, "matchResult.group(index)"
+    const-string v2, "matchResult.group(index)"
 
-    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {v1, v2, v0}, Lkotlin/text/MatchGroup;-><init>(Ljava/lang/String;Lkotlin/ranges/IntRange;)V
+    invoke-direct {v1, p1, v0}, Lkotlin/text/MatchGroup;-><init>(Ljava/lang/String;Lkotlin/ranges/IntRange;)V
 
-    goto :goto_0
-
-    .line 284
-    :cond_0
-    const/4 v1, 0x0
-
-    .line 281
-    :goto_0
     return-object v1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return-object p1
 .end method
 
 .method public get(Ljava/lang/String;)Lkotlin/text/MatchGroup;
     .locals 2
-    .param p1, "name"    # Ljava/lang/String;
 
     const-string v0, "name"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 288
+    .line 372
     sget-object v0, Lkotlin/internal/PlatformImplementationsKt;->IMPLEMENTATIONS:Lkotlin/internal/PlatformImplementations;
 
     iget-object v1, p0, Lkotlin/text/MatcherMatchResult$groups$1;->this$0:Lkotlin/text/MatcherMatchResult;
 
-    invoke-static {v1}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult$p(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
+    invoke-static {v1}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
 
     move-result-object v1
 
     invoke-virtual {v0, v1, p1}, Lkotlin/internal/PlatformImplementations;->getMatchResultNamedGroup(Ljava/util/regex/MatchResult;Ljava/lang/String;)Lkotlin/text/MatchGroup;
 
-    move-result-object v0
+    move-result-object p1
 
-    return-object v0
+    return-object p1
 .end method
 
 .method public getSize()I
     .locals 1
 
-    .line 275
+    .line 359
     iget-object v0, p0, Lkotlin/text/MatcherMatchResult$groups$1;->this$0:Lkotlin/text/MatcherMatchResult;
 
-    invoke-static {v0}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult$p(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
+    invoke-static {v0}, Lkotlin/text/MatcherMatchResult;->access$getMatchResult(Lkotlin/text/MatcherMatchResult;)Ljava/util/regex/MatchResult;
 
     move-result-object v0
 
@@ -230,7 +214,6 @@
 .method public isEmpty()Z
     .locals 1
 
-    .line 276
     const/4 v0, 0x0
 
     return v0
@@ -247,8 +230,12 @@
         }
     .end annotation
 
-    .line 278
-    invoke-static {p0}, Lkotlin/collections/CollectionsKt;->getIndices(Ljava/util/Collection;)Lkotlin/ranges/IntRange;
+    .line 362
+    move-object v0, p0
+
+    check-cast v0, Ljava/util/Collection;
+
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->getIndices(Ljava/util/Collection;)Lkotlin/ranges/IntRange;
 
     move-result-object v0
 
